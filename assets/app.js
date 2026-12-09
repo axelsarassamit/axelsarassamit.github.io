@@ -42,11 +42,11 @@ const SITE_PAGES = [
   { title: 'Pictalune Windows Photo Uploader', sub: 'PySide6 · Google Photos · SHA-256 Verification', url: 'pictalune/index.html', tag: 'APP' },
   { title: 'Calculus AMA/MER Calculator (GitHub)', sub: 'Construction Excavation Quantity Calculator', url: 'https://github.com/axelsarassamit/calculus', tag: 'GIT' },
   { title: 'Applied AI, Coding Agents & Local SLMs', sub: 'Gemini/OpenAI API · Antigravity/Codex/Claude Code · Ollama · AIOps', url: 'index.html#ai', tag: 'AI' },
-  { title: 'Full Integrated Resume (1996 to 2026)', sub: 'Career Timeline · Core Skills Matrix · Print / PDF', url: 'index.html#resume', tag: 'CV' },
-  { title: 'TryHackMe & Certifications', sub: 'SEC0 · SEC1 · SAL1 · SAL2 · AI Security · Defending Azure · SOC L1/L2 · BEC C1 · TOEIC 880', url: 'index.html#certifications', tag: 'CERTS' },
-  { title: 'Build Gallery', sub: 'Rack & Cabling · Control4 · Apps · Press Clippings', url: 'index.html#gallery', tag: 'MEDIA' },
-  { title: 'GitHub & Personal Lab (12 Builds)', sub: 'TZClock · Atomator · RideDeck · PathOne · Calculus', url: 'index.html#software', tag: 'LAB' },
-  { title: 'Endorsements & Direct Contact', sub: 'Thomas Nord · Virpi Andersson · Direct Email', url: 'index.html#contact', tag: 'INFO' }
+  { title: 'Full Integrated Resume (1996 to 2026)', sub: 'Career Timeline · Core Skills Matrix · Print / PDF', url: 'resume.html', tag: 'CV' },
+  { title: 'TryHackMe & Certifications (17)', sub: 'SEC0 · SEC1 · SAL1 · SAL2 · AI Security · Defending Azure · SOC L1/L2 · BEC C1 · TOEIC 880', url: 'resume.html#certifications', tag: 'CERTS' },
+  { title: 'Build Gallery (21 Field & App Photos)', sub: 'Rack & Cabling · Control4 · Apps · Press Clippings', url: 'lab.html#gallery', tag: 'MEDIA' },
+  { title: 'GitHub & Software Lab (12 Builds)', sub: 'TZClock · Atomator · RideDeck · PathOne · Calculus', url: 'lab.html', tag: 'LAB' },
+  { title: 'Endorsements & Direct Contact', sub: 'Thomas Nord · Virpi Andersson · Direct Email', url: 'index.html#endorsements', tag: 'INFO' }
 ];
 
 /* ==========================================================================
@@ -352,8 +352,8 @@ class ALSiteHeader extends HTMLElement {
                 ${ICONS.chevDown}
               </button>
               <a href="${homeHref('#ai')}" class="px-3.5 py-2 hover:text-ink transition">Applied AI</a>
-              <a href="${homeHref('#gallery')}" class="px-3.5 py-2 hover:text-ink transition">Build Gallery</a>
-              <a href="${homeHref('#resume')}" class="px-3.5 py-2 hover:text-ink transition">Full Resume</a>
+              <a href="lab.html" class="px-3.5 py-2 hover:text-ink transition">Lab &amp; Gallery</a>
+              <a href="resume.html" class="px-3.5 py-2 hover:text-ink transition">Resume &amp; Certs</a>
               <a href="${homeHref('#endorsements')}" class="px-3.5 py-2 hover:text-ink transition">Endorsements</a>
             </nav>
 
@@ -465,14 +465,14 @@ class ALSiteHeader extends HTMLElement {
                 </a>
               </div>
               <div class="lg:col-span-4 border-t lg:border-t-0 lg:border-l border-line flex flex-col justify-between">
-                <a href="https://github.com/axelsarassamit" target="_blank" rel="noopener noreferrer" class="group p-6 sm:p-8 flex-1 flex flex-col justify-between bg-surface hover:bg-elevated transition">
+                <a href="lab.html" class="group p-6 sm:p-8 flex-1 flex flex-col justify-between bg-surface hover:bg-elevated transition">
                   <div>
-                    <span class="eyebrow-box text-red-brand">Open Source</span>
-                    <div class="font-display font-bold text-lg text-ink mt-3">github.com/axelsarassamit</div>
-                    <p class="text-xs text-muted mt-1.5 leading-relaxed">Python, Bash, Flutter/Dart, React/TypeScript, Android CI/CD, and local SLM automation tools.</p>
+                    <span class="eyebrow-box text-red-brand">Full Lab &amp; Gallery</span>
+                    <div class="font-display font-bold text-lg text-ink mt-3">Explore All 12 Builds</div>
+                    <p class="text-xs text-muted mt-1.5 leading-relaxed">Python, Bash, Flutter/Dart, React/TypeScript, Android CI/CD, and 21 real-world build photos.</p>
                   </div>
                   <div class="inline-flex items-center gap-1.5 font-mono text-xs text-gold mt-5">
-                    <span>Visit GitHub Profile</span>${ICONS.arrowUpRight}
+                    <span>Open Software Lab</span>${ICONS.arrowRight}
                   </div>
                 </a>
                 <div class="cad-hatch"></div>
@@ -488,10 +488,10 @@ class ALSiteHeader extends HTMLElement {
             <div class="grid grid-cols-2 gap-2 text-xs font-mono uppercase tracking-wider">
               <a href="${homeHref('#systems')}" class="py-2.5 px-3 border border-line bg-elevated text-ink">Case Studies</a>
               <a href="${homeHref('#ai')}" class="py-2.5 px-3 border border-line bg-elevated text-gold font-semibold">Applied AI</a>
-              <a href="${homeHref('#gallery')}" class="py-2.5 px-3 border border-line bg-elevated text-ink">Build Gallery</a>
-              <a href="${homeHref('#resume')}" class="py-2.5 px-3 border border-line bg-elevated text-ink">Full Resume</a>
-              <a href="${homeHref('#software')}" class="py-2.5 px-3 border border-line bg-elevated text-ink">Software Lab</a>
-              <a href="${homeHref('#endorsements')}" class="py-2.5 px-3 border border-line bg-elevated text-ink">Endorsements</a>
+              <a href="resume.html" class="py-2.5 px-3 border border-line bg-elevated text-ink">Resume &amp; Certs</a>
+              <a href="resume.html#certifications" class="py-2.5 px-3 border border-line bg-elevated text-ink">TryHackMe (10)</a>
+              <a href="lab.html" class="py-2.5 px-3 border border-line bg-elevated text-ink">GitHub Lab</a>
+              <a href="lab.html#gallery" class="py-2.5 px-3 border border-line bg-elevated text-ink">Build Gallery</a>
             </div>
           </div>
           <div class="space-y-2">
@@ -754,8 +754,8 @@ class ALSiteFooter extends HTMLElement {
                   <ul class="space-y-2.5">
                     <li><a href="index.html" class="${linkCls('index.html')}">Overview</a></li>
                     <li><a href="index.html#ai" class="text-muted hover:text-ink transition">Applied AI</a></li>
-                    <li><a href="index.html#gallery" class="text-muted hover:text-ink transition">Build Gallery</a></li>
-                    <li><a href="index.html#resume" class="text-muted hover:text-ink transition">Full Resume</a></li>
+                    <li><a href="lab.html" class="${linkCls('lab.html')}">Lab &amp; Gallery</a></li>
+                    <li><a href="resume.html" class="${linkCls('resume.html')}">Resume &amp; Certs</a></li>
                     <li><a href="index.html#endorsements" class="text-muted hover:text-ink transition">Endorsements</a></li>
                   </ul>
                 </div>
