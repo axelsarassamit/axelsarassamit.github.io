@@ -169,9 +169,9 @@ function ensureDialogs() {
         <button type="button" data-close-dialog class="font-mono text-[10px] uppercase tracking-widest px-2 py-1 border border-line text-muted hover:text-ink">ESC</button>
       </div>
       <div id="alSearchResults" class="max-h-96 overflow-y-auto divide-y divide-(--line)"></div>
-      <div class="px-4 py-2.5 border-t border-line bg-elevated flex items-center justify-between font-mono text-[10px] uppercase tracking-wider text-muted">
+      <div class="px-4 py-2.5 border-t border-line bg-elevated flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-wider text-muted">
         <span>Navigate all pages &amp; sections</span>
-        <span>Press ⌘K / Ctrl+K anytime</span>
+        <span class="whitespace-nowrap">⌘K / Ctrl+K</span>
       </div>
     </dialog>
 
@@ -363,7 +363,7 @@ class ALSiteHeader extends HTMLElement {
                 <span class="hidden sm:inline">Search</span>
                 <kbd class="hidden md:inline text-[10px] text-dim border border-line px-1">⌘K</kbd>
               </button>
-              <button type="button" data-theme-toggle aria-label="Toggle dark and light mode" class="w-9 h-9 border border-line bg-surface flex items-center justify-center text-muted hover:border-(--line-strong) hover:text-ink transition">
+              <button type="button" data-theme-toggle aria-label="Toggle dark and light mode" class="w-9 h-9 border border-line bg-surface flex items-center justify-center text-muted hover:border-(--line-strong) hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-(--teal) transition">
                 <span data-theme-icon>${isLightMode() ? ICONS.moon : ICONS.sun}</span>
               </button>
               <button type="button" data-open-contact class="hidden sm:inline-flex items-center gap-1.5 h-9 px-4 bg-(--cta-bg) text-(--cta-ink) text-xs font-semibold tracking-wide rounded-[2px] hover:opacity-90 transition">
@@ -1205,11 +1205,11 @@ class ALCadStage extends HTMLElement {
    Register Custom Elements & Auto-Wire Subpage Lightbox / TOC Scroll Spy
    ========================================================================== */
 
-customElements.define('al-site-header', ALSiteHeader);
-customElements.define('al-ascii-watermark', ALAsciiWatermark);
-customElements.define('al-site-footer', ALSiteFooter);
-customElements.define('al-hero-canvas', ALHeroCanvas);
-customElements.define('al-cad-stage', ALCadStage);
+if (!customElements.get('al-site-header')) customElements.define('al-site-header', ALSiteHeader);
+if (!customElements.get('al-ascii-watermark')) customElements.define('al-ascii-watermark', ALAsciiWatermark);
+if (!customElements.get('al-site-footer')) customElements.define('al-site-footer', ALSiteFooter);
+if (!customElements.get('al-hero-canvas')) customElements.define('al-hero-canvas', ALHeroCanvas);
+if (!customElements.get('al-cad-stage')) customElements.define('al-cad-stage', ALCadStage);
 
 document.addEventListener('DOMContentLoaded', () => {
   ensureDialogs();
