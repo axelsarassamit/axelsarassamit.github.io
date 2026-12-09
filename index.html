@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Axel Loosme | IT Infrastructure, Operations & Systems Engineering</title>
+  <title>Axel Loosme | IT Infrastructure, Operations &amp; Systems Engineering</title>
   <meta name="description" content="Rikard Axel Loosme — Swedish IT Infrastructure & Operations Leader in Bangkok. Linux & Windows virtualization, Jamf Pro MacOps, Intune, structured networks, and Python/AI automation." />
   <meta property="og:title" content="Axel Loosme | IT Infrastructure, Operations & Systems Engineering" />
   <meta property="og:description" content="No shortcuts. Fix the root cause. Production infrastructure case studies, build gallery, full resume, and software lab." />
@@ -14,516 +14,527 @@
   <meta name="twitter:image" content="https://axelsarassamit.github.io/assets/og-banner.png" />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <script>
-    try { if (localStorage.getItem('axel_titanium_theme') === 'dark') document.documentElement.classList.add('dark'); } catch (e) {}
+    try { if (localStorage.getItem('axel_chassis_theme') === 'light') document.documentElement.classList.add('light'); } catch (e) {}
   </script>
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            display: ['"Space Grotesk"', 'Inter', 'sans-serif'],
-            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace']
-          }
-        }
-      }
-    };
-  </script>
-  <link rel="stylesheet" href="portfolio.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/app.css" />
+  <script type="module" src="assets/app.js"></script>
 </head>
-<body class="antialiased selection:bg-[#e11d24] selection:text-white">
+<body>
   <a class="skip-link" href="#top">Skip to content</a>
+  <al-site-header></al-site-header>
 
-  <!-- Architectural Header -->
-  <header class="site-header sticky top-0 z-40 border-b hairline no-print">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-      <a href="#top" class="flex items-center gap-3">
-        <span class="w-8 h-8 rounded bg-red-brand font-mono text-xs font-bold flex items-center justify-center tracking-tighter shadow-sm">AL</span>
-        <div class="leading-tight">
-          <div class="font-display font-bold text-sm sm:text-base tracking-tight">AXEL LOOSME</div>
-          <div class="font-mono text-[10px] uppercase tracking-widest text-muted">Infrastructure & Operations</div>
+  <main id="top" class="cad-page">
+    <div class="cad-frame">
+
+      <!-- 01 // FRAMED ARCHITECTURAL HERO -->
+      <section class="relative overflow-hidden bg-[#06070a] text-[#f6f5f0] cad-corners">
+        <!-- Subtle real hardware background with moody architectural vignette -->
+        <img src="assets/rack-build-01-masked.png" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover opacity-20 mix-blend-luminosity scale-105 pointer-events-none" />
+        <div class="absolute inset-0 bg-gradient-to-b from-[#050608]/80 via-[#050608]/75 to-[#050608] pointer-events-none"></div>
+        <al-hero-canvas class="absolute inset-0 pointer-events-none"></al-hero-canvas>
+
+        <div class="relative z-10 px-6 sm:px-10 py-20 sm:py-28 lg:py-32 max-w-4xl mx-auto text-center space-y-7">
+          <div class="inline-flex flex-wrap items-center justify-center gap-3 px-3.5 py-1.5 bg-black/70 border border-white/15 font-mono text-[11px] uppercase tracking-[0.14em]">
+            <span class="inline-flex items-center gap-2 text-[#f6f5f0]">
+              <span class="status-dot"></span>
+              <span>Bangkok, Thailand (GMT+7)</span>
+            </span>
+            <span class="text-white/25">|</span>
+            <span class="text-[#dfb044] font-semibold">Available Immediately</span>
+          </div>
+
+          <h1 class="font-display text-4xl sm:text-6xl lg:text-[68px] font-bold leading-[1.01] tracking-[-0.03em] text-[#f6f5f0]">
+            No shortcuts.<br />
+            <span class="text-[#ff3b42]">Fix the root cause.</span>
+          </h1>
+
+          <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
+            <a href="#resume" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-[2px] bg-[#f6f5f0] text-[#050608] text-sm font-semibold hover:opacity-90 transition">
+              <span>View Full Resume</span>
+              <span class="font-mono">→</span>
+            </a>
+            <button id="contactHeroBtn" type="button" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-[2px] border border-white/25 bg-black/50 text-[#f6f5f0] text-sm font-medium hover:border-white hover:bg-white/10 transition">
+              <span>Contact Axel</span>
+              <span class="font-mono">+</span>
+            </button>
+          </div>
+
+          <p class="text-sm sm:text-base text-[#aeb6c4] leading-relaxed max-w-2xl mx-auto">
+            Rikard Axel Loosme — Swedish IT Infrastructure &amp; Operations Leader in Bangkok since 1996. Hands-on Linux &amp; Windows virtualization, Jamf Pro MacOps &amp; Intune, structured cabling, and Python/AI automation built for real uptime.
+          </p>
+
+          <div class="pt-1">
+            <button id="copyEmailHero" type="button" class="inline-flex items-center gap-2 px-3 py-1.5 border border-white/15 bg-black/40 font-mono text-xs text-[#aeb6c4] hover:text-white hover:border-[#dfb044] transition">
+              <span class="text-[#dfb044]">COPY //</span>
+              <span>axel.sarassamit@gmail.com</span>
+            </button>
+          </div>
         </div>
-      </a>
 
-      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-muted">
-        <a href="#systems" class="hover:text-[var(--ink)] transition">Case Studies</a>
-        <a href="#gallery" class="hover:text-[var(--ink)] transition">Build Gallery</a>
-        <a href="#resume" class="hover:text-[var(--ink)] transition">Full Resume</a>
-        <a href="#software" class="hover:text-[var(--ink)] transition">Software Lab</a>
-        <a href="#endorsements" class="hover:text-[var(--ink)] transition">Endorsements</a>
-      </nav>
-
-      <div class="flex items-center gap-2">
-        <button id="searchBtn" type="button" aria-label="Search site" class="inline-flex items-center gap-2 px-3 py-1.5 rounded border hairline bg-card text-xs font-mono text-muted hover:border-[#e11d24] transition">
-          <i data-lucide="search" class="w-3.5 h-3.5"></i>
-          <span class="hidden sm:inline">Search</span>
-        </button>
-        <button id="themeBtn" type="button" aria-label="Toggle light and dark theme" class="w-9 h-9 rounded border hairline bg-card flex items-center justify-center text-muted hover:border-[#e11d24] hover:text-[var(--ink)] transition">
-          <i id="themeIcon" data-lucide="moon" class="w-4 h-4"></i>
-        </button>
-        <button id="contactTopBtn" type="button" class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded bg-red-brand text-xs font-semibold tracking-wide hover:opacity-90 transition">
-          <span>Contact</span>
-          <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
-        </button>
-        <button id="menuBtn" type="button" aria-label="Open menu" class="md:hidden w-9 h-9 rounded border hairline bg-card flex items-center justify-center">
-          <i data-lucide="menu" class="w-4 h-4"></i>
-        </button>
-      </div>
-    </div>
-
-    <!-- Mobile Nav -->
-    <div id="mobileNav" class="hidden md:hidden border-t hairline bg-card px-4 py-3">
-      <div class="flex flex-col gap-2 text-sm font-medium">
-        <a href="#systems" class="mobile-link py-1.5">Case Studies</a>
-        <a href="#gallery" class="mobile-link py-1.5">Build Gallery</a>
-        <a href="#resume" class="mobile-link py-1.5">Full Resume</a>
-        <a href="#software" class="mobile-link py-1.5">Software Lab</a>
-        <a href="#endorsements" class="mobile-link py-1.5">Endorsements</a>
-        <button id="contactMobBtn" type="button" class="mt-1 py-2 px-3 rounded bg-red-brand text-left font-semibold">Contact Axel</button>
-      </div>
-    </div>
-  </header>
-
-  <main id="top">
-    <!-- Hero: Matte Carbon + Brushed Silver/Cream + Ducati Red + Ohlins Gold -->
-    <section class="carbon-sheen border-b hairline">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-16 lg:py-20">
-        <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-          <!-- Left Editorial Column -->
-          <div class="lg:col-span-6 space-y-6">
-            <div class="flex flex-wrap items-center gap-3 font-mono text-xs uppercase tracking-wider">
-              <span class="inline-flex items-center gap-2 text-red-brand font-semibold">
-                <span class="w-2 h-2 rounded-full bg-[#e11d24]"></span>
-                Bangkok, Thailand (GMT+7)
-              </span>
-              <span class="text-muted">|</span>
-              <span class="text-gold font-semibold">Available Immediately</span>
+        <!-- 4-Column Hairline Telemetry Strip -->
+        <div class="relative z-10 border-t border-white/12 bg-black/60 backdrop-blur-sm">
+          <div class="grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-white/12">
+            <div class="p-5 sm:p-6">
+              <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-[#98a0ae]">01 // Tenure</div>
+              <div class="font-display text-2xl sm:text-3xl font-bold mt-1 tabular-nums text-[#f6f5f0]">Since 1996</div>
+              <div class="text-xs text-[#98a0ae] mt-1">Central IT, manufacturing, hospitality &amp; SMEs</div>
             </div>
+            <div class="p-5 sm:p-6">
+              <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-[#98a0ae]">02 // MacOps Lead</div>
+              <div class="font-display text-2xl sm:text-3xl font-bold mt-1 tabular-nums text-[#ff3b42]">~500 Macs</div>
+              <div class="text-xs text-[#98a0ae] mt-1">Jamf Pro + ABM zero-touch at New Wave Group</div>
+            </div>
+            <div class="p-5 sm:p-6">
+              <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-[#98a0ae]">03 // Multi-Site Linux</div>
+              <div class="font-display text-2xl sm:text-3xl font-bold mt-1 tabular-nums text-[#f6f5f0]">77 Clients</div>
+              <div class="text-xs text-[#98a0ae] mt-1">61 Bangkok + 16 Hua Hin on 2 Proxmox hosts</div>
+            </div>
+            <div class="p-5 sm:p-6">
+              <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-[#98a0ae]">04 // Cloud Migration</div>
+              <div class="font-display text-2xl sm:text-3xl font-bold mt-1 tabular-nums text-[#dfb044]">~30 Entities</div>
+              <div class="text-xs text-[#98a0ae] mt-1">Subsidiary SharePoint migrations (5,000+ users)</div>
+            </div>
+          </div>
+        </div>
+      </section>
 
-            <h1 class="font-display text-4xl sm:text-5xl lg:text-[54px] font-bold leading-[1.04] tracking-tight">
-              No shortcuts. <span class="text-red-brand">Fix the root cause.</span>
-            </h1>
+      <!-- 02 // PLATFORM & STACK MARQUEE -->
+      <div class="cad-rule py-5 bg-surface">
+        <div class="marquee-mask">
+          <div class="marquee-track font-mono text-xs uppercase tracking-[0.2em] text-muted select-none">
+            <span>PROXMOX VE</span><span class="text-red-brand">●</span>
+            <span>FREEIPA</span><span class="text-red-brand">●</span>
+            <span>JAMF PRO</span><span class="text-red-brand">●</span>
+            <span>VMWARE vSPHERE</span><span class="text-red-brand">●</span>
+            <span>MICROSOFT 365</span><span class="text-red-brand">●</span>
+            <span>ENTRA ID</span><span class="text-red-brand">●</span>
+            <span>INTUNE</span><span class="text-red-brand">●</span>
+            <span>WIREGUARD VPN</span><span class="text-red-brand">●</span>
+            <span>ANSIBLE</span><span class="text-red-brand">●</span>
+            <span>TERRAFORM</span><span class="text-red-brand">●</span>
+            <span>ZABBIX</span><span class="text-red-brand">●</span>
+            <span>NETBOX</span><span class="text-red-brand">●</span>
+            <span>PALO ALTO</span><span class="text-red-brand">●</span>
+            <span>ARUBA / MERAKI</span><span class="text-red-brand">●</span>
+            <span>CONTROL4</span><span class="text-red-brand">●</span>
+            <span>PYTHON / AI</span><span class="text-red-brand">●</span>
+            <!-- Seamless duplicate -->
+            <span>PROXMOX VE</span><span class="text-red-brand">●</span>
+            <span>FREEIPA</span><span class="text-red-brand">●</span>
+            <span>JAMF PRO</span><span class="text-red-brand">●</span>
+            <span>VMWARE vSPHERE</span><span class="text-red-brand">●</span>
+            <span>MICROSOFT 365</span><span class="text-red-brand">●</span>
+            <span>ENTRA ID</span><span class="text-red-brand">●</span>
+            <span>INTUNE</span><span class="text-red-brand">●</span>
+            <span>WIREGUARD VPN</span><span class="text-red-brand">●</span>
+            <span>ANSIBLE</span><span class="text-red-brand">●</span>
+            <span>TERRAFORM</span><span class="text-red-brand">●</span>
+            <span>ZABBIX</span><span class="text-red-brand">●</span>
+            <span>NETBOX</span><span class="text-red-brand">●</span>
+            <span>PALO ALTO</span><span class="text-red-brand">●</span>
+            <span>ARUBA / MERAKI</span><span class="text-red-brand">●</span>
+            <span>CONTROL4</span><span class="text-red-brand">●</span>
+            <span>PYTHON / AI</span><span class="text-red-brand">●</span>
+          </div>
+        </div>
+      </div>
 
-            <p class="text-base sm:text-lg text-muted leading-relaxed max-w-xl">
-              I'm Rikard Axel Loosme (Axel), a Swedish IT Infrastructure & Operations Leader in Bangkok with a career since 1996. Hands-on Linux and Windows virtualization, Apple & Intune endpoints, structured networks, and Python/AI automation built for real uptime.
-            </p>
+      <!-- 03 // WHAT I DELIVER + 3-COLUMN CAPABILITY TILES -->
+      <section class="cad-rule">
+        <div class="p-6 sm:p-10 lg:p-14 max-w-4xl space-y-5">
+          <span class="eyebrow-box">What I Deliver</span>
+          <h2 class="font-display text-3xl sm:text-4xl lg:text-[44px] font-bold leading-[1.08] tracking-[-0.025em]">
+            Deploying resilient IT infrastructure across sites, endpoints, and automation where uptime defines the business.
+          </h2>
+        </div>
 
-            <div class="flex flex-wrap items-center gap-3 pt-1">
-              <a href="#resume" class="inline-flex items-center gap-2 px-5 py-3 rounded bg-red-brand text-sm font-semibold hover:opacity-90 transition">
-                <i data-lucide="file-text" class="w-4 h-4"></i>
-                <span>View Full Resume</span>
+        <div class="cad-rule grid md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-(--line)">
+          <article class="p-6 sm:p-8 flex flex-col gap-5 bg-surface/40">
+            <div class="halftone-media aspect-[4/3] border border-line">
+              <img src="assets/lobic-av-rack.png" alt="Full equipment rack build" loading="lazy" class="w-full h-full object-cover" />
+            </div>
+            <div class="space-y-2">
+              <h3 class="font-display text-xl font-bold tracking-tight">Own the full stack.</h3>
+              <p class="text-sm text-muted leading-relaxed">From copper/fiber cabling, Dell PowerEdge racks, and Proxmox/VMware hosts up to Entra ID, Jamf Pro, and Google Workspace.</p>
+            </div>
+          </article>
+
+          <article class="p-6 sm:p-8 flex flex-col gap-5 bg-surface/40">
+            <div class="halftone-media aspect-[4/3] border border-line">
+              <img src="assets/control4-network-plan.png" alt="Network and AV floor plan schematic" loading="lazy" class="w-full h-full object-cover" />
+            </div>
+            <div class="space-y-2">
+              <h3 class="font-display text-xl font-bold tracking-tight">Documented precision.</h3>
+              <p class="text-sm text-muted leading-relaxed">Site plans on paper, Fluke/SignalTEK cable certification, Excel-to-NetBox port inventories, and BookStack runbooks ready for handover.</p>
+            </div>
+          </article>
+
+          <article class="p-6 sm:p-8 flex flex-col gap-5 bg-surface/40">
+            <div class="halftone-media aspect-[4/3] border border-line">
+              <img src="assets/atomator-tools.jpg" alt="Atomator Linux SSH fleet automation" loading="lazy" class="w-full h-full object-cover" />
+            </div>
+            <div class="space-y-2">
+              <h3 class="font-display text-xl font-bold tracking-tight">Automate &amp; scale.</h3>
+              <p class="text-sm text-muted leading-relaxed">Ansible, Terraform, zero-touch Apple ABM, Python/AI tooling, and open-source fleet software built so teams stop firefighting repeats.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <div class="cad-hatch"></div>
+
+      <!-- 04 // INTERACTIVE 50/50 CAD TELEMETRY STAGE (HOW I OPERATE) -->
+      <section class="cad-rule">
+        <div class="grid lg:grid-cols-12 items-start">
+          <div class="lg:col-span-5 p-6 sm:p-10 lg:p-12 space-y-6 lg:border-r border-line">
+            <span class="eyebrow-box text-gold">How I Operate</span>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold leading-[1.08] tracking-[-0.025em]">
+              Complete control across compute, network, and fleet automation.
+            </h2>
+            <div>
+              <a href="#systems" class="btn-ghost text-xs font-mono uppercase tracking-wider">
+                <span>Inspect Production Cases</span>
+                <span>→</span>
               </a>
-              <button id="contactHeroBtn" type="button" class="inline-flex items-center gap-2 px-5 py-3 rounded border hairline bg-card text-sm font-semibold hover:border-[#e11d24] transition">
-                <span>Contact Axel</span>
-                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
-              </button>
-              <button id="copyEmailHero" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-mono text-muted hover:text-[var(--ink)] transition">
-                <i data-lucide="copy" class="w-3.5 h-3.5 text-gold"></i>
-                <span>axel.sarassamit@gmail.com</span>
-              </button>
+            </div>
+
+            <div id="cadPillars" class="pt-4">
+              <div class="pillar-item" data-stage-idx="0" data-active="true">
+                <div class="flex items-center justify-between gap-2">
+                  <h3 class="font-display text-lg font-bold">01 // Virtualization &amp; Bare Metal</h3>
+                  <span class="font-mono text-[10px] uppercase tracking-widest text-red-brand">COMPUTE</span>
+                </div>
+                <p class="pillar-desc text-sm text-muted leading-relaxed mt-2">
+                  Proxmox VE (VMs &amp; LXC), VMware vSphere/ESXi, Dell PowerEdge, FreeIPA, Active Directory, and verified Arcserve restore drills designed for predictable uptime on real budgets.
+                </p>
+                <div class="pillar-bar"><div class="pillar-bar-fill"></div></div>
+              </div>
+
+              <div class="pillar-item" data-stage-idx="1" data-active="false">
+                <div class="flex items-center justify-between gap-2">
+                  <h3 class="font-display text-lg font-bold text-muted">02 // Multi-Site Networks &amp; Cabling</h3>
+                  <span class="font-mono text-[10px] uppercase tracking-widest text-dim">NETWORK</span>
+                </div>
+                <p class="pillar-desc hidden text-sm text-muted leading-relaxed mt-2">
+                  WireGuard site-to-site VPN with local failover, VLAN segmentation, Palo Alto, Aruba &amp; Meraki, copper/fiber fabrication, Fluke/SignalTEK certification, and NetBox topology records.
+                </p>
+                <div class="pillar-bar"><div class="pillar-bar-fill"></div></div>
+              </div>
+
+              <div class="pillar-item" data-stage-idx="2" data-active="false">
+                <div class="flex items-center justify-between gap-2">
+                  <h3 class="font-display text-lg font-bold text-muted">03 // MacOps, Endpoints &amp; AI</h3>
+                  <span class="font-mono text-[10px] uppercase tracking-widest text-dim">AUTOMATION</span>
+                </div>
+                <p class="pillar-desc hidden text-sm text-muted leading-relaxed mt-2">
+                  Jamf Pro &amp; Apple Business Manager (~500 Macs), KACE-to-Intune Windows transitions, Ansible/Semaphore, Terraform, and custom Python/AI fleet workflows including Atomator SLM.
+                </p>
+                <div class="pillar-bar"><div class="pillar-bar-fill"></div></div>
+              </div>
             </div>
           </div>
 
-          <!-- Right Column: Carbon System Blueprint -->
-          <div class="lg:col-span-6">
-            <div class="rounded-lg bg-[#181b22] text-[#f3efe6] border border-[#272b35] shadow-2xl overflow-hidden red-rule-top">
-              <div class="px-4 py-3 border-b border-[#222630] flex flex-wrap items-center justify-between gap-2 bg-[#12151b]">
-                <div class="font-mono text-[11px] uppercase tracking-widest text-[#d49b2a]">SYSTEM BLUEPRINT // PRODUCTION SCOPE</div>
-                <div id="bpTabs" class="flex flex-wrap gap-1.5"></div>
-              </div>
-
-              <div class="p-5 sm:p-6 blueprint-grid space-y-5">
-                <div id="bpHeader" class="flex flex-wrap items-baseline justify-between gap-2"></div>
-                <div id="bpDiagram" class="rounded bg-[#13161d]/95 border border-[#242833] p-4"></div>
-                <div id="bpFooter" class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[#222630]"></div>
-              </div>
-            </div>
+          <div class="lg:col-span-7 p-6 sm:p-10 lg:p-12 lg:sticky lg:top-24">
+            <al-cad-stage id="cadStage"></al-cad-stage>
           </div>
         </div>
-      </div>
+      </section>
 
-      <!-- Signature Brand Pillars Bar (Poster-Inspired Red Rule + Red Dots) -->
-      <div class="red-rule-top border-b hairline bg-[#161921] text-[#f3efe6] py-3">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-wrap items-center justify-center sm:justify-between gap-x-6 gap-y-2 font-mono text-[11px] sm:text-xs uppercase tracking-[0.18em]">
-          <span class="flex items-center gap-3"><span>OWNERSHIP</span><span class="text-[#e11d24]">●</span><span>ROOT CAUSE</span><span class="text-[#e11d24]">●</span><span>RELIABILITY</span></span>
-          <span class="flex items-center gap-3 text-[#c8cdd6]"><span>HANDS-ON JUDGMENT</span><span class="text-[#e11d24]">●</span><span>ACCOUNTABILITY</span></span>
-        </div>
-      </div>
+      <div class="cad-hatch"></div>
 
-      <!-- 4-Column Metric Bar -->
-      <div class="bg-card">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-[var(--line)]">
-          <div class="py-5 pr-4">
-            <div class="font-mono text-xs uppercase tracking-wider text-muted">01 // Tenure</div>
-            <div class="font-display text-2xl sm:text-3xl font-bold mt-1">Since 1996</div>
-            <div class="text-xs text-muted mt-0.5">Central IT, manufacturing, hospitality & SMEs</div>
+      <!-- 05 // INTERACTIVE TABBED CASE STUDIES WITH FROSTED KPI OVERLAYS -->
+      <section id="systems" class="cad-rule">
+        <div class="p-6 sm:p-10 lg:p-14 flex flex-wrap items-end justify-between gap-6">
+          <div class="max-w-2xl space-y-4">
+            <span class="eyebrow-box text-red-brand">Case Studies</span>
+            <h2 class="font-display text-3xl sm:text-4xl lg:text-[42px] font-bold leading-[1.08] tracking-[-0.025em]">
+              Production infrastructure &amp; delivery track record.
+            </h2>
           </div>
-          <div class="py-5 lg:px-6">
-            <div class="font-mono text-xs uppercase tracking-wider text-muted">02 // MacOps Lead</div>
-            <div class="font-display text-2xl sm:text-3xl font-bold mt-1 text-red-brand">~500 Macs</div>
-            <div class="text-xs text-muted mt-0.5">Jamf Pro + ABM zero-touch at New Wave Group</div>
-          </div>
-          <div class="py-5 pr-4 lg:px-6">
-            <div class="font-mono text-xs uppercase tracking-wider text-muted">03 // Multi-Site Linux</div>
-            <div class="font-display text-2xl sm:text-3xl font-bold mt-1">77 Clients</div>
-            <div class="text-xs text-muted mt-0.5">61 Bangkok + 16 Hua Hin on 2 Proxmox hosts</div>
-          </div>
-          <div class="py-5 lg:pl-6">
-            <div class="font-mono text-xs uppercase tracking-wider text-muted">04 // Cloud Migration</div>
-            <div class="font-display text-2xl sm:text-3xl font-bold mt-1 text-gold">~30 Entities</div>
-            <div class="text-xs text-muted mt-0.5">Subsidiary SharePoint migrations (5,000+ users)</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Selected Infrastructure & Delivery Case Studies -->
-    <section id="systems" class="py-16 sm:py-20 border-b hairline">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6">
-        <div class="flex flex-wrap items-end justify-between gap-4 mb-10">
-          <div class="max-w-2xl">
-            <div class="font-mono text-xs uppercase tracking-widest text-red-brand mb-2">Selected Track Record</div>
-            <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight">Production infrastructure & delivery case studies.</h2>
-          </div>
-          <div id="caseFilterBar" class="flex flex-wrap gap-2 no-print"></div>
+          <p class="font-mono text-xs text-muted max-w-sm">
+            Select a deployment below to inspect scope, architecture, verified metrics, and full technical documentation.
+          </p>
         </div>
 
-        <div id="caseGrid" class="grid md:grid-cols-2 gap-6"></div>
-      </div>
-    </section>
+        <!-- 4 Hairline Tabs -->
+        <div id="caseTabs" class="grid grid-cols-2 lg:grid-cols-4 border-y border-line divide-x divide-y lg:divide-y-0 divide-(--line)"></div>
 
-    <!-- Visual Portfolio & Build Gallery (Real Repo Photos & Screenshots) -->
-    <section id="gallery" class="py-16 sm:py-20 border-b hairline">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6">
-        <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
-          <div class="max-w-2xl">
-            <div class="font-mono text-xs uppercase tracking-widest text-gold mb-2">Portfolio Gallery // Real Hardware, Plans & App Builds</div>
-            <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight">In the rack, on paper, and on screen.</h2>
-            <p class="mt-2 text-sm sm:text-base text-muted">Click any photograph, schematic, or app screenshot to inspect full size.</p>
+        <!-- Active 50/50 Case Showcase -->
+        <div id="caseShowcase" class="grid lg:grid-cols-12"></div>
+      </section>
+
+      <div class="cad-hatch"></div>
+
+      <!-- 06 // OPERATING STANDARD COMPARISON MATRIX (DUCATI RED HIGHLIGHT COLUMN) -->
+      <section class="cad-rule p-6 sm:p-10 lg:p-14">
+        <div class="max-w-2xl space-y-4 mb-10">
+          <span class="eyebrow-box text-gold">Operating Standard</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold leading-[1.08] tracking-[-0.025em]">
+            Built for real-world uptime, not slide decks.
+          </h2>
+        </div>
+
+        <div class="overflow-x-auto border border-line">
+          <table class="w-full text-left border-collapse min-w-[680px]">
+            <thead>
+              <tr class="border-b border-line font-mono text-xs uppercase tracking-wider">
+                <th class="p-5 w-[40%] bg-surface text-muted">Operational Capability</th>
+                <th class="p-5 w-[22%] bg-[#e11d24] text-white font-bold">
+                  <div class="flex items-center gap-2">
+                    <span class="px-1.5 py-0.5 bg-white text-[#e11d24] text-[10px]">AL</span>
+                    <span>Axel Loosme</span>
+                  </div>
+                </th>
+                <th class="p-5 w-[19%] bg-surface text-muted">Siloed Admin</th>
+                <th class="p-5 w-[19%] bg-surface text-muted">Hands-Off PM</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-(--line) text-sm">
+              <tr>
+                <td class="p-5 bg-surface">
+                  <div class="font-display font-bold">Hands-on root-cause diagnosis</div>
+                  <div class="text-xs text-muted mt-0.5">Linux, Windows, VMware/Proxmox, networks &amp; physical layer</div>
+                </td>
+                <td class="p-5 bg-[#e11d24] text-white font-mono text-xs font-bold text-center">✓ FULL STACK</td>
+                <td class="p-5 bg-surface font-mono text-xs text-muted text-center">− Partial</td>
+                <td class="p-5 bg-surface font-mono text-xs text-dim text-center">× Escalates</td>
+              </tr>
+              <tr>
+                <td class="p-5 bg-surface">
+                  <div class="font-display font-bold">Team formation &amp; project delivery</div>
+                  <div class="text-xs text-muted mt-0.5">Led MacOps, 12-person M365 &amp; 10-person Intune streams</div>
+                </td>
+                <td class="p-5 bg-[#e11d24] text-white font-mono text-xs font-bold text-center">✓ PROVEN</td>
+                <td class="p-5 bg-surface font-mono text-xs text-dim text-center">× Rare</td>
+                <td class="p-5 bg-surface font-mono text-xs text-muted text-center">− Partial</td>
+              </tr>
+              <tr>
+                <td class="p-5 bg-surface">
+                  <div class="font-display font-bold">Physical rack, cabling &amp; site surveys</div>
+                  <div class="text-xs text-muted mt-0.5">Fluke/SignalTEK certification, Control4, hotels &amp; arenas</div>
+                </td>
+                <td class="p-5 bg-[#e11d24] text-white font-mono text-xs font-bold text-center">✓ HANDS-ON</td>
+                <td class="p-5 bg-surface font-mono text-xs text-muted text-center">− Partial</td>
+                <td class="p-5 bg-surface font-mono text-xs text-dim text-center">× Outsourced</td>
+              </tr>
+              <tr>
+                <td class="p-5 bg-surface">
+                  <div class="font-display font-bold">Automation &amp; custom AI tooling</div>
+                  <div class="text-xs text-muted mt-0.5">Ansible, Terraform, Python, Flutter, React &amp; local SLM tools</div>
+                </td>
+                <td class="p-5 bg-[#e11d24] text-white font-mono text-xs font-bold text-center">✓ SHIPS CODE</td>
+                <td class="p-5 bg-surface font-mono text-xs text-muted text-center">− Scripts only</td>
+                <td class="p-5 bg-surface font-mono text-xs text-dim text-center">× None</td>
+              </tr>
+              <tr>
+                <td class="p-5 bg-surface">
+                  <div class="font-display font-bold">Zero single-person dependency</div>
+                  <div class="text-xs text-muted mt-0.5">NetBox, BookStack, labelled racks &amp; repeatable runbooks</div>
+                </td>
+                <td class="p-5 bg-[#e11d24] text-white font-mono text-xs font-bold text-center">✓ DOCUMENTED</td>
+                <td class="p-5 bg-surface font-mono text-xs text-dim text-center">× Tribal</td>
+                <td class="p-5 bg-surface font-mono text-xs text-muted text-center">− High-level</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <div class="cad-hatch"></div>
+
+      <!-- 07 // VISUAL BUILD GALLERY -->
+      <section id="gallery" class="cad-rule p-6 sm:p-10 lg:p-14">
+        <div class="flex flex-wrap items-end justify-between gap-6 mb-8">
+          <div class="max-w-2xl space-y-3">
+            <span class="eyebrow-box text-gold">Visual Gallery // Real Hardware, Plans &amp; Apps</span>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-[-0.025em]">In the rack, on paper, and on screen.</h2>
+            <p class="text-sm text-muted">Click any photograph, schematic, or app capture to inspect full resolution in the Carbon Lightbox.</p>
           </div>
           <div id="galleryFilterBar" class="flex flex-wrap gap-1.5 no-print"></div>
         </div>
         <div id="galleryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
-      </div>
-    </section>
+      </section>
 
-    <!-- FULL INTEGRATED RESUME -->
-    <section id="resume" class="py-16 sm:py-20 bg-card border-b hairline">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6">
-        <div class="flex flex-wrap items-end justify-between gap-4 pb-8 mb-8 border-b hairline">
-          <div>
-            <div class="font-mono text-xs uppercase tracking-widest text-gold mb-2">Integrated Resume // Verified Master CV & LinkedIn Scope</div>
+      <div class="cad-hatch"></div>
+
+      <!-- 08 // FULL INTEGRATED RESUME -->
+      <section id="resume" class="cad-rule bg-surface p-6 sm:p-10 lg:p-14">
+        <div class="flex flex-wrap items-end justify-between gap-4 pb-8 mb-8 border-b border-line">
+          <div class="space-y-2">
+            <span class="eyebrow-box text-gold">Integrated Resume // Verified Master CV</span>
             <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight">Rikard Axel Loosme</h2>
-            <p class="text-sm sm:text-base text-muted mt-1">
-              IT Infrastructure & Operations Leader | Hands-On Systems, Delivery & AI Automation
-            </p>
+            <p class="text-sm sm:text-base text-muted">IT Infrastructure &amp; Operations Leader | Hands-On Systems, Delivery &amp; AI Automation</p>
           </div>
           <div class="flex flex-wrap items-center gap-2 no-print">
-            <button id="toggleCompactBtn" type="button" class="px-3.5 py-2 rounded border hairline bg-elevated text-xs font-mono hover:border-[#e11d24] transition">Compact View</button>
-            <button id="printBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded border hairline bg-elevated text-xs font-semibold hover:border-[#e11d24] transition">
-              <i data-lucide="printer" class="w-3.5 h-3.5"></i>
-              <span>Print / PDF</span>
-            </button>
-            <a href="https://www.linkedin.com/in/rikardloosme/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-red-brand text-xs font-semibold hover:opacity-90 transition">
-              <span>LinkedIn</span>
-              <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
-            </a>
+            <button id="toggleCompactBtn" type="button" class="px-3.5 py-2 border border-line bg-elevated text-xs font-mono hover:border-(--red) transition">Compact View</button>
+            <button id="printBtn" type="button" class="px-3.5 py-2 border border-line bg-elevated text-xs font-mono hover:border-(--red) transition">Print / PDF</button>
+            <a href="https://www.linkedin.com/in/rikardloosme/" target="_blank" rel="noopener noreferrer" class="btn-red py-2 px-4 text-xs font-mono uppercase tracking-wider">LinkedIn ↗</a>
           </div>
         </div>
 
         <div class="grid lg:grid-cols-12 gap-8 lg:gap-10">
-          <!-- Left Executive Sidebar -->
-          <aside class="lg:col-span-4 space-y-6">
-            <div class="p-5 rounded-lg bg-elevated border hairline space-y-2.5">
-              <h3 class="font-mono text-xs uppercase tracking-widest text-red-brand">Executive Profile</h3>
+          <!-- Executive Sidebar -->
+          <aside class="lg:col-span-4 space-y-5">
+            <div class="p-5 bg-elevated border border-line red-rule-top space-y-2.5">
+              <h3 class="font-mono text-[11px] uppercase tracking-[0.14em] text-red-brand font-semibold">Executive Profile</h3>
               <p class="text-sm text-muted leading-relaxed">
                 Technology career since 1996 combining people management, hands-on systems engineering, and end-to-end project delivery across Linux, Windows Server, virtualization, identity, cloud/SaaS, structured cabling, and Python/AI automation.
               </p>
-              <div class="pt-2 border-t hairline text-xs font-mono text-muted space-y-1">
+              <div class="pt-3 border-t border-line text-xs font-mono text-muted space-y-1">
                 <div>Base: Bangkok, Thailand</div>
-                <div>Mobility: Thailand, Singapore, Malaysia, Vietnam & Sweden</div>
+                <div>Mobility: Thailand, Singapore, Malaysia, Vietnam &amp; Sweden</div>
               </div>
             </div>
 
-            <div class="p-5 rounded-lg bg-elevated border hairline space-y-3">
-              <h3 class="font-mono text-xs uppercase tracking-widest text-red-brand">Languages</h3>
-              <div class="space-y-2.5 text-xs">
+            <div class="p-5 bg-elevated border border-line space-y-3">
+              <h3 class="font-mono text-[11px] uppercase tracking-[0.14em] text-red-brand font-semibold">Languages</h3>
+              <div class="space-y-3 text-xs">
                 <div>
                   <div class="flex justify-between font-medium mb-1"><span>Swedish</span><span class="font-mono text-muted">Native</span></div>
-                  <div class="h-1.5 rounded-full bg-black/20 dark:bg-white/10"><div class="h-full w-full rounded-full bg-red-brand"></div></div>
+                  <div class="h-1 bg-(--line)"><div class="h-full w-full bg-red-brand"></div></div>
                 </div>
                 <div>
                   <div class="flex justify-between font-medium mb-1"><span>English</span><span class="font-mono text-muted">Fluent (BEC C1 | TOEIC 880)</span></div>
-                  <div class="h-1.5 rounded-full bg-black/20 dark:bg-white/10"><div class="h-full w-[95%] rounded-full bg-red-brand"></div></div>
+                  <div class="h-1 bg-(--line)"><div class="h-full w-[95%] bg-red-brand"></div></div>
                 </div>
                 <div>
-                  <div class="flex justify-between font-medium mb-1"><span>Thai & Vietnamese</span><span class="font-mono text-muted">Basic spoken</span></div>
-                  <div class="h-1.5 rounded-full bg-black/20 dark:bg-white/10"><div class="h-full w-[30%] rounded-full bg-gold"></div></div>
+                  <div class="flex justify-between font-medium mb-1"><span>Thai &amp; Vietnamese</span><span class="font-mono text-muted">Basic spoken</span></div>
+                  <div class="h-1 bg-(--line)"><div class="h-full w-[30%] bg-[#dfb044]"></div></div>
                 </div>
                 <div class="text-muted pt-1">Also understands Danish.</div>
               </div>
             </div>
 
-            <div class="p-5 rounded-lg bg-elevated border hairline space-y-3">
-              <h3 class="font-mono text-xs uppercase tracking-widest text-red-brand">Education</h3>
+            <div class="p-5 bg-elevated border border-line space-y-3">
+              <h3 class="font-mono text-[11px] uppercase tracking-[0.14em] text-red-brand font-semibold">Education</h3>
               <div class="space-y-3 text-sm">
                 <div>
                   <div class="font-semibold">Advanced Higher Vocational Education Diploma</div>
-                  <div class="text-xs text-muted">Kvalificerad yrkeshogskoleexamen | Key Account Manager / Qualified Sales | SeQF & EQF Level 6 | Hermods (2013)</div>
-                  <p class="text-[11px] text-muted mt-1">Higher vocational qualification at bachelor-equivalent framework level (distinct from an academic bachelor's degree).</p>
+                  <div class="text-xs text-muted">Kvalificerad yrkeshogskoleexamen | Key Account Manager / Qualified Sales | SeQF &amp; EQF Level 6 | Hermods (2013)</div>
+                  <p class="text-[11px] text-dim mt-1">Higher vocational qualification at bachelor-equivalent framework level (distinct from an academic bachelor's degree).</p>
                 </div>
-                <div class="pt-2 border-t hairline text-xs text-muted space-y-1.5">
-                  <div><strong class="text-[var(--ink)]">Linnaeus University:</strong> Business Organisation & Leadership (coursework only, no degree)</div>
-                  <div><strong class="text-[var(--ink)]">Blekinge Institute of Technology (2004):</strong> Information Economics</div>
-                  <div><strong class="text-[var(--ink)]">Rodengymnasiet (1999 to 2002):</strong> Electrician Installation Programme</div>
+                <div class="pt-2.5 border-t border-line text-xs text-muted space-y-1.5">
+                  <div><strong class="text-ink">Linnaeus University:</strong> Business Organisation &amp; Leadership (coursework only, no degree)</div>
+                  <div><strong class="text-ink">Blekinge Institute of Technology (2004):</strong> Information Economics</div>
+                  <div><strong class="text-ink">Rodengymnasiet (1999 to 2002):</strong> Electrician Installation Programme</div>
                 </div>
               </div>
             </div>
 
-            <div class="p-5 rounded-lg bg-elevated border hairline space-y-2.5">
-              <h3 class="font-mono text-xs uppercase tracking-widest text-red-brand">Credentials & Training</h3>
+            <div class="p-5 bg-elevated border border-line space-y-2.5">
+              <h3 class="font-mono text-[11px] uppercase tracking-[0.14em] text-red-brand font-semibold">Credentials &amp; Training</h3>
               <ul class="text-xs text-muted space-y-2 leading-relaxed">
-                <li><strong class="text-[var(--ink)]">TryHackMe:</strong> SEC0 Pre Security, SEC1 Cyber Security 101, SAL1 & SAL2 Security Analyst.</li>
-                <li><strong class="text-[var(--ink)]">Networking & AV:</strong> Control4 Tech 1 (2019), Araknis PCNA L1 & L2, Pakedge, EnGenius, historical Cisco CCNA (1998) & CCNP (2006).</li>
-                <li><strong class="text-[var(--ink)]">Specialized Training:</strong> Direct Iru (formerly Kandji) training in Thailand; 22 Flextronics courses (Lean, Kaizen, VSM, risk, finance).</li>
+                <li><strong class="text-ink">TryHackMe:</strong> SEC0 Pre Security, SEC1 Cyber Security 101, SAL1 &amp; SAL2 Security Analyst.</li>
+                <li><strong class="text-ink">Networking &amp; AV:</strong> Control4 Tech 1 (2019), Araknis PCNA L1 &amp; L2, Pakedge, EnGenius, historical Cisco CCNA (1998) &amp; CCNP (2006).</li>
+                <li><strong class="text-ink">Specialized Training:</strong> Direct Iru (formerly Kandji) training in Thailand; 22 Flextronics courses (Lean, Kaizen, VSM, risk, finance).</li>
               </ul>
             </div>
           </aside>
 
-          <!-- Right Main Column: Timeline + Skills -->
+          <!-- Timeline & Skills Matrix -->
           <div class="lg:col-span-8 space-y-10">
             <div>
               <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
                 <h3 class="font-display text-xl font-bold">Career Timeline (1996 to 2026)</h3>
                 <div id="roleFilters" class="flex flex-wrap gap-1.5 no-print"></div>
               </div>
-              <div id="timelineContainer" class="space-y-5 border-l-2 border-[var(--line)] pl-5 sm:pl-7"></div>
+              <div id="timelineContainer" class="space-y-6 border-l border-line pl-5 sm:pl-7"></div>
             </div>
 
-            <div class="pt-6 border-t hairline">
-              <h3 class="font-display text-xl font-bold mb-4">Core Skills & Technical Matrix</h3>
+            <div class="pt-8 border-t border-line">
+              <h3 class="font-display text-xl font-bold mb-4">Core Skills &amp; Technical Matrix</h3>
               <div id="skillsMatrix" class="grid sm:grid-cols-2 gap-4"></div>
             </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- Personal Software & Hardware Lab -->
-    <section id="software" class="py-16 sm:py-20 bg-[#161921] text-[#f3efe6] red-rule-top border-b border-[#222630]">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6">
-        <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
-          <div class="max-w-2xl">
-            <div class="font-mono text-xs uppercase tracking-widest text-[#e11d24] mb-2">Personal Software & Hardware Lab</div>
-            <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#f3efe6]">Eight hands-on builds beyond the server room.</h2>
-            <p class="mt-2 text-sm sm:text-base text-[#9da4b0]">
-              Open-source Linux fleet tools, Android telemetry & BLE captures, Gemini writing workflows, and operational prototypes.
-            </p>
+      <div class="cad-hatch"></div>
+
+      <!-- 09 // PERSONAL SOFTWARE & HARDWARE LAB -->
+      <section id="software" class="cad-rule p-6 sm:p-10 lg:p-14">
+        <div class="flex flex-wrap items-end justify-between gap-6 mb-8">
+          <div class="max-w-2xl space-y-3">
+            <span class="eyebrow-box text-red-brand">Personal Software &amp; Hardware Lab</span>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-[-0.025em]">Eight hands-on builds beyond the server room.</h2>
+            <p class="text-sm text-muted">Open-source Linux fleet tools, Android telemetry &amp; BLE captures, Gemini writing workflows, and operational prototypes.</p>
           </div>
           <div id="labFilterBar" class="flex flex-wrap gap-1.5 no-print"></div>
         </div>
-
         <div id="labGrid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
-      </div>
-    </section>
+      </section>
 
-    <!-- Endorsements & Contact Footer -->
-    <section id="endorsements" class="py-16 sm:py-20">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-12">
+      <div class="cad-hatch"></div>
+
+      <!-- 10 // ENDORSEMENTS -->
+      <section id="endorsements" class="cad-rule p-6 sm:p-10 lg:p-14">
+        <div class="space-y-3 mb-8">
+          <span class="eyebrow-box text-gold">Endorsements</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold tracking-tight">Verified colleague recommendations.</h2>
+        </div>
         <div class="grid md:grid-cols-2 gap-6">
-          <div class="p-6 rounded-lg bg-card border hairline space-y-3">
-            <div class="font-mono text-xs uppercase tracking-widest text-gold">LinkedIn Endorsement // 01</div>
-            <p class="text-sm sm:text-base text-muted leading-relaxed">
-              Recommended by <strong class="text-[var(--ink)]">Thomas Nord</strong> (Creative Director & Head of Design, KANSO SPORTS) for technical execution, reliability, and collaborative project delivery.
-            </p>
-            <a href="https://www.linkedin.com/in/rikardloosme/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-mono text-red-brand hover:underline">
-              <span>Read full endorsement on LinkedIn</span>
-              <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
-            </a>
-          </div>
-          <div class="p-6 rounded-lg bg-card border hairline space-y-3">
-            <div class="font-mono text-xs uppercase tracking-widest text-gold">LinkedIn Endorsement // 02</div>
-            <p class="text-sm sm:text-base text-muted leading-relaxed">
-              Recommended by <strong class="text-[var(--ink)]">Virpi Andersson</strong> (IT Project Manager / Business Analyst) for structured enterprise IT delivery and cross-team coordination.
-            </p>
-            <a href="https://www.linkedin.com/in/rikardloosme/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-mono text-red-brand hover:underline">
-              <span>Read full endorsement on LinkedIn</span>
-              <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
-            </a>
-          </div>
+          <article class="p-6 sm:p-8 bg-surface border border-line red-rule-top flex flex-col justify-between gap-4">
+            <div class="space-y-3">
+              <div class="font-mono text-[11px] uppercase tracking-[0.14em] text-gold">LinkedIn Endorsement // 01</div>
+              <p class="text-sm sm:text-base text-muted leading-relaxed">
+                Recommended by <strong class="text-ink">Thomas Nord</strong> (Creative Director &amp; Head of Design, KANSO SPORTS) for technical execution, reliability, and collaborative project delivery.
+              </p>
+            </div>
+            <a href="https://www.linkedin.com/in/rikardloosme/" target="_blank" rel="noopener noreferrer" class="font-mono text-xs text-red-brand hover:underline">Read full endorsement on LinkedIn ↗</a>
+          </article>
+          <article class="p-6 sm:p-8 bg-surface border border-line red-rule-top flex flex-col justify-between gap-4">
+            <div class="space-y-3">
+              <div class="font-mono text-[11px] uppercase tracking-[0.14em] text-gold">LinkedIn Endorsement // 02</div>
+              <p class="text-sm sm:text-base text-muted leading-relaxed">
+                Recommended by <strong class="text-ink">Virpi Andersson</strong> (IT Project Manager / Business Analyst) for structured enterprise IT delivery and cross-team coordination.
+              </p>
+            </div>
+            <a href="https://www.linkedin.com/in/rikardloosme/" target="_blank" rel="noopener noreferrer" class="font-mono text-xs text-red-brand hover:underline">Read full endorsement on LinkedIn ↗</a>
+          </article>
         </div>
+      </section>
 
-        <!-- Direct Contact Banner -->
-        <div id="contact" class="scroll-mt-24 p-8 sm:p-10 rounded-lg bg-[#181b22] text-[#f3efe6] border border-[#272b35] red-rule-top flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-          <div class="max-w-xl space-y-2">
-            <div class="font-mono text-xs uppercase tracking-widest text-[#d49b2a]">Next Role or Project</div>
-            <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight">Lead from real experience.</h2>
-            <p class="text-sm sm:text-base text-[#9da4b0]">
-              Open to IT Manager, IT Infrastructure Manager, Head of IT, and Senior Systems / AI Automation roles in Bangkok/APAC and Sweden.
-            </p>
-          </div>
-          <div class="flex flex-wrap gap-3">
-            <button id="contactFooterBtn" type="button" class="inline-flex items-center gap-2 px-5 py-3 rounded bg-red-brand text-sm font-bold hover:opacity-90 transition">
-              <i data-lucide="mail" class="w-4 h-4"></i>
-              <span>Contact Axel</span>
-            </button>
-            <a href="https://github.com/axelsarassamit" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-3 rounded border border-[#323846] text-[#f3efe6] text-sm font-semibold hover:border-[#e11d24] transition">
-              <i data-lucide="github" class="w-4 h-4"></i>
-              <span>GitHub</span>
-            </a>
-          </div>
-        </div>
-
-        <footer class="pt-6 border-t hairline flex flex-wrap items-center justify-between gap-3 text-xs font-mono text-muted">
-          <div>Rikard Axel Loosme | Bangkok, Thailand | <span id="bkkTime">GMT+7</span></div>
-          <div class="flex flex-wrap items-center gap-4">
-            <a href="sweet-infrastructure.html" class="hover:text-[var(--ink)] transition">Sweet Infra</a>
-            <a href="new-wave-infrastructure.html" class="hover:text-[var(--ink)] transition">New Wave</a>
-            <a href="microsoft365-migration.html" class="hover:text-[var(--ink)] transition">M365</a>
-            <a href="physical-infrastructure.html" class="hover:text-[var(--ink)] transition">Rack Photos</a>
-            <a href="product-engineering.html" class="hover:text-[var(--ink)] transition">PathOne</a>
-            <a href="ridedeck-gallery.html" class="hover:text-[var(--ink)] transition">RideDeck</a>
-            <a href="pictalune/index.html" class="hover:text-[var(--ink)] transition">Pictalune</a>
-            <a href="https://www.linkedin.com/in/rikardloosme/" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--ink)] transition">LinkedIn</a>
-            <a href="https://github.com/axelsarassamit" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--ink)] transition">GitHub</a>
-          </div>
-        </footer>
-      </div>
-    </section>
+    </div>
   </main>
 
-  <!-- Contact Modal -->
-  <div id="contactModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="w-full max-w-md rounded-lg bg-card border hairline red-rule-top shadow-2xl p-6 space-y-5">
-      <div class="flex items-center justify-between">
-        <div>
-          <div class="font-mono text-[11px] uppercase tracking-widest text-gold">Direct Contact</div>
-          <h3 class="font-display text-2xl font-bold mt-0.5">Rikard Axel Loosme</h3>
-        </div>
-        <button id="closeContact" type="button" aria-label="Close contact modal" class="w-8 h-8 rounded bg-elevated flex items-center justify-center">
-          <i data-lucide="x" class="w-4 h-4"></i>
-        </button>
-      </div>
-      <div class="p-3.5 rounded bg-elevated border hairline flex items-center justify-between gap-2">
-        <span class="font-mono text-xs sm:text-sm break-all">axel.sarassamit@gmail.com</span>
-        <button id="copyEmailModal" type="button" class="px-3 py-1.5 rounded bg-red-brand text-xs font-semibold shrink-0">Copy</button>
-      </div>
-      <div class="grid grid-cols-2 gap-2.5 text-sm font-medium">
-        <a href="mailto:axel.sarassamit@gmail.com" class="flex items-center justify-center gap-2 py-2.5 rounded border hairline hover:border-[#e11d24] transition"><i data-lucide="mail" class="w-4 h-4"></i><span>Mail App</span></a>
-        <a href="https://mail.google.com/mail/?view=cm&to=axel.sarassamit@gmail.com" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 py-2.5 rounded border hairline hover:border-[#e11d24] transition"><i data-lucide="external-link" class="w-4 h-4"></i><span>Gmail</span></a>
-        <a href="https://www.linkedin.com/in/rikardloosme/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 py-2.5 rounded border hairline hover:border-[#e11d24] transition"><i data-lucide="linkedin" class="w-4 h-4"></i><span>LinkedIn</span></a>
-        <a href="https://github.com/axelsarassamit" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 py-2.5 rounded border hairline hover:border-[#e11d24] transition"><i data-lucide="github" class="w-4 h-4"></i><span>GitHub</span></a>
-      </div>
-    </div>
-  </div>
+  <al-site-footer id="contact" class="block scroll-mt-24"></al-site-footer>
 
-  <!-- Search Modal -->
-  <div id="searchModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-start justify-center pt-20 p-4">
-    <div class="w-full max-w-lg rounded-lg bg-card border hairline red-rule-top shadow-2xl overflow-hidden">
-      <div class="flex items-center gap-3 px-4 py-3 border-b hairline">
-        <i data-lucide="search" class="w-4 h-4 text-muted"></i>
-        <input id="searchInput" type="text" placeholder="Search Proxmox, Jamf, SharePoint, Control4, Atomator..." class="w-full bg-transparent text-sm focus:outline-none" />
-        <button id="closeSearch" type="button" class="font-mono text-xs text-muted">ESC</button>
-      </div>
-      <div id="searchList" class="max-h-80 overflow-y-auto p-2.5 space-y-1"></div>
-    </div>
-  </div>
-
-  <!-- Case Study Modal -->
-  <div id="caseModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="w-full max-w-2xl max-h-[85vh] overflow-y-auto rounded-lg bg-card border hairline red-rule-top shadow-2xl p-6 sm:p-8 space-y-5">
+  <!-- Native Quick Brief Dialog -->
+  <dialog id="caseBriefDialog" class="cad-dialog w-full max-w-2xl">
+    <div class="p-6 sm:p-8 space-y-5 max-h-[85vh] overflow-y-auto">
       <div class="flex items-start justify-between gap-4">
         <div>
-          <div id="cmMeta" class="font-mono text-xs uppercase tracking-widest text-gold"></div>
+          <div id="cmMeta" class="font-mono text-[11px] uppercase tracking-[0.14em] text-gold"></div>
           <h3 id="cmTitle" class="font-display text-2xl sm:text-3xl font-bold mt-1"></h3>
         </div>
-        <button id="closeCase" type="button" aria-label="Close case study" class="w-8 h-8 rounded bg-elevated flex items-center justify-center shrink-0">
-          <i data-lucide="x" class="w-4 h-4"></i>
-        </button>
+        <button id="closeCaseBrief" type="button" aria-label="Close brief" class="w-8 h-8 border border-line bg-elevated flex items-center justify-center text-muted hover:text-ink shrink-0">✕</button>
       </div>
-      <div id="cmBody" class="space-y-4 text-sm sm:text-base text-muted leading-relaxed"></div>
-      <div id="cmTags" class="flex flex-wrap gap-2 pt-3 border-t hairline"></div>
+      <div id="cmBody" class="space-y-4 text-sm text-muted leading-relaxed"></div>
+      <div id="cmTags" class="flex flex-wrap gap-1.5 pt-4 border-t border-line"></div>
     </div>
-  </div>
+  </dialog>
 
-  <!-- Image Lightbox Modal -->
-  <div id="lightboxModal" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="w-full max-w-4xl rounded-lg bg-[#181b22] border border-[#272b35] red-rule-top overflow-hidden shadow-2xl">
-      <div class="flex items-center justify-between px-4 py-3 border-b border-[#222630]">
-        <div>
-          <span id="lbCat" class="font-mono text-[10px] uppercase tracking-widest text-[#d49b2a]"></span>
-          <h3 id="lbTitle" class="font-display font-bold text-base sm:text-lg text-[#f3efe6]"></h3>
-        </div>
-        <div class="flex items-center gap-2">
-          <button id="lbPrev" type="button" aria-label="Previous image" class="w-8 h-8 rounded bg-[#181b22] text-[#f3efe6] flex items-center justify-center hover:bg-[#e11d24] transition"><i data-lucide="chevron-left" class="w-4 h-4"></i></button>
-          <button id="lbNext" type="button" aria-label="Next image" class="w-8 h-8 rounded bg-[#181b22] text-[#f3efe6] flex items-center justify-center hover:bg-[#e11d24] transition"><i data-lucide="chevron-right" class="w-4 h-4"></i></button>
-          <button id="lbClose" type="button" aria-label="Close image viewer" class="w-8 h-8 rounded bg-[#181b22] text-[#f3efe6] flex items-center justify-center hover:bg-[#e11d24] transition"><i data-lucide="x" class="w-4 h-4"></i></button>
-        </div>
-      </div>
-      <div class="bg-black flex items-center justify-center max-h-[70vh] overflow-hidden p-2">
-        <img id="lbImg" src="" alt="" class="max-h-[66vh] max-w-full object-contain rounded" />
-      </div>
-      <div id="lbCaption" class="px-4 py-3 text-xs sm:text-sm font-mono text-[#c8cdd6] border-t border-[#222630]"></div>
-    </div>
-  </div>
-
-  <!-- Toast -->
-  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 px-4 py-2 rounded bg-red-brand font-mono text-xs shadow-lg"></div>
-
-  <script>
-    const BLUEPRINTS = [
-      {
-        id: 'sweet',
-        short: '01 BKK/HHN',
-        title: 'Sweet Communication Multi-Site Linux Stack',
-        period: 'Sep 2025 to Feb 2026',
-        stat: '77 endpoints (61 Bangkok + 16 Hua Hin) on 2 Proxmox VE hosts',
-        layers: [
-          { label: 'BANGKOK CORE', items: ['2x Proxmox VE Hosts', 'FreeIPA (SSO / MFA)', 'Zabbix + NetBox'] },
-          { label: 'SITE LINK', items: ['WireGuard Site-to-Site VPN', 'VLAN Segmentation', 'Google Workspace'] },
-          { label: 'HUA HIN EDGE', items: ['16 Client Workstations', 'Local Identity Failover', 'Ansible + Atomator'] }
-        ]
-      },
-      {
-        id: 'newwave',
-        short: '02 New Wave',
-        title: 'New Wave Group Central IT & MacOps',
-        period: 'Jan 2023 to Feb 2025',
-        stat: '5,000+ group users | ~500 Macs in Jamf Pro | ~30 SharePoint migrations',
-        layers: [
-          { label: 'APPLE FLEET', items: ['Jamf Pro Architecture', 'ABM Zero-Touch', 'MacOps Team Lead'] },
-          { label: 'CLOUD & AD', items: ['~30 SharePoint Migrations', 'Entra ID / M365', 'KACE to Intune'] },
-          { label: 'KOSTA SITES', items: ['VMware vSphere DC', 'Aruba / Meraki / Palo Alto', 'Hotel & CRAFT Arena'] }
-        ]
-      },
-      {
-        id: 'atomator',
-        short: '03 Atomator',
-        title: 'Atomator Fleet CLI, Mobile & Local SLM',
-        period: 'Open Source / Active',
-        stat: 'Linux SSH fleet automation + Flutter Android companion + SLM self-healing',
-        layers: [
-          { label: 'CONTROL', items: ['Atomator SSH CLI', 'Group Targeting', 'Wake-on-LAN'] },
-          { label: 'MOBILE OPS', items: ['Flutter / Dart App', 'Fleet Status Dashboard', 'Remote Terminal'] },
-          { label: 'AI NEXT', items: ['Local Small Language Model', 'Guided Diagnostics', 'Self-Healing Loops'] }
-        ]
-      }
-    ];
+  <script type="module">
+    import { openContact, openLightbox, copyText } from './assets/app.js';
 
     const CASES = [
       {
         id: 'sweet',
+        tab: '01 // Sweet Infra',
         cat: 'Enterprise & Multi-Site',
         period: 'Sep 2025 to Feb 2026',
         org: 'Sweet Communication Co., Ltd. | Thailand',
         title: 'Two-City Infrastructure Consolidation on Proxmox VE',
         metric: '61 Bangkok + 16 Hua Hin endpoints | Local VPN-outage identity failover',
+        kpis: [
+          { val: '77', label: 'Client workstations managed across Bangkok & Hua Hin' },
+          { val: '2x', label: 'Physical Proxmox VE hosts running FreeIPA, Zabbix & WireGuard' }
+        ],
+        img: 'assets/rack-build-06-masked.png',
+        imgAlt: 'Structured rear rack wiring and hardware infrastructure',
         challenge: 'Operate 77 client computers across Bangkok and Hua Hin reliably on a disciplined budget while integrating with production Google Workspace.',
         architecture: 'Consolidated workloads onto two physical Proxmox VE hosts running VMs and LXC containers with FreeIPA (LDAP, Kerberos, DNS, CA, SSO, MFA), VLAN segmentation, WireGuard VPN, Zabbix monitoring, and local Hua Hin failover identity.',
         outcome: 'Automated deployments via Ansible/Semaphore, Terraform, Jenkins, and Bash/Perl. Internal fleet tooling became the open-source Atomator project, delivered with BookStack/NetBox documentation.',
@@ -532,24 +543,41 @@
       },
       {
         id: 'newwave',
+        tab: '02 // New Wave Group',
         cat: 'Enterprise & Multi-Site',
         period: 'Jan 2023 to Feb 2025',
         org: 'Orrefors Kosta Boda AB / New Wave Group | Sweden',
         title: 'Group Jamf Pro MacOps & 30-Subsidiary SharePoint Migration',
         metric: '~500 Mac users/devices | 5,000+ users across 25+ countries',
+        kpis: [
+          { val: '~500', label: 'Apple Mac endpoints managed via Jamf Pro & ABM zero-touch' },
+          { val: '~30', label: 'Subsidiary legacy file migrations into M365 SharePoint' }
+        ],
+        img: 'assets/network-patching-01-masked.png',
+        imgAlt: 'Structured switch and patch panel organization',
         challenge: 'Standardize Apple endpoint management across a multinational group while executing business-critical legacy file server migrations to Microsoft 365 SharePoint.',
         architecture: 'Built Jamf Pro with Apple Business Manager zero-touch enrollment, formed and led the MacOps team, contributed to KACE-to-Intune, and co-led tooling, schedules, and risk checks for ~30 subsidiary migrations.',
         outcome: 'Supported Kosta data center operations (VMware vSphere/ESXi, AD, Aruba/Meraki/Palo Alto, Arcserve restore drills, SysAid ITSM), hotel reopening IT, CRAFT Arena launch, and emergency incident response.',
         tags: ['Jamf Pro', 'ABM', 'SharePoint', 'Entra ID', 'VMware ESXi', 'Palo Alto', 'SysAid'],
-        links: [{ label: 'New Wave Infra', url: 'new-wave-infrastructure.html' }, { label: 'M365 Migration', url: 'microsoft365-migration.html' }]
+        links: [
+          { label: 'New Wave Infra', url: 'new-wave-infrastructure.html' },
+          { label: 'M365 Migration', url: 'microsoft365-migration.html' }
+        ]
       },
       {
         id: 'lobic',
+        tab: '03 // LOBIC Solutions',
         cat: 'Cabling & Delivery',
         period: 'Apr 2018 to Jan 2023',
         org: 'LOBIC Solutions AB / Elon Ljud & Bild | Sweden',
         title: 'End-to-End Network, Fiber & Control4 Integration',
         metric: 'Full ownership from site survey and costed quote to commissioning',
+        kpis: [
+          { val: '100%', label: 'Lifecycle ownership from floor plan & quote to handover' },
+          { val: 'C4', label: 'Certified Control4 Tech 1 + Fluke / SignalTEK verification' }
+        ],
+        img: 'assets/installation-planning-detail.png',
+        imgAlt: 'Annotated installation floor plan and port layout',
         challenge: 'Deliver turnkey commercial and residential network, Wi-Fi, structured cabling, and Control4 AV systems on schedule and on budget.',
         architecture: 'Led site surveys, paper plans, cost calculations, copper/fiber cabling (including fiber fabrication and Fluke/SignalTEK certification), racks, VLANs, VPNs, Control4, and AWS EC2 remote management.',
         outcome: 'Combined formal people leadership, vendor procurement, and hands-on commissioning with clean customer training and handover.',
@@ -558,16 +586,26 @@
       },
       {
         id: 'atomator',
+        tab: '04 // Software & AI',
         cat: 'Software & AI',
         period: 'Open Source & Prototypes',
         org: 'Personal Engineering | github.com/axelsarassamit',
         title: 'Atomator Fleet Ops, PathOne Suite & RideDeck CI/CD',
         metric: '8 personal builds | 75+ automated Android tests & GitHub Actions',
+        kpis: [
+          { val: '8', label: 'Shipped tools, mobile apps & engineering prototypes' },
+          { val: '75+', label: 'Automated Android tests & CI/CD checks across RideDeck' }
+        ],
+        img: 'assets/ridedeck/yamaha-dark-landscape.webp',
+        imgAlt: 'RideDeck Yamaha dark telemetry interface',
         challenge: 'Bridge daily infrastructure problems and modern software engineering through practical open-source tools and AI-assisted workflows.',
         architecture: 'Shipped Atomator CLI + Flutter companion (extending into Atomator SLM), PathMove/PathOps/PathAssure prototypes, RideDeck 3-app motorcycle suite with Yamaha BLE analysis, and Axel AI Writer (Gemini API).',
         outcome: 'Demonstrates full-stack capability across Python, Bash, TypeScript/React, Flutter/Dart, Android CI/CD, and local/cloud AI integration.',
         tags: ['Atomator', 'Python / AI', 'React / TS', 'Flutter', 'Android CI/CD', 'BLE'],
-        links: [{ label: 'PathOne Engineering', url: 'product-engineering.html' }, { label: 'RideDeck Gallery', url: 'ridedeck-gallery.html' }]
+        links: [
+          { label: 'PathOne Engineering', url: 'product-engineering.html' },
+          { label: 'RideDeck Gallery', url: 'ridedeck-gallery.html' }
+        ]
       }
     ];
 
@@ -672,391 +710,297 @@
       { title: 'Leadership & Delivery', text: 'Formal people management, team formation, project/workstream leadership, SysAid ITSM, Arcserve restore drills, vendor coordination, procurement, operating budgets, commissioning, handover.' }
     ];
 
-    const BASE_ASSET = '';
     const LAB_PROJECTS = [
-      { name: 'Atomator CLI & Mobile', cat: 'Infra & AI', img: BASE_ASSET + 'assets/atomator-tools.jpg', desc: 'Open-source SSH Linux fleet tool + Flutter Android companion; evolving with local SLM workflows.', url: 'https://github.com/axelsarassamit', external: true },
-      { name: 'RideDeck Suite', cat: 'Mobile & Hardware', img: BASE_ASSET + 'assets/ridedeck/yamaha-dark-landscape.webp', desc: 'Three motorcycle apps (RideDeck, Yamaha, Dash) with 75+ automated tests and BLE HCI analysis.', url: 'ridedeck-gallery.html', external: false },
-      { name: 'PathMove', cat: 'Product Prototypes', img: BASE_ASSET + 'assets/engineering/pathmove-home.webp', desc: 'Guided React/TypeScript workflow prototype for Thailand visa and work-authorization prep.', url: 'product-engineering.html#pathmove-engineering', external: false },
-      { name: 'PathOps', cat: 'Product Prototypes', img: BASE_ASSET + 'assets/engineering/pathops-approvals.webp', desc: 'RBAC staff operations console with exact-version approvals, bounded backend, and atomic audit records.', url: 'product-engineering.html#pathops-engineering', external: false },
-      { name: 'PathAssure', cat: 'Product Prototypes', img: BASE_ASSET + 'assets/engineering/pathassure-concept.webp', desc: 'Operational readiness concept connecting go-live validation with ongoing assurance.', url: 'product-engineering.html#pathassure-engineering', external: false },
-      { name: 'Pictalune', cat: 'Mobile & Hardware', img: BASE_ASSET + 'pictalune/app.png', desc: 'Windows PySide6 app syncing photo folders to Google Photos with SQLite & SHA-256 verification.', url: 'pictalune/index.html', external: false },
-      { name: 'Axel AI Writer', cat: 'Infra & AI', img: BASE_ASSET + 'assets/lab-axel-ai-writer.png', desc: 'Android Gemini workflow app separating task action from voice/tone via text selection or screenshots.', url: 'https://github.com/axelsarassamit', external: true },
-      { name: 'Calculus', cat: 'Infra & AI', img: BASE_ASSET + 'assets/lab-calculus.png', desc: 'Python/Streamlit construction quantity calculator for Swedish AMA/MER excavation workflows.', url: 'https://github.com/axelsarassamit', external: true }
+      { name: 'Atomator CLI & Mobile', cat: 'Infra & AI', img: 'assets/atomator-tools.jpg', desc: 'Open-source SSH Linux fleet tool + Flutter Android companion; evolving with local SLM workflows.', url: 'https://github.com/axelsarassamit', external: true },
+      { name: 'RideDeck Suite', cat: 'Mobile & Hardware', img: 'assets/ridedeck/yamaha-dark-landscape.webp', desc: 'Three motorcycle apps (RideDeck, Yamaha, Dash) with 75+ automated tests and BLE HCI analysis.', url: 'ridedeck-gallery.html', external: false },
+      { name: 'PathMove', cat: 'Product Prototypes', img: 'assets/engineering/pathmove-home.webp', desc: 'Guided React/TypeScript workflow prototype for Thailand visa and work-authorization prep.', url: 'product-engineering.html#pathmove-engineering', external: false },
+      { name: 'PathOps', cat: 'Product Prototypes', img: 'assets/engineering/pathops-approvals.webp', desc: 'RBAC staff operations console with exact-version approvals, bounded backend, and atomic audit records.', url: 'product-engineering.html#pathops-engineering', external: false },
+      { name: 'PathAssure', cat: 'Product Prototypes', img: 'assets/engineering/pathassure-concept.webp', desc: 'Operational readiness concept connecting go-live validation with ongoing assurance.', url: 'product-engineering.html#pathassure-engineering', external: false },
+      { name: 'Pictalune', cat: 'Mobile & Hardware', img: 'pictalune/app.png', desc: 'Windows PySide6 app syncing photo folders to Google Photos with SQLite & SHA-256 verification.', url: 'pictalune/index.html', external: false },
+      { name: 'Axel AI Writer', cat: 'Infra & AI', img: 'assets/lab-axel-ai-writer.png', desc: 'Android Gemini workflow app separating task action from voice/tone via text selection or screenshots.', url: 'https://github.com/axelsarassamit', external: true },
+      { name: 'Calculus', cat: 'Infra & AI', img: 'assets/lab-calculus.png', desc: 'Python/Streamlit construction quantity calculator for Swedish AMA/MER excavation workflows.', url: 'https://github.com/axelsarassamit', external: true }
     ];
 
     const GALLERY_ITEMS = [
-      { title: 'Structured Rack Build 01', cat: 'Rack & Cabling', caption: 'Clean rack dressing, switching, and AV/network integration.', src: BASE_ASSET + 'assets/rack-build-01-masked.png' },
-      { title: 'LOBIC AV & Network Rack', cat: 'Rack & Cabling', caption: 'Full equipment rack build and structured patching for customer delivery.', src: BASE_ASSET + 'assets/lobic-av-rack.png' },
-      { title: 'Rear AV Rack Wiring', cat: 'Rack & Cabling', caption: 'Velcro-dressed Triad and Marantz audio rack rear termination and port layout.', src: BASE_ASSET + 'assets/rack-build-06-masked.png' },
-      { title: 'Rack Build 03', cat: 'Rack & Cabling', caption: 'Structured wiring and hardware mounting.', src: BASE_ASSET + 'assets/rack-build-03.jpg' },
-      { title: 'Network Patching Detail', cat: 'Rack & Cabling', caption: 'Patch panel management and port organization.', src: BASE_ASSET + 'assets/network-patching-01-masked.png' },
-      { title: 'Cabinet Cabling 01', cat: 'Rack & Cabling', caption: 'Inside the network cabinet: structured copper runs.', src: BASE_ASSET + 'assets/cabling-cabinet-01-masked.png' },
-      { title: '3D-Printed Cable Comb', cat: 'Rack & Cabling', caption: 'Precision cable combing for clean trunk bundles.', src: BASE_ASSET + 'assets/cable-comb-closeup.png' },
-      { title: 'Rack Build 05', cat: 'Rack & Cabling', caption: 'Completed rack commissioning.', src: BASE_ASSET + 'assets/rack-build-05.jpg' },
-      { title: 'Control4 Network Plan', cat: 'Planning & Control4', caption: 'Network architecture and VLAN layout before site installation.', src: BASE_ASSET + 'assets/control4-network-plan.png' },
-      { title: 'Control4 Lighting Plan', cat: 'Planning & Control4', caption: 'Smart-building lighting and automation schematic.', src: BASE_ASSET + 'assets/control4-lighting-plan.png' },
-      { title: 'On-Site Installation Planning', cat: 'Planning & Control4', caption: 'Paper floor plans and site survey documentation prior to cabling.', src: BASE_ASSET + 'assets/installation-planning-onsite.png' },
-      { title: 'Planning Worksheet Detail', cat: 'Planning & Control4', caption: 'Detailed port, room, and hardware mapping.', src: BASE_ASSET + 'assets/installation-planning-detail.png' },
-      { title: 'RideDeck Yamaha Dark Mode', cat: 'Apps & Product UI', caption: 'Motorcycle telemetry & BLE integration interface.', src: BASE_ASSET + 'assets/ridedeck/yamaha-dark-landscape.webp' },
-      { title: 'RideDeck Dash Landscape', cat: 'Apps & Product UI', caption: 'Ride recording and customizable dashboard layout.', src: BASE_ASSET + 'assets/ridedeck/dash-dark-landscape.webp' },
-      { title: 'PathMove Intake UI', cat: 'Apps & Product UI', caption: 'Guided Thailand visa preparation prototype.', src: BASE_ASSET + 'assets/engineering/pathmove-intake.webp' },
-      { title: 'PathOps Approvals Console', cat: 'Apps & Product UI', caption: 'RBAC review, exact-version approval, and audit log console.', src: BASE_ASSET + 'assets/engineering/pathops-approvals.webp' },
-      { title: 'Atomator Tools Overview', cat: 'Apps & Product UI', caption: 'Open-source Linux SSH fleet automation and mobile companion.', src: BASE_ASSET + 'assets/atomator-tools.jpg' },
-      { title: 'Pictalune Desktop App', cat: 'Apps & Product UI', caption: 'Windows PySide6 Google Photos sync with SHA-256 receipts.', src: BASE_ASSET + 'pictalune/app.png' },
-      { title: 'Press: Lantkassen (2015)', cat: 'Press Clippings', caption: 'Local newspaper coverage of Lantkassen e-commerce venture.', src: BASE_ASSET + 'assets/press-lantkassen-2015.png' },
-      { title: 'Press: Digital Menus (2013)', cat: 'Press Clippings', caption: 'Earlier regional press feature.', src: BASE_ASSET + 'assets/press-menus-2013.png' },
-      { title: 'Press: Community Feature', cat: 'Press Clippings', caption: 'Regional press coverage from earlier projects in Sweden.', src: BASE_ASSET + 'assets/press-community.png' }
+      { title: 'Structured Rack Build 01', cat: 'Rack & Cabling', caption: 'Clean rack dressing, switching, and AV/network integration.', src: 'assets/rack-build-01-masked.png' },
+      { title: 'LOBIC AV & Network Rack', cat: 'Rack & Cabling', caption: 'Full equipment rack build and structured patching for customer delivery.', src: 'assets/lobic-av-rack.png' },
+      { title: 'Rear AV Rack Wiring', cat: 'Rack & Cabling', caption: 'Velcro-dressed Triad and Marantz audio rack rear termination and port layout.', src: 'assets/rack-build-06-masked.png' },
+      { title: 'Rack Build 03', cat: 'Rack & Cabling', caption: 'Structured wiring and hardware mounting.', src: 'assets/rack-build-03.jpg' },
+      { title: 'Network Patching Detail', cat: 'Rack & Cabling', caption: 'Patch panel management and port organization.', src: 'assets/network-patching-01-masked.png' },
+      { title: 'Cabinet Cabling 01', cat: 'Rack & Cabling', caption: 'Inside the network cabinet: structured copper runs.', src: 'assets/cabling-cabinet-01-masked.png' },
+      { title: '3D-Printed Cable Comb', cat: 'Rack & Cabling', caption: 'Precision cable combing for clean trunk bundles.', src: 'assets/cable-comb-closeup.png' },
+      { title: 'Rack Build 05', cat: 'Rack & Cabling', caption: 'Completed rack commissioning.', src: 'assets/rack-build-05.jpg' },
+      { title: 'Control4 Network Plan', cat: 'Planning & Control4', caption: 'Network architecture and VLAN layout before site installation.', src: 'assets/control4-network-plan.png' },
+      { title: 'Control4 Lighting Plan', cat: 'Planning & Control4', caption: 'Smart-building lighting and automation schematic.', src: 'assets/control4-lighting-plan.png' },
+      { title: 'On-Site Installation Planning', cat: 'Planning & Control4', caption: 'Paper floor plans and site survey documentation prior to cabling.', src: 'assets/installation-planning-onsite.png' },
+      { title: 'Planning Worksheet Detail', cat: 'Planning & Control4', caption: 'Detailed port, room, and hardware mapping.', src: 'assets/installation-planning-detail.png' },
+      { title: 'RideDeck Yamaha Dark Mode', cat: 'Apps & Product UI', caption: 'Motorcycle telemetry & BLE integration interface.', src: 'assets/ridedeck/yamaha-dark-landscape.webp' },
+      { title: 'RideDeck Dash Landscape', cat: 'Apps & Product UI', caption: 'Ride recording and customizable dashboard layout.', src: 'assets/ridedeck/dash-dark-landscape.webp' },
+      { title: 'PathMove Intake UI', cat: 'Apps & Product UI', caption: 'Guided Thailand visa preparation prototype.', src: 'assets/engineering/pathmove-intake.webp' },
+      { title: 'PathOps Approvals Console', cat: 'Apps & Product UI', caption: 'RBAC review, exact-version approval, and audit log console.', src: 'assets/engineering/pathops-approvals.webp' },
+      { title: 'Atomator Tools Overview', cat: 'Apps & Product UI', caption: 'Open-source Linux SSH fleet automation and mobile companion.', src: 'assets/atomator-tools.jpg' },
+      { title: 'Pictalune Desktop App', cat: 'Apps & Product UI', caption: 'Windows PySide6 Google Photos sync with SHA-256 receipts.', src: 'pictalune/app.png' },
+      { title: 'Press: Lantkassen (2015)', cat: 'Press Clippings', caption: 'Local newspaper coverage of Lantkassen e-commerce venture.', src: 'assets/press-lantkassen-2015.png' },
+      { title: 'Press: Digital Menus (2013)', cat: 'Press Clippings', caption: 'Earlier regional press feature.', src: 'assets/press-menus-2013.png' },
+      { title: 'Press: Community Feature', cat: 'Press Clippings', caption: 'Regional press coverage from earlier projects in Sweden.', src: 'assets/press-community.png' }
     ];
 
-    let activeBp = 'sweet';
-    let activeCaseCat = 'All';
+    let activeCaseIdx = 0;
     let activeRoleCat = 'All';
     let activeLabCat = 'All';
     let activeGalCat = 'Rack & Cabling';
-    let currentGalList = [];
-    let activeLbIdx = 0;
     let compactMode = false;
 
-    function toast(msg) {
-      const el = document.getElementById('toast');
-      el.textContent = msg;
-      el.classList.remove('hidden');
-      clearTimeout(el._t);
-      el._t = setTimeout(() => el.classList.add('hidden'), 2200);
-    }
-
-    function copyStr(str, msg) {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(str).then(() => toast(msg)).catch(() => fallbackCopy(str, msg));
-      } else {
-        fallbackCopy(str, msg);
-      }
-    }
-
-    function fallbackCopy(str, msg) {
-      const ta = document.createElement('textarea');
-      ta.value = str;
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      try { document.execCommand('copy'); toast(msg); } catch (e) { toast('Copy failed'); }
-      document.body.removeChild(ta);
-    }
-
-    function renderBlueprint() {
-      const bp = BLUEPRINTS.find(b => b.id === activeBp) || BLUEPRINTS[0];
-      const tabs = document.getElementById('bpTabs');
-      tabs.innerHTML = BLUEPRINTS.map(b => `
-        <button type="button" data-bp="${b.id}" class="bp-tab px-2.5 py-1 rounded text-[11px] font-mono transition ${
-          b.id === bp.id ? 'bg-[#e11d24] text-white font-semibold' : 'bg-[#181b22] text-[#c8cdd6] hover:bg-[#232732]'
-        }">${b.short}</button>
-      `).join('');
-      tabs.querySelectorAll('.bp-tab').forEach(btn => {
-        btn.addEventListener('click', () => { activeBp = btn.dataset.bp; renderBlueprint(); });
+    // 1. CAD Stage Pillar Controls
+    const stage = document.getElementById('cadStage');
+    const pillarEls = document.querySelectorAll('#cadPillars .pillar-item');
+    pillarEls.forEach((el) => {
+      el.addEventListener('click', () => {
+        const idx = Number(el.dataset.stageIdx);
+        pillarEls.forEach((p, i) => {
+          const active = i === idx;
+          p.dataset.active = String(active);
+          p.querySelector('h3').classList.toggle('text-muted', !active);
+          p.querySelector('.pillar-desc').classList.toggle('hidden', !active);
+        });
+        stage?.setMode?.(idx);
       });
+    });
 
-      document.getElementById('bpHeader').innerHTML = `
-        <h2 class="font-display font-bold text-lg text-[#f3efe6]">${bp.title}</h2>
-        <span class="font-mono text-xs text-[#d49b2a]">${bp.period}</span>
-      `;
+    // 2. Interactive Tabbed Case Studies
+    function renderCaseShowcase() {
+      const tabs = document.getElementById('caseTabs');
+      tabs.innerHTML = CASES.map((c, idx) => `
+        <button type="button" data-cidx="${idx}" class="case-tab px-4 py-4 text-left font-mono text-xs uppercase tracking-wider transition ${
+          idx === activeCaseIdx
+            ? 'bg-elevated text-ink font-semibold border-b-2 border-b-[#e11d24]'
+            : 'bg-surface text-muted hover:text-ink hover:bg-elevated/50'
+        }">${c.tab}</button>
+      `).join('');
 
-      document.getElementById('bpDiagram').innerHTML = `
-        <div class="grid sm:grid-cols-3 gap-3">
-          ${bp.layers.map((layer, idx) => `
-            <div class="p-3 rounded bg-[#12141a] border ${idx === 1 ? 'border-[#e11d24]/60' : 'border-[#252934]'} space-y-2">
-              <div class="font-mono text-[10px] tracking-widest ${idx === 1 ? 'text-[#ff2e36]' : 'text-[#d49b2a]'}">${layer.label}</div>
-              <ul class="space-y-1.5 text-xs text-[#e5e7eb] font-mono">
-                ${layer.items.map(it => `<li class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full ${idx === 1 ? 'bg-[#d49b2a]' : 'bg-[#e11d24]'} shrink-0"></span><span>${it}</span></li>`).join('')}
-              </ul>
+      tabs.querySelectorAll('.case-tab').forEach((btn) =>
+        btn.addEventListener('click', () => {
+          activeCaseIdx = Number(btn.dataset.cidx);
+          renderCaseShowcase();
+        })
+      );
+
+      const c = CASES[activeCaseIdx];
+      document.getElementById('caseShowcase').innerHTML = `
+        <div class="lg:col-span-6 p-6 sm:p-10 lg:p-12 flex flex-col justify-between gap-6 bg-surface lg:border-r border-line">
+          <div class="space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-wider">
+              <span class="text-red-brand font-semibold">${c.cat}</span>
+              <span class="text-gold">${c.period}</span>
             </div>
-          `).join('')}
+            <h3 class="font-display text-2xl sm:text-3xl font-bold leading-snug tracking-tight">${c.title}</h3>
+            <div class="font-mono text-xs text-muted">${c.org}</div>
+            <p class="text-sm text-muted leading-relaxed">${c.architecture}</p>
+            <p class="text-sm text-muted leading-relaxed">${c.outcome}</p>
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              ${c.tags.map((t) => `<span class="px-2 py-0.5 bg-elevated border border-line font-mono text-[11px] text-muted">${t}</span>`).join('')}
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3 pt-4 border-t border-line">
+            ${c.links
+              .map(
+                (l) => `<a href="${l.url}" class="btn-primary text-xs py-2.5 px-4"><span>${l.label}</span><span class="font-mono">→</span></a>`
+              )
+              .join('')}
+            <button type="button" id="openCaseBriefBtn" class="btn-ghost text-xs py-2.5 px-4 font-mono uppercase tracking-wider">Quick Brief +</button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 relative min-h-[340px] sm:min-h-[420px] halftone-media flex items-end p-6 sm:p-8">
+          <img src="${c.img}" alt="${c.imgAlt}" class="absolute inset-0 w-full h-full object-cover opacity-55" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-black/25 pointer-events-none"></div>
+          <div class="relative z-10 w-full grid sm:grid-cols-2 gap-4">
+            ${c.kpis
+              .map(
+                (k) => `
+              <div class="frosted-kpi p-5 space-y-2">
+                <div class="font-display text-3xl sm:text-4xl font-bold tabular-nums text-[#f6f5f0]">${k.val}</div>
+                <div class="text-xs text-[#aeb6c4] leading-snug">${k.label}</div>
+              </div>`
+              )
+              .join('')}
+          </div>
         </div>
       `;
 
-      document.getElementById('bpFooter').innerHTML = `
-        <span class="font-mono text-xs text-[#c8cdd6]">${bp.stat}</span>
-        <button type="button" id="bpInspectBtn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-[#e11d24] text-white text-xs font-mono font-semibold hover:opacity-90 transition">
-          <span>Inspect Case</span>
-          <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
-        </button>
-      `;
-      document.getElementById('bpInspectBtn').addEventListener('click', () => openCase(bp.id));
-      lucide.createIcons();
+      document.getElementById('openCaseBriefBtn')?.addEventListener('click', () => openBrief(c));
     }
 
-    function renderCases() {
-      const cats = ['All', 'Enterprise & Multi-Site', 'Cabling & Delivery', 'Software & AI'];
-      const bar = document.getElementById('caseFilterBar');
-      bar.innerHTML = cats.map(c => `
-        <button type="button" data-cc="${c}" class="cc-btn px-3 py-1.5 rounded text-xs font-mono transition ${
-          activeCaseCat === c ? 'bg-red-brand font-semibold' : 'bg-card border hairline text-muted hover:border-[#e11d24]'
-        }">${c}</button>
-      `).join('');
-      bar.querySelectorAll('.cc-btn').forEach(b => b.addEventListener('click', () => { activeCaseCat = b.dataset.cc; renderCases(); }));
+    const briefDlg = document.getElementById('caseBriefDialog');
+    document.getElementById('closeCaseBrief')?.addEventListener('click', () => briefDlg.close());
+    briefDlg?.addEventListener('click', (e) => { if (e.target === briefDlg) briefDlg.close(); });
 
-      const list = activeCaseCat === 'All' ? CASES : CASES.filter(c => c.cat === activeCaseCat);
-      const grid = document.getElementById('caseGrid');
-      grid.innerHTML = list.map((c, i) => `
-        <article class="p-6 rounded-lg bg-card border hairline flex flex-col justify-between gap-5 hover:border-[#e11d24] transition">
-          <div class="space-y-3">
-            <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px]">
-              <span class="text-red-brand font-semibold">0${i + 1} // ${c.cat.toUpperCase()}</span>
-              <span class="text-gold">${c.period}</span>
-            </div>
-            <h3 class="font-display text-2xl font-bold leading-snug">${c.title}</h3>
-            <div class="text-xs font-mono text-muted">${c.org}</div>
-            <div class="p-3 rounded bg-elevated border hairline font-mono text-xs text-[var(--ink)]">
-              ${c.metric}
-            </div>
-            <p class="text-sm text-muted leading-relaxed">${c.architecture}</p>
-          </div>
-          <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t hairline">
-            <div class="flex flex-wrap gap-1.5">
-              ${c.tags.slice(0, 4).map(t => `<span class="px-2 py-0.5 rounded bg-elevated font-mono text-[11px] text-muted">${t}</span>`).join('')}
-            </div>
-            <div class="flex flex-wrap items-center gap-3">
-              ${(c.links || []).map(l => `<a href="${l.url}" class="inline-flex items-center gap-1 text-xs font-mono text-gold hover:underline"><span>${l.label}</span><i data-lucide="arrow-right" class="w-3 h-3"></i></a>`).join('')}
-              <button type="button" data-cid="${c.id}" class="open-case inline-flex items-center gap-1 text-xs font-mono font-semibold text-red-brand hover:underline">
-                <span>Quick Brief</span>
-                <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
-              </button>
-            </div>
-          </div>
-        </article>
-      `).join('');
-      grid.querySelectorAll('.open-case').forEach(btn => btn.addEventListener('click', () => openCase(btn.dataset.cid)));
-      lucide.createIcons();
-    }
-
-    function openCase(id) {
-      const c = CASES.find(x => x.id === id) || CASES[0];
-      document.getElementById('cmMeta').textContent = `${c.org} | ${c.period}`;
+    function openBrief(c) {
+      document.getElementById('cmMeta').textContent = `${c.org} // ${c.period}`;
       document.getElementById('cmTitle').textContent = c.title;
       document.getElementById('cmBody').innerHTML = `
-        <div class="p-3.5 rounded bg-elevated font-mono text-xs text-red-brand">${c.metric}</div>
-        <div><h4 class="font-mono text-xs uppercase tracking-widest text-gold mb-1">Challenge</h4><p>${c.challenge}</p></div>
-        <div><h4 class="font-mono text-xs uppercase tracking-widest text-gold mb-1">Architecture</h4><p>${c.architecture}</p></div>
-        <div><h4 class="font-mono text-xs uppercase tracking-widest text-gold mb-1">Outcome</h4><p>${c.outcome}</p></div>
-        ${(c.links && c.links.length) ? `<div class="flex flex-wrap gap-2 pt-2">${c.links.map(l => `<a href="${l.url}" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded bg-red-brand text-xs font-mono font-semibold hover:opacity-90 transition"><span>${l.label}</span><i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></a>`).join('')}</div>` : ''}
+        <div class="p-3.5 bg-elevated border border-line font-mono text-xs text-red-brand">${c.metric}</div>
+        <div><h4 class="font-mono text-[11px] uppercase tracking-[0.14em] text-gold mb-1">Challenge</h4><p>${c.challenge}</p></div>
+        <div><h4 class="font-mono text-[11px] uppercase tracking-[0.14em] text-gold mb-1">Architecture</h4><p>${c.architecture}</p></div>
+        <div><h4 class="font-mono text-[11px] uppercase tracking-[0.14em] text-gold mb-1">Outcome</h4><p>${c.outcome}</p></div>
+        <div class="flex flex-wrap gap-2 pt-2">${c.links
+          .map((l) => `<a href="${l.url}" class="btn-red py-2 px-4 text-xs font-mono uppercase tracking-wider">${l.label} →</a>`)
+          .join('')}</div>
       `;
-      document.getElementById('cmTags').innerHTML = c.tags.map(t => `<span class="px-2.5 py-1 rounded bg-elevated font-mono text-xs">${t}</span>`).join('');
-      document.getElementById('caseModal').classList.remove('hidden');
+      document.getElementById('cmTags').innerHTML = c.tags
+        .map((t) => `<span class="px-2 py-1 bg-elevated border border-line font-mono text-[11px]">${t}</span>`)
+        .join('');
+      briefDlg.showModal();
     }
 
+    // 3. Visual Build Gallery
+    function renderGallery() {
+      const cats = ['Rack & Cabling', 'Planning & Control4', 'Apps & Product UI', 'Press Clippings', 'All'];
+      const bar = document.getElementById('galleryFilterBar');
+      bar.innerHTML = cats
+        .map(
+          (cat) => `
+        <button type="button" data-gc="${cat}" class="gc-btn px-3 py-1.5 font-mono text-xs transition ${
+          activeGalCat === cat ? 'bg-red-brand font-semibold' : 'bg-surface border border-line text-muted hover:border-(--red) hover:text-ink'
+        }">${cat}</button>`
+        )
+        .join('');
+      bar.querySelectorAll('.gc-btn').forEach((b) =>
+        b.addEventListener('click', () => {
+          activeGalCat = b.dataset.gc;
+          renderGallery();
+        })
+      );
+
+      const list = activeGalCat === 'All' ? GALLERY_ITEMS : GALLERY_ITEMS.filter((g) => g.cat === activeGalCat);
+      const grid = document.getElementById('galleryGrid');
+      grid.innerHTML = list
+        .map(
+          (g, idx) => `
+        <button type="button" data-gidx="${idx}" class="gal-card group text-left bg-surface border border-line hover:border-(--red) overflow-hidden transition flex flex-col">
+          <div class="halftone-media aspect-[4/3] w-full border-b border-line">
+            <img src="${g.src}" alt="${g.title}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+          </div>
+          <div class="p-4 space-y-1">
+            <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-gold">${g.cat}</div>
+            <div class="font-display font-bold text-sm leading-snug text-ink">${g.title}</div>
+            <p class="text-xs text-muted line-clamp-2">${g.caption}</p>
+          </div>
+        </button>`
+        )
+        .join('');
+      grid.querySelectorAll('.gal-card').forEach((btn) =>
+        btn.addEventListener('click', () => openLightbox(list, Number(btn.dataset.gidx)))
+      );
+    }
+
+    // 4. Integrated Resume
     function renderResume() {
       const cats = ['All', 'IT Leadership & Infra', 'Consulting & Web', 'Retail & Operations'];
       const fbar = document.getElementById('roleFilters');
-      fbar.innerHTML = cats.map(c => `
-        <button type="button" data-rc="${c}" class="rc-btn px-2.5 py-1 rounded text-xs font-mono transition ${
-          activeRoleCat === c ? 'bg-red-brand font-semibold' : 'bg-elevated text-muted hover:text-[var(--ink)]'
-        }">${c}</button>
-      `).join('');
-      fbar.querySelectorAll('.rc-btn').forEach(b => b.addEventListener('click', () => { activeRoleCat = b.dataset.rc; renderResume(); }));
+      fbar.innerHTML = cats
+        .map(
+          (cat) => `
+        <button type="button" data-rc="${cat}" class="rc-btn px-2.5 py-1 font-mono text-xs transition ${
+          activeRoleCat === cat ? 'bg-red-brand font-semibold' : 'bg-elevated border border-line text-muted hover:text-ink'
+        }">${cat}</button>`
+        )
+        .join('');
+      fbar.querySelectorAll('.rc-btn').forEach((b) =>
+        b.addEventListener('click', () => {
+          activeRoleCat = b.dataset.rc;
+          renderResume();
+        })
+      );
 
-      const roles = activeRoleCat === 'All' ? ROLES : ROLES.filter(r => r.cat === activeRoleCat);
-      document.getElementById('timelineContainer').innerHTML = roles.map(r => `
+      const roles = activeRoleCat === 'All' ? ROLES : ROLES.filter((r) => r.cat === activeRoleCat);
+      document.getElementById('timelineContainer').innerHTML = roles
+        .map(
+          (r) => `
         <div class="relative">
-          <span class="absolute -left-[27px] sm:-left-[35px] top-1.5 w-3 h-3 rounded-full bg-red-brand ring-4 ring-[var(--bg-card)]"></span>
+          <span class="absolute -left-[25px] sm:-left-[33px] top-1.5 w-2.5 h-2.5 bg-red-brand ring-4 ring-(--bg-surface)"></span>
           <div class="flex flex-wrap items-baseline justify-between gap-2">
             <h4 class="font-display font-bold text-base sm:text-lg">${r.role}</h4>
             <span class="font-mono text-xs text-gold">${r.period}</span>
           </div>
           <div class="text-xs sm:text-sm font-medium text-red-brand mt-0.5">${r.org} | ${r.loc}</div>
-          ${compactMode ? '' : `
-            <ul class="mt-2.5 space-y-1.5 text-sm text-muted list-disc pl-4">
-              ${r.bullets.map(b => `<li>${b}</li>`).join('')}
-            </ul>
-          `}
-        </div>
-      `).join('');
+          ${
+            compactMode
+              ? ''
+              : `<ul class="mt-2.5 space-y-1.5 text-sm text-muted list-disc pl-4">${r.bullets.map((b) => `<li>${b}</li>`).join('')}</ul>`
+          }
+        </div>`
+        )
+        .join('');
 
-      document.getElementById('skillsMatrix').innerHTML = SKILLS.map(s => `
-        <div class="p-4 rounded bg-elevated border hairline">
-          <div class="font-mono text-xs uppercase tracking-wider text-gold font-semibold mb-1.5">${s.title}</div>
+      document.getElementById('skillsMatrix').innerHTML = SKILLS.map(
+        (s) => `
+        <div class="p-4 bg-elevated border border-line">
+          <div class="font-mono text-[11px] uppercase tracking-[0.12em] text-gold font-semibold mb-1.5">${s.title}</div>
           <p class="text-xs sm:text-sm text-muted leading-relaxed">${s.text}</p>
-        </div>
-      `).join('');
+        </div>`
+      ).join('');
     }
 
+    // 5. Personal Software & Hardware Lab
     function renderLab() {
       const cats = ['All', 'Infra & AI', 'Mobile & Hardware', 'Product Prototypes'];
       const bar = document.getElementById('labFilterBar');
-      bar.innerHTML = cats.map(c => `
-        <button type="button" data-lc="${c}" class="lc-btn px-3 py-1.5 rounded text-xs font-mono transition ${
-          activeLabCat === c ? 'bg-[#e11d24] text-white font-semibold' : 'bg-[#14171f] text-[#c8cdd6] hover:bg-[#1f2430]'
-        }">${c}</button>
-      `).join('');
-      bar.querySelectorAll('.lc-btn').forEach(b => b.addEventListener('click', () => { activeLabCat = b.dataset.lc; renderLab(); }));
+      bar.innerHTML = cats
+        .map(
+          (cat) => `
+        <button type="button" data-lc="${cat}" class="lc-btn px-3 py-1.5 font-mono text-xs transition ${
+          activeLabCat === cat ? 'bg-red-brand font-semibold' : 'bg-surface border border-line text-muted hover:border-(--red) hover:text-ink'
+        }">${cat}</button>`
+        )
+        .join('');
+      bar.querySelectorAll('.lc-btn').forEach((b) =>
+        b.addEventListener('click', () => {
+          activeLabCat = b.dataset.lc;
+          renderLab();
+        })
+      );
 
-      const list = activeLabCat === 'All' ? LAB_PROJECTS : LAB_PROJECTS.filter(p => p.cat === activeLabCat);
-      document.getElementById('labGrid').innerHTML = list.map(p => `
-        <a href="${p.url}" ${p.external ? 'target="_blank" rel="noopener noreferrer"' : ''} class="group rounded bg-[#1e222c] border border-[#222630] hover:border-[#e11d24] transition overflow-hidden flex flex-col justify-between">
-          <div class="aspect-video bg-[#12151b] overflow-hidden border-b border-[#222630]"><img src="${p.img}" alt="${p.name}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" /></div>
+      const list = activeLabCat === 'All' ? LAB_PROJECTS : LAB_PROJECTS.filter((p) => p.cat === activeLabCat);
+      document.getElementById('labGrid').innerHTML = list
+        .map(
+          (p) => `
+        <a href="${p.url}" ${p.external ? 'target="_blank" rel="noopener noreferrer"' : ''} class="group bg-surface border border-line hover:border-(--red) transition overflow-hidden flex flex-col justify-between">
+          <div class="aspect-video bg-[#080a0f] overflow-hidden border-b border-line">
+            <img src="${p.img}" alt="${p.name}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+          </div>
           <div class="p-5 space-y-2 flex-1">
-            <div class="flex items-center justify-between gap-2">
-              <span class="font-mono text-[10px] uppercase tracking-wider text-[#d49b2a]">${p.cat}</span>
-              <i data-lucide="${p.external ? 'arrow-up-right' : 'arrow-right'}" class="w-3.5 h-3.5 text-[#7c8391] group-hover:text-[#e11d24]"></i>
+            <div class="flex items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-[0.14em]">
+              <span class="text-gold">${p.cat}</span>
+              <span class="text-dim group-hover:text-red-brand transition">${p.external ? '↗' : '→'}</span>
             </div>
-            <h3 class="font-display font-bold text-base text-[#f3efe6]">${p.name}</h3>
-            <p class="text-xs text-[#9da4b0] leading-relaxed">${p.desc}</p>
+            <h3 class="font-display font-bold text-base text-ink">${p.name}</h3>
+            <p class="text-xs text-muted leading-relaxed">${p.desc}</p>
           </div>
-        </a>
-      `).join('');
-      lucide.createIcons();
+        </a>`
+        )
+        .join('');
     }
 
-    function openLightbox(idx) {
-      if (!currentGalList.length) return;
-      activeLbIdx = (idx + currentGalList.length) % currentGalList.length;
-      const item = currentGalList[activeLbIdx];
-      document.getElementById('lbCat').textContent = item.cat + ' (' + (activeLbIdx + 1) + ' / ' + currentGalList.length + ')';
-      document.getElementById('lbTitle').textContent = item.title;
-      document.getElementById('lbImg').src = item.src;
-      document.getElementById('lbImg').alt = item.title;
-      document.getElementById('lbCaption').textContent = item.caption;
-      document.getElementById('lightboxModal').classList.remove('hidden');
-    }
+    // Boot
+    renderCaseShowcase();
+    renderGallery();
+    renderResume();
+    renderLab();
 
-    function renderGallery() {
-      const cats = ['Rack & Cabling', 'Planning & Control4', 'Apps & Product UI', 'Press Clippings', 'All'];
-      const bar = document.getElementById('galleryFilterBar');
-      bar.innerHTML = cats.map(c => `
-        <button type="button" data-gc="${c}" class="gc-btn px-3 py-1.5 rounded text-xs font-mono transition ${
-          activeGalCat === c ? 'bg-red-brand font-semibold' : 'bg-card border hairline text-muted hover:border-[#e11d24]'
-        }">${c}</button>
-      `).join('');
-      bar.querySelectorAll('.gc-btn').forEach(b => b.addEventListener('click', () => { activeGalCat = b.dataset.gc; renderGallery(); }));
-
-      currentGalList = activeGalCat === 'All' ? GALLERY_ITEMS : GALLERY_ITEMS.filter(g => g.cat === activeGalCat);
-      const grid = document.getElementById('galleryGrid');
-      grid.innerHTML = currentGalList.map((g, idx) => `
-        <button type="button" data-gidx="${idx}" class="gal-card group text-left rounded-lg bg-card border hairline hover:border-[#e11d24] overflow-hidden transition flex flex-col">
-          <div class="aspect-[4/3] w-full bg-black overflow-hidden border-b hairline">
-            <img src="${g.src}" alt="${g.title}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
-          </div>
-          <div class="p-3.5 space-y-1">
-            <div class="font-mono text-[10px] uppercase tracking-wider text-gold">${g.cat}</div>
-            <div class="font-display font-bold text-sm leading-snug">${g.title}</div>
-            <p class="text-xs text-muted line-clamp-2">${g.caption}</p>
-          </div>
-        </button>
-      `).join('');
-      grid.querySelectorAll('.gal-card').forEach(btn => btn.addEventListener('click', () => openLightbox(Number(btn.dataset.gidx))));
-    }
-
-    function updateTime() {
-      try {
-        const t = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Bangkok', hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date());
-        document.getElementById('bkkTime').textContent = `GMT+7 (${t})`;
-      } catch (e) {}
-    }
-
-    function setTheme(isDark) {
-      document.documentElement.classList.toggle('dark', isDark);
-      document.getElementById('themeIcon').setAttribute('data-lucide', isDark ? 'sun' : 'moon');
-      lucide.createIcons();
-      try { localStorage.setItem('axel_titanium_theme', isDark ? 'dark' : 'light'); } catch (e) {}
-    }
-
-    document.addEventListener('DOMContentLoaded', () => {
-      let isDark = false;
-      try {
-        const saved = localStorage.getItem('axel_titanium_theme');
-        if (saved === 'dark') isDark = true;
-      } catch (e) {}
-      setTheme(isDark);
-
-      renderBlueprint();
-      renderCases();
+    document.getElementById('contactHeroBtn')?.addEventListener('click', openContact);
+    document.getElementById('copyEmailHero')?.addEventListener('click', () => copyText('axel.sarassamit@gmail.com', 'Email copied'));
+    document.getElementById('toggleCompactBtn')?.addEventListener('click', (e) => {
+      compactMode = !compactMode;
+      e.target.textContent = compactMode ? 'Detailed View' : 'Compact View';
       renderResume();
-      renderGallery();
-      renderLab();
-      const lbModal = document.getElementById('lightboxModal');
-      document.getElementById('lbClose').addEventListener('click', () => lbModal.classList.add('hidden'));
-      document.getElementById('lbPrev').addEventListener('click', () => openLightbox(activeLbIdx - 1));
-      document.getElementById('lbNext').addEventListener('click', () => openLightbox(activeLbIdx + 1));
-      lbModal.addEventListener('click', e => { if (e.target === lbModal) lbModal.classList.add('hidden'); });
-      updateTime();
-      setInterval(updateTime, 30000);
-      lucide.createIcons();
-
-      document.getElementById('themeBtn').addEventListener('click', () => setTheme(!document.documentElement.classList.contains('dark')));
-
-      const mob = document.getElementById('mobileNav');
-      document.getElementById('menuBtn').addEventListener('click', () => mob.classList.toggle('hidden'));
-      document.querySelectorAll('.mobile-link').forEach(a => a.addEventListener('click', () => mob.classList.add('hidden')));
-
-      const cModal = document.getElementById('contactModal');
-      ['contactTopBtn', 'contactHeroBtn', 'contactFooterBtn', 'contactMobBtn'].forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.addEventListener('click', () => { mob.classList.add('hidden'); cModal.classList.remove('hidden'); });
-      });
-      document.getElementById('closeContact').addEventListener('click', () => cModal.classList.add('hidden'));
-      cModal.addEventListener('click', e => { if (e.target === cModal) cModal.classList.add('hidden'); });
-
-      document.getElementById('copyEmailHero').addEventListener('click', () => copyStr('axel.sarassamit@gmail.com', 'Email copied'));
-      document.getElementById('copyEmailModal').addEventListener('click', () => copyStr('axel.sarassamit@gmail.com', 'Email copied'));
-
-      document.getElementById('toggleCompactBtn').addEventListener('click', e => {
-        compactMode = !compactMode;
-        e.target.textContent = compactMode ? 'Detailed View' : 'Compact View';
-        renderResume();
-      });
-
-      document.getElementById('printBtn').addEventListener('click', () => {
-        compactMode = false;
-        activeRoleCat = 'All';
-        renderResume();
-        window.print();
-      });
-
-      const caseModal = document.getElementById('caseModal');
-      document.getElementById('closeCase').addEventListener('click', () => caseModal.classList.add('hidden'));
-      caseModal.addEventListener('click', e => { if (e.target === caseModal) caseModal.classList.add('hidden'); });
-
-      const sModal = document.getElementById('searchModal');
-      const sInput = document.getElementById('searchInput');
-      const sList = document.getElementById('searchList');
-      const index = [
-        ...CASES.map(c => ({ title: c.title, sub: c.org, target: '#systems', cid: c.id })),
-        ...ROLES.map(r => ({ title: `${r.role} (${r.org})`, sub: r.period, target: '#resume' })),
-        ...LAB_PROJECTS.map(p => ({ title: p.name, sub: p.cat, target: '#software' }))
-      ];
-      function drawSearch(q) {
-        const term = (q || '').trim().toLowerCase();
-        const hits = term ? index.filter(x => (x.title + ' ' + x.sub).toLowerCase().includes(term)).slice(0, 8) : index.slice(0, 6);
-        if (!hits.length) {
-          sList.innerHTML = `<div class="p-3 font-mono text-xs text-muted">No results for "${term}"</div>`;
-          return;
-        }
-        sList.innerHTML = hits.map((h, i) => `
-          <button type="button" data-i="${i}" class="s-hit w-full text-left px-3 py-2 rounded hover:bg-elevated flex items-center justify-between gap-2">
-            <div>
-              <div class="text-sm font-medium">${h.title}</div>
-              <div class="font-mono text-[11px] text-muted">${h.sub}</div>
-            </div>
-            <span class="font-mono text-[10px] text-red-brand">${h.target}</span>
-          </button>
-        `).join('');
-        sList.querySelectorAll('.s-hit').forEach(b => b.addEventListener('click', () => {
-          const hit = hits[Number(b.dataset.i)];
-          sModal.classList.add('hidden');
-          if (hit.cid) openCase(hit.cid);
-          else document.querySelector(hit.target)?.scrollIntoView({ behavior: 'smooth' });
-        }));
-      }
-      document.getElementById('searchBtn').addEventListener('click', () => { sModal.classList.remove('hidden'); sInput.value = ''; drawSearch(''); sInput.focus(); });
-      document.getElementById('closeSearch').addEventListener('click', () => sModal.classList.add('hidden'));
-      sModal.addEventListener('click', e => { if (e.target === sModal) sModal.classList.add('hidden'); });
-      sInput.addEventListener('input', e => drawSearch(e.target.value));
-      document.addEventListener('keydown', e => {
-        if (e.key === 'Escape') [cModal, sModal, caseModal, lbModal].forEach(m => m.classList.add('hidden'));
-        else if (!lbModal.classList.contains('hidden')) {
-          if (e.key === 'ArrowLeft') openLightbox(activeLbIdx - 1);
-          if (e.key === 'ArrowRight') openLightbox(activeLbIdx + 1);
-        }
-      });
+    });
+    document.getElementById('printBtn')?.addEventListener('click', () => {
+      compactMode = false;
+      activeRoleCat = 'All';
+      renderResume();
+      window.print();
     });
   </script>
 </body>

@@ -12,41 +12,27 @@
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <script>
-    try { if (localStorage.getItem('axel_titanium_theme') === 'dark') document.documentElement.classList.add('dark'); } catch (e) {}
+    try { if (localStorage.getItem('axel_chassis_theme') === 'light') document.documentElement.classList.add('light'); } catch (e) {}
   </script>
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            display: ['"Space Grotesk"', 'Inter', 'sans-serif'],
-            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace']
-          }
-        }
-      }
-    };
-  </script>
-  <link rel="stylesheet" href="portfolio.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/app.css" />
+  <script type="module" src="assets/app.js"></script>
 </head>
-<body class="antialiased selection:bg-[#e11d24] selection:text-white">
+<body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <div id="sharedHeader"></div>
+  <al-site-header></al-site-header>
 
-  <main id="main">
+  <main id="main" class="cad-page">
+    <div class="cad-frame">
     <!-- Case Study Hero -->
-    <section class="carbon-sheen border-b hairline">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-14 space-y-6">
+    <section class="cad-corners bg-surface/60">
+      <div class="px-6 sm:px-10 lg:px-12 py-10 sm:py-14 space-y-6">
         <div class="flex flex-wrap items-center justify-between gap-3 font-mono text-xs">
           <div class="flex items-center gap-2 text-muted">
             <a href="index.html#systems" class="inline-flex items-center gap-1.5 text-red-brand font-semibold hover:underline">
-              <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+              <span class="font-mono text-red-brand">←</span>
               <span>Case Studies</span>
             </a>
             <span>/</span>
@@ -74,24 +60,24 @@
       </div>
 
       <!-- Spec Strip -->
-      <div class="bg-card border-t hairline">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-[var(--line)]">
-          <div class="py-4 pr-4">
+      <div class="cad-rule bg-surface">
+        <div class="grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-(--line)">
+          <div class="p-5 sm:p-6">
             <div class="font-mono text-[11px] uppercase tracking-wider text-muted">01 // Group Scale</div>
             <div class="font-display text-xl sm:text-2xl font-bold mt-0.5">5,000+ Users</div>
             <div class="text-xs text-muted">Sweden, Belgium, Netherlands &amp; global</div>
           </div>
-          <div class="py-4 lg:px-6">
+          <div class="p-5 sm:p-6">
             <div class="font-mono text-[11px] uppercase tracking-wider text-muted">02 // MacOps Lead</div>
             <div class="font-display text-xl sm:text-2xl font-bold mt-0.5 text-red-brand">~500 Macs</div>
             <div class="text-xs text-muted">Jamf Pro + ABM zero-touch rollout</div>
           </div>
-          <div class="py-4 pr-4 lg:px-6">
+          <div class="p-5 sm:p-6">
             <div class="font-mono text-[11px] uppercase tracking-wider text-muted">03 // Project Teams</div>
             <div class="font-display text-xl sm:text-2xl font-bold mt-0.5">M365 &amp; Intune</div>
             <div class="text-xs text-muted">12-person M365 + 10-person KACE-to-Intune</div>
           </div>
-          <div class="py-4 lg:pl-6">
+          <div class="p-5 sm:p-6">
             <div class="font-mono text-[11px] uppercase tracking-wider text-muted">04 // Site Delivery</div>
             <div class="font-display text-xl sm:text-2xl font-bold mt-0.5 text-gold">Hotel &amp; Arena</div>
             <div class="text-xs text-muted">Kosta Boda Art Hotel, CRAFT Arena, factory</div>
@@ -100,12 +86,13 @@
       </div>
     </section>
 
+    <div class="cad-hatch"></div>
     <!-- Main Reading Shell -->
-    <section class="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
+    <section class="cad-rule px-6 sm:px-10 lg:px-12 py-10 sm:py-14">
       <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-start">
         <!-- Sticky TOC Rail -->
         <aside class="lg:col-span-3 lg:sticky lg:top-24 space-y-4 no-print">
-          <div class="p-4 rounded-lg bg-card border hairline red-rule-top">
+          <div class="p-4 bg-surface border border-line red-rule-top">
             <div class="font-mono text-[11px] uppercase tracking-widest text-gold font-semibold mb-3">On This Page</div>
             <nav aria-label="Page sections" class="flex flex-col gap-0.5">
               <a class="toc-link" href="#macops">01 // Building MacOps</a>
@@ -117,17 +104,17 @@
               <a class="toc-link" href="#teams">07 // People &amp; Handover</a>
             </nav>
           </div>
-          <div class="p-4 rounded-lg bg-elevated border hairline space-y-2 text-xs">
+          <div class="p-4 bg-elevated border border-line space-y-2 text-xs">
             <div class="font-mono uppercase tracking-widest text-red-brand font-semibold">Core Stack</div>
             <div class="flex flex-wrap gap-1.5 font-mono text-[11px] text-muted">
-              <span class="px-2 py-0.5 rounded bg-card border hairline">Jamf Pro</span>
-              <span class="px-2 py-0.5 rounded bg-card border hairline">ABM</span>
-              <span class="px-2 py-0.5 rounded bg-card border hairline">VMware ESXi</span>
-              <span class="px-2 py-0.5 rounded bg-card border hairline">Entra ID</span>
-              <span class="px-2 py-0.5 rounded bg-card border hairline">Intune</span>
-              <span class="px-2 py-0.5 rounded bg-card border hairline">Palo Alto</span>
-              <span class="px-2 py-0.5 rounded bg-card border hairline">Arcserve</span>
-              <span class="px-2 py-0.5 rounded bg-card border hairline">SysAid</span>
+              <span class="px-2 py-0.5 bg-surface border border-line">Jamf Pro</span>
+              <span class="px-2 py-0.5 bg-surface border border-line">ABM</span>
+              <span class="px-2 py-0.5 bg-surface border border-line">VMware ESXi</span>
+              <span class="px-2 py-0.5 bg-surface border border-line">Entra ID</span>
+              <span class="px-2 py-0.5 bg-surface border border-line">Intune</span>
+              <span class="px-2 py-0.5 bg-surface border border-line">Palo Alto</span>
+              <span class="px-2 py-0.5 bg-surface border border-line">Arcserve</span>
+              <span class="px-2 py-0.5 bg-surface border border-line">SysAid</span>
             </div>
           </div>
         </aside>
@@ -157,7 +144,7 @@
             <p>
               <a class="inline-case-link" href="microsoft365-migration.html">
                 <span>The migration decisions, problems and handover</span>
-                <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                <span class="font-mono text-red-brand">→</span>
               </a>
             </p>
           </section>
@@ -229,21 +216,21 @@
 
           <!-- Related Navigation -->
           <div class="grid sm:grid-cols-2 gap-4 pt-2 no-print">
-            <a href="sweet-infrastructure.html" class="p-5 rounded-lg bg-card border hairline hover:border-[#e11d24] transition flex flex-col justify-between gap-2">
+            <a href="sweet-infrastructure.html" class="p-5 bg-surface border border-line hover:border-(--red) transition flex flex-col justify-between gap-2">
               <span class="font-mono text-[11px] uppercase tracking-wider text-muted">Previous Case Study</span>
-              <span class="font-display font-bold text-base flex items-center gap-2"><i data-lucide="arrow-left" class="w-4 h-4 text-red-brand"></i><span>Sweet Communication Infra</span></span>
+              <span class="font-display font-bold text-base flex items-center gap-2"><span class="font-mono text-red-brand">←</span><span>Sweet Communication Infra</span></span>
             </a>
-            <a href="microsoft365-migration.html" class="p-5 rounded-lg bg-card border hairline hover:border-[#e11d24] transition flex flex-col justify-between gap-2 sm:text-right">
+            <a href="microsoft365-migration.html" class="p-5 bg-surface border border-line hover:border-(--red) transition flex flex-col justify-between gap-2 sm:text-right">
               <span class="font-mono text-[11px] uppercase tracking-wider text-gold">Next Case Study</span>
-              <span class="font-display font-bold text-base flex items-center sm:justify-end gap-2"><span>Microsoft 365 Migration</span><i data-lucide="arrow-right" class="w-4 h-4 text-red-brand"></i></span>
+              <span class="font-display font-bold text-base flex items-center sm:justify-end gap-2"><span>Microsoft 365 Migration</span><span class="font-mono text-red-brand">→</span></span>
             </a>
           </div>
         </div>
       </div>
     </section>
+      </div>
   </main>
 
-  <div id="sharedFooter"></div>
-  <script src="portfolio.js"></script>
+  <al-site-footer></al-site-footer>
 </body>
 </html>

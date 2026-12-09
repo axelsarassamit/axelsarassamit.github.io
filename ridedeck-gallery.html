@@ -12,41 +12,27 @@
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <script>
-    try { if (localStorage.getItem('axel_titanium_theme') === 'dark') document.documentElement.classList.add('dark'); } catch (e) {}
+    try { if (localStorage.getItem('axel_chassis_theme') === 'light') document.documentElement.classList.add('light'); } catch (e) {}
   </script>
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            display: ['"Space Grotesk"', 'Inter', 'sans-serif'],
-            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace']
-          }
-        }
-      }
-    };
-  </script>
-  <link rel="stylesheet" href="portfolio.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/app.css" />
+  <script type="module" src="assets/app.js"></script>
 </head>
-<body class="antialiased selection:bg-[#e11d24] selection:text-white">
+<body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <div id="sharedHeader"></div>
+  <al-site-header></al-site-header>
 
-  <main id="main">
+  <main id="main" class="cad-page">
+    <div class="cad-frame">
     <!-- Hero -->
-    <section class="carbon-sheen border-b hairline">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-14 space-y-6">
+    <section class="cad-corners bg-surface/60">
+      <div class="px-6 sm:px-10 lg:px-12 py-10 sm:py-14 space-y-6">
         <div class="flex flex-wrap items-center justify-between gap-3 font-mono text-xs">
           <div class="flex items-center gap-2 text-muted">
             <a href="index.html#software" class="inline-flex items-center gap-1.5 text-red-brand font-semibold hover:underline">
-              <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+              <span class="font-mono text-red-brand">←</span>
               <span>Software Lab</span>
             </a>
             <span>/</span>
@@ -70,24 +56,24 @@
       </div>
 
       <!-- Spec Strip -->
-      <div class="bg-card border-t hairline">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-[var(--line)]">
-          <div class="py-4 pr-4">
+      <div class="cad-rule bg-surface">
+        <div class="grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-(--line)">
+          <div class="p-5 sm:p-6">
             <div class="font-mono text-[11px] uppercase tracking-wider text-muted">01 // App Family</div>
             <div class="font-display text-xl sm:text-2xl font-bold mt-0.5 text-red-brand">3 Android Apps</div>
             <div class="text-xs text-muted">RideDeck, Yamaha Edition &amp; Dash</div>
           </div>
-          <div class="py-4 lg:px-6">
+          <div class="p-5 sm:p-6">
             <div class="font-mono text-[11px] uppercase tracking-wider text-muted">02 // Captures</div>
             <div class="font-display text-xl sm:text-2xl font-bold mt-0.5">33 Screens</div>
             <div class="text-xs text-muted">Portrait &amp; landscape, Light &amp; Dark</div>
           </div>
-          <div class="py-4 pr-4 lg:px-6">
+          <div class="p-5 sm:p-6">
             <div class="font-mono text-[11px] uppercase tracking-wider text-muted">03 // Research</div>
             <div class="font-display text-xl sm:text-2xl font-bold mt-0.5">BLE &amp; Y-Connect</div>
             <div class="text-xs text-muted">Bluetooth HCI capture &amp; service inspection</div>
           </div>
-          <div class="py-4 lg:pl-6">
+          <div class="p-5 sm:p-6">
             <div class="font-mono text-[11px] uppercase tracking-wider text-muted">04 // Verification</div>
             <div class="font-display text-xl sm:text-2xl font-bold mt-0.5 text-gold">75+ Auto Tests</div>
             <div class="text-xs text-muted">Click any screen to open full Lightbox</div>
@@ -96,25 +82,26 @@
       </div>
     </section>
 
+    <div class="cad-hatch"></div>
     <!-- Sticky App & Mode Filter Bar -->
-    <div class="border-b hairline bg-card no-print">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3">
+    <div class="cad-rule bg-surface no-print">
+      <div class="px-6 sm:px-10 lg:px-12 py-4 flex flex-wrap items-center justify-between gap-3">
         <div class="flex flex-wrap items-center gap-2">
           <span class="font-mono text-[11px] uppercase tracking-widest text-muted mr-1">Jump to:</span>
-          <a href="#standard" class="px-3 py-1.5 rounded border hairline bg-elevated font-mono text-xs hover:border-[#e11d24] transition">01 // RideDeck (6)</a>
-          <a href="#yamaha" class="px-3 py-1.5 rounded border hairline bg-elevated font-mono text-xs hover:border-[#e11d24] transition">02 // Yamaha Edition (13)</a>
-          <a href="#dash" class="px-3 py-1.5 rounded border hairline bg-elevated font-mono text-xs hover:border-[#e11d24] transition">03 // RideDeck Dash (14)</a>
+          <a href="#standard" class="px-3 py-1.5 border border-line bg-elevated font-mono text-xs hover:border-(--red) transition">01 // RideDeck (6)</a>
+          <a href="#yamaha" class="px-3 py-1.5 border border-line bg-elevated font-mono text-xs hover:border-(--red) transition">02 // Yamaha Edition (13)</a>
+          <a href="#dash" class="px-3 py-1.5 border border-line bg-elevated font-mono text-xs hover:border-(--red) transition">03 // RideDeck Dash (14)</a>
         </div>
         <div id="rideModeFilter" class="flex items-center gap-1.5">
-          <button type="button" data-mode="all" class="rm-btn px-3 py-1.5 rounded text-xs font-mono bg-red-brand font-semibold transition">All Modes</button>
-          <button type="button" data-mode="dark" class="rm-btn px-3 py-1.5 rounded text-xs font-mono bg-elevated border hairline text-muted hover:border-[#e11d24] transition">Dark UI</button>
-          <button type="button" data-mode="light" class="rm-btn px-3 py-1.5 rounded text-xs font-mono bg-elevated border hairline text-muted hover:border-[#e11d24] transition">Light UI</button>
+          <button type="button" data-mode="all" class="rm-btn px-3 py-1.5 text-xs font-mono bg-red-brand font-semibold transition">All Modes</button>
+          <button type="button" data-mode="dark" class="rm-btn px-3 py-1.5 text-xs font-mono bg-elevated border border-line text-muted hover:border-(--red) transition">Dark UI</button>
+          <button type="button" data-mode="light" class="rm-btn px-3 py-1.5 text-xs font-mono bg-elevated border border-line text-muted hover:border-(--red) transition">Light UI</button>
         </div>
       </div>
     </div>
 
     <!-- Gallery Sections -->
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-14 space-y-10 tech-prose">
+    <div class="cad-rule px-6 sm:px-10 lg:px-12 py-10 sm:py-14 space-y-10 tech-prose">
       <!-- 01 Standard -->
       <section id="standard" class="tech-section">
         <div class="tech-eyebrow">01 // Main Phone Companion</div>
@@ -287,20 +274,20 @@
 
       <!-- Related Navigation -->
       <div class="grid sm:grid-cols-2 gap-4 pt-2 no-print">
-        <a href="product-engineering.html" class="p-5 rounded-lg bg-card border hairline hover:border-[#e11d24] transition flex flex-col justify-between gap-2">
+        <a href="product-engineering.html" class="p-5 bg-surface border border-line hover:border-(--red) transition flex flex-col justify-between gap-2">
           <span class="font-mono text-[11px] uppercase tracking-wider text-muted">Previous Deep-Dive</span>
-          <span class="font-display font-bold text-base flex items-center gap-2"><i data-lucide="arrow-left" class="w-4 h-4 text-red-brand"></i><span>PathMove, PathOps &amp; PathAssure</span></span>
+          <span class="font-display font-bold text-base flex items-center gap-2"><span class="font-mono text-red-brand">←</span><span>PathMove, PathOps &amp; PathAssure</span></span>
         </a>
-        <a href="index.html#software" class="p-5 rounded-lg bg-card border hairline hover:border-[#e11d24] transition flex flex-col justify-between gap-2 sm:text-right">
+        <a href="index.html#software" class="p-5 bg-surface border border-line hover:border-(--red) transition flex flex-col justify-between gap-2 sm:text-right">
           <span class="font-mono text-[11px] uppercase tracking-wider text-gold">Back to Lab</span>
-          <span class="font-display font-bold text-base flex items-center sm:justify-end gap-2"><span>All 8 Software &amp; Hardware Builds</span><i data-lucide="arrow-right" class="w-4 h-4 text-red-brand"></i></span>
+          <span class="font-display font-bold text-base flex items-center sm:justify-end gap-2"><span>All 8 Software &amp; Hardware Builds</span><span class="font-mono text-red-brand">→</span></span>
         </a>
       </div>
     </div>
+      </div>
   </main>
 
-  <div id="sharedFooter"></div>
-  <script src="portfolio.js"></script>
+  <al-site-footer></al-site-footer>
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       const btns = document.querySelectorAll('.rm-btn');
@@ -311,8 +298,8 @@
           btns.forEach((b) => {
             const active = b === btn;
             b.className = active
-              ? 'rm-btn px-3 py-1.5 rounded text-xs font-mono bg-red-brand font-semibold transition'
-              : 'rm-btn px-3 py-1.5 rounded text-xs font-mono bg-elevated border hairline text-muted hover:border-[#e11d24] transition';
+              ? 'rm-btn px-3 py-1.5 text-xs font-mono bg-red-brand font-semibold transition'
+              : 'rm-btn px-3 py-1.5 text-xs font-mono bg-elevated border border-line text-muted hover:border-(--red) transition';
           });
           cards.forEach((fig) => {
             fig.style.display = mode === 'all' || fig.dataset.ui === mode ? '' : 'none';
