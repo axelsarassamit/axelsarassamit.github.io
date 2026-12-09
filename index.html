@@ -106,6 +106,7 @@
 
       <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-muted">
         <a href="#systems" class="hover:text-[var(--ink)] transition">Case Studies</a>
+        <a href="#gallery" class="hover:text-[var(--ink)] transition">Build Gallery</a>
         <a href="#resume" class="hover:text-[var(--ink)] transition">Full Resume</a>
         <a href="#software" class="hover:text-[var(--ink)] transition">Software Lab</a>
         <a href="#endorsements" class="hover:text-[var(--ink)] transition">Endorsements</a>
@@ -133,6 +134,7 @@
     <div id="mobileNav" class="hidden md:hidden border-t hairline bg-card px-4 py-3">
       <div class="flex flex-col gap-2 text-sm font-medium">
         <a href="#systems" class="mobile-link py-1.5">Case Studies</a>
+        <a href="#gallery" class="mobile-link py-1.5">Build Gallery</a>
         <a href="#resume" class="mobile-link py-1.5">Full Resume</a>
         <a href="#software" class="mobile-link py-1.5">Software Lab</a>
         <a href="#endorsements" class="mobile-link py-1.5">Endorsements</a>
@@ -246,6 +248,21 @@
         </div>
 
         <div id="caseGrid" class="grid md:grid-cols-2 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- Visual Portfolio & Build Gallery (Real Repo Photos & Screenshots) -->
+    <section id="gallery" class="py-16 sm:py-20 border-b hairline">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6">
+        <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
+          <div class="max-w-2xl">
+            <div class="font-mono text-xs uppercase tracking-widest text-gold mb-2">Portfolio Gallery // Real Hardware, Plans & App Builds</div>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight">In the rack, on paper, and on screen.</h2>
+            <p class="mt-2 text-sm sm:text-base text-muted">Click any photograph, schematic, or app screenshot to inspect full size.</p>
+          </div>
+          <div id="galleryFilterBar" class="flex flex-wrap gap-1.5 no-print"></div>
+        </div>
+        <div id="galleryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
       </div>
     </section>
 
@@ -486,6 +503,27 @@
     </div>
   </div>
 
+  <!-- Image Lightbox Modal -->
+  <div id="lightboxModal" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="w-full max-w-4xl rounded-lg bg-[#0d0f14] border border-[#272b35] red-rule-top overflow-hidden shadow-2xl">
+      <div class="flex items-center justify-between px-4 py-3 border-b border-[#222630]">
+        <div>
+          <span id="lbCat" class="font-mono text-[10px] uppercase tracking-widest text-[#d49b2a]"></span>
+          <h3 id="lbTitle" class="font-display font-bold text-base sm:text-lg text-[#f3efe6]"></h3>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="lbPrev" type="button" aria-label="Previous image" class="w-8 h-8 rounded bg-[#181b22] text-[#f3efe6] flex items-center justify-center hover:bg-[#e11d24] transition"><i data-lucide="chevron-left" class="w-4 h-4"></i></button>
+          <button id="lbNext" type="button" aria-label="Next image" class="w-8 h-8 rounded bg-[#181b22] text-[#f3efe6] flex items-center justify-center hover:bg-[#e11d24] transition"><i data-lucide="chevron-right" class="w-4 h-4"></i></button>
+          <button id="lbClose" type="button" aria-label="Close image viewer" class="w-8 h-8 rounded bg-[#181b22] text-[#f3efe6] flex items-center justify-center hover:bg-[#e11d24] transition"><i data-lucide="x" class="w-4 h-4"></i></button>
+        </div>
+      </div>
+      <div class="bg-black flex items-center justify-center max-h-[70vh] overflow-hidden p-2">
+        <img id="lbImg" src="" alt="" class="max-h-[66vh] max-w-full object-contain rounded" />
+      </div>
+      <div id="lbCaption" class="px-4 py-3 text-xs sm:text-sm font-mono text-[#c8cdd6] border-t border-[#222630]"></div>
+    </div>
+  </div>
+
   <!-- Toast -->
   <div id="toast" class="hidden fixed bottom-5 right-5 z-50 px-4 py-2 rounded bg-red-brand font-mono text-xs shadow-lg"></div>
 
@@ -685,21 +723,49 @@
       { title: 'Leadership & Delivery', text: 'Formal people management, team formation, project/workstream leadership, SysAid ITSM, Arcserve restore drills, vendor coordination, procurement, operating budgets, commissioning, handover.' }
     ];
 
+    const BASE_ASSET = 'https://axelsarassamit.github.io/';
     const LAB_PROJECTS = [
-      { name: 'Atomator CLI & Mobile', cat: 'Infra & AI', desc: 'Open-source SSH Linux fleet tool + Flutter Android companion; evolving with local SLM workflows.', url: 'https://github.com/axelsarassamit' },
-      { name: 'Axel AI Writer', cat: 'Infra & AI', desc: 'Android Gemini workflow app separating task action from voice/tone via text selection or screenshots.', url: 'https://github.com/axelsarassamit' },
-      { name: 'RideDeck Suite', cat: 'Mobile & Hardware', desc: 'Three motorcycle apps (RideDeck, Yamaha, Dash) with 75+ automated tests and BLE HCI analysis.', url: 'https://axelsarassamit.github.io/ridedeck-gallery.html' },
-      { name: 'PathMove', cat: 'Product Prototypes', desc: 'Guided React/TypeScript workflow prototype for Thailand visa and work-authorization prep.', url: 'https://axelsarassamit.github.io/product-engineering.html' },
-      { name: 'PathOps', cat: 'Product Prototypes', desc: 'RBAC staff operations console with exact-version approvals, bounded backend, and atomic audit records.', url: 'https://axelsarassamit.github.io/product-engineering.html' },
-      { name: 'PathAssure', cat: 'Product Prototypes', desc: 'Operational readiness concept connecting go-live validation with ongoing assurance.', url: 'https://axelsarassamit.github.io/product-engineering.html' },
-      { name: 'Calculus', cat: 'Infra & AI', desc: 'Python/Streamlit construction quantity calculator for Swedish AMA/MER excavation workflows.', url: 'https://axelsarassamit.github.io/' },
-      { name: 'Pictalune', cat: 'Mobile & Hardware', desc: 'Windows PySide6 app syncing photo folders to Google Photos with SQLite & SHA-256 verification.', url: 'https://axelsarassamit.github.io/pictalune/index.html' }
+      { name: 'Atomator CLI & Mobile', cat: 'Infra & AI', img: BASE_ASSET + 'assets/atomator-tools.jpg', desc: 'Open-source SSH Linux fleet tool + Flutter Android companion; evolving with local SLM workflows.', url: 'https://github.com/axelsarassamit' },
+      { name: 'RideDeck Suite', cat: 'Mobile & Hardware', img: BASE_ASSET + 'assets/ridedeck/yamaha-dark-landscape.webp', desc: 'Three motorcycle apps (RideDeck, Yamaha, Dash) with 75+ automated tests and BLE HCI analysis.', url: 'https://axelsarassamit.github.io/ridedeck-gallery.html' },
+      { name: 'PathMove', cat: 'Product Prototypes', img: BASE_ASSET + 'assets/engineering/pathmove-home.webp', desc: 'Guided React/TypeScript workflow prototype for Thailand visa and work-authorization prep.', url: 'https://axelsarassamit.github.io/product-engineering.html' },
+      { name: 'PathOps', cat: 'Product Prototypes', img: BASE_ASSET + 'assets/engineering/pathops-approvals.webp', desc: 'RBAC staff operations console with exact-version approvals, bounded backend, and atomic audit records.', url: 'https://axelsarassamit.github.io/product-engineering.html' },
+      { name: 'PathAssure', cat: 'Product Prototypes', img: BASE_ASSET + 'assets/engineering/pathassure-concept.webp', desc: 'Operational readiness concept connecting go-live validation with ongoing assurance.', url: 'https://axelsarassamit.github.io/product-engineering.html' },
+      { name: 'Pictalune', cat: 'Mobile & Hardware', img: BASE_ASSET + 'pictalune/app.png', desc: 'Windows PySide6 app syncing photo folders to Google Photos with SQLite & SHA-256 verification.', url: 'https://axelsarassamit.github.io/pictalune/index.html' },
+      { name: 'Axel AI Writer', cat: 'Infra & AI', img: '', desc: 'Android Gemini workflow app separating task action from voice/tone via text selection or screenshots.', url: 'https://github.com/axelsarassamit' },
+      { name: 'Calculus', cat: 'Infra & AI', img: '', desc: 'Python/Streamlit construction quantity calculator for Swedish AMA/MER excavation workflows.', url: 'https://axelsarassamit.github.io/' }
+    ];
+
+    const GALLERY_ITEMS = [
+      { title: 'Structured Rack Build 01', cat: 'Rack & Cabling', caption: 'Clean rack dressing, switching, and AV/network integration.', src: BASE_ASSET + 'assets/rack-build-01-masked.png' },
+      { title: 'LOBIC AV & Network Rack', cat: 'Rack & Cabling', caption: 'Full equipment rack build and structured patching for customer delivery.', src: BASE_ASSET + 'assets/lobic-av-rack.png' },
+      { title: 'Rack Build 02', cat: 'Rack & Cabling', caption: 'Commercial rack installation and termination.', src: BASE_ASSET + 'assets/rack-build-02.jpg' },
+      { title: 'Rack Build 03', cat: 'Rack & Cabling', caption: 'Structured wiring and hardware mounting.', src: BASE_ASSET + 'assets/rack-build-03.jpg' },
+      { title: 'Network Patching Detail', cat: 'Rack & Cabling', caption: 'Patch panel management and port organization.', src: BASE_ASSET + 'assets/network-patching-01-masked.png' },
+      { title: 'Cabinet Cabling 01', cat: 'Rack & Cabling', caption: 'Inside the network cabinet: structured copper runs.', src: BASE_ASSET + 'assets/cabling-cabinet-01-masked.png' },
+      { title: '3D-Printed Cable Comb', cat: 'Rack & Cabling', caption: 'Precision cable combing for clean trunk bundles.', src: BASE_ASSET + 'assets/cable-comb-closeup.png' },
+      { title: 'Rack Build 05', cat: 'Rack & Cabling', caption: 'Completed rack commissioning.', src: BASE_ASSET + 'assets/rack-build-05.jpg' },
+      { title: 'Control4 Network Plan', cat: 'Planning & Control4', caption: 'Network architecture and VLAN layout before site installation.', src: BASE_ASSET + 'assets/control4-network-plan.png' },
+      { title: 'Control4 Lighting Plan', cat: 'Planning & Control4', caption: 'Smart-building lighting and automation schematic.', src: BASE_ASSET + 'assets/control4-lighting-plan.png' },
+      { title: 'On-Site Installation Planning', cat: 'Planning & Control4', caption: 'Paper floor plans and site survey documentation prior to cabling.', src: BASE_ASSET + 'assets/installation-planning-onsite.png' },
+      { title: 'Planning Worksheet Detail', cat: 'Planning & Control4', caption: 'Detailed port, room, and hardware mapping.', src: BASE_ASSET + 'assets/installation-planning-detail.png' },
+      { title: 'RideDeck Yamaha Dark Mode', cat: 'Apps & Product UI', caption: 'Motorcycle telemetry & BLE integration interface.', src: BASE_ASSET + 'assets/ridedeck/yamaha-dark-landscape.webp' },
+      { title: 'RideDeck Dash Landscape', cat: 'Apps & Product UI', caption: 'Ride recording and customizable dashboard layout.', src: BASE_ASSET + 'assets/ridedeck/dash-dark-landscape.webp' },
+      { title: 'PathMove Intake UI', cat: 'Apps & Product UI', caption: 'Guided Thailand visa preparation prototype.', src: BASE_ASSET + 'assets/engineering/pathmove-intake.webp' },
+      { title: 'PathOps Approvals Console', cat: 'Apps & Product UI', caption: 'RBAC review, exact-version approval, and audit log console.', src: BASE_ASSET + 'assets/engineering/pathops-approvals.webp' },
+      { title: 'Atomator Tools Overview', cat: 'Apps & Product UI', caption: 'Open-source Linux SSH fleet automation and mobile companion.', src: BASE_ASSET + 'assets/atomator-tools.jpg' },
+      { title: 'Pictalune Desktop App', cat: 'Apps & Product UI', caption: 'Windows PySide6 Google Photos sync with SHA-256 receipts.', src: BASE_ASSET + 'pictalune/app.png' },
+      { title: 'Press: Lantkassen (2015)', cat: 'Press Clippings', caption: 'Local newspaper coverage of Lantkassen e-commerce venture.', src: BASE_ASSET + 'assets/press-lantkassen-2015.png' },
+      { title: 'Press: Digital Menus (2013)', cat: 'Press Clippings', caption: 'Earlier regional press feature.', src: BASE_ASSET + 'assets/press-menus-2013.png' },
+      { title: 'Press: Community Feature', cat: 'Press Clippings', caption: 'Regional press coverage from earlier projects in Sweden.', src: BASE_ASSET + 'assets/press-community.png' }
     ];
 
     let activeBp = 'sweet';
     let activeCaseCat = 'All';
     let activeRoleCat = 'All';
     let activeLabCat = 'All';
+    let activeGalCat = 'Rack & Cabling';
+    let currentGalList = [];
+    let activeLbIdx = 0;
     let compactMode = false;
 
     function toast(msg) {
@@ -876,8 +942,9 @@
 
       const list = activeLabCat === 'All' ? LAB_PROJECTS : LAB_PROJECTS.filter(p => p.cat === activeLabCat);
       document.getElementById('labGrid').innerHTML = list.map(p => `
-        <a href="${p.url}" target="_blank" rel="noopener noreferrer" class="group p-5 rounded bg-[#111319] border border-[#222630] hover:border-[#e11d24] transition flex flex-col justify-between gap-4">
-          <div class="space-y-2">
+        <a href="${p.url}" target="_blank" rel="noopener noreferrer" class="group rounded bg-[#111319] border border-[#222630] hover:border-[#e11d24] transition overflow-hidden flex flex-col justify-between">
+          ${p.img ? `<div class="aspect-video bg-[#08090c] overflow-hidden border-b border-[#222630]"><img src="${p.img}" alt="${p.name}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" /></div>` : ''}
+          <div class="p-5 space-y-2 flex-1">
             <div class="flex items-center justify-between gap-2">
               <span class="font-mono text-[10px] uppercase tracking-wider text-[#d49b2a]">${p.cat}</span>
               <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-[#7c8391] group-hover:text-[#e11d24]"></i>
@@ -888,6 +955,45 @@
         </a>
       `).join('');
       lucide.createIcons();
+    }
+
+    function openLightbox(idx) {
+      if (!currentGalList.length) return;
+      activeLbIdx = (idx + currentGalList.length) % currentGalList.length;
+      const item = currentGalList[activeLbIdx];
+      document.getElementById('lbCat').textContent = item.cat + ' (' + (activeLbIdx + 1) + ' / ' + currentGalList.length + ')';
+      document.getElementById('lbTitle').textContent = item.title;
+      document.getElementById('lbImg').src = item.src;
+      document.getElementById('lbImg').alt = item.title;
+      document.getElementById('lbCaption').textContent = item.caption;
+      document.getElementById('lightboxModal').classList.remove('hidden');
+    }
+
+    function renderGallery() {
+      const cats = ['Rack & Cabling', 'Planning & Control4', 'Apps & Product UI', 'Press Clippings', 'All'];
+      const bar = document.getElementById('galleryFilterBar');
+      bar.innerHTML = cats.map(c => `
+        <button type="button" data-gc="${c}" class="gc-btn px-3 py-1.5 rounded text-xs font-mono transition ${
+          activeGalCat === c ? 'bg-red-brand font-semibold' : 'bg-card border hairline text-muted hover:border-[#e11d24]'
+        }">${c}</button>
+      `).join('');
+      bar.querySelectorAll('.gc-btn').forEach(b => b.addEventListener('click', () => { activeGalCat = b.dataset.gc; renderGallery(); }));
+
+      currentGalList = activeGalCat === 'All' ? GALLERY_ITEMS : GALLERY_ITEMS.filter(g => g.cat === activeGalCat);
+      const grid = document.getElementById('galleryGrid');
+      grid.innerHTML = currentGalList.map((g, idx) => `
+        <button type="button" data-gidx="${idx}" class="gal-card group text-left rounded-lg bg-card border hairline hover:border-[#e11d24] overflow-hidden transition flex flex-col">
+          <div class="aspect-[4/3] w-full bg-black overflow-hidden border-b hairline">
+            <img src="${g.src}" alt="${g.title}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+          </div>
+          <div class="p-3.5 space-y-1">
+            <div class="font-mono text-[10px] uppercase tracking-wider text-gold">${g.cat}</div>
+            <div class="font-display font-bold text-sm leading-snug">${g.title}</div>
+            <p class="text-xs text-muted line-clamp-2">${g.caption}</p>
+          </div>
+        </button>
+      `).join('');
+      grid.querySelectorAll('.gal-card').forEach(btn => btn.addEventListener('click', () => openLightbox(Number(btn.dataset.gidx))));
     }
 
     function updateTime() {
@@ -915,7 +1021,13 @@
       renderBlueprint();
       renderCases();
       renderResume();
+      renderGallery();
       renderLab();
+      const lbModal = document.getElementById('lightboxModal');
+      document.getElementById('lbClose').addEventListener('click', () => lbModal.classList.add('hidden'));
+      document.getElementById('lbPrev').addEventListener('click', () => openLightbox(activeLbIdx - 1));
+      document.getElementById('lbNext').addEventListener('click', () => openLightbox(activeLbIdx + 1));
+      lbModal.addEventListener('click', e => { if (e.target === lbModal) lbModal.classList.add('hidden'); });
       updateTime();
       setInterval(updateTime, 30000);
       lucide.createIcons();
@@ -990,7 +1102,7 @@
       sModal.addEventListener('click', e => { if (e.target === sModal) sModal.classList.add('hidden'); });
       sInput.addEventListener('input', e => drawSearch(e.target.value));
       document.addEventListener('keydown', e => {
-        if (e.key === 'Escape') [cModal, sModal, caseModal].forEach(m => m.classList.add('hidden'));
+        if (e.key === 'Escape') [cModal, sModal, caseModal, lbModal].forEach(m => m.classList.add('hidden'));
       });
     });
   </script>
