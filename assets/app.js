@@ -616,11 +616,13 @@ class ALAsciiWatermark extends HTMLElement {
         const dist = Math.hypot(dx, dy);
         if (dist < 110) {
           const boost = 1 - dist / 110;
-          ctx.fillStyle = `rgba(225, 29, 36, ${0.45 + boost * 0.55})`;
+          ctx.fillStyle = dist < 55
+            ? `rgba(225, 29, 36, ${0.55 + boost * 0.45})`
+            : `rgba(95, 170, 181, ${0.42 + boost * 0.50})`;
         } else {
           ctx.fillStyle = light
-            ? `rgba(12, 15, 22, ${cell.base * 0.65})`
-            : `rgba(246, 245, 240, ${cell.base})`;
+            ? `rgba(11, 27, 50, ${cell.base * 0.65})`
+            : `rgba(245, 242, 235, ${cell.base})`;
         }
         ctx.fillText(cell.c, cell.x, cell.y);
       }
@@ -814,9 +816,11 @@ class ALHeroCanvas extends HTMLElement {
 
           if (dist < 130) {
             const k = 1 - dist / 130;
-            color = `rgba(225, 29, 36, ${0.25 + k * 0.6})`;
+            color = `rgba(95, 170, 181, ${0.28 + k * 0.62})`;
           } else if (wave > 0.88) {
-            color = `rgba(223, 176, 68, 0.32)`;
+            color = `rgba(223, 176, 68, 0.34)`;
+          } else if (wave < -0.92) {
+            color = `rgba(225, 29, 36, 0.36)`;
           }
 
           ctx.fillStyle = color;
@@ -865,7 +869,7 @@ class ALCadStage extends HTMLElement {
     this.curGauge = 77;
 
     this.innerHTML = `
-      <div class="relative w-full h-[380px] sm:h-[460px] lg:h-[520px] bg-[#07080c] border border-line overflow-hidden">
+      <div class="relative w-full h-[380px] sm:h-[460px] lg:h-[520px] bg-[#070d17] border border-line overflow-hidden">
         <canvas class="block w-full h-full"></canvas>
         <div class="absolute top-4 left-4 right-4 flex items-center justify-between gap-2 pointer-events-none font-mono text-[10px] uppercase tracking-[0.14em]">
           <span data-stage-label class="px-2.5 py-1 bg-black/75 border border-white/15 text-[#dfb044]">01 // VIRTUALIZATION &amp; COMPUTE</span>
@@ -965,7 +969,11 @@ class ALCadStage extends HTMLElement {
           ctx.stroke();
 
           if ((i + b) % 4 === 0 && p > 0.25) {
-            ctx.fillStyle = b % 2 === 0 ? `rgba(225,29,36,${alpha})` : `rgba(223,176,68,${alpha * 0.85})`;
+            ctx.fillStyle = b % 3 === 0
+              ? `rgba(95,170,181,${alpha})`
+              : b % 2 === 0
+                ? `rgba(225,29,36,${alpha})`
+                : `rgba(223,176,68,${alpha * 0.85})`;
             ctx.fillRect(x1 + 5, by - 3, 3, 2);
           }
         }
@@ -1093,8 +1101,10 @@ class ALCadStage extends HTMLElement {
             const scale = (z + R) / (2 * R);
             ctx.fillStyle =
               (i + j) % 19 === 0
-                ? `rgba(225,29,36,${0.4 + scale * 0.6})`
-                : `rgba(246,245,240,${0.12 + scale * 0.55})`;
+                ? `rgba(225,29,36,${0.45 + scale * 0.55})`
+                : (i + j) % 11 === 0
+                  ? `rgba(95,170,181,${0.35 + scale * 0.55})`
+                  : `rgba(245,242,235,${0.12 + scale * 0.55})`;
             ctx.beginPath();
             ctx.arc(cx + x, cy + y, 1.1 + scale * 1.4, 0, Math.PI * 2);
             ctx.fill();

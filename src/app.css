@@ -13,52 +13,65 @@
 }
 
 /* ==========================================================================
-   Chassis v2 — Obsidian Telemetry & Precision CAD Design System
-   Obsidian Carbon (Default) + Brushed Titanium (Light) + Ducati Red + Ohlins Gold
+   Chassis v3 — Nordic Editorial × Motorsport CAD Design System
+   Fuses:
+     • Canva Nordic Navy (#0B1B32), Warm Paper Cream (#F5F2EB) & Steel-Teal (#4B8B94)
+     • Ducati Signal Red (#E11D24) & Ohlins Gold (#DFB044)
+     • OneQode-inspired 1px CAD Rails, Crosshairs, Diagonal Splits & Hatch Bands
    ========================================================================== */
 
 :root {
   color-scheme: dark;
-  --bg-canvas: #050608;
-  --bg-canvas-alpha: rgba(5, 6, 8, 0.90);
-  --bg-surface: #0b0d12;
-  --bg-elevated: #141720;
-  --ink: #f6f5f0;
-  --ink-muted: #98a0ae;
-  --ink-dim: #687080;
-  --line: rgba(255, 255, 255, 0.12);
-  --line-strong: rgba(255, 255, 255, 0.28);
+  --bg-canvas: #060a12;
+  --bg-canvas-alpha: rgba(6, 10, 18, 0.92);
+  --bg-surface: #0b1220;
+  --bg-elevated: #111b2e;
+  --ink: #f5f2eb;
+  --ink-muted: #9aa7b8;
+  --ink-dim: #67778c;
+  --line: rgba(245, 242, 235, 0.13);
+  --line-strong: rgba(245, 242, 235, 0.28);
+  --navy: #0b1b32;
+  --paper: #f5f2eb;
+  --paper-elevated: #ebe6db;
+  --paper-ink: #0b1b32;
+  --paper-muted: #3d4f63;
+  --teal: #4b8b94;
+  --teal-bright: #5faab5;
   --red: #e11d24;
   --red-bright: #ff3b42;
   --gold: #dfb044;
   --green: #22c55e;
-  --cta-bg: #f6f5f0;
-  --cta-ink: #050608;
-  --hatch-line: rgba(255, 255, 255, 0.065);
-  --crosshair: rgba(255, 255, 255, 0.65);
-  --grid-line: rgba(225, 29, 36, 0.08);
+  --cta-bg: #f5f2eb;
+  --cta-ink: #060a12;
+  --hatch-line: rgba(95, 170, 181, 0.10);
+  --crosshair: rgba(95, 170, 181, 0.80);
+  --grid-line: rgba(75, 139, 148, 0.10);
 }
 
 html.light {
   color-scheme: light;
-  --bg-canvas: #f3f4f6;
-  --bg-canvas-alpha: rgba(243, 244, 246, 0.94);
-  --bg-surface: #ffffff;
-  --bg-elevated: #eaedf2;
-  --ink: #0c0f16;
-  --ink-muted: #4b5563;
-  --ink-dim: #6b7280;
-  --line: rgba(12, 15, 22, 0.12);
-  --line-strong: rgba(12, 15, 22, 0.28);
+  /* Warm Architectural Paper Cream + Deep Nordic Navy + Steel-Teal + Ducati Red */
+  --bg-canvas: #f5f2eb;
+  --bg-canvas-alpha: rgba(245, 242, 235, 0.94);
+  --bg-surface: #fcfaf5;
+  --bg-elevated: #ebe6db;
+  --ink: #0b1b32;
+  --ink-muted: #3d4f63;
+  --ink-dim: #647488;
+  --line: rgba(11, 27, 50, 0.14);
+  --line-strong: rgba(11, 27, 50, 0.30);
+  --teal: #37747e;
+  --teal-bright: #2e6770;
   --red: #d91c24;
   --red-bright: #d91c24;
   --gold: #a66f0c;
   --green: #16a34a;
-  --cta-bg: #0c0f16;
-  --cta-ink: #ffffff;
-  --hatch-line: rgba(12, 15, 22, 0.07);
-  --crosshair: rgba(12, 15, 22, 0.55);
-  --grid-line: rgba(217, 28, 36, 0.07);
+  --cta-bg: #0b1b32;
+  --cta-ink: #f5f2eb;
+  --hatch-line: rgba(11, 27, 50, 0.08);
+  --crosshair: rgba(55, 116, 126, 0.78);
+  --grid-line: rgba(55, 116, 126, 0.08);
 }
 
 @layer base {
@@ -90,7 +103,7 @@ html.light {
 }
 
 /* ==========================================================================
-   Architectural CAD Rail Frame, Crosshairs & Diagonal Carbon Hatch
+   Architectural CAD Rail Frame, Crosshairs, Diagonal Splits & Hatch Bands
    ========================================================================== */
 
 .cad-page {
@@ -130,16 +143,11 @@ html.light {
   z-index: 5;
 }
 
-.cad-rule::before {
-  left: -4.5px;
-}
-
-.cad-rule::after {
-  right: -4.5px;
-}
+.cad-rule::before { left: -4.5px; }
+.cad-rule::after { right: -4.5px; }
 
 .cad-hatch {
-  height: 28px;
+  height: 26px;
   border-top: 1px solid var(--line);
   background-image: repeating-linear-gradient(
     -45deg,
@@ -157,10 +165,10 @@ html.light {
 .cad-corners::after {
   content: "";
   position: absolute;
-  width: 9px;
-  height: 9px;
+  width: 10px;
+  height: 10px;
   pointer-events: none;
-  z-index: 10;
+  z-index: 15;
 }
 
 .cad-corners::before {
@@ -177,6 +185,81 @@ html.light {
   border-right: 1px solid var(--crosshair);
 }
 
+/* Signature 11-degree Canva Diagonal Split (Responsive) */
+@media (min-width: 1024px) {
+  .diag-right {
+    clip-path: polygon(9% 0%, 100% 0%, 100% 100%, 0% 100%);
+  }
+  .diag-circuit-paper {
+    clip-path: polygon(8% 0%, 100% 0%, 100% 100%, 0% 100%);
+  }
+}
+
+/* Editorial Paper Surface Panel (Canva Nordic Contrast Band) */
+.paper-panel {
+  background-color: var(--paper);
+  color: var(--paper-ink);
+}
+
+.navy-panel {
+  background-color: var(--navy);
+  color: var(--paper);
+}
+
+/* Canva Steel-Teal Circuit-Trace Project List */
+.circuit-frame {
+  position: relative;
+  border-top: 1px solid var(--teal);
+  border-right: 1px solid var(--teal);
+  border-bottom: 1px solid var(--teal);
+  padding: 1.5rem 1.5rem 1.5rem 0;
+}
+
+.circuit-spine {
+  position: relative;
+  border-left: 1px solid var(--teal);
+  padding-left: 0;
+}
+
+.circuit-node {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.55rem 0.75rem 0.55rem 0;
+  transition: transform 0.15s ease, color 0.15s ease;
+}
+
+.circuit-node::before {
+  content: "";
+  width: 24px;
+  height: 1px;
+  background-color: var(--teal);
+  flex-shrink: 0;
+  transition: width 0.2s ease, background-color 0.2s ease;
+}
+
+.circuit-node::after {
+  content: "";
+  position: absolute;
+  left: -4px;
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background-color: var(--teal);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.circuit-node:hover::before {
+  width: 34px;
+  background-color: var(--red);
+}
+
+.circuit-node:hover::after {
+  background-color: var(--red);
+  transform: scale(1.3);
+}
+
 /* Surface & Token Utility Classes */
 .bg-canvas { background-color: var(--bg-canvas); }
 .bg-surface { background-color: var(--bg-surface); }
@@ -184,11 +267,13 @@ html.light {
 .text-ink { color: var(--ink); }
 .text-muted { color: var(--ink-muted); }
 .text-dim { color: var(--ink-dim); }
+.text-teal { color: var(--teal-bright); }
 .text-red-brand { color: var(--red-bright); }
 .bg-red-brand { background-color: var(--red); color: #ffffff; }
 .text-gold { color: var(--gold); }
 .border-line { border-color: var(--line); }
 .red-rule-top { border-top: 2px solid var(--red); }
+.teal-rule-top { border-top: 2px solid var(--teal); }
 
 /* Eyebrow Pill */
 .eyebrow-box {
@@ -203,7 +288,7 @@ html.light {
   font-weight: 500;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--ink-muted);
+  color: var(--teal-bright);
 }
 
 /* Sharp Precision Hardware Buttons (2px micro-radius) */
@@ -222,9 +307,7 @@ html.light {
   transition: opacity 0.15s ease, transform 0.15s ease;
 }
 
-.btn-primary:hover {
-  opacity: 0.9;
-}
+.btn-primary:hover { opacity: 0.9; }
 
 .btn-ghost {
   display: inline-flex;
@@ -242,7 +325,7 @@ html.light {
 }
 
 .btn-ghost:hover {
-  border-color: var(--ink);
+  border-color: var(--teal-bright);
   background-color: var(--bg-elevated);
 }
 
@@ -260,9 +343,7 @@ html.light {
   transition: opacity 0.15s ease;
 }
 
-.btn-red:hover {
-  opacity: 0.9;
-}
+.btn-red:hover { opacity: 0.9; }
 
 /* Sticky Header */
 .site-header {
@@ -276,31 +357,29 @@ html.light {
 .halftone-media {
   position: relative;
   overflow: hidden;
-  background-color: #090b10;
+  background-color: #070d17;
 }
 
 .halftone-media::after {
   content: "";
   position: absolute;
   inset: 0;
-  background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(95, 170, 181, 0.18) 1px, transparent 1px);
   background-size: 5px 5px;
   opacity: 0.28;
   pointer-events: none;
   transition: opacity 0.35s ease;
 }
 
-.halftone-media:hover::after {
-  opacity: 0.12;
-}
+.halftone-media:hover::after { opacity: 0.08; }
 
 /* Restrained Frosted Telemetry Overlay Cards */
 .frosted-kpi {
-  background-color: rgba(8, 10, 15, 0.76);
+  background-color: rgba(7, 13, 23, 0.78);
   -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  color: #f6f5f0;
+  border: 1px solid rgba(95, 170, 181, 0.28);
+  color: #f5f2eb;
 }
 
 /* Platform Marquee */
@@ -317,9 +396,7 @@ html.light {
   animation: al-marquee 42s linear infinite;
 }
 
-.marquee-mask:hover .marquee-track {
-  animation-play-state: paused;
-}
+.marquee-mask:hover .marquee-track { animation-play-state: paused; }
 
 @keyframes al-marquee {
   from { transform: translateX(0); }
@@ -360,9 +437,7 @@ html.light {
   transition: border-color 0.2s ease;
 }
 
-.pillar-item[data-active="true"] {
-  border-top-color: var(--ink);
-}
+.pillar-item[data-active="true"] { border-top-color: var(--teal-bright); }
 
 .pillar-bar {
   height: 2px;
@@ -374,13 +449,11 @@ html.light {
 .pillar-bar-fill {
   height: 100%;
   width: 0%;
-  background-color: var(--red);
+  background: linear-gradient(90deg, var(--teal-bright), var(--red));
   transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.pillar-item[data-active="true"] .pillar-bar-fill {
-  width: 100%;
-}
+.pillar-item[data-active="true"] .pillar-bar-fill { width: 100%; }
 
 /* Native <dialog> Modals */
 dialog.cad-dialog {
@@ -396,14 +469,12 @@ dialog.cad-dialog {
 }
 
 dialog.cad-dialog::backdrop {
-  background-color: rgba(0, 0, 0, 0.78);
+  background-color: rgba(4, 8, 15, 0.80);
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
 }
 
-dialog.cad-dialog:not([open]) {
-  display: none;
-}
+dialog.cad-dialog:not([open]) { display: none; }
 
 /* Skip Link */
 .skip-link {
@@ -419,9 +490,7 @@ dialog.cad-dialog:not([open]) {
   font-weight: 600;
   transition: top 0.15s ease;
 }
-.skip-link:focus {
-  top: 1rem;
-}
+.skip-link:focus { top: 1rem; }
 
 /* Technical Deep-Dive Prose & Section Architecture */
 .tech-prose p {
@@ -430,9 +499,7 @@ dialog.cad-dialog:not([open]) {
   font-size: 0.96875rem;
 }
 
-.tech-prose p + p {
-  margin-top: 1rem;
-}
+.tech-prose p + p { margin-top: 1rem; }
 
 .tech-prose h2 {
   font-family: var(--font-display);
@@ -462,11 +529,7 @@ dialog.cad-dialog:not([open]) {
   scroll-margin-top: 5.5rem;
 }
 
-@media (min-width: 640px) {
-  .tech-section {
-    padding: 2.25rem;
-  }
-}
+@media (min-width: 640px) { .tech-section { padding: 2.25rem; } }
 
 .tech-eyebrow {
   font-family: var(--font-mono);
@@ -474,14 +537,14 @@ dialog.cad-dialog:not([open]) {
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.14em;
-  color: var(--red-bright);
+  color: var(--teal-bright);
   margin-bottom: 0.55rem;
 }
 
 .status-callout {
   background-color: var(--bg-elevated);
   border: 1px solid var(--line);
-  border-left: 3px solid var(--red);
+  border-left: 3px solid var(--teal);
   padding: 1rem 1.25rem;
   font-size: 0.875rem;
   line-height: 1.65;
@@ -513,7 +576,7 @@ dialog.cad-dialog:not([open]) {
   padding: 1.25rem;
   background-color: var(--bg-elevated);
   border: 1px solid var(--line);
-  border-top: 2px solid var(--red);
+  border-top: 2px solid var(--teal);
 }
 
 .architecture-stack h3 {
@@ -532,13 +595,8 @@ dialog.cad-dialog:not([open]) {
   gap: 0.75rem;
 }
 
-@media (min-width: 640px) {
-  .service-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-
-@media (min-width: 1024px) {
-  .service-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
+@media (min-width: 640px) { .service-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .service-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
 .service-grid > div {
   background-color: var(--bg-surface);
@@ -571,16 +629,14 @@ dialog.cad-dialog:not([open]) {
   transition: border-color 0.2s ease;
 }
 
-.tech-figure:hover {
-  border-color: var(--red);
-}
+.tech-figure:hover { border-color: var(--red); }
 
 .tech-figure img {
   display: block;
   width: 100%;
   height: auto;
   cursor: zoom-in;
-  background-color: #090b10;
+  background-color: #070d17;
 }
 
 .tech-figure figcaption {
@@ -600,9 +656,7 @@ dialog.cad-dialog:not([open]) {
   margin: 1.5rem 0;
 }
 
-@media (min-width: 768px) {
-  .image-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
+@media (min-width: 768px) { .image-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 .image-pair .tech-figure {
   margin: 0;
@@ -615,9 +669,7 @@ dialog.cad-dialog:not([open]) {
   object-fit: cover;
 }
 
-.image-pair .tech-figure figcaption {
-  flex: 1;
-}
+.image-pair .tech-figure figcaption { flex: 1; }
 
 .product-logo-frame {
   display: inline-flex;
@@ -628,11 +680,7 @@ dialog.cad-dialog:not([open]) {
   margin: 0.25rem 0 1.25rem;
 }
 
-.product-logo-frame img {
-  height: 44px;
-  width: auto;
-  display: block;
-}
+.product-logo-frame img { height: 44px; width: auto; display: block; }
 
 .tech-details {
   margin-top: 1.5rem;
@@ -661,9 +709,9 @@ dialog.cad-dialog:not([open]) {
 .code-shape {
   margin: 0;
   padding: 1.125rem 1.25rem;
-  background-color: #07090d;
-  color: #f3efe6;
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  background-color: #060a12;
+  color: #f5f2eb;
+  border-top: 1px solid rgba(95, 170, 181, 0.22);
   font-family: var(--font-mono);
   font-size: 0.8125rem;
   line-height: 1.7;
@@ -687,7 +735,7 @@ dialog.cad-dialog:not([open]) {
 }
 
 .ride-shots .shot-stage {
-  background-color: #090b10;
+  background-color: #070d17;
   aspect-ratio: 16 / 10;
   display: flex;
   align-items: center;
@@ -717,7 +765,7 @@ dialog.cad-dialog:not([open]) {
 
 .toc-link:hover {
   color: var(--ink);
-  border-left-color: var(--line-strong);
+  border-left-color: var(--teal);
 }
 
 .toc-link.is-active {
@@ -739,9 +787,7 @@ dialog.cad-dialog:not([open]) {
   margin-top: 0.5rem;
 }
 
-.inline-case-link:hover {
-  text-decoration: underline;
-}
+.inline-case-link:hover { text-decoration: underline; }
 
 @media (prefers-reduced-motion: reduce) {
   .marquee-track { animation: none; }
