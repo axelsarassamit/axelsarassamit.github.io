@@ -4,6 +4,18 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Axel Loosme | IT Infrastructure, Operations & Systems Engineering</title>
+  <meta name="description" content="Rikard Axel Loosme — Swedish IT Infrastructure & Operations Leader in Bangkok. Linux & Windows virtualization, Jamf Pro MacOps, Intune, structured networks, and Python/AI automation." />
+  <meta property="og:title" content="Axel Loosme | IT Infrastructure, Operations & Systems Engineering" />
+  <meta property="og:description" content="No shortcuts. Fix the root cause. Production infrastructure case studies, build gallery, full resume, and software lab." />
+  <meta property="og:image" content="https://axelsarassamit.github.io/assets/og-banner.png" />
+  <meta property="og:url" content="https://axelsarassamit.github.io/" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://axelsarassamit.github.io/assets/og-banner.png" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <script>
+    try { if (localStorage.getItem('axel_titanium_theme') === 'dark') document.documentElement.classList.add('dark'); } catch (e) {}
+  </script>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -23,78 +35,13 @@
       }
     };
   </script>
-  <style>
-    :root {
-      /* Default: Brushed Titanium Silver + Crisp White + Matte Carbon + Ducati Red + Ohlins Gold */
-      --bg-canvas: #f3f4f6;
-      --bg-card: #ffffff;
-      --bg-elevated: #eaedf2;
-      --ink: #12151c;
-      --ink-muted: #4b5563;
-      --red: #d91c24;
-      --red-bright: #d91c24;
-      --gold: #b57e16;
-      --silver: #8d95a3;
-      --line: rgba(18, 21, 28, 0.11);
-      --grid-line: rgba(217, 28, 36, 0.08);
-    }
-    html.dark {
-      /* Gunmetal Carbon Dark Mode (balanced contrast, not pitch black) */
-      --bg-canvas: #151820;
-      --bg-card: #1d212b;
-      --bg-elevated: #252a36;
-      --ink: #f4f1ea;
-      --ink-muted: #aeb6c4;
-      --red: #e11d24;
-      --red-bright: #ff3b42;
-      --gold: #dfb044;
-      --silver: #c8cdd6;
-      --line: rgba(226, 232, 240, 0.14);
-      --grid-line: rgba(225, 29, 36, 0.10);
-    }
-    body {
-      background-color: var(--bg-canvas);
-      color: var(--ink);
-      font-family: 'Inter', system-ui, sans-serif;
-      overflow-x: hidden;
-      transition: background-color 0.2s ease, color 0.2s ease;
-    }
-    .carbon-sheen {
-      background-image:
-        radial-gradient(circle at 80% 10%, rgba(217, 28, 36, 0.06), transparent 42%),
-        radial-gradient(circle at 15% 85%, rgba(181, 126, 22, 0.05), transparent 45%);
-    }
-    .blueprint-grid {
-      background-image:
-        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-      background-size: 24px 24px;
-    }
-    .hairline { border-color: var(--line); }
-    .bg-card { background-color: var(--bg-card); }
-    .bg-elevated { background-color: var(--bg-elevated); }
-    .text-muted { color: var(--ink-muted); }
-    .text-red-brand { color: var(--red-bright); }
-    .bg-red-brand { background-color: var(--red); color: #ffffff; }
-    .text-gold { color: var(--gold); }
-    .bg-gold { background-color: var(--gold); }
-    .red-rule-top { border-top: 2px solid var(--red); }
-    .red-rule-bottom { border-bottom: 2px solid var(--red); }
-    @media print {
-      header, .no-print, #contactModal, #searchModal, #caseModal, #toast {
-        display: none !important;
-      }
-      html, body {
-        background: #ffffff !important;
-        color: #000000 !important;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="portfolio.css" />
 </head>
 <body class="antialiased selection:bg-[#e11d24] selection:text-white">
+  <a class="skip-link" href="#top">Skip to content</a>
 
   <!-- Architectural Header -->
-  <header class="sticky top-0 z-40 bg-[var(--bg-canvas)]/92 backdrop-blur-md border-b hairline no-print">
+  <header class="site-header sticky top-0 z-40 border-b hairline no-print">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
       <a href="#top" class="flex items-center gap-3">
         <span class="w-8 h-8 rounded bg-red-brand font-mono text-xs font-bold flex items-center justify-center tracking-tighter shadow-sm">AL</span>
@@ -413,7 +360,7 @@
         </div>
 
         <!-- Direct Contact Banner -->
-        <div class="p-8 sm:p-10 rounded-lg bg-[#181b22] text-[#f3efe6] border border-[#272b35] red-rule-top flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div id="contact" class="scroll-mt-24 p-8 sm:p-10 rounded-lg bg-[#181b22] text-[#f3efe6] border border-[#272b35] red-rule-top flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div class="max-w-xl space-y-2">
             <div class="font-mono text-xs uppercase tracking-widest text-[#d49b2a]">Next Role or Project</div>
             <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight">Lead from real experience.</h2>
@@ -436,13 +383,15 @@
         <footer class="pt-6 border-t hairline flex flex-wrap items-center justify-between gap-3 text-xs font-mono text-muted">
           <div>Rikard Axel Loosme | Bangkok, Thailand | <span id="bkkTime">GMT+7</span></div>
           <div class="flex flex-wrap items-center gap-4">
-            <a href="https://axelsarassamit.github.io/sweet-infrastructure.html" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--ink)]">Sweet Infra</a>
-            <a href="https://axelsarassamit.github.io/new-wave-infrastructure.html" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--ink)]">New Wave</a>
-            <a href="https://axelsarassamit.github.io/microsoft365-migration.html" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--ink)]">M365</a>
-            <a href="https://axelsarassamit.github.io/physical-infrastructure.html" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--ink)]">Rack Photos</a>
-            <a href="https://axelsarassamit.github.io/ridedeck-gallery.html" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--ink)]">RideDeck</a>
-            <a href="https://www.linkedin.com/in/rikardloosme/" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--ink)]">LinkedIn</a>
-            <a href="https://github.com/axelsarassamit" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--ink)]">GitHub</a>
+            <a href="sweet-infrastructure.html" class="hover:text-[var(--ink)] transition">Sweet Infra</a>
+            <a href="new-wave-infrastructure.html" class="hover:text-[var(--ink)] transition">New Wave</a>
+            <a href="microsoft365-migration.html" class="hover:text-[var(--ink)] transition">M365</a>
+            <a href="physical-infrastructure.html" class="hover:text-[var(--ink)] transition">Rack Photos</a>
+            <a href="product-engineering.html" class="hover:text-[var(--ink)] transition">PathOne</a>
+            <a href="ridedeck-gallery.html" class="hover:text-[var(--ink)] transition">RideDeck</a>
+            <a href="pictalune/index.html" class="hover:text-[var(--ink)] transition">Pictalune</a>
+            <a href="https://www.linkedin.com/in/rikardloosme/" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--ink)] transition">LinkedIn</a>
+            <a href="https://github.com/axelsarassamit" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--ink)] transition">GitHub</a>
           </div>
         </footer>
       </div>
@@ -579,7 +528,7 @@
         architecture: 'Consolidated workloads onto two physical Proxmox VE hosts running VMs and LXC containers with FreeIPA (LDAP, Kerberos, DNS, CA, SSO, MFA), VLAN segmentation, WireGuard VPN, Zabbix monitoring, and local Hua Hin failover identity.',
         outcome: 'Automated deployments via Ansible/Semaphore, Terraform, Jenkins, and Bash/Perl. Internal fleet tooling became the open-source Atomator project, delivered with BookStack/NetBox documentation.',
         tags: ['Proxmox VE', 'FreeIPA', 'WireGuard', 'Ansible', 'Terraform', 'Zabbix', 'Google Workspace'],
-        links: [{ label: 'Sweet Infra Deep-Dive', url: 'https://axelsarassamit.github.io/sweet-infrastructure.html' }]
+        links: [{ label: 'Sweet Infra Deep-Dive', url: 'sweet-infrastructure.html' }]
       },
       {
         id: 'newwave',
@@ -592,7 +541,7 @@
         architecture: 'Built Jamf Pro with Apple Business Manager zero-touch enrollment, formed and led the MacOps team, contributed to KACE-to-Intune, and co-led tooling, schedules, and risk checks for ~30 subsidiary migrations.',
         outcome: 'Supported Kosta data center operations (VMware vSphere/ESXi, AD, Aruba/Meraki/Palo Alto, Arcserve restore drills, SysAid ITSM), hotel reopening IT, CRAFT Arena launch, and emergency incident response.',
         tags: ['Jamf Pro', 'ABM', 'SharePoint', 'Entra ID', 'VMware ESXi', 'Palo Alto', 'SysAid'],
-        links: [{ label: 'New Wave Infra', url: 'https://axelsarassamit.github.io/new-wave-infrastructure.html' }, { label: 'M365 Migration', url: 'https://axelsarassamit.github.io/microsoft365-migration.html' }]
+        links: [{ label: 'New Wave Infra', url: 'new-wave-infrastructure.html' }, { label: 'M365 Migration', url: 'microsoft365-migration.html' }]
       },
       {
         id: 'lobic',
@@ -605,7 +554,7 @@
         architecture: 'Led site surveys, paper plans, cost calculations, copper/fiber cabling (including fiber fabrication and Fluke/SignalTEK certification), racks, VLANs, VPNs, Control4, and AWS EC2 remote management.',
         outcome: 'Combined formal people leadership, vendor procurement, and hands-on commissioning with clean customer training and handover.',
         tags: ['Fiber & Copper', 'Fluke / SignalTEK', 'Control4', 'VLAN / VPN', 'AWS EC2', 'Project Costing'],
-        links: [{ label: 'Rack Photos & Control4 Plans', url: 'https://axelsarassamit.github.io/physical-infrastructure.html' }]
+        links: [{ label: 'Rack Photos & Control4 Plans', url: 'physical-infrastructure.html' }]
       },
       {
         id: 'atomator',
@@ -618,7 +567,7 @@
         architecture: 'Shipped Atomator CLI + Flutter companion (extending into Atomator SLM), PathMove/PathOps/PathAssure prototypes, RideDeck 3-app motorcycle suite with Yamaha BLE analysis, and Axel AI Writer (Gemini API).',
         outcome: 'Demonstrates full-stack capability across Python, Bash, TypeScript/React, Flutter/Dart, Android CI/CD, and local/cloud AI integration.',
         tags: ['Atomator', 'Python / AI', 'React / TS', 'Flutter', 'Android CI/CD', 'BLE'],
-        links: [{ label: 'PathOne Engineering', url: 'https://axelsarassamit.github.io/product-engineering.html' }, { label: 'RideDeck Gallery', url: 'https://axelsarassamit.github.io/ridedeck-gallery.html' }]
+        links: [{ label: 'PathOne Engineering', url: 'product-engineering.html' }, { label: 'RideDeck Gallery', url: 'ridedeck-gallery.html' }]
       }
     ];
 
@@ -723,22 +672,22 @@
       { title: 'Leadership & Delivery', text: 'Formal people management, team formation, project/workstream leadership, SysAid ITSM, Arcserve restore drills, vendor coordination, procurement, operating budgets, commissioning, handover.' }
     ];
 
-    const BASE_ASSET = 'https://axelsarassamit.github.io/';
+    const BASE_ASSET = '';
     const LAB_PROJECTS = [
-      { name: 'Atomator CLI & Mobile', cat: 'Infra & AI', img: BASE_ASSET + 'assets/atomator-tools.jpg', desc: 'Open-source SSH Linux fleet tool + Flutter Android companion; evolving with local SLM workflows.', url: 'https://github.com/axelsarassamit' },
-      { name: 'RideDeck Suite', cat: 'Mobile & Hardware', img: BASE_ASSET + 'assets/ridedeck/yamaha-dark-landscape.webp', desc: 'Three motorcycle apps (RideDeck, Yamaha, Dash) with 75+ automated tests and BLE HCI analysis.', url: 'https://axelsarassamit.github.io/ridedeck-gallery.html' },
-      { name: 'PathMove', cat: 'Product Prototypes', img: BASE_ASSET + 'assets/engineering/pathmove-home.webp', desc: 'Guided React/TypeScript workflow prototype for Thailand visa and work-authorization prep.', url: 'https://axelsarassamit.github.io/product-engineering.html' },
-      { name: 'PathOps', cat: 'Product Prototypes', img: BASE_ASSET + 'assets/engineering/pathops-approvals.webp', desc: 'RBAC staff operations console with exact-version approvals, bounded backend, and atomic audit records.', url: 'https://axelsarassamit.github.io/product-engineering.html' },
-      { name: 'PathAssure', cat: 'Product Prototypes', img: BASE_ASSET + 'assets/engineering/pathassure-concept.webp', desc: 'Operational readiness concept connecting go-live validation with ongoing assurance.', url: 'https://axelsarassamit.github.io/product-engineering.html' },
-      { name: 'Pictalune', cat: 'Mobile & Hardware', img: BASE_ASSET + 'pictalune/app.png', desc: 'Windows PySide6 app syncing photo folders to Google Photos with SQLite & SHA-256 verification.', url: 'https://axelsarassamit.github.io/pictalune/index.html' },
-      { name: 'Axel AI Writer', cat: 'Infra & AI', img: '', desc: 'Android Gemini workflow app separating task action from voice/tone via text selection or screenshots.', url: 'https://github.com/axelsarassamit' },
-      { name: 'Calculus', cat: 'Infra & AI', img: '', desc: 'Python/Streamlit construction quantity calculator for Swedish AMA/MER excavation workflows.', url: 'https://axelsarassamit.github.io/' }
+      { name: 'Atomator CLI & Mobile', cat: 'Infra & AI', img: BASE_ASSET + 'assets/atomator-tools.jpg', desc: 'Open-source SSH Linux fleet tool + Flutter Android companion; evolving with local SLM workflows.', url: 'https://github.com/axelsarassamit', external: true },
+      { name: 'RideDeck Suite', cat: 'Mobile & Hardware', img: BASE_ASSET + 'assets/ridedeck/yamaha-dark-landscape.webp', desc: 'Three motorcycle apps (RideDeck, Yamaha, Dash) with 75+ automated tests and BLE HCI analysis.', url: 'ridedeck-gallery.html', external: false },
+      { name: 'PathMove', cat: 'Product Prototypes', img: BASE_ASSET + 'assets/engineering/pathmove-home.webp', desc: 'Guided React/TypeScript workflow prototype for Thailand visa and work-authorization prep.', url: 'product-engineering.html#pathmove-engineering', external: false },
+      { name: 'PathOps', cat: 'Product Prototypes', img: BASE_ASSET + 'assets/engineering/pathops-approvals.webp', desc: 'RBAC staff operations console with exact-version approvals, bounded backend, and atomic audit records.', url: 'product-engineering.html#pathops-engineering', external: false },
+      { name: 'PathAssure', cat: 'Product Prototypes', img: BASE_ASSET + 'assets/engineering/pathassure-concept.webp', desc: 'Operational readiness concept connecting go-live validation with ongoing assurance.', url: 'product-engineering.html#pathassure-engineering', external: false },
+      { name: 'Pictalune', cat: 'Mobile & Hardware', img: BASE_ASSET + 'pictalune/app.png', desc: 'Windows PySide6 app syncing photo folders to Google Photos with SQLite & SHA-256 verification.', url: 'pictalune/index.html', external: false },
+      { name: 'Axel AI Writer', cat: 'Infra & AI', img: BASE_ASSET + 'assets/lab-axel-ai-writer.png', desc: 'Android Gemini workflow app separating task action from voice/tone via text selection or screenshots.', url: 'https://github.com/axelsarassamit', external: true },
+      { name: 'Calculus', cat: 'Infra & AI', img: BASE_ASSET + 'assets/lab-calculus.png', desc: 'Python/Streamlit construction quantity calculator for Swedish AMA/MER excavation workflows.', url: 'https://github.com/axelsarassamit', external: true }
     ];
 
     const GALLERY_ITEMS = [
       { title: 'Structured Rack Build 01', cat: 'Rack & Cabling', caption: 'Clean rack dressing, switching, and AV/network integration.', src: BASE_ASSET + 'assets/rack-build-01-masked.png' },
       { title: 'LOBIC AV & Network Rack', cat: 'Rack & Cabling', caption: 'Full equipment rack build and structured patching for customer delivery.', src: BASE_ASSET + 'assets/lobic-av-rack.png' },
-      { title: 'Rack Build 02', cat: 'Rack & Cabling', caption: 'Commercial rack installation and termination.', src: BASE_ASSET + 'assets/rack-build-02.jpg' },
+      { title: 'Rear AV Rack Wiring', cat: 'Rack & Cabling', caption: 'Velcro-dressed Triad and Marantz audio rack rear termination and port layout.', src: BASE_ASSET + 'assets/rack-build-06-masked.png' },
       { title: 'Rack Build 03', cat: 'Rack & Cabling', caption: 'Structured wiring and hardware mounting.', src: BASE_ASSET + 'assets/rack-build-03.jpg' },
       { title: 'Network Patching Detail', cat: 'Rack & Cabling', caption: 'Patch panel management and port organization.', src: BASE_ASSET + 'assets/network-patching-01-masked.png' },
       { title: 'Cabinet Cabling 01', cat: 'Rack & Cabling', caption: 'Inside the network cabinet: structured copper runs.', src: BASE_ASSET + 'assets/cabling-cabinet-01-masked.png' },
@@ -867,7 +816,7 @@
               ${c.tags.slice(0, 4).map(t => `<span class="px-2 py-0.5 rounded bg-elevated font-mono text-[11px] text-muted">${t}</span>`).join('')}
             </div>
             <div class="flex flex-wrap items-center gap-3">
-              ${(c.links || []).map(l => `<a href="${l.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-mono text-gold hover:underline"><span>${l.label}</span><i data-lucide="external-link" class="w-3 h-3"></i></a>`).join('')}
+              ${(c.links || []).map(l => `<a href="${l.url}" class="inline-flex items-center gap-1 text-xs font-mono text-gold hover:underline"><span>${l.label}</span><i data-lucide="arrow-right" class="w-3 h-3"></i></a>`).join('')}
               <button type="button" data-cid="${c.id}" class="open-case inline-flex items-center gap-1 text-xs font-mono font-semibold text-red-brand hover:underline">
                 <span>Quick Brief</span>
                 <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
@@ -889,7 +838,7 @@
         <div><h4 class="font-mono text-xs uppercase tracking-widest text-gold mb-1">Challenge</h4><p>${c.challenge}</p></div>
         <div><h4 class="font-mono text-xs uppercase tracking-widest text-gold mb-1">Architecture</h4><p>${c.architecture}</p></div>
         <div><h4 class="font-mono text-xs uppercase tracking-widest text-gold mb-1">Outcome</h4><p>${c.outcome}</p></div>
-        ${(c.links && c.links.length) ? `<div class="flex flex-wrap gap-2 pt-2">${c.links.map(l => `<a href="${l.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded bg-red-brand text-xs font-mono font-semibold hover:opacity-90 transition"><span>${l.label}</span><i data-lucide="external-link" class="w-3.5 h-3.5"></i></a>`).join('')}</div>` : ''}
+        ${(c.links && c.links.length) ? `<div class="flex flex-wrap gap-2 pt-2">${c.links.map(l => `<a href="${l.url}" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded bg-red-brand text-xs font-mono font-semibold hover:opacity-90 transition"><span>${l.label}</span><i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></a>`).join('')}</div>` : ''}
       `;
       document.getElementById('cmTags').innerHTML = c.tags.map(t => `<span class="px-2.5 py-1 rounded bg-elevated font-mono text-xs">${t}</span>`).join('');
       document.getElementById('caseModal').classList.remove('hidden');
@@ -942,12 +891,12 @@
 
       const list = activeLabCat === 'All' ? LAB_PROJECTS : LAB_PROJECTS.filter(p => p.cat === activeLabCat);
       document.getElementById('labGrid').innerHTML = list.map(p => `
-        <a href="${p.url}" target="_blank" rel="noopener noreferrer" class="group rounded bg-[#1e222c] border border-[#222630] hover:border-[#e11d24] transition overflow-hidden flex flex-col justify-between">
-          ${p.img ? `<div class="aspect-video bg-[#12151b] overflow-hidden border-b border-[#222630]"><img src="${p.img}" alt="${p.name}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" /></div>` : ''}
+        <a href="${p.url}" ${p.external ? 'target="_blank" rel="noopener noreferrer"' : ''} class="group rounded bg-[#1e222c] border border-[#222630] hover:border-[#e11d24] transition overflow-hidden flex flex-col justify-between">
+          <div class="aspect-video bg-[#12151b] overflow-hidden border-b border-[#222630]"><img src="${p.img}" alt="${p.name}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" /></div>
           <div class="p-5 space-y-2 flex-1">
             <div class="flex items-center justify-between gap-2">
               <span class="font-mono text-[10px] uppercase tracking-wider text-[#d49b2a]">${p.cat}</span>
-              <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-[#7c8391] group-hover:text-[#e11d24]"></i>
+              <i data-lucide="${p.external ? 'arrow-up-right' : 'arrow-right'}" class="w-3.5 h-3.5 text-[#7c8391] group-hover:text-[#e11d24]"></i>
             </div>
             <h3 class="font-display font-bold text-base text-[#f3efe6]">${p.name}</h3>
             <p class="text-xs text-[#9da4b0] leading-relaxed">${p.desc}</p>
@@ -1103,6 +1052,10 @@
       sInput.addEventListener('input', e => drawSearch(e.target.value));
       document.addEventListener('keydown', e => {
         if (e.key === 'Escape') [cModal, sModal, caseModal, lbModal].forEach(m => m.classList.add('hidden'));
+        else if (!lbModal.classList.contains('hidden')) {
+          if (e.key === 'ArrowLeft') openLightbox(activeLbIdx - 1);
+          if (e.key === 'ArrowRight') openLightbox(activeLbIdx + 1);
+        }
       });
     });
   </script>
