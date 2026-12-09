@@ -46,6 +46,7 @@ const SITE_PAGES = [
   { title: 'TryHackMe & Certifications (17)', sub: 'SEC0 · SEC1 · SAL1 · SAL2 · AI Security · Defending Azure · SOC L1/L2 · BEC C1 · TOEIC 880', url: 'resume.html#certifications', tag: 'CERTS' },
   { title: 'Build Gallery (21 Field & App Photos)', sub: 'Rack & Cabling · Control4 · Apps · Press Clippings', url: 'lab.html#gallery', tag: 'MEDIA' },
   { title: 'GitHub & Software Lab (12 Builds)', sub: 'TZClock · Atomator · RideDeck · PathOne · Calculus', url: 'lab.html', tag: 'LAB' },
+  { title: 'ECHOCLOUD — Original Music & Lyrics', sub: '7 Original Tracks · On-Page Player + Flow Music Album', url: 'lab.html#music', tag: 'MUSIC' },
   { title: 'Endorsements & Direct Contact', sub: 'Thomas Nord · Virpi Andersson · Direct Email', url: 'index.html#endorsements', tag: 'INFO' }
 ];
 
@@ -747,6 +748,7 @@ class ALSiteFooter extends HTMLElement {
                     <li><a href="ridedeck-gallery.html" class="${linkCls('ridedeck-gallery.html')}">RideDeck Gallery</a></li>
                     <li><a href="product-engineering.html" class="${linkCls('product-engineering.html')}">PathOne Suite</a></li>
                     <li><a href="pictalune/index.html" class="${linkCls('pictalune/index.html')}">Pictalune App</a></li>
+                    <li><a href="lab.html#music" class="text-muted hover:text-ink transition">ECHOCLOUD Music</a></li>
                   </ul>
                 </div>
                 <div class="space-y-3">

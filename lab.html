@@ -16,8 +16,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/app.css?v=20261209d" />
-  <script type="module" src="assets/app.js?v=20261209d"></script>
+  <link rel="stylesheet" href="assets/app.css?v=20261209e" />
+  <script type="module" src="assets/app.js?v=20261209e"></script>
 </head>
 <body>
   <a class="skip-link" href="#top">Skip to content</a>
@@ -34,7 +34,10 @@
             <span class="mx-2 text-white/30">/</span>
             <span>Software Lab &amp; Build Gallery</span>
           </div>
-          <a href="#gallery" class="text-[#dfb044] hover:underline">Jump to 21 Build Photos ↓</a>
+          <div class="flex flex-wrap items-center gap-4">
+            <a href="#gallery" class="text-[#dfb044] hover:underline">21 Build Photos ↓</a>
+            <a href="#music" class="text-[#5faab5] hover:underline">ECHOCLOUD Music ↓</a>
+          </div>
         </div>
 
         <!-- Iconic Canva DAHYicizWVs Diagonal Circuit-Trace Banner -->
@@ -140,13 +143,81 @@
         <div id="galleryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
       </section>
 
+      <div class="cad-hatch"></div>
+
+      <!-- OFF THE CLOCK // ECHOCLOUD ORIGINAL MUSIC PLAYER -->
+      <section id="music" class="cad-rule px-4 py-10 sm:p-10 lg:p-14 scroll-mt-24">
+        <div class="flex flex-wrap items-end justify-between gap-6 mb-8">
+          <div class="space-y-3 max-w-2xl">
+            <span class="eyebrow-box text-gold">Off The Clock // Original Lyrics &amp; Music</span>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold leading-[1.08] tracking-[-0.025em]">
+              ECHOCLOUD
+            </h2>
+            <p class="text-sm sm:text-base text-muted leading-relaxed">
+              Outside of infrastructure and code, I write my own lyrics and produce tracks with Google Flow Music. All texts are my own originals—stream any track right here or open the full album on Flow Music.
+            </p>
+          </div>
+          <a href="https://www.flowmusic.app/playlist/901c68b5-c76a-4b64-8886-1dfcbb9333a3" target="_blank" rel="noopener noreferrer" class="btn-primary py-2.5 px-4 text-xs font-mono uppercase tracking-wider shrink-0">
+            <span>Open Album on Flow Music</span>
+            <span>↗</span>
+          </a>
+        </div>
+
+        <audio id="echocloudAudio" preload="none"></audio>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-px bg-(--line) border border-line overflow-hidden">
+          <!-- Left Audio Console -->
+          <div class="min-w-0 lg:col-span-5 bg-elevated p-4 sm:p-7 flex flex-col justify-between gap-6">
+            <div class="space-y-4">
+              <div class="flex items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-[0.14em]">
+                <span id="ecTrackBadge" class="text-teal font-semibold">TRACK 01 / 07</span>
+                <span class="inline-flex items-center gap-2 text-muted">
+                  <span id="ecStatusDot" class="w-2 h-2 rounded-full bg-(--ink-dim)"></span>
+                  <span id="ecStatusLabel">READY</span>
+                </span>
+              </div>
+
+              <div class="p-4 bg-canvas border border-line space-y-1.5">
+                <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-gold">NOW SELECTED // ECHOCLOUD</div>
+                <h3 id="ecTitle" class="font-display text-xl sm:text-2xl font-bold leading-snug text-ink">Thunder beating in my heart</h3>
+                <div class="font-mono text-[11px] text-muted">Original lyrics by Axel Loosme · Google Flow Music</div>
+              </div>
+
+              <!-- Progress Scrubber -->
+              <div class="space-y-2 pt-1">
+                <input id="ecSeek" type="range" min="0" max="100" value="0" aria-label="Seek audio track" class="w-full accent-[#e11d24] cursor-pointer" />
+                <div class="flex items-center justify-between font-mono text-[11px] text-muted tabular-nums">
+                  <span id="ecCurrent">0:00</span>
+                  <span id="ecDuration">3:00</span>
+                </div>
+              </div>
+
+              <!-- Transport Controls -->
+              <div class="grid grid-cols-4 gap-2 pt-1">
+                <button id="ecPrev" type="button" class="px-2 py-2.5 border border-line bg-surface font-mono text-xs uppercase tracking-wider text-ink hover:border-(--teal) transition">Prev</button>
+                <button id="ecPlay" type="button" class="col-span-2 px-3 py-2.5 bg-red-brand font-mono text-xs uppercase tracking-wider font-semibold hover:opacity-90 transition">Play</button>
+                <button id="ecNext" type="button" class="px-2 py-2.5 border border-line bg-surface font-mono text-xs uppercase tracking-wider text-ink hover:border-(--teal) transition">Next</button>
+              </div>
+            </div>
+
+            <div class="pt-4 border-t border-line flex flex-wrap items-center justify-between gap-2 font-mono text-[11px]">
+              <button id="ecMute" type="button" class="px-2.5 py-1 border border-line bg-surface text-muted hover:text-ink transition">Volume: On</button>
+              <a href="https://www.flowmusic.app/playlist/901c68b5-c76a-4b64-8886-1dfcbb9333a3" target="_blank" rel="noopener noreferrer" class="text-teal hover:underline">Flow Music Album ↗</a>
+            </div>
+          </div>
+
+          <!-- Right 7-Track Playlist -->
+          <div id="ecPlaylist" class="min-w-0 overflow-hidden lg:col-span-7 bg-surface divide-y divide-(--line)"></div>
+        </div>
+      </section>
+
     </div>
   </main>
 
   <al-site-footer id="contact" class="block scroll-mt-24"></al-site-footer>
 
   <script type="module">
-    import { openLightbox } from './assets/app.js?v=20261209d';
+    import { openLightbox } from './assets/app.js?v=20261209e';
 
     const LAB_PROJECTS = [
       {
@@ -365,6 +436,141 @@
 
     renderLab();
     renderGallery();
+
+    const FLOW_ALBUM_URL = 'https://www.flowmusic.app/playlist/901c68b5-c76a-4b64-8886-1dfcbb9333a3';
+    const ECHOCLOUD_TRACKS = [
+      { num: '01', title: 'Thunder beating in my heart', dur: '3:00', src: 'assets/audio/01-thunder-beating-in-my-heart.mp3', explicit: false },
+      { num: '02', title: 'The Man Within', dur: '2:58', src: 'assets/audio/02-the-man-within.mp3', explicit: false },
+      { num: '03', title: 'Among the furthest stars', dur: '2:53', src: 'assets/audio/03-among-the-furthest-stars.mp3', explicit: false },
+      { num: '04', title: 'I dont know how to say this', dur: '2:53', src: 'assets/audio/04-i-dont-know-how-to-say-this.mp3', explicit: false },
+      { num: '05', title: 'I dont know how to say this (Electronic Only)', dur: '2:51', src: 'assets/audio/05-i-dont-know-how-to-say-this-electronic.mp3', explicit: false },
+      { num: '06', title: 'Northern Rain', dur: '3:01', src: 'assets/audio/06-northern-rain.mp3', explicit: false },
+      { num: '07', title: 'Not a Fucking saint', dur: '3:01', src: 'assets/audio/07-not-a-fucking-saint.mp3', explicit: true }
+    ];
+
+    const audio = document.getElementById('echocloudAudio');
+    const ecTitle = document.getElementById('ecTitle');
+    const ecTrackBadge = document.getElementById('ecTrackBadge');
+    const ecStatusDot = document.getElementById('ecStatusDot');
+    const ecStatusLabel = document.getElementById('ecStatusLabel');
+    const ecSeek = document.getElementById('ecSeek');
+    const ecCurrent = document.getElementById('ecCurrent');
+    const ecDuration = document.getElementById('ecDuration');
+    const ecPlay = document.getElementById('ecPlay');
+    const ecPrev = document.getElementById('ecPrev');
+    const ecNext = document.getElementById('ecNext');
+    const ecMute = document.getElementById('ecMute');
+    const ecPlaylist = document.getElementById('ecPlaylist');
+
+    let ecIdx = 0;
+    let ecPlaying = false;
+    let isSeeking = false;
+
+    const fmtTime = (sec) => {
+      if (!Number.isFinite(sec) || sec < 0) return '0:00';
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${m}:${s < 10 ? '0' : ''}${s}`;
+    };
+
+    function syncPlayerUI() {
+      const t = ECHOCLOUD_TRACKS[ecIdx];
+      ecTitle.textContent = t.title;
+      ecTrackBadge.textContent = `TRACK ${t.num} / 0${ECHOCLOUD_TRACKS.length}`;
+      ecDuration.textContent = Number.isFinite(audio.duration) && audio.duration > 0 ? fmtTime(audio.duration) : t.dur;
+      ecPlay.textContent = ecPlaying ? 'Pause' : 'Play';
+      ecStatusLabel.textContent = ecPlaying ? 'PLAYING' : 'READY';
+      ecStatusDot.className = ecPlaying
+        ? 'w-2 h-2 rounded-full bg-[#22c55e] shadow-[0_0_8px_#22c55e]'
+        : 'w-2 h-2 rounded-full bg-(--ink-dim)';
+
+      ecPlaylist.innerHTML = ECHOCLOUD_TRACKS.map((tr, i) => {
+        const active = i === ecIdx;
+        return `
+        <div class="flex items-center justify-between gap-2 sm:gap-3 px-3.5 sm:px-4 py-3 sm:py-3.5 min-w-0 transition ${
+          active ? 'bg-elevated border-l-2 border-l-[#e11d24]' : 'hover:bg-elevated/50'
+        }">
+          <button type="button" data-tidx="${i}" class="ec-track flex-1 min-w-0 overflow-hidden flex items-center gap-2.5 sm:gap-3 text-left">
+            <span class="font-mono text-xs w-5 sm:w-6 shrink-0 ${active ? 'text-red-brand font-bold' : 'text-dim'}">${tr.num}</span>
+            <div class="min-w-0 flex-1 overflow-hidden">
+              <div class="font-display text-sm font-bold text-ink truncate">${tr.title}</div>
+              <div class="flex items-center gap-2 font-mono text-[10px] text-muted mt-0.5">
+                <span>${tr.dur}</span>
+                ${tr.explicit ? '<span class="px-1.5 py-0.2 border border-line bg-canvas text-gold">EXPLICIT</span>' : ''}
+                ${active && ecPlaying ? '<span class="text-[#22c55e]">● PLAYING</span>' : ''}
+              </div>
+            </div>
+          </button>
+          <a href="${FLOW_ALBUM_URL}" target="_blank" rel="noopener noreferrer" class="font-mono text-[10px] uppercase tracking-wider px-2 sm:px-2.5 py-1.5 border border-line bg-canvas text-teal hover:border-(--red) hover:text-ink shrink-0 whitespace-nowrap">Flow Music ↗</a>
+        </div>`;
+      }).join('');
+
+      ecPlaylist.querySelectorAll('.ec-track').forEach((btn) =>
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.dataset.tidx);
+          if (idx === ecIdx && audio.src) {
+            if (audio.paused) audio.play().catch(() => {});
+            else audio.pause();
+          } else {
+            loadTrack(idx, true);
+          }
+        })
+      );
+    }
+
+    function loadTrack(idx, autoplay = false) {
+      ecIdx = (idx + ECHOCLOUD_TRACKS.length) % ECHOCLOUD_TRACKS.length;
+      const t = ECHOCLOUD_TRACKS[ecIdx];
+      audio.src = t.src;
+      audio.load();
+      ecSeek.value = 0;
+      ecCurrent.textContent = '0:00';
+      if (autoplay) {
+        audio.play().catch(() => {
+          ecPlaying = false;
+          syncPlayerUI();
+        });
+      } else {
+        ecPlaying = false;
+        syncPlayerUI();
+      }
+    }
+
+    audio.addEventListener('play', () => { ecPlaying = true; syncPlayerUI(); });
+    audio.addEventListener('pause', () => { ecPlaying = false; syncPlayerUI(); });
+    audio.addEventListener('loadedmetadata', () => syncPlayerUI());
+    audio.addEventListener('timeupdate', () => {
+      if (isSeeking || !Number.isFinite(audio.duration) || audio.duration <= 0) return;
+      ecSeek.value = Math.round((audio.currentTime / audio.duration) * 100);
+      ecCurrent.textContent = fmtTime(audio.currentTime);
+    });
+    audio.addEventListener('ended', () => loadTrack(ecIdx + 1, true));
+
+    ecPlay.addEventListener('click', () => {
+      if (!audio.src) {
+        loadTrack(ecIdx, true);
+      } else if (audio.paused) {
+        audio.play().catch(() => {});
+      } else {
+        audio.pause();
+      }
+    });
+    ecPrev.addEventListener('click', () => loadTrack(ecIdx - 1, true));
+    ecNext.addEventListener('click', () => loadTrack(ecIdx + 1, true));
+    ecMute.addEventListener('click', () => {
+      audio.muted = !audio.muted;
+      ecMute.textContent = audio.muted ? 'Volume: Muted' : 'Volume: On';
+    });
+
+    ecSeek.addEventListener('input', () => { isSeeking = true; });
+    ecSeek.addEventListener('change', () => {
+      if (Number.isFinite(audio.duration) && audio.duration > 0) {
+        audio.currentTime = (Number(ecSeek.value) / 100) * audio.duration;
+      }
+      isSeeking = false;
+    });
+
+    syncPlayerUI();
   </script>
 </body>
 </html>
