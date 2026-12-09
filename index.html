@@ -19,8 +19,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/app.css" />
-  <script type="module" src="assets/app.js"></script>
+  <link rel="stylesheet" href="assets/app.css?v=20261209" />
+  <script type="module" src="assets/app.js?v=20261209"></script>
 </head>
 <body>
   <a class="skip-link" href="#top">Skip to content</a>
@@ -164,6 +164,7 @@
             <span>LOCAL SLMS / OLLAMA</span><span class="text-teal">●</span>
             <span>CODING AGENTS / MCP</span><span class="text-red-brand">●</span>
             <span>PYTHON / AIOPS</span><span class="text-teal">●</span>
+            <span>TRYHACKME SEC0 · SEC1 · SAL1 · SAL2</span><span class="text-red-brand">●</span>
             <!-- Seamless duplicate -->
             <span>PROXMOX VE</span><span class="text-teal">●</span>
             <span>FREEIPA</span><span class="text-red-brand">●</span>
@@ -184,6 +185,7 @@
             <span>LOCAL SLMS / OLLAMA</span><span class="text-teal">●</span>
             <span>CODING AGENTS / MCP</span><span class="text-red-brand">●</span>
             <span>PYTHON / AIOPS</span><span class="text-teal">●</span>
+            <span>TRYHACKME SEC0 · SEC1 · SAL1 · SAL2</span><span class="text-red-brand">●</span>
           </div>
         </div>
       </div>
@@ -562,7 +564,10 @@
             </div>
 
             <div class="p-5 bg-elevated border border-line space-y-2.5">
-              <h3 class="font-mono text-[11px] uppercase tracking-[0.14em] text-teal font-semibold">Credentials &amp; Training</h3>
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="font-mono text-[11px] uppercase tracking-[0.14em] text-teal font-semibold">Credentials &amp; Training</h3>
+                <a href="#certifications" class="font-mono text-[10px] uppercase tracking-[0.12em] text-red-brand hover:underline">View certs ↓</a>
+              </div>
               <ul class="text-xs text-muted space-y-2 leading-relaxed">
                 <li><strong class="text-ink">TryHackMe:</strong> SEC0 Pre Security, SEC1 Cyber Security 101, SAL1 &amp; SAL2 Security Analyst.</li>
                 <li><strong class="text-ink">Networking &amp; AV:</strong> Control4 Tech 1 (2019), Araknis PCNA L1 &amp; L2, Pakedge, EnGenius, historical Cisco CCNA (1998) &amp; CCNP (2006).</li>
@@ -584,6 +589,106 @@
             <div class="pt-8 border-t border-line">
               <h3 class="font-display text-xl font-bold mb-4">Core Skills &amp; Technical Matrix</h3>
               <div id="skillsMatrix" class="grid sm:grid-cols-2 gap-4"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Full-Width TryHackMe & Technical Certifications Showcase -->
+        <div id="certifications" class="mt-10 pt-8 border-t border-line scroll-mt-24">
+          <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
+            <div class="space-y-2">
+              <span class="eyebrow-box text-gold">TRYHACKME &amp; SECURITY CERTIFICATIONS // VERIFIED CREDENTIALS</span>
+              <h3 class="font-display text-2xl sm:text-3xl font-bold tracking-[-0.02em]">Cybersecurity &amp; Technical Certifications</h3>
+            </div>
+            <p class="font-mono text-[11px] uppercase tracking-[0.12em] text-muted">4 TryHackMe Certs · 4 Hardware &amp; Network Credentials</p>
+          </div>
+
+          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-px bg-(--line) border border-line">
+            <article class="bg-elevated p-5 flex flex-col justify-between gap-4">
+              <div class="space-y-2">
+                <div class="flex items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-[0.14em]">
+                  <span class="text-red-brand font-semibold">TRYHACKME // SEC0</span>
+                  <span class="text-teal">FOUNDATIONS</span>
+                </div>
+                <h4 class="font-display text-lg font-bold">Pre Security</h4>
+                <p class="text-xs text-muted leading-relaxed">
+                  Networking fundamentals, Linux &amp; Windows OS internals, web architecture basics, and core security foundations.
+                </p>
+              </div>
+              <div class="pt-3 border-t border-line font-mono text-[10px] uppercase tracking-[0.12em] text-dim">
+                Verified Certificate · SEC0
+              </div>
+            </article>
+
+            <article class="bg-elevated p-5 flex flex-col justify-between gap-4">
+              <div class="space-y-2">
+                <div class="flex items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-[0.14em]">
+                  <span class="text-red-brand font-semibold">TRYHACKME // SEC1</span>
+                  <span class="text-teal">DEFENSE + CORE</span>
+                </div>
+                <h4 class="font-display text-lg font-bold">Cyber Security 101</h4>
+                <p class="text-xs text-muted leading-relaxed">
+                  Core defensive &amp; offensive security concepts, cryptography, network exploitation paths, and system hardening.
+                </p>
+              </div>
+              <div class="pt-3 border-t border-line font-mono text-[10px] uppercase tracking-[0.12em] text-dim">
+                Verified Certificate · SEC1
+              </div>
+            </article>
+
+            <article class="bg-elevated p-5 flex flex-col justify-between gap-4">
+              <div class="space-y-2">
+                <div class="flex items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-[0.14em]">
+                  <span class="text-gold font-semibold">TRYHACKME // SAL1</span>
+                  <span class="text-teal">SOC LEVEL 1</span>
+                </div>
+                <h4 class="font-display text-lg font-bold">Security Analyst Level 1</h4>
+                <p class="text-xs text-muted leading-relaxed">
+                  Hands-on SOC triage, alert validation, SIEM &amp; log investigation, endpoint telemetry, and incident detection workflows.
+                </p>
+              </div>
+              <div class="pt-3 border-t border-line font-mono text-[10px] uppercase tracking-[0.12em] text-gold">
+                Verified Certificate · SAL1
+              </div>
+            </article>
+
+            <article class="bg-elevated p-5 flex flex-col justify-between gap-4">
+              <div class="space-y-2">
+                <div class="flex items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-[0.14em]">
+                  <span class="text-gold font-semibold">TRYHACKME // SAL2</span>
+                  <span class="text-teal">SOC LEVEL 2</span>
+                </div>
+                <h4 class="font-display text-lg font-bold">Security Analyst Level 2</h4>
+                <p class="text-xs text-muted leading-relaxed">
+                  Advanced threat detection, incident response escalation, threat intelligence correlation, and security operations.
+                </p>
+              </div>
+              <div class="pt-3 border-t border-line font-mono text-[10px] uppercase tracking-[0.12em] text-gold">
+                Verified Certificate · SAL2
+              </div>
+            </article>
+          </div>
+
+          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-px bg-(--line) border-x border-b border-line">
+            <div class="bg-surface p-4 space-y-1">
+              <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-teal">SMART HOME &amp; AV</div>
+              <div class="font-display text-sm font-bold">Control4 Tech 1 (2019)</div>
+              <div class="text-[11px] text-muted">Lighting, AV routing &amp; Composer automation</div>
+            </div>
+            <div class="bg-surface p-4 space-y-1">
+              <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-teal">MANAGED NETWORKS</div>
+              <div class="font-display text-sm font-bold">Araknis PCNA L1 &amp; L2</div>
+              <div class="text-[11px] text-muted">Switching, VLANs, OvrC &amp; multi-site wireless</div>
+            </div>
+            <div class="bg-surface p-4 space-y-1">
+              <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-teal">HARDWARE &amp; WIFI</div>
+              <div class="font-display text-sm font-bold">Pakedge &amp; EnGenius</div>
+              <div class="text-[11px] text-muted">Enterprise AP deployment &amp; segmentation</div>
+            </div>
+            <div class="bg-surface p-4 space-y-1">
+              <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">HISTORICAL CISCO</div>
+              <div class="font-display text-sm font-bold">CCNA (1998) &amp; CCNP (2006)</div>
+              <div class="text-[11px] text-muted">Routing &amp; switching foundations (expired)</div>
             </div>
           </div>
         </div>

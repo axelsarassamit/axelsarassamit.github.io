@@ -43,6 +43,7 @@ const SITE_PAGES = [
   { title: 'Calculus AMA/MER Calculator (GitHub)', sub: 'Construction Excavation Quantity Calculator', url: 'https://github.com/axelsarassamit/calculus', tag: 'GIT' },
   { title: 'Applied AI, Coding Agents & Local SLMs', sub: 'Gemini/OpenAI API · Antigravity/Codex/Claude Code · Ollama · AIOps', url: 'index.html#ai', tag: 'AI' },
   { title: 'Full Integrated Resume (1996 to 2026)', sub: 'Career Timeline · Core Skills Matrix · Print / PDF', url: 'index.html#resume', tag: 'CV' },
+  { title: 'TryHackMe & Certifications', sub: 'SEC0 · SEC1 · SAL1 · SAL2 · Control4 · Araknis', url: 'index.html#certifications', tag: 'CERTS' },
   { title: 'Build Gallery', sub: 'Rack & Cabling · Control4 · Apps · Press Clippings', url: 'index.html#gallery', tag: 'MEDIA' },
   { title: 'GitHub & Personal Lab (12 Builds)', sub: 'TZClock · Atomator · RideDeck · PathOne · Calculus', url: 'index.html#software', tag: 'LAB' },
   { title: 'Endorsements & Direct Contact', sub: 'Thomas Nord · Virpi Andersson · Direct Email', url: 'index.html#contact', tag: 'INFO' }
