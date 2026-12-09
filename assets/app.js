@@ -40,12 +40,12 @@ const SITE_PAGES = [
   { title: 'PathMove, PathOps & PathAssure', sub: 'React/TS · Content Contract · RBAC & Firestore Tx', url: 'product-engineering.html', tag: 'LAB' },
   { title: 'RideDeck 3-App Screenshot Gallery', sub: 'RideDeck · Yamaha Edition · Dash (33 Captures + Repos)', url: 'ridedeck-gallery.html', tag: 'LAB' },
   { title: 'Pictalune Windows Photo Uploader', sub: 'PySide6 · Google Photos · SHA-256 Verification', url: 'pictalune/index.html', tag: 'APP' },
-  { title: 'Calculus AMA/MER Calculator (GitHub)', sub: 'Construction Excavation Quantity Calculator', url: 'https://github.com/axelsarassamit/calculus', tag: 'GIT' },
+  { title: 'Calculus Pro — AMA/MER 26 Engine (GitHub)', sub: 'Vite · React 19 · TS · Tailwind v4 · 5 Trench Modules · Excel Auditor & CAD SVG', url: 'https://github.com/axelsarassamit/calculus', tag: 'GIT' },
   { title: 'Applied AI, Coding Agents & Local SLMs', sub: 'Gemini/OpenAI API · Antigravity/Codex/Claude Code · Ollama · AIOps', url: 'index.html#ai', tag: 'AI' },
   { title: 'Full Integrated Resume (1996 to 2026)', sub: 'Career Timeline · Core Skills Matrix · Print / PDF', url: 'resume.html', tag: 'CV' },
   { title: 'TryHackMe & Certifications (17)', sub: 'SEC0 · SEC1 · SAL1 · SAL2 · AI Security · Defending Azure · SOC L1/L2 · BEC C1 · TOEIC 880', url: 'resume.html#certifications', tag: 'CERTS' },
   { title: 'Build Gallery (21 Field & App Photos)', sub: 'Rack & Cabling · Control4 · Apps · Press Clippings', url: 'lab.html#gallery', tag: 'MEDIA' },
-  { title: 'GitHub & Software Lab (12 Builds)', sub: 'TZClock · Atomator · RideDeck · PathOne · Calculus', url: 'lab.html', tag: 'LAB' },
+  { title: 'GitHub & Software Lab (12 Builds)', sub: 'TZClock · Atomator · RideDeck · PathOne · Calculus Pro', url: 'lab.html', tag: 'LAB' },
   { title: 'ECHOCLOUD — Original Music & Lyrics', sub: '7 Original Tracks · On-Page Player + Flow Music Album', url: 'lab.html#music', tag: 'MUSIC' },
   { title: 'Endorsements & Direct Contact', sub: 'Thomas Nord · Virpi Andersson · Direct Email', url: 'index.html#endorsements', tag: 'INFO' }
 ];
@@ -460,8 +460,8 @@ class ALSiteHeader extends HTMLElement {
                 <a href="product-engineering.html" class="group flex items-start gap-3.5 p-3.5 border border-line bg-surface hover:border-(--red) transition">
                   <span class="w-9 h-9 border border-line bg-elevated flex items-center justify-center text-gold shrink-0">${ICONS.code}</span>
                   <div>
-                    <div class="font-display font-bold text-sm text-ink group-hover:text-red-brand transition">PathOne, Pictalune &amp; Calculus</div>
-                    <div class="text-xs text-muted mt-0.5">React/TS content contracts, Firestore RBAC transactions, PySide6 sync &amp; AMA/MER calculator.</div>
+                    <div class="font-display font-bold text-sm text-ink group-hover:text-red-brand transition">PathOne, Pictalune &amp; Calculus Pro</div>
+                    <div class="text-xs text-muted mt-0.5">React 19/TS AMA/MER 26 trench engine &amp; Excel auditor, Firestore RBAC transactions, and PySide6 sync.</div>
                   </div>
                 </a>
               </div>
