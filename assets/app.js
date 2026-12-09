@@ -41,6 +41,7 @@ const SITE_PAGES = [
   { title: 'RideDeck 3-App Screenshot Gallery', sub: 'RideDeck · Yamaha Edition · Dash (33 Captures + Repos)', url: 'ridedeck-gallery.html', tag: 'LAB' },
   { title: 'Pictalune Windows Photo Uploader', sub: 'PySide6 · Google Photos · SHA-256 Verification', url: 'pictalune/index.html', tag: 'APP' },
   { title: 'Calculus AMA/MER Calculator (GitHub)', sub: 'Construction Excavation Quantity Calculator', url: 'https://github.com/axelsarassamit/calculus', tag: 'GIT' },
+  { title: 'Applied AI, Coding Agents & Local SLMs', sub: 'Gemini/OpenAI API · Antigravity/Codex/Claude Code · Ollama · AIOps', url: 'index.html#ai', tag: 'AI' },
   { title: 'Full Integrated Resume (1996 to 2026)', sub: 'Career Timeline · Core Skills Matrix · Print / PDF', url: 'index.html#resume', tag: 'CV' },
   { title: 'Build Gallery', sub: 'Rack & Cabling · Control4 · Apps · Press Clippings', url: 'index.html#gallery', tag: 'MEDIA' },
   { title: 'GitHub & Personal Lab (12 Builds)', sub: 'TZClock · Atomator · RideDeck · PathOne · Calculus', url: 'index.html#software', tag: 'LAB' },
@@ -331,12 +332,12 @@ class ALSiteHeader extends HTMLElement {
     this.innerHTML = `
       <header class="site-header sticky top-0 z-40 no-print">
         <div class="cad-page">
-          <div class="max-w-[1392px] mx-auto h-[72px] flex items-center justify-between gap-4">
-            <a href="${isHome ? '#top' : 'index.html'}" class="flex items-center gap-3 shrink-0 group">
+          <div class="max-w-[1392px] mx-auto px-4 sm:px-0 h-14 sm:h-[72px] flex items-center justify-between gap-3 sm:gap-4">
+            <a href="${isHome ? '#top' : 'index.html'}" class="flex items-center gap-2.5 sm:gap-3 shrink-0 group">
               <span class="w-8 h-8 rounded-[2px] bg-red-brand font-mono text-xs font-bold flex items-center justify-center tracking-tighter">AL</span>
               <div class="leading-tight">
                 <div class="font-display font-bold text-sm sm:text-[15px] tracking-tight text-ink">AXEL LOOSME</div>
-                <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">Infrastructure &amp; Operations</div>
+                <div class="hidden sm:block font-mono text-[10px] uppercase tracking-[0.14em] text-muted">Infrastructure &amp; Operations</div>
               </div>
             </a>
 
@@ -349,6 +350,7 @@ class ALSiteHeader extends HTMLElement {
                 <span>Software Lab</span>
                 ${ICONS.chevDown}
               </button>
+              <a href="${homeHref('#ai')}" class="px-3.5 py-2 hover:text-ink transition">Applied AI</a>
               <a href="${homeHref('#gallery')}" class="px-3.5 py-2 hover:text-ink transition">Build Gallery</a>
               <a href="${homeHref('#resume')}" class="px-3.5 py-2 hover:text-ink transition">Full Resume</a>
               <a href="${homeHref('#endorsements')}" class="px-3.5 py-2 hover:text-ink transition">Endorsements</a>
@@ -479,20 +481,30 @@ class ALSiteHeader extends HTMLElement {
         </div>
 
         <!-- Mobile Drawer -->
-        <div data-mobile-drawer class="hidden lg:hidden border-t border-line bg-surface px-4 py-4 space-y-3">
-          <div class="grid grid-cols-2 gap-2 text-xs font-mono uppercase tracking-wider">
-            <a href="${homeHref('#systems')}" class="p-2.5 border border-line bg-elevated text-ink">Case Studies</a>
-            <a href="${homeHref('#gallery')}" class="p-2.5 border border-line bg-elevated text-ink">Build Gallery</a>
-            <a href="${homeHref('#resume')}" class="p-2.5 border border-line bg-elevated text-ink">Full Resume</a>
-            <a href="${homeHref('#software')}" class="p-2.5 border border-line bg-elevated text-ink">Software Lab</a>
-            <a href="sweet-infrastructure.html" class="p-2.5 border border-line text-muted">Sweet Infra</a>
-            <a href="new-wave-infrastructure.html" class="p-2.5 border border-line text-muted">New Wave IT</a>
-            <a href="microsoft365-migration.html" class="p-2.5 border border-line text-muted">M365 Migration</a>
-            <a href="physical-infrastructure.html" class="p-2.5 border border-line text-muted">Racks &amp; Cabling</a>
-            <a href="product-engineering.html" class="p-2.5 border border-line text-muted">PathOne Suite</a>
-            <a href="ridedeck-gallery.html" class="p-2.5 border border-line text-muted">RideDeck</a>
+        <div data-mobile-drawer class="hidden lg:hidden border-t border-line bg-surface px-4 py-4 space-y-4">
+          <div class="space-y-2">
+            <div class="font-mono text-[10px] uppercase tracking-[0.16em] text-dim">Navigate</div>
+            <div class="grid grid-cols-2 gap-2 text-xs font-mono uppercase tracking-wider">
+              <a href="${homeHref('#systems')}" class="py-2.5 px-3 border border-line bg-elevated text-ink">Case Studies</a>
+              <a href="${homeHref('#ai')}" class="py-2.5 px-3 border border-line bg-elevated text-gold font-semibold">Applied AI</a>
+              <a href="${homeHref('#gallery')}" class="py-2.5 px-3 border border-line bg-elevated text-ink">Build Gallery</a>
+              <a href="${homeHref('#resume')}" class="py-2.5 px-3 border border-line bg-elevated text-ink">Full Resume</a>
+              <a href="${homeHref('#software')}" class="py-2.5 px-3 border border-line bg-elevated text-ink">Software Lab</a>
+              <a href="${homeHref('#endorsements')}" class="py-2.5 px-3 border border-line bg-elevated text-ink">Endorsements</a>
+            </div>
           </div>
-          <button type="button" data-open-contact class="w-full py-2.5 bg-red-brand font-mono text-xs uppercase tracking-wider font-semibold">Contact Axel +</button>
+          <div class="space-y-2">
+            <div class="font-mono text-[10px] uppercase tracking-[0.16em] text-dim">Deep-Dives</div>
+            <div class="grid grid-cols-2 gap-2 text-xs font-mono uppercase tracking-wider">
+              <a href="sweet-infrastructure.html" class="py-2.5 px-3 border border-line text-muted">Sweet Infra</a>
+              <a href="new-wave-infrastructure.html" class="py-2.5 px-3 border border-line text-muted">New Wave IT</a>
+              <a href="microsoft365-migration.html" class="py-2.5 px-3 border border-line text-muted">M365 Migration</a>
+              <a href="physical-infrastructure.html" class="py-2.5 px-3 border border-line text-muted">Racks &amp; Cabling</a>
+              <a href="product-engineering.html" class="py-2.5 px-3 border border-line text-muted">PathOne Suite</a>
+              <a href="ridedeck-gallery.html" class="py-2.5 px-3 border border-line text-muted">RideDeck</a>
+            </div>
+          </div>
+          <button type="button" data-open-contact class="w-full py-2.5 px-3 bg-red-brand font-mono text-xs uppercase tracking-wider font-semibold">Contact Axel +</button>
         </div>
       </header>
     `;
@@ -671,7 +683,7 @@ class ALSiteFooter extends HTMLElement {
             showCta
               ? `
           <div class="cad-hatch"></div>
-          <section class="cad-rule concentric-cta py-20 sm:py-28 px-6 text-center">
+          <section class="cad-rule concentric-cta py-14 sm:py-24 px-4 sm:px-6 text-center">
             <div class="max-w-2xl mx-auto space-y-6 relative z-10">
               <div class="eyebrow-box mx-auto text-gold">Next Role or Project // GMT+7</div>
               <h2 class="font-display text-3xl sm:text-5xl lg:text-[56px] font-bold leading-[1.04] tracking-tight text-ink">
@@ -696,7 +708,7 @@ class ALSiteFooter extends HTMLElement {
           }
 
           <footer class="cad-rule bg-surface">
-            <div class="grid lg:grid-cols-12 gap-10 p-6 sm:p-10 lg:p-12">
+            <div class="grid lg:grid-cols-12 gap-8 sm:gap-10 p-5 sm:p-10 lg:p-12">
               <div class="lg:col-span-5 flex flex-col justify-between gap-6">
                 <div class="space-y-4">
                   <div class="flex items-center gap-2.5">
@@ -740,6 +752,7 @@ class ALSiteFooter extends HTMLElement {
                   <div class="font-mono text-[10px] uppercase tracking-[0.16em] text-dim">Portfolio</div>
                   <ul class="space-y-2.5">
                     <li><a href="index.html" class="${linkCls('index.html')}">Overview</a></li>
+                    <li><a href="index.html#ai" class="text-muted hover:text-ink transition">Applied AI</a></li>
                     <li><a href="index.html#gallery" class="text-muted hover:text-ink transition">Build Gallery</a></li>
                     <li><a href="index.html#resume" class="text-muted hover:text-ink transition">Full Resume</a></li>
                     <li><a href="index.html#endorsements" class="text-muted hover:text-ink transition">Endorsements</a></li>
@@ -749,7 +762,7 @@ class ALSiteFooter extends HTMLElement {
             </div>
 
             <!-- Utility Bar -->
-            <div class="border-t border-line px-6 sm:px-10 py-4 flex flex-wrap items-center justify-between gap-4 font-mono text-xs text-muted">
+            <div class="border-t border-line px-4 sm:px-10 py-4 flex flex-wrap items-center justify-between gap-4 font-mono text-xs text-muted">
               <div class="flex items-center gap-2.5">
                 <span class="status-dot"></span>
                 <span>Available Immediately · Bangkok <span data-bkk-clock>GMT+7</span></span>
@@ -873,17 +886,17 @@ class ALCadStage extends HTMLElement {
     this.curGauge = 77;
 
     this.innerHTML = `
-      <div class="relative w-full h-[380px] sm:h-[460px] lg:h-[520px] bg-[#070d17] border border-line overflow-hidden">
+      <div class="relative w-full h-[280px] sm:h-[440px] lg:h-[520px] bg-[#070d17] border border-line overflow-hidden">
         <canvas class="block w-full h-full"></canvas>
-        <div class="absolute top-4 left-4 right-4 flex items-center justify-between gap-2 pointer-events-none font-mono text-[10px] uppercase tracking-[0.14em]">
-          <span data-stage-label class="px-2.5 py-1 bg-black/75 border border-white/15 text-[#dfb044]">01 // VIRTUALIZATION &amp; COMPUTE</span>
-          <span class="px-2.5 py-1 bg-black/75 border border-white/15 text-[#98a0ae] flex items-center gap-1.5">
+        <div class="absolute top-3 sm:top-4 left-3 sm:left-4 right-3 sm:right-4 flex items-center justify-between gap-2 pointer-events-none font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.12em] sm:tracking-[0.14em]">
+          <span data-stage-label class="px-2 sm:px-2.5 py-1 bg-black/75 border border-white/15 text-[#dfb044] truncate">01 // VIRTUALIZATION &amp; COMPUTE</span>
+          <span class="hidden sm:flex px-2.5 py-1 bg-black/75 border border-white/15 text-[#98a0ae] items-center gap-1.5 shrink-0">
             <span class="status-dot"></span><span>TELEMETRY ACTIVE</span>
           </span>
         </div>
-        <div data-stage-footer class="absolute bottom-4 left-4 right-4 flex flex-wrap items-center justify-between gap-2 pointer-events-none font-mono text-[11px] text-[#aeb6c4]">
-          <span>2x PROXMOX VE · VMWARE vSPHERE · FREEIPA</span>
-          <span class="text-[#ff3b42]">SCALE: 77 → 5,000+ USERS</span>
+        <div data-stage-footer class="absolute bottom-3 sm:bottom-4 left-3 sm:left-4 right-3 sm:right-4 flex flex-wrap items-center justify-between gap-2 pointer-events-none font-mono text-[9px] sm:text-[11px] text-[#aeb6c4]">
+          <span class="truncate">2x PROXMOX VE · VMWARE vSPHERE · FREEIPA</span>
+          <span class="hidden sm:inline text-[#ff3b42]">SCALE: 77 → 5,000+ USERS</span>
         </div>
       </div>
     `;
@@ -922,7 +935,7 @@ class ALCadStage extends HTMLElement {
       this.mode = idx;
       const m = META[idx] || META[0];
       labelEl.textContent = m.label;
-      footerEl.innerHTML = `<span>${m.left}</span><span class="text-[#ff3b42]">${m.right}</span>`;
+      footerEl.innerHTML = `<span class="truncate">${m.left}</span><span class="hidden sm:inline text-[#ff3b42]">${m.right}</span>`;
       this.targetGauge = m.gaugeVal;
     };
 
@@ -984,7 +997,8 @@ class ALCadStage extends HTMLElement {
       }
 
       // Calibrated Left Telemetry Gauge
-      const gx = Math.max(36, w * 0.09);
+      const compact = w < 480;
+      const gx = compact ? 20 : Math.max(36, w * 0.09);
       const gy1 = h * 0.24;
       const gy2 = h * 0.76;
       ctx.strokeStyle = 'rgba(255,255,255,0.22)';
@@ -1002,18 +1016,19 @@ class ALCadStage extends HTMLElement {
       const needleY = gy2 - (gy2 - gy1) * (0.28 + osc * 0.54);
       ctx.strokeStyle = '#e11d24';
       ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.moveTo(gx - 6, needleY); ctx.lineTo(gx + 22, needleY); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(gx - 6, needleY); ctx.lineTo(gx + (compact ? 16 : 22), needleY); ctx.stroke();
 
       ctx.fillStyle = '#f6f5f0';
-      ctx.font = '700 26px "Space Grotesk", sans-serif';
+      ctx.font = compact ? '700 20px "Space Grotesk", sans-serif' : '700 26px "Space Grotesk", sans-serif';
       const dynamicVal = Math.round(61 + osc * 16);
-      ctx.fillText(`${dynamicVal}`, gx + 30, needleY + 8);
+      ctx.fillText(`${dynamicVal}`, gx + (compact ? 22 : 30), needleY + 7);
       ctx.fillStyle = '#dfb044';
-      ctx.font = '500 10px "JetBrains Mono", monospace';
-      ctx.fillText('LIVE ENDPOINTS', gx + 70, needleY + 6);
+      ctx.font = compact ? '500 9px "JetBrains Mono", monospace' : '500 10px "JetBrains Mono", monospace';
+      ctx.fillText(compact ? 'NODES' : 'LIVE ENDPOINTS', gx + (compact ? 52 : 70), needleY + 6);
     };
 
     const drawNetworkTopology = (w, h, t) => {
+      const compact = w < 480;
       // Subtle isometric floor grid
       ctx.strokeStyle = 'rgba(255,255,255,0.05)';
       ctx.lineWidth = 1;
@@ -1028,12 +1043,19 @@ class ALCadStage extends HTMLElement {
         ctx.beginPath(); ctx.moveTo(w * 0.08, y); ctx.lineTo(w * 0.92, y); ctx.stroke();
       }
 
-      const nodes = [
-        { x: w * 0.22, y: h * 0.54, label: 'BANGKOK CORE', sub: '61 CLIENTS · 2x PROXMOX', accent: '#e11d24' },
-        { x: w * 0.50, y: h * 0.34, label: 'WIREGUARD VPN', sub: 'ENCRYPTED TUNNEL · VLANS', accent: '#dfb044' },
-        { x: w * 0.77, y: h * 0.56, label: 'HUA HIN EDGE', sub: '16 CLIENTS · IPA FAILOVER', accent: '#22c55e' },
-        { x: w * 0.50, y: h * 0.72, label: 'SWEDEN / EU IT', sub: '5,000+ USERS · PALO ALTO', accent: '#f6f5f0' }
-      ];
+      const nodes = compact
+        ? [
+            { x: w * 0.26, y: h * 0.30, label: 'BANGKOK CORE', sub: '61 CLIENTS · PROXMOX', accent: '#e11d24' },
+            { x: w * 0.74, y: h * 0.30, label: 'WIREGUARD VPN', sub: 'TUNNEL · VLANS', accent: '#dfb044' },
+            { x: w * 0.26, y: h * 0.64, label: 'HUA HIN EDGE', sub: '16 CLIENTS · FAILOVER', accent: '#22c55e' },
+            { x: w * 0.74, y: h * 0.64, label: 'SWEDEN / EU IT', sub: '5,000+ USERS', accent: '#f6f5f0' }
+          ]
+        : [
+            { x: w * 0.22, y: h * 0.54, label: 'BANGKOK CORE', sub: '61 CLIENTS · 2x PROXMOX', accent: '#e11d24' },
+            { x: w * 0.50, y: h * 0.34, label: 'WIREGUARD VPN', sub: 'ENCRYPTED TUNNEL · VLANS', accent: '#dfb044' },
+            { x: w * 0.77, y: h * 0.56, label: 'HUA HIN EDGE', sub: '16 CLIENTS · IPA FAILOVER', accent: '#22c55e' },
+            { x: w * 0.50, y: h * 0.72, label: 'SWEDEN / EU IT', sub: '5,000+ USERS · PALO ALTO', accent: '#f6f5f0' }
+          ];
 
       const edges = [[0, 1], [1, 2], [0, 2], [0, 3], [1, 3], [2, 3]];
       edges.forEach(([a, b], idx) => {
@@ -1056,20 +1078,20 @@ class ALCadStage extends HTMLElement {
         ctx.fill();
       });
 
+      const bw = compact ? Math.min(144, Math.floor(w * 0.44)) : 152;
+      const bh = compact ? 34 : 38;
       nodes.forEach((n) => {
         ctx.fillStyle = '#0c0e13';
         ctx.strokeStyle = n.accent;
         ctx.lineWidth = 1.5;
         ctx.beginPath();
-        ctx.arc(n.x, n.y, 7, 0, Math.PI * 2);
+        ctx.arc(n.x, n.y, compact ? 5.5 : 7, 0, Math.PI * 2);
         ctx.fill();
         ctx.stroke();
 
         // Frosted tag box
-        const bw = 152;
-        const bh = 38;
-        const bx = Math.min(w - bw - 12, Math.max(12, n.x - bw / 2));
-        const by = n.y + 14;
+        const bx = Math.min(w - bw - 10, Math.max(10, n.x - bw / 2));
+        const by = n.y + (compact ? 10 : 14);
         ctx.fillStyle = 'rgba(10, 12, 18, 0.86)';
         ctx.strokeStyle = 'rgba(255,255,255,0.18)';
         ctx.lineWidth = 1;
@@ -1077,18 +1099,19 @@ class ALCadStage extends HTMLElement {
         ctx.strokeRect(bx, by, bw, bh);
 
         ctx.fillStyle = '#f6f5f0';
-        ctx.font = '600 10px "JetBrains Mono", monospace';
-        ctx.fillText(n.label, bx + 8, by + 15);
+        ctx.font = compact ? '600 9px "JetBrains Mono", monospace' : '600 10px "JetBrains Mono", monospace';
+        ctx.fillText(n.label, bx + 7, by + (compact ? 14 : 15));
         ctx.fillStyle = '#98a0ae';
-        ctx.font = '400 9px "JetBrains Mono", monospace';
-        ctx.fillText(n.sub, bx + 8, by + 29);
+        ctx.font = compact ? '400 8px "JetBrains Mono", monospace' : '400 9px "JetBrains Mono", monospace';
+        ctx.fillText(n.sub, bx + 7, by + (compact ? 26 : 29));
       });
     };
 
     const drawFleetGlobe = (w, h, t) => {
+      const compact = w < 480;
       const cx = w * 0.5;
       const cy = h * 0.52;
-      const R = Math.min(w, h) * 0.34;
+      const R = Math.min(w, h) * (compact ? 0.27 : 0.34);
       const rot = t * 0.00035;
 
       // Dotted 3D sphere representing global MacOps + Atomator fleet
@@ -1124,24 +1147,31 @@ class ALCadStage extends HTMLElement {
       ctx.stroke();
 
       // Frosted Hub Labels
-      const hubs = [
-        { x: cx - R * 1.15, y: cy - R * 0.45, name: 'SWEDEN // KOSTA', val: '~500 MACS' },
-        { x: cx + R * 0.55, y: cy + R * 0.32, name: 'BANGKOK // GMT+7', val: 'ATOMATOR SLM' },
-        { x: cx + R * 0.45, y: cy - R * 0.62, name: 'BENELUX // EU', val: '30 MIGRATIONS' }
-      ];
+      const hubW = compact ? 116 : 132;
+      const hubs = compact
+        ? [
+            { x: 12, y: 46, name: 'SWEDEN // KOSTA', val: '~500 MACS' },
+            { x: w - hubW - 12, y: 46, name: 'BENELUX // EU', val: '30 MIGRATIONS' },
+            { x: (w - hubW) / 2, y: h - 72, name: 'BANGKOK // GMT+7', val: 'ATOMATOR SLM' }
+          ]
+        : [
+            { x: cx - R * 1.15, y: cy - R * 0.45, name: 'SWEDEN // KOSTA', val: '~500 MACS' },
+            { x: cx + R * 0.55, y: cy + R * 0.32, name: 'BANGKOK // GMT+7', val: 'ATOMATOR SLM' },
+            { x: cx + R * 0.45, y: cy - R * 0.62, name: 'BENELUX // EU', val: '30 MIGRATIONS' }
+          ];
       hubs.forEach((hub) => {
-        const bx = Math.min(w - 144, Math.max(12, hub.x));
-        const by = Math.min(h - 72, Math.max(52, hub.y));
+        const bx = Math.min(w - hubW - 12, Math.max(12, hub.x));
+        const by = Math.min(h - 72, Math.max(46, hub.y));
         ctx.fillStyle = 'rgba(10, 12, 18, 0.84)';
         ctx.strokeStyle = 'rgba(255,255,255,0.18)';
-        ctx.fillRect(bx, by, 132, 34);
-        ctx.strokeRect(bx, by, 132, 34);
+        ctx.fillRect(bx, by, hubW, 34);
+        ctx.strokeRect(bx, by, hubW, 34);
         ctx.fillStyle = '#dfb044';
-        ctx.font = '600 9px "JetBrains Mono", monospace';
-        ctx.fillText(hub.name, bx + 8, by + 13);
+        ctx.font = compact ? '600 8px "JetBrains Mono", monospace' : '600 9px "JetBrains Mono", monospace';
+        ctx.fillText(hub.name, bx + 7, by + 13);
         ctx.fillStyle = '#f6f5f0';
-        ctx.font = '500 10px "JetBrains Mono", monospace';
-        ctx.fillText(hub.val, bx + 8, by + 26);
+        ctx.font = compact ? '500 9px "JetBrains Mono", monospace' : '500 10px "JetBrains Mono", monospace';
+        ctx.fillText(hub.val, bx + 7, by + 26);
       });
     };
 

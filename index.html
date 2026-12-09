@@ -33,11 +33,11 @@
       <section class="relative overflow-hidden bg-[#060a12] text-[#f5f2eb] cad-corners">
         <al-hero-canvas class="absolute inset-0 pointer-events-none opacity-85"></al-hero-canvas>
 
-        <div class="relative z-10 grid lg:grid-cols-12 min-h-[600px] lg:min-h-[650px]">
+        <div class="relative z-10 grid lg:grid-cols-12 min-h-[540px] lg:min-h-[650px]">
           <!-- Left Editorial Column (58%) -->
-          <div class="lg:col-span-7 px-6 sm:px-10 lg:px-14 py-14 sm:py-20 flex flex-col justify-between gap-10">
-            <div class="space-y-6">
-              <div class="inline-flex flex-wrap items-center gap-3 px-3.5 py-1.5 bg-[#0b1220]/90 border border-[#5faab5]/30 font-mono text-[11px] uppercase tracking-[0.14em]">
+          <div class="lg:col-span-7 px-4 sm:px-10 lg:px-14 py-8 sm:py-16 lg:py-20 flex flex-col justify-between gap-7 sm:gap-10">
+            <div class="space-y-5 sm:space-y-6">
+              <div class="inline-flex flex-wrap items-center gap-2 sm:gap-3 px-3 sm:px-3.5 py-1.5 bg-[#0b1220]/90 border border-[#5faab5]/30 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.12em] sm:tracking-[0.14em]">
                 <span class="inline-flex items-center gap-2 text-[#f5f2eb]">
                   <span class="status-dot"></span>
                   <span>Bangkok, Thailand (GMT+7)</span>
@@ -46,14 +46,14 @@
                 <span class="text-[#dfb044] font-semibold">Available Immediately</span>
               </div>
 
-              <h1 class="font-display text-4xl sm:text-6xl lg:text-[64px] font-bold leading-[1.01] tracking-[-0.03em] text-[#f5f2eb]">
+              <h1 class="font-display text-[34px] sm:text-5xl lg:text-[64px] font-bold leading-[1.01] tracking-[-0.03em] text-[#f5f2eb]">
                 No shortcuts.<br />
                 <span class="text-[#ff3b42]">Fix the root cause.</span>
               </h1>
 
               <!-- Canva Steel-Teal Architectural Rule + Signature Tagline -->
               <div class="max-w-xl space-y-3 pt-1">
-                <div class="w-40 h-[2px] bg-[#5faab5]"></div>
+                <div class="w-32 sm:w-40 h-[2px] bg-[#5faab5]"></div>
                 <p class="font-display text-lg sm:text-xl font-semibold text-[#5faab5] tracking-tight">
                   From the technical design to the working system.
                 </p>
@@ -62,78 +62,79 @@
                 </p>
               </div>
 
-              <div class="flex flex-wrap items-center gap-3 pt-2">
-                <a href="#resume" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-[2px] bg-[#f5f2eb] text-[#060a12] text-sm font-semibold hover:opacity-90 transition">
+              <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3 pt-1">
+                <a href="#resume" class="inline-flex items-center justify-center gap-2 px-4 sm:px-6 py-3 sm:py-3.5 rounded-[2px] bg-[#f5f2eb] text-[#060a12] text-xs sm:text-sm font-semibold hover:opacity-90 transition">
                   <span>View Full Resume</span>
                   <span class="font-mono">→</span>
                 </a>
-                <button id="contactHeroBtn" type="button" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-[2px] border border-[#5faab5]/45 bg-[#0b1220]/70 text-[#f5f2eb] text-sm font-medium hover:border-[#f5f2eb] hover:bg-white/10 transition">
+                <button id="contactHeroBtn" type="button" class="inline-flex items-center justify-center gap-2 px-4 sm:px-6 py-3 sm:py-3.5 rounded-[2px] border border-[#5faab5]/45 bg-[#0b1220]/70 text-[#f5f2eb] text-xs sm:text-sm font-medium hover:border-[#f5f2eb] hover:bg-white/10 transition">
                   <span>Contact Axel</span>
                   <span class="font-mono">+</span>
                 </button>
-                <button id="copyEmailHero" type="button" class="inline-flex items-center gap-2 px-3 py-2 border border-white/15 bg-black/35 font-mono text-xs text-[#9aa7b8] hover:text-white hover:border-[#dfb044] transition">
+                <button id="copyEmailHero" type="button" class="col-span-2 sm:col-auto inline-flex items-center justify-center gap-2 px-3 py-2 border border-white/15 bg-black/35 font-mono text-xs text-[#9aa7b8] hover:text-white hover:border-[#dfb044] transition">
                   <span class="text-[#dfb044]">COPY //</span>
                   <span>axel.sarassamit@gmail.com</span>
                 </button>
               </div>
             </div>
 
-            <!-- Signature Canva 5-Column Hairline Quick-Jump Bar -->
-            <div class="border border-[#5faab5]/30 bg-[#0b1220]/80 backdrop-blur-sm grid grid-cols-2 sm:grid-cols-5 divide-y sm:divide-y-0 sm:divide-x divide-[#5faab5]/25 font-mono text-[10px] uppercase tracking-[0.14em]">
-              <a href="#systems" class="px-3.5 py-3 text-[#f5f2eb] hover:bg-[#5faab5]/15 hover:text-[#5faab5] transition text-center">Career Cases</a>
-              <a href="#gallery" class="px-3.5 py-3 text-[#f5f2eb] hover:bg-[#5faab5]/15 hover:text-[#5faab5] transition text-center">Build Photos</a>
-              <a href="#resume" class="px-3.5 py-3 text-[#f5f2eb] hover:bg-[#5faab5]/15 hover:text-[#5faab5] transition text-center">Qualifications</a>
-              <a href="#software" class="px-3.5 py-3 text-[#f5f2eb] hover:bg-[#5faab5]/15 hover:text-[#5faab5] transition text-center">Software Lab</a>
-              <a href="#endorsements" class="col-span-2 sm:col-span-1 px-3.5 py-3 text-[#f5f2eb] hover:bg-[#5faab5]/15 hover:text-[#5faab5] transition text-center">Endorsements</a>
+            <!-- Signature Canva 6-Column Hairline Quick-Jump Bar -->
+            <div class="border border-[#5faab5]/30 bg-[#5faab5]/25 backdrop-blur-sm grid grid-cols-2 sm:grid-cols-6 gap-px font-mono text-[10px] uppercase tracking-[0.12em]">
+              <a href="#systems" class="bg-[#0b1220] px-2.5 py-2.5 sm:py-3 text-[#f5f2eb] hover:bg-[#5faab5]/15 hover:text-[#5faab5] transition text-center">Career Cases</a>
+              <a href="#ai" class="bg-[#0b1220] px-2.5 py-2.5 sm:py-3 text-[#dfb044] hover:bg-[#5faab5]/15 hover:text-[#f5f2eb] transition text-center font-semibold">Applied AI</a>
+              <a href="#gallery" class="bg-[#0b1220] px-2.5 py-2.5 sm:py-3 text-[#f5f2eb] hover:bg-[#5faab5]/15 hover:text-[#5faab5] transition text-center">Build Photos</a>
+              <a href="#resume" class="bg-[#0b1220] px-2.5 py-2.5 sm:py-3 text-[#f5f2eb] hover:bg-[#5faab5]/15 hover:text-[#5faab5] transition text-center">Full Resume</a>
+              <a href="#software" class="bg-[#0b1220] px-2.5 py-2.5 sm:py-3 text-[#f5f2eb] hover:bg-[#5faab5]/15 hover:text-[#5faab5] transition text-center">GitHub Lab</a>
+              <a href="#endorsements" class="bg-[#0b1220] px-2.5 py-2.5 sm:py-3 text-[#f5f2eb] hover:bg-[#5faab5]/15 hover:text-[#5faab5] transition text-center">Endorsements</a>
             </div>
           </div>
 
           <!-- Right 11° Diagonally Clipped Nano Banana 3 Rack Showcase (42%) -->
-          <div class="lg:col-span-5 relative min-h-[360px] lg:min-h-full diag-right overflow-hidden border-t lg:border-t-0 border-[#5faab5]/30">
+          <div class="lg:col-span-5 relative min-h-[250px] sm:min-h-[340px] lg:min-h-full diag-right overflow-hidden border-t lg:border-t-0 border-[#5faab5]/30">
             <img src="assets/nb-hero-rack.jpg" alt="Precision enterprise server rack aisle with steel-teal fiber optics and crimson status indicators" class="absolute inset-0 w-full h-full object-cover object-center" />
             <div class="absolute inset-0 bg-gradient-to-t from-[#060a12]/90 via-[#060a12]/20 to-[#060a12]/40 pointer-events-none"></div>
 
             <!-- Floating Frosted Telemetry Cards (Inspired by Canva Slide 1 + OneQode Glass) -->
-            <div class="relative z-10 h-full p-6 sm:p-8 lg:pl-14 flex flex-col justify-between gap-6">
-              <div class="self-end frosted-kpi p-4 max-w-[260px] space-y-1.5">
-                <div class="flex items-center justify-between gap-3 font-mono text-[10px] uppercase tracking-[0.14em] text-[#5faab5]">
+            <div class="relative z-10 h-full p-4 sm:p-8 lg:pl-14 grid grid-cols-2 items-end lg:flex lg:flex-col lg:justify-between gap-2.5 lg:gap-6">
+              <div class="frosted-kpi p-3 sm:p-4 lg:max-w-[260px] lg:self-end space-y-1 sm:space-y-1.5">
+                <div class="flex items-center justify-between gap-2 font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.12em] sm:tracking-[0.14em] text-[#5faab5]">
                   <span>PRODUCTION CORE</span>
                   <span class="status-dot"></span>
                 </div>
-                <div class="font-display font-bold text-sm text-[#f5f2eb]">Proxmox VE · Jamf Pro · M365</div>
-                <div class="font-mono text-[11px] text-[#9aa7b8]">77 Multi-site endpoints · ~500 Macs</div>
+                <div class="font-display font-bold text-xs sm:text-sm text-[#f5f2eb]">Proxmox VE · Jamf Pro · M365</div>
+                <div class="font-mono text-[10px] sm:text-[11px] text-[#9aa7b8]">77 Multi-site endpoints · ~500 Macs</div>
               </div>
 
-              <div class="self-end frosted-kpi p-4 max-w-[260px] border-l-2 border-l-[#e11d24] space-y-1.5">
-                <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-[#dfb044]">ACTIVE GITHUB &amp; LAB</div>
-                <div class="font-display font-bold text-sm text-[#f5f2eb]">TZClock · Atomator · RideDeck</div>
-                <div class="font-mono text-[11px] text-[#9aa7b8]">12 builds · 8 public GitHub repos</div>
+              <div class="frosted-kpi p-3 sm:p-4 lg:max-w-[260px] lg:self-end border-l-2 border-l-[#e11d24] space-y-1 sm:space-y-1.5">
+                <div class="font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.12em] sm:tracking-[0.14em] text-[#dfb044]">ACTIVE GITHUB &amp; LAB</div>
+                <div class="font-display font-bold text-xs sm:text-sm text-[#f5f2eb]">TZClock · Atomator · RideDeck</div>
+                <div class="font-mono text-[10px] sm:text-[11px] text-[#9aa7b8]">12 builds · 8 public GitHub repos</div>
               </div>
             </div>
           </div>
         </div>
 
         <!-- 4-Column Hairline Telemetry Strip -->
-        <div class="relative z-10 border-t border-white/12 bg-[#080e1a]/90 backdrop-blur-sm">
-          <div class="grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-white/12">
-            <div class="p-5 sm:p-6">
+        <div class="relative z-10 border-t border-white/12 bg-white/12">
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-px">
+            <div class="bg-[#080e1a] p-4 sm:p-6">
               <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-[#5faab5]">01 // Tenure</div>
-              <div class="font-display text-2xl sm:text-3xl font-bold mt-1 tabular-nums text-[#f5f2eb]">Since 1996</div>
+              <div class="font-display text-xl sm:text-3xl font-bold mt-1 tabular-nums text-[#f5f2eb]">Since 1996</div>
               <div class="text-xs text-[#9aa7b8] mt-1">Central IT, manufacturing, hospitality &amp; SMEs</div>
             </div>
-            <div class="p-5 sm:p-6">
+            <div class="bg-[#080e1a] p-4 sm:p-6">
               <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-[#5faab5]">02 // MacOps Lead</div>
-              <div class="font-display text-2xl sm:text-3xl font-bold mt-1 tabular-nums text-[#ff3b42]">~500 Macs</div>
+              <div class="font-display text-xl sm:text-3xl font-bold mt-1 tabular-nums text-[#ff3b42]">~500 Macs</div>
               <div class="text-xs text-[#9aa7b8] mt-1">Jamf Pro + ABM zero-touch at New Wave Group</div>
             </div>
-            <div class="p-5 sm:p-6">
+            <div class="bg-[#080e1a] p-4 sm:p-6">
               <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-[#5faab5]">03 // Multi-Site Linux</div>
-              <div class="font-display text-2xl sm:text-3xl font-bold mt-1 tabular-nums text-[#f5f2eb]">77 Clients</div>
+              <div class="font-display text-xl sm:text-3xl font-bold mt-1 tabular-nums text-[#f5f2eb]">77 Clients</div>
               <div class="text-xs text-[#9aa7b8] mt-1">61 Bangkok + 16 Hua Hin on 2 Proxmox hosts</div>
             </div>
-            <div class="p-5 sm:p-6">
+            <div class="bg-[#080e1a] p-4 sm:p-6">
               <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-[#5faab5]">04 // Cloud Migration</div>
-              <div class="font-display text-2xl sm:text-3xl font-bold mt-1 tabular-nums text-[#dfb044]">~30 Entities</div>
+              <div class="font-display text-xl sm:text-3xl font-bold mt-1 tabular-nums text-[#dfb044]">~30 Entities</div>
               <div class="text-xs text-[#9aa7b8] mt-1">Subsidiary SharePoint migrations (5,000+ users)</div>
             </div>
           </div>
@@ -159,7 +160,10 @@
             <span>PALO ALTO</span><span class="text-teal">●</span>
             <span>ARUBA / MERAKI</span><span class="text-red-brand">●</span>
             <span>CONTROL4</span><span class="text-teal">●</span>
-            <span>PYTHON / AI</span><span class="text-red-brand">●</span>
+            <span>GEMINI &amp; OPENAI API</span><span class="text-red-brand">●</span>
+            <span>LOCAL SLMS / OLLAMA</span><span class="text-teal">●</span>
+            <span>CODING AGENTS / MCP</span><span class="text-red-brand">●</span>
+            <span>PYTHON / AIOPS</span><span class="text-teal">●</span>
             <!-- Seamless duplicate -->
             <span>PROXMOX VE</span><span class="text-teal">●</span>
             <span>FREEIPA</span><span class="text-red-brand">●</span>
@@ -176,14 +180,17 @@
             <span>PALO ALTO</span><span class="text-teal">●</span>
             <span>ARUBA / MERAKI</span><span class="text-red-brand">●</span>
             <span>CONTROL4</span><span class="text-teal">●</span>
-            <span>PYTHON / AI</span><span class="text-red-brand">●</span>
+            <span>GEMINI &amp; OPENAI API</span><span class="text-red-brand">●</span>
+            <span>LOCAL SLMS / OLLAMA</span><span class="text-teal">●</span>
+            <span>CODING AGENTS / MCP</span><span class="text-red-brand">●</span>
+            <span>PYTHON / AIOPS</span><span class="text-teal">●</span>
           </div>
         </div>
       </div>
 
       <!-- 03 // WHAT I DO — 3 NANO BANANA 3 STUDIO CAPABILITY PLATES -->
       <section class="cad-rule">
-        <div class="p-6 sm:p-10 lg:p-14 max-w-4xl space-y-5">
+        <div class="px-4 py-10 sm:p-10 lg:p-14 max-w-4xl space-y-5">
           <span class="eyebrow-box">What I Do</span>
           <h2 class="font-display text-3xl sm:text-4xl lg:text-[44px] font-bold leading-[1.08] tracking-[-0.025em]">
             I build infrastructure that stays up, makes sense on paper, and doesn't fall apart when I walk away.
@@ -191,7 +198,7 @@
         </div>
 
         <div class="cad-rule grid md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-(--line)">
-          <article class="group p-6 sm:p-8 flex flex-col gap-5 bg-surface/40 hover:bg-surface/80 transition">
+          <article class="group px-4 py-7 sm:p-8 flex flex-col gap-5 bg-surface/40 hover:bg-surface/80 transition">
             <div class="halftone-media aspect-[4/3] border border-line">
               <img src="assets/nb-compute-towers.jpg" alt="Isometric cutaway of twin virtualization server towers with steel-teal circuits and crimson status bars" loading="lazy" class="w-full h-full object-cover group-hover:scale-[1.03] transition duration-500" />
             </div>
@@ -202,7 +209,7 @@
             </div>
           </article>
 
-          <article class="group p-6 sm:p-8 flex flex-col gap-5 bg-surface/40 hover:bg-surface/80 transition">
+          <article class="group px-4 py-7 sm:p-8 flex flex-col gap-5 bg-surface/40 hover:bg-surface/80 transition">
             <div class="halftone-media aspect-[4/3] border border-line">
               <img src="assets/nb-cabling.jpg" alt="Precision combed matte-black structured cabling and fiber patch panel with steel-teal LEDs and gold collars" loading="lazy" class="w-full h-full object-cover group-hover:scale-[1.03] transition duration-500" />
             </div>
@@ -213,7 +220,7 @@
             </div>
           </article>
 
-          <article class="group p-6 sm:p-8 flex flex-col gap-5 bg-surface/40 hover:bg-surface/80 transition">
+          <article class="group px-4 py-7 sm:p-8 flex flex-col gap-5 bg-surface/40 hover:bg-surface/80 transition">
             <div class="halftone-media aspect-[4/3] border border-line">
               <img src="assets/nb-telemetry.jpg" alt="Precision carbon-fiber and gunmetal telemetry module with gold calibrated ring, crimson needle, and steel-teal circuit traces" loading="lazy" class="w-full h-full object-cover group-hover:scale-[1.03] transition duration-500" />
             </div>
@@ -231,7 +238,7 @@
       <!-- 04 // INTERACTIVE 50/50 CAD TELEMETRY STAGE (HOW I WORK) -->
       <section class="cad-rule">
         <div class="grid lg:grid-cols-12 items-start">
-          <div class="lg:col-span-5 p-6 sm:p-10 lg:p-12 space-y-6 lg:border-r border-line">
+          <div class="lg:col-span-5 px-4 py-10 sm:p-10 lg:p-12 space-y-6 lg:border-r border-line">
             <span class="eyebrow-box text-gold">How I Work</span>
             <h2 class="font-display text-3xl sm:text-4xl font-bold leading-[1.08] tracking-[-0.025em]">
               I like to understand the whole chain, from the cable in the wall to the script that keeps it running.
@@ -279,7 +286,7 @@
             </div>
           </div>
 
-          <div class="lg:col-span-7 p-6 sm:p-10 lg:p-12 lg:sticky lg:top-24">
+          <div class="lg:col-span-7 px-4 pb-10 sm:p-10 lg:p-12 lg:sticky lg:top-24">
             <al-cad-stage id="cadStage"></al-cad-stage>
           </div>
         </div>
@@ -289,7 +296,7 @@
 
       <!-- 05 // INTERACTIVE TABBED CASE STUDIES WITH FROSTED KPI OVERLAYS -->
       <section id="systems" class="cad-rule">
-        <div class="p-6 sm:p-10 lg:p-14 flex flex-wrap items-end justify-between gap-6">
+        <div class="px-4 py-10 sm:p-10 lg:p-14 flex flex-wrap items-end justify-between gap-6">
           <div class="max-w-2xl space-y-4">
             <span class="eyebrow-box text-red-brand">Case Studies</span>
             <h2 class="font-display text-3xl sm:text-4xl lg:text-[42px] font-bold leading-[1.08] tracking-[-0.025em]">
@@ -301,22 +308,95 @@
           </p>
         </div>
 
-        <div id="caseTabs" class="grid grid-cols-2 lg:grid-cols-4 border-y border-line divide-x divide-y lg:divide-y-0 divide-(--line)"></div>
+        <div id="caseTabs" class="grid grid-cols-2 lg:grid-cols-4 gap-px bg-(--line) border-y border-line"></div>
         <div id="caseShowcase" class="grid lg:grid-cols-12"></div>
       </section>
 
       <div class="cad-hatch"></div>
 
       <!-- 06 // WORKING STYLE MATRIX (DUCATI RED HIGHLIGHT COLUMN) -->
-      <section class="cad-rule p-6 sm:p-10 lg:p-14">
-        <div class="max-w-2xl space-y-4 mb-10">
+      <section class="cad-rule px-4 py-10 sm:p-10 lg:p-14">
+        <div class="max-w-2xl space-y-4 mb-8 sm:mb-10">
           <span class="eyebrow-box text-gold">Working Style</span>
           <h2 class="font-display text-3xl sm:text-4xl font-bold leading-[1.08] tracking-[-0.025em]">
             Why I don't separate planning from hands-on work.
           </h2>
         </div>
 
-        <div class="overflow-x-auto border border-line">
+        <!-- Mobile Card Comparison (No Horizontal Scrolling) -->
+        <div class="md:hidden space-y-3">
+          <article class="p-4 bg-surface border border-line space-y-3">
+            <div>
+              <div class="font-display font-bold text-base">Find the real cause, not a workaround</div>
+              <div class="text-xs text-muted mt-0.5">Linux, Windows, VMware/Proxmox, networks, and the physical layer</div>
+            </div>
+            <div class="px-3 py-2 bg-[#e11d24] text-white font-mono text-xs font-bold flex items-center justify-between">
+              <span>AXEL LOOSME</span><span>✓ FULL STACK</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2 font-mono text-[11px]">
+              <div class="p-2 bg-elevated border border-line text-muted">Single-Layer: − One layer</div>
+              <div class="p-2 bg-elevated border border-line text-dim">PM: × Escalates</div>
+            </div>
+          </article>
+
+          <article class="p-4 bg-surface border border-line space-y-3">
+            <div>
+              <div class="font-display font-bold text-base">Build the team and carry the schedule</div>
+              <div class="text-xs text-muted mt-0.5">Formed MacOps; led 12-person M365 and 10-person Intune teams</div>
+            </div>
+            <div class="px-3 py-2 bg-[#e11d24] text-white font-mono text-xs font-bold flex items-center justify-between">
+              <span>AXEL LOOSME</span><span>✓ PROVEN</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2 font-mono text-[11px]">
+              <div class="p-2 bg-elevated border border-line text-dim">Single-Layer: × Rarely</div>
+              <div class="p-2 bg-elevated border border-line text-muted">PM: − Schedule only</div>
+            </div>
+          </article>
+
+          <article class="p-4 bg-surface border border-line space-y-3">
+            <div>
+              <div class="font-display font-bold text-base">Plan on paper, wire the rack, test the cable</div>
+              <div class="text-xs text-muted mt-0.5">Fluke/SignalTEK tests, Control4, server rooms, hotels, and arenas</div>
+            </div>
+            <div class="px-3 py-2 bg-[#e11d24] text-white font-mono text-xs font-bold flex items-center justify-between">
+              <span>AXEL LOOSME</span><span>✓ HANDS-ON</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2 font-mono text-[11px]">
+              <div class="p-2 bg-elevated border border-line text-muted">Single-Layer: − Partial</div>
+              <div class="p-2 bg-elevated border border-line text-dim">PM: × Outsourced</div>
+            </div>
+          </article>
+
+          <article class="p-4 bg-surface border border-line space-y-3">
+            <div>
+              <div class="font-display font-bold text-base">Automate with scripts and custom tools</div>
+              <div class="text-xs text-muted mt-0.5">Ansible, Terraform, Bash, Python, Android apps, and local AI tools</div>
+            </div>
+            <div class="px-3 py-2 bg-[#e11d24] text-white font-mono text-xs font-bold flex items-center justify-between">
+              <span>AXEL LOOSME</span><span>✓ SHIPS CODE</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2 font-mono text-[11px]">
+              <div class="p-2 bg-elevated border border-line text-muted">Single-Layer: − Ad-hoc</div>
+              <div class="p-2 bg-elevated border border-line text-dim">PM: × None</div>
+            </div>
+          </article>
+
+          <article class="p-4 bg-surface border border-line space-y-3">
+            <div>
+              <div class="font-display font-bold text-base">Leave clean records for the next person</div>
+              <div class="text-xs text-muted mt-0.5">Cable labels, NetBox, BookStack, and documented handover</div>
+            </div>
+            <div class="px-3 py-2 bg-[#e11d24] text-white font-mono text-xs font-bold flex items-center justify-between">
+              <span>AXEL LOOSME</span><span>✓ DOCUMENTED</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2 font-mono text-[11px]">
+              <div class="p-2 bg-elevated border border-line text-dim">Single-Layer: × In head</div>
+              <div class="p-2 bg-elevated border border-line text-muted">PM: − High-level</div>
+            </div>
+          </article>
+        </div>
+
+        <div class="hidden md:block overflow-x-auto border border-line">
           <table class="w-full text-left border-collapse min-w-[680px]">
             <thead>
               <tr class="border-b border-line font-mono text-xs uppercase tracking-wider">
@@ -384,14 +464,14 @@
 
       <!-- CANVA TWO-TONE EDITORIAL SPLIT BAND (WARM PAPER CREAM × DEEP NORDIC NAVY) -->
       <section class="cad-rule grid md:grid-cols-2">
-        <div class="paper-panel p-8 sm:p-10 lg:p-12 space-y-2.5 border-b md:border-b-0 md:border-r border-black/10">
+        <div class="paper-panel px-5 py-8 sm:p-10 lg:p-12 space-y-2.5 border-b md:border-b-0 md:border-r border-black/10">
           <div class="font-mono text-[11px] uppercase tracking-[0.14em] font-semibold text-[#37747e]">No Made-Up Numbers or Hype</div>
           <h3 class="font-display text-xl sm:text-2xl font-bold text-[#0b1b32]">Real work, real captures, honest limits.</h3>
           <p class="text-sm text-[#3d4f63] leading-relaxed">
             Every rack photo, floor plan, user count, and screenshot on this site comes from real work I did. Where a project is a local demo, private test, or early concept, I say so plainly.
           </p>
         </div>
-        <div class="navy-panel p-8 sm:p-10 lg:p-12 space-y-2.5">
+        <div class="navy-panel px-5 py-8 sm:p-10 lg:p-12 space-y-2.5">
           <div class="font-mono text-[11px] uppercase tracking-[0.14em] font-semibold text-[#dfb044]">Handover From Day One</div>
           <h3 class="font-display text-xl sm:text-2xl font-bold text-[#f5f2eb]">Someone else should be able to take over tomorrow.</h3>
           <p class="text-sm text-[#9aa7b8] leading-relaxed">
@@ -403,7 +483,7 @@
       <div class="cad-hatch"></div>
 
       <!-- 07 // VISUAL BUILD GALLERY -->
-      <section id="gallery" class="cad-rule p-6 sm:p-10 lg:p-14">
+      <section id="gallery" class="cad-rule px-4 py-10 sm:p-10 lg:p-14">
         <div class="flex flex-wrap items-end justify-between gap-6 mb-8">
           <div class="max-w-2xl space-y-3">
             <span class="eyebrow-box text-gold">Build Gallery // Real Hardware, Plans &amp; Apps</span>
@@ -418,7 +498,7 @@
       <div class="cad-hatch"></div>
 
       <!-- 08 // FULL INTEGRATED RESUME -->
-      <section id="resume" class="cad-rule bg-surface p-6 sm:p-10 lg:p-14">
+      <section id="resume" class="cad-rule bg-surface px-4 py-10 sm:p-10 lg:p-14">
         <div class="flex flex-wrap items-end justify-between gap-4 pb-8 mb-8 border-b border-line">
           <div class="space-y-2">
             <span class="eyebrow-box text-gold">Integrated Resume // Verified Master CV</span>
@@ -511,13 +591,160 @@
 
       <div class="cad-hatch"></div>
 
+      <!-- 08B // APPLIED AI & PRACTICAL AUTOMATION -->
+      <section id="ai" class="cad-rule px-4 py-10 sm:p-10 lg:p-14">
+        <div class="flex flex-wrap items-end justify-between gap-6 mb-8 sm:mb-10">
+          <div class="max-w-3xl space-y-4">
+            <span class="eyebrow-box text-gold">Applied AI &amp; Automation // Practical, Not Hype</span>
+            <h2 class="font-display text-3xl sm:text-4xl lg:text-[42px] font-bold leading-[1.08] tracking-[-0.025em]">
+              I use AI to ship faster, troubleshoot earlier, and keep a human in charge of the decision.
+            </h2>
+            <p class="text-sm sm:text-base text-muted leading-relaxed max-w-2xl">
+              For me, AI isn't a magic black box. It's a practical engineering layer across agentic coding, API integration, local private models, and IT diagnostics—always paired with verification, audit trails, and honest boundaries.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2 no-print font-mono text-xs">
+            <a href="#software" class="btn-primary py-2.5 px-4 text-xs"><span>See Shipped AI Builds</span><span class="font-mono">→</span></a>
+          </div>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-px bg-(--line) border border-line">
+          <article class="p-5 sm:p-7 bg-surface flex flex-col justify-between gap-4">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.14em]">
+                <span class="text-teal font-semibold">01 // Agentic Engineering</span>
+                <span class="text-dim">MCP · CLI</span>
+              </div>
+              <h3 class="font-display text-lg font-bold">Coding Agents &amp; MCP Workflows</h3>
+              <p class="text-sm text-muted leading-relaxed">
+                I run spec-driven multi-agent coding and design workflows using Antigravity, Codex, and Claude Code—connecting GitHub, Canva, and local tooling over MCP while verifying every build with tests and live browser checks.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-1.5 font-mono text-[10px] text-muted pt-2 border-t border-line">
+              <span class="px-2 py-0.5 bg-elevated border border-line">Antigravity</span>
+              <span class="px-2 py-0.5 bg-elevated border border-line">Codex</span>
+              <span class="px-2 py-0.5 bg-elevated border border-line">Claude Code</span>
+              <span class="px-2 py-0.5 bg-elevated border border-line">MCP</span>
+            </div>
+          </article>
+
+          <article class="p-5 sm:p-7 bg-surface flex flex-col justify-between gap-4">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.14em]">
+                <span class="text-gold font-semibold">02 // APIs &amp; Multimodal</span>
+                <span class="text-dim">TEXT · VISION</span>
+              </div>
+              <h3 class="font-display text-lg font-bold">LLM APIs &amp; Structured Prompts</h3>
+              <p class="text-sm text-muted leading-relaxed">
+                I integrate Gemini and OpenAI APIs into working apps—like Axel AI Writer (separating task action from voice/tone on text or screenshots) and auditing AI Studio prototypes into native Android builds (TZClock).
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-1.5 font-mono text-[10px] text-muted pt-2 border-t border-line">
+              <span class="px-2 py-0.5 bg-elevated border border-line">Gemini API</span>
+              <span class="px-2 py-0.5 bg-elevated border border-line">OpenAI API</span>
+              <span class="px-2 py-0.5 bg-elevated border border-line">AI Studio</span>
+              <span class="px-2 py-0.5 bg-elevated border border-line">Multimodal</span>
+            </div>
+          </article>
+
+          <article class="p-5 sm:p-7 bg-surface flex flex-col justify-between gap-4">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.14em]">
+                <span class="text-red-brand font-semibold">03 // Private &amp; On-Prem</span>
+                <span class="text-dim">NO CLOUD</span>
+              </div>
+              <h3 class="font-display text-lg font-bold">Local AI &amp; Small Language Models</h3>
+              <p class="text-sm text-muted leading-relaxed">
+                Not every IT team should ship host logs or internal configs to a third-party cloud. I work with local models via Ollama and LM Studio for private diagnostics and am extending Atomator toward local SLM remediation loops.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-1.5 font-mono text-[10px] text-muted pt-2 border-t border-line">
+              <span class="px-2 py-0.5 bg-elevated border border-line">Ollama</span>
+              <span class="px-2 py-0.5 bg-elevated border border-line">LM Studio</span>
+              <span class="px-2 py-0.5 bg-elevated border border-line">Local SLMs</span>
+              <span class="px-2 py-0.5 bg-elevated border border-line">Atomator SLM</span>
+            </div>
+          </article>
+
+          <article class="p-5 sm:p-7 bg-surface flex flex-col justify-between gap-4">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.14em]">
+                <span class="text-teal font-semibold">04 // Infrastructure Ops</span>
+                <span class="text-dim">DIAGNOSTICS</span>
+              </div>
+              <h3 class="font-display text-lg font-bold">Applied AIOps &amp; Python Tooling</h3>
+              <p class="text-sm text-muted leading-relaxed">
+                At Sweet Communication I explored AI-assisted connectivity troubleshooting and client DNS failover. I pair Zabbix telemetry, Bash/Python scripts, and log/config checks to catch faults earlier instead of only reacting after users stop working.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-1.5 font-mono text-[10px] text-muted pt-2 border-t border-line">
+              <span class="px-2 py-0.5 bg-elevated border border-line">Python / Bash</span>
+              <span class="px-2 py-0.5 bg-elevated border border-line">Log Triage</span>
+              <span class="px-2 py-0.5 bg-elevated border border-line">Zabbix + AI</span>
+              <span class="px-2 py-0.5 bg-elevated border border-line">DNS Failover</span>
+            </div>
+          </article>
+
+          <article class="p-5 sm:p-7 bg-surface flex flex-col justify-between gap-4">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.14em]">
+                <span class="text-gold font-semibold">05 // Control &amp; Trust</span>
+                <span class="text-dim">AUDITABILITY</span>
+              </div>
+              <h3 class="font-display text-lg font-bold">Governance &amp; Human-in-the-Loop</h3>
+              <p class="text-sm text-muted leading-relaxed">
+                I want to know what an automated action actually did, what evidence it used, and where a person still makes the call. My PathOps and PathAssure work puts explainable rules, SHA-256 verification, and explicit permissions ahead of black-box scores.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-1.5 font-mono text-[10px] text-muted pt-2 border-t border-line">
+              <span class="px-2 py-0.5 bg-elevated border border-line">Human Review</span>
+              <span class="px-2 py-0.5 bg-elevated border border-line">SHA-256 Audit</span>
+              <span class="px-2 py-0.5 bg-elevated border border-line">RBAC Limits</span>
+              <span class="px-2 py-0.5 bg-elevated border border-line">On-Device Privacy</span>
+            </div>
+          </article>
+
+          <article class="p-5 sm:p-7 bg-surface flex flex-col justify-between gap-4">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.14em]">
+                <span class="text-red-brand font-semibold">06 // Product &amp; Visuals</span>
+                <span class="text-dim">DESIGN → CODE</span>
+              </div>
+              <h3 class="font-display text-lg font-bold">AI Design Systems &amp; Prototyping</h3>
+              <p class="text-sm text-muted leading-relaxed">
+                I use structured specs, Canva design boards, and generative image tooling (like Nano Banana 3 used on this site) to move quickly from an idea on paper to consistent UI, working prototypes, and clear documentation.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-1.5 font-mono text-[10px] text-muted pt-2 border-t border-line">
+              <span class="px-2 py-0.5 bg-elevated border border-line">Canva + MCP</span>
+              <span class="px-2 py-0.5 bg-elevated border border-line">Nano Banana</span>
+              <span class="px-2 py-0.5 bg-elevated border border-line">Design Specs</span>
+              <span class="px-2 py-0.5 bg-elevated border border-line">Rapid UI</span>
+            </div>
+          </article>
+        </div>
+
+        <!-- Direct Proof Links Strip -->
+        <div class="mt-4 p-4 bg-elevated border border-line flex flex-wrap items-center justify-between gap-3 font-mono text-xs">
+          <span class="text-muted uppercase tracking-wider text-[11px]">Verified AI Proof Points:</span>
+          <div class="flex flex-wrap items-center gap-4">
+            <a href="sweet-infrastructure.html#experiments" class="text-teal hover:underline">Sweet AI Experiments →</a>
+            <a href="product-engineering.html#assurance-model" class="text-teal hover:underline">PathAssure Governance →</a>
+            <a href="https://github.com/axelsarassamit/tzclock-widget" target="_blank" rel="noopener noreferrer" class="text-gold hover:underline">TZClock AI Studio → Native ↗</a>
+            <a href="https://github.com/axelsarassamit/atomator" target="_blank" rel="noopener noreferrer" class="text-red-brand hover:underline">Atomator Fleet CLI ↗</a>
+          </div>
+        </div>
+      </section>
+
+      <div class="cad-hatch"></div>
+
       <!-- 09 // PERSONAL SOFTWARE & HARDWARE LAB — CANVA CIRCUIT-TRACE DIAGONAL SPLIT + 12-CARD GRID -->
       <section id="software" class="cad-rule">
         <!-- Iconic Canva DAHYicizWVs Diagonal Circuit-Trace Banner -->
         <div class="navy-panel grid lg:grid-cols-12 overflow-hidden border-b border-line">
-          <div class="lg:col-span-5 p-8 sm:p-12 lg:p-14 flex flex-col justify-center gap-4">
+          <div class="lg:col-span-5 px-5 py-8 sm:p-12 lg:p-14 flex flex-col justify-center gap-4">
             <span class="font-mono text-[11px] uppercase tracking-[0.16em] text-[#5faab5]">GitHub &amp; Personal Lab</span>
-            <h2 class="font-display text-4xl sm:text-5xl font-bold leading-[1.02] tracking-[-0.03em] text-[#f5f2eb]">
+            <h2 class="font-display text-3xl sm:text-5xl font-bold leading-[1.02] tracking-[-0.03em] text-[#f5f2eb]">
               Built from<br />a real need.
             </h2>
             <p class="text-sm sm:text-base text-[#9aa7b8] leading-relaxed max-w-sm">
@@ -531,54 +758,54 @@
             </div>
           </div>
 
-          <div class="lg:col-span-7 paper-panel diag-circuit-paper p-8 sm:p-10 lg:pl-16 lg:pr-12 flex items-center">
+          <div class="lg:col-span-7 paper-panel diag-circuit-paper px-4 py-6 sm:p-10 lg:pl-16 lg:pr-12 flex items-center">
             <div class="circuit-frame w-full">
               <div class="circuit-spine grid sm:grid-cols-2 gap-x-6">
-                <a href="https://github.com/axelsarassamit/tzclock-widget" target="_blank" rel="noopener noreferrer" class="circuit-node font-display font-bold text-base text-[#0b1b32] hover:text-[#d91c24]">
+                <a href="https://github.com/axelsarassamit/tzclock-widget" target="_blank" rel="noopener noreferrer" class="circuit-node font-display font-bold text-sm sm:text-base text-[#0b1b32] hover:text-[#d91c24]">
                   <span class="whitespace-nowrap">TZClock Widget</span>
                   <span class="font-mono text-[10px] text-[#37747e] ml-auto whitespace-nowrap">ANDROID ↗</span>
                 </a>
-                <a href="https://github.com/axelsarassamit/atomator" target="_blank" rel="noopener noreferrer" class="circuit-node font-display font-bold text-base text-[#0b1b32] hover:text-[#d91c24]">
+                <a href="https://github.com/axelsarassamit/atomator" target="_blank" rel="noopener noreferrer" class="circuit-node font-display font-bold text-sm sm:text-base text-[#0b1b32] hover:text-[#d91c24]">
                   <span class="whitespace-nowrap">Atomator CLI</span>
                   <span class="font-mono text-[10px] text-[#37747e] ml-auto whitespace-nowrap">60+ SSH ↗</span>
                 </a>
-                <a href="https://github.com/axelsarassamit/atomator-android-app" target="_blank" rel="noopener noreferrer" class="circuit-node font-display font-bold text-base text-[#0b1b32] hover:text-[#d91c24]">
+                <a href="https://github.com/axelsarassamit/atomator-android-app" target="_blank" rel="noopener noreferrer" class="circuit-node font-display font-bold text-sm sm:text-base text-[#0b1b32] hover:text-[#d91c24]">
                   <span class="whitespace-nowrap">Atomator Android</span>
                   <span class="font-mono text-[10px] text-[#37747e] ml-auto whitespace-nowrap">FLUTTER ↗</span>
                 </a>
-                <a href="https://github.com/axelsarassamit/RideDeck" target="_blank" rel="noopener noreferrer" class="circuit-node font-display font-bold text-base text-[#0b1b32] hover:text-[#d91c24]">
+                <a href="https://github.com/axelsarassamit/RideDeck" target="_blank" rel="noopener noreferrer" class="circuit-node font-display font-bold text-sm sm:text-base text-[#0b1b32] hover:text-[#d91c24]">
                   <span class="whitespace-nowrap">RideDeck</span>
                   <span class="font-mono text-[10px] text-[#37747e] ml-auto whitespace-nowrap">JAVA ↗</span>
                 </a>
-                <a href="https://github.com/axelsarassamit/RideDeck-for-Yamaha" target="_blank" rel="noopener noreferrer" class="circuit-node font-display font-bold text-base text-[#0b1b32] hover:text-[#d91c24]">
+                <a href="https://github.com/axelsarassamit/RideDeck-for-Yamaha" target="_blank" rel="noopener noreferrer" class="circuit-node font-display font-bold text-sm sm:text-base text-[#0b1b32] hover:text-[#d91c24]">
                   <span class="whitespace-nowrap">RideDeck Yamaha</span>
                   <span class="font-mono text-[10px] text-[#37747e] ml-auto whitespace-nowrap">KOTLIN / BLE ↗</span>
                 </a>
-                <a href="https://github.com/axelsarassamit/RideDeck-Dash" target="_blank" rel="noopener noreferrer" class="circuit-node font-display font-bold text-base text-[#0b1b32] hover:text-[#d91c24]">
+                <a href="https://github.com/axelsarassamit/RideDeck-Dash" target="_blank" rel="noopener noreferrer" class="circuit-node font-display font-bold text-sm sm:text-base text-[#0b1b32] hover:text-[#d91c24]">
                   <span class="whitespace-nowrap">RideDeck Dash</span>
                   <span class="font-mono text-[10px] text-[#37747e] ml-auto whitespace-nowrap">DASHCAM ↗</span>
                 </a>
-                <a href="product-engineering.html#pathmove-engineering" class="circuit-node font-display font-bold text-base text-[#0b1b32] hover:text-[#d91c24]">
+                <a href="product-engineering.html#pathmove-engineering" class="circuit-node font-display font-bold text-sm sm:text-base text-[#0b1b32] hover:text-[#d91c24]">
                   <span class="whitespace-nowrap">PathMove</span>
                   <span class="font-mono text-[10px] text-[#37747e] ml-auto whitespace-nowrap">REACT / TS →</span>
                 </a>
-                <a href="product-engineering.html#pathops-engineering" class="circuit-node font-display font-bold text-base text-[#0b1b32] hover:text-[#d91c24]">
+                <a href="product-engineering.html#pathops-engineering" class="circuit-node font-display font-bold text-sm sm:text-base text-[#0b1b32] hover:text-[#d91c24]">
                   <span class="whitespace-nowrap">PathOps</span>
                   <span class="font-mono text-[10px] text-[#37747e] ml-auto whitespace-nowrap">RBAC / TX →</span>
                 </a>
-                <a href="product-engineering.html#pathassure-engineering" class="circuit-node font-display font-bold text-base text-[#0b1b32] hover:text-[#d91c24]">
+                <a href="product-engineering.html#pathassure-engineering" class="circuit-node font-display font-bold text-sm sm:text-base text-[#0b1b32] hover:text-[#d91c24]">
                   <span class="whitespace-nowrap">PathAssure</span>
                   <span class="font-mono text-[10px] text-[#37747e] ml-auto whitespace-nowrap">CONCEPT →</span>
                 </a>
-                <a href="pictalune/index.html" class="circuit-node font-display font-bold text-base text-[#0b1b32] hover:text-[#d91c24]">
+                <a href="pictalune/index.html" class="circuit-node font-display font-bold text-sm sm:text-base text-[#0b1b32] hover:text-[#d91c24]">
                   <span class="whitespace-nowrap">Pictalune</span>
                   <span class="font-mono text-[10px] text-[#37747e] ml-auto whitespace-nowrap">PYSIDE6 →</span>
                 </a>
-                <a href="https://github.com/axelsarassamit" target="_blank" rel="noopener noreferrer" class="circuit-node font-display font-bold text-base text-[#0b1b32] hover:text-[#d91c24]">
+                <a href="https://github.com/axelsarassamit" target="_blank" rel="noopener noreferrer" class="circuit-node font-display font-bold text-sm sm:text-base text-[#0b1b32] hover:text-[#d91c24]">
                   <span class="whitespace-nowrap">Axel AI Writer</span>
                   <span class="font-mono text-[10px] text-[#37747e] ml-auto whitespace-nowrap">GEMINI ↗</span>
                 </a>
-                <a href="https://github.com/axelsarassamit/calculus" target="_blank" rel="noopener noreferrer" class="circuit-node font-display font-bold text-base text-[#0b1b32] hover:text-[#d91c24]">
+                <a href="https://github.com/axelsarassamit/calculus" target="_blank" rel="noopener noreferrer" class="circuit-node font-display font-bold text-sm sm:text-base text-[#0b1b32] hover:text-[#d91c24]">
                   <span class="whitespace-nowrap">Calculus</span>
                   <span class="font-mono text-[10px] text-[#37747e] ml-auto whitespace-nowrap">LIVE APP ↗</span>
                 </a>
@@ -588,7 +815,7 @@
         </div>
 
         <!-- Filterable 12-Card Lab & GitHub Grid -->
-        <div class="p-6 sm:p-10 lg:p-14">
+        <div class="px-4 py-10 sm:p-10 lg:p-14">
           <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
             <div class="font-mono text-xs uppercase tracking-[0.14em] text-muted">12 builds · direct links to public GitHub repos &amp; deep-dives</div>
             <div id="labFilterBar" class="flex flex-wrap gap-1.5 no-print"></div>
@@ -600,7 +827,7 @@
       <div class="cad-hatch"></div>
 
       <!-- 10 // ENDORSEMENTS -->
-      <section id="endorsements" class="cad-rule p-6 sm:p-10 lg:p-14">
+      <section id="endorsements" class="cad-rule px-4 py-10 sm:p-10 lg:p-14">
         <div class="space-y-3 mb-8">
           <span class="eyebrow-box text-gold">Endorsements</span>
           <h2 class="font-display text-2xl sm:text-3xl font-bold tracking-tight">Verified colleague recommendations.</h2>
@@ -836,7 +1063,8 @@
       { title: 'Infrastructure & Cloud', text: 'Linux (Debian, Ubuntu, Xubuntu, Mint), Windows Server (2016/2019/2022), Proxmox VE (VMs & LXC), VMware vSphere/ESXi/vCenter, Microsoft 365, Azure/Entra ID, Google Workspace, AWS EC2, NAS/SAN, Dell PowerEdge.' },
       { title: 'Identity & Endpoints', text: 'FreeIPA (LDAP, Kerberos, DNS, CA, SSO, MFA, RBAC), Active Directory, Group Policy, Microsoft Intune (KACE-to-Intune), Jamf Pro, Apple Business Manager, direct Iru (formerly Kandji) training.' },
       { title: 'Networks & Security', text: 'TCP/IP, LAN/WAN, VLAN, routing, VPN (WireGuard, IPSec, GlobalProtect), Wi-Fi, firewalls, HP Aruba, Cisco Meraki, Palo Alto, Cortex XDR/EDR, Zabbix, Prometheus, Grafana, Kibana, NetBox, Fluke/SignalTEK, PDPA/GDPR.' },
-      { title: 'Automation & AI', text: 'Python (AI-assisted workflows, backend services, API integration), Bash, PowerShell, Perl, Ansible/Semaphore, Terraform, Jenkins, Docker, Atomator, PHP/Laravel, JavaScript/TypeScript, Node.js, SQL.' },
+      { title: 'Automation & Code', text: 'Python, Bash, PowerShell, Perl, Ansible/Semaphore, Terraform, Jenkins, Docker, Atomator, PHP/Laravel, JavaScript/TypeScript, React, Flutter/Dart, Kotlin/Java (Android), Node.js, SQL.' },
+      { title: 'Applied AI, Agents & Local SLMs', text: 'Gemini API, OpenAI API, AI Studio prototyping, multimodal text/screenshot workflows, coding agents (Antigravity, Codex, Claude Code), MCP workflows (GitHub, Canva), local LLMs/SLMs (Ollama, LM Studio), prompt engineering, AIOps troubleshooting, and human-in-the-loop governance.' },
       { title: 'Leadership & Delivery', text: 'Formal people management, team formation, project/workstream leadership, SysAid ITSM, Arcserve restore drills, vendor coordination, procurement, operating budgets, commissioning, handover.' }
     ];
 
@@ -1007,7 +1235,7 @@
 
       const c = CASES[activeCaseIdx];
       document.getElementById('caseShowcase').innerHTML = `
-        <div class="lg:col-span-6 p-6 sm:p-10 lg:p-12 flex flex-col justify-between gap-6 bg-surface lg:border-r border-line">
+        <div class="lg:col-span-6 px-4 py-7 sm:p-10 lg:p-12 flex flex-col justify-between gap-6 bg-surface lg:border-r border-line">
           <div class="space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-wider">
               <span class="text-teal font-semibold">${c.cat}</span>
@@ -1032,16 +1260,16 @@
           </div>
         </div>
 
-        <div class="lg:col-span-6 relative min-h-[340px] sm:min-h-[420px] halftone-media flex items-end p-6 sm:p-8">
+        <div class="lg:col-span-6 relative min-h-[250px] sm:min-h-[400px] halftone-media flex items-end p-4 sm:p-8">
           <img src="${c.img}" alt="${c.imgAlt}" class="absolute inset-0 w-full h-full object-cover opacity-55" />
           <div class="absolute inset-0 bg-gradient-to-t from-[#060a12]/95 via-[#060a12]/40 to-[#060a12]/25 pointer-events-none"></div>
-          <div class="relative z-10 w-full grid sm:grid-cols-2 gap-4">
+          <div class="relative z-10 w-full grid grid-cols-2 gap-2.5 sm:gap-4">
             ${c.kpis
               .map(
                 (k) => `
-              <div class="frosted-kpi p-5 space-y-2">
-                <div class="font-display text-3xl sm:text-4xl font-bold tabular-nums text-[#f5f2eb]">${k.val}</div>
-                <div class="text-xs text-[#9aa7b8] leading-snug">${k.label}</div>
+              <div class="frosted-kpi p-3.5 sm:p-5 space-y-1.5 sm:space-y-2">
+                <div class="font-display text-2xl sm:text-4xl font-bold tabular-nums text-[#f5f2eb]">${k.val}</div>
+                <div class="text-[11px] sm:text-xs text-[#9aa7b8] leading-snug">${k.label}</div>
               </div>`
               )
               .join('')}
