@@ -35,13 +35,16 @@ const SITE_PAGES = [
   { title: 'New Wave Group Infrastructure & Site IT', sub: 'Jamf Pro MacOps · ~500 Macs · VMware · Hotel & Arena', url: 'new-wave-infrastructure.html', tag: 'CASE' },
   { title: 'Microsoft 365 & SharePoint Migration', sub: '12-Person Team · ~30 Subsidiaries · AD to Entra ID', url: 'microsoft365-migration.html', tag: 'CASE' },
   { title: 'Racks, Cabling, Control4 & Handover', sub: 'LOBIC & New Wave · Fluke / SignalTEK · NetBox', url: 'physical-infrastructure.html', tag: 'CASE' },
+  { title: 'TZClock Android Widget (GitHub)', sub: '4×2 World Clock · NOAA Weather · Solar Sky Phases', url: 'https://github.com/axelsarassamit/tzclock-widget', tag: 'GIT' },
+  { title: 'Atomator CLI & Android App (GitHub)', sub: '60+ Parallel SSH Scripts · Flutter Fleet Companion', url: 'https://github.com/axelsarassamit/atomator', tag: 'GIT' },
   { title: 'PathMove, PathOps & PathAssure', sub: 'React/TS · Content Contract · RBAC & Firestore Tx', url: 'product-engineering.html', tag: 'LAB' },
-  { title: 'RideDeck 3-App Screenshot Gallery', sub: 'RideDeck · Yamaha Edition · Dash (33 Captures)', url: 'ridedeck-gallery.html', tag: 'LAB' },
+  { title: 'RideDeck 3-App Screenshot Gallery', sub: 'RideDeck · Yamaha Edition · Dash (33 Captures + Repos)', url: 'ridedeck-gallery.html', tag: 'LAB' },
   { title: 'Pictalune Windows Photo Uploader', sub: 'PySide6 · Google Photos · SHA-256 Verification', url: 'pictalune/index.html', tag: 'APP' },
+  { title: 'Calculus AMA/MER Calculator (GitHub)', sub: 'Construction Excavation Quantity Calculator', url: 'https://github.com/axelsarassamit/calculus', tag: 'GIT' },
   { title: 'Full Integrated Resume (1996 to 2026)', sub: 'Career Timeline · Core Skills Matrix · Print / PDF', url: 'index.html#resume', tag: 'CV' },
-  { title: 'Visual Build Gallery', sub: 'Rack & Cabling · Control4 · Apps · Press Clippings', url: 'index.html#gallery', tag: 'MEDIA' },
-  { title: 'Personal Software & Hardware Lab', sub: 'Atomator · RideDeck · PathOne · Axel AI Writer · Calculus', url: 'index.html#software', tag: 'LAB' },
-  { title: 'LinkedIn Endorsements & Direct Contact', sub: 'Thomas Nord · Virpi Andersson · Direct Email', url: 'index.html#contact', tag: 'INFO' }
+  { title: 'Build Gallery', sub: 'Rack & Cabling · Control4 · Apps · Press Clippings', url: 'index.html#gallery', tag: 'MEDIA' },
+  { title: 'GitHub & Personal Lab (12 Builds)', sub: 'TZClock · Atomator · RideDeck · PathOne · Calculus', url: 'index.html#software', tag: 'LAB' },
+  { title: 'Endorsements & Direct Contact', sub: 'Thomas Nord · Virpi Andersson · Direct Email', url: 'index.html#contact', tag: 'INFO' }
 ];
 
 /* ==========================================================================
@@ -139,7 +142,7 @@ function ensureDialogs() {
         </div>
 
         <p class="text-xs text-muted leading-relaxed">
-          Open to IT Manager, IT Infrastructure Manager, Head of IT, and Senior Systems / AI Automation roles across Bangkok/APAC and Sweden.
+          I'm open to IT Manager, Infrastructure Manager, Head of IT, and hands-on Senior Systems or AI Automation roles in Bangkok, APAC, and Sweden. Write to me directly if you want to talk through a role or project.
         </p>
 
         <div class="p-3.5 bg-elevated border border-line flex items-center justify-between gap-2">
@@ -160,7 +163,7 @@ function ensureDialogs() {
     <dialog id="alSearchDialog" class="cad-dialog w-full max-w-xl" style="margin-top: 10vh;">
       <div class="flex items-center gap-3 px-4 py-3.5 border-b border-line">
         <span class="text-muted">${ICONS.search}</span>
-        <input id="alSearchInput" type="text" autocomplete="off" placeholder="Jump to Proxmox, Jamf, M365, Control4, PathOne, RideDeck, Resume..." class="w-full bg-transparent text-sm text-ink placeholder:text-dim focus:outline-none" />
+        <input id="alSearchInput" type="text" autocomplete="off" placeholder="Jump to Proxmox, Jamf, M365, Control4, TZClock, Atomator, RideDeck..." class="w-full bg-transparent text-sm text-ink placeholder:text-dim focus:outline-none" />
         <button type="button" data-close-dialog class="font-mono text-[10px] uppercase tracking-widest px-2 py-1 border border-line text-muted hover:text-ink">ESC</button>
       </div>
       <div id="alSearchResults" class="max-h-96 overflow-y-auto divide-y divide-(--line)"></div>
@@ -235,7 +238,7 @@ function ensureDialogs() {
     searchResults.innerHTML = hits
       .map(
         (h) => `
-      <a href="${h.url}" class="flex items-center justify-between gap-3 px-4 py-3 hover:bg-elevated transition">
+      <a href="${h.url}" ${h.url.startsWith('http') ? 'target="_blank" rel="noopener noreferrer"' : ''} class="flex items-center justify-between gap-3 px-4 py-3 hover:bg-elevated transition">
         <div class="min-w-0">
           <div class="text-sm font-medium text-ink truncate">${h.title}</div>
           <div class="font-mono text-[11px] text-muted truncate">${h.sub}</div>
@@ -428,33 +431,33 @@ class ALSiteHeader extends HTMLElement {
           <div class="cad-page">
             <div class="cad-frame grid lg:grid-cols-12">
               <div class="lg:col-span-8 p-6 sm:p-8 grid sm:grid-cols-2 gap-4">
-                <div class="sm:col-span-2 font-mono text-[10px] uppercase tracking-[0.16em] text-dim mb-1">Personal Engineering &amp; Product Builds</div>
-                <a href="product-engineering.html" class="group flex items-start gap-3.5 p-3.5 border border-line bg-surface hover:border-(--red) transition">
-                  <span class="w-9 h-9 border border-line bg-elevated flex items-center justify-center text-red-brand shrink-0">${ICONS.code}</span>
+                <div class="sm:col-span-2 font-mono text-[10px] uppercase tracking-[0.16em] text-dim mb-1">Public GitHub Repositories &amp; Personal Builds</div>
+                <a href="https://github.com/axelsarassamit/tzclock-widget" target="_blank" rel="noopener noreferrer" class="group flex items-start gap-3.5 p-3.5 border border-line bg-surface hover:border-(--red) transition">
+                  <span class="w-9 h-9 border border-line bg-elevated flex items-center justify-center text-red-brand shrink-0">${ICONS.smartphone}</span>
                   <div>
-                    <div class="font-display font-bold text-sm text-ink group-hover:text-red-brand transition">PathMove, PathOps &amp; PathAssure</div>
-                    <div class="text-xs text-muted mt-0.5">React/TS typed content contract, RBAC review console &amp; atomic Firestore release transactions.</div>
+                    <div class="font-display font-bold text-sm text-ink group-hover:text-red-brand transition">TZClock Android Widget ↗</div>
+                    <div class="text-xs text-muted mt-0.5">Native 4×2 world clock widget with NOAA aviation weather, solar sky phases &amp; photo themes.</div>
+                  </div>
+                </a>
+                <a href="https://github.com/axelsarassamit/atomator" target="_blank" rel="noopener noreferrer" class="group flex items-start gap-3.5 p-3.5 border border-line bg-surface hover:border-(--red) transition">
+                  <span class="w-9 h-9 border border-line bg-elevated flex items-center justify-center text-red-brand shrink-0">${ICONS.terminal}</span>
+                  <div>
+                    <div class="font-display font-bold text-sm text-ink group-hover:text-red-brand transition">Atomator CLI &amp; Android ↗</div>
+                    <div class="text-xs text-muted mt-0.5">60+ parallel SSH fleet scripts + direct Flutter Android app with zero cloud middleman.</div>
                   </div>
                 </a>
                 <a href="ridedeck-gallery.html" class="group flex items-start gap-3.5 p-3.5 border border-line bg-surface hover:border-(--red) transition">
-                  <span class="w-9 h-9 border border-line bg-elevated flex items-center justify-center text-red-brand shrink-0">${ICONS.smartphone}</span>
+                  <span class="w-9 h-9 border border-line bg-elevated flex items-center justify-center text-gold shrink-0">${ICONS.globe}</span>
                   <div>
-                    <div class="font-display font-bold text-sm text-ink group-hover:text-red-brand transition">RideDeck Suite (33 Screens)</div>
-                    <div class="text-xs text-muted mt-0.5">Three Android motorcycle apps (RideDeck, Yamaha Edition, Dash) + BLE HCI research.</div>
+                    <div class="font-display font-bold text-sm text-ink group-hover:text-red-brand transition">RideDeck 3-App Suite</div>
+                    <div class="text-xs text-muted mt-0.5">RideDeck, Yamaha Edition &amp; Dash (3 public repos + 33 Light/Dark screenshots).</div>
                   </div>
                 </a>
-                <a href="pictalune/index.html" class="group flex items-start gap-3.5 p-3.5 border border-line bg-surface hover:border-(--red) transition">
-                  <span class="w-9 h-9 border border-line bg-elevated flex items-center justify-center text-gold shrink-0">${ICONS.image}</span>
+                <a href="product-engineering.html" class="group flex items-start gap-3.5 p-3.5 border border-line bg-surface hover:border-(--red) transition">
+                  <span class="w-9 h-9 border border-line bg-elevated flex items-center justify-center text-gold shrink-0">${ICONS.code}</span>
                   <div>
-                    <div class="font-display font-bold text-sm text-ink group-hover:text-red-brand transition">Pictalune Windows Uploader</div>
-                    <div class="text-xs text-muted mt-0.5">PySide6 folder-to-Google-Photos album sync with SQLite receipts &amp; SHA-256 verification.</div>
-                  </div>
-                </a>
-                <a href="${homeHref('#software')}" class="group flex items-start gap-3.5 p-3.5 border border-line bg-surface hover:border-(--red) transition">
-                  <span class="w-9 h-9 border border-line bg-elevated flex items-center justify-center text-gold shrink-0">${ICONS.terminal}</span>
-                  <div>
-                    <div class="font-display font-bold text-sm text-ink group-hover:text-red-brand transition">Atomator, Axel AI Writer &amp; Calculus</div>
-                    <div class="text-xs text-muted mt-0.5">Open-source SSH Linux fleet tool, Android Gemini workflows &amp; Swedish AMA/MER calculator.</div>
+                    <div class="font-display font-bold text-sm text-ink group-hover:text-red-brand transition">PathOne, Pictalune &amp; Calculus</div>
+                    <div class="text-xs text-muted mt-0.5">React/TS content contracts, Firestore RBAC transactions, PySide6 sync &amp; AMA/MER calculator.</div>
                   </div>
                 </a>
               </div>
@@ -675,7 +678,7 @@ class ALSiteFooter extends HTMLElement {
                 Lead from real experience.
               </h2>
               <p class="text-sm sm:text-base text-muted max-w-lg mx-auto leading-relaxed">
-                Open to IT Manager, IT Infrastructure Manager, Head of IT, and Senior Systems / AI Automation roles across Bangkok, APAC, and Sweden.
+                I'm looking for my next IT Manager, Infrastructure Manager, Head of IT, or hands-on Senior Systems / AI Automation role in Bangkok, APAC, or Sweden.
               </p>
               <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
                 <button type="button" data-open-contact class="btn-primary">
@@ -726,10 +729,11 @@ class ALSiteFooter extends HTMLElement {
                 <div class="space-y-3">
                   <div class="font-mono text-[10px] uppercase tracking-[0.16em] text-dim">Software &amp; Lab</div>
                   <ul class="space-y-2.5">
-                    <li><a href="product-engineering.html" class="${linkCls('product-engineering.html')}">PathOne Suite</a></li>
+                    <li><a href="https://github.com/axelsarassamit/tzclock-widget" target="_blank" rel="noopener noreferrer" class="text-muted hover:text-ink transition">TZClock Widget ↗</a></li>
+                    <li><a href="https://github.com/axelsarassamit/atomator" target="_blank" rel="noopener noreferrer" class="text-muted hover:text-ink transition">Atomator CLI ↗</a></li>
                     <li><a href="ridedeck-gallery.html" class="${linkCls('ridedeck-gallery.html')}">RideDeck Gallery</a></li>
+                    <li><a href="product-engineering.html" class="${linkCls('product-engineering.html')}">PathOne Suite</a></li>
                     <li><a href="pictalune/index.html" class="${linkCls('pictalune/index.html')}">Pictalune App</a></li>
-                    <li><a href="index.html#software" class="text-muted hover:text-ink transition">All 8 Lab Builds</a></li>
                   </ul>
                 </div>
                 <div class="space-y-3">
