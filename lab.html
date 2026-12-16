@@ -16,8 +16,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/app.css?v=20261217" />
-  <script type="module" src="assets/app.js?v=20261217"></script>
+  <link rel="stylesheet" href="assets/app.css?v=20261217b" />
+  <script type="module" src="assets/app.js?v=20261217b"></script>
 </head>
 <body>
   <a class="skip-link" href="#top">Skip to content</a>
@@ -117,7 +117,7 @@
         <!-- Filterable 12-Card Lab & GitHub Grid -->
         <div class="px-4 py-10 sm:p-10 lg:p-14">
           <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
-            <div class="font-mono text-xs uppercase tracking-[0.14em] text-muted">12 builds · direct links to public GitHub repos &amp; deep-dives</div>
+            <div class="font-mono text-xs uppercase tracking-[0.14em] text-muted">12 builds (8 public GitHub repos) · tools, apps &amp; prototypes</div>
             <div id="labFilterBar" class="flex flex-wrap gap-1.5 no-print"></div>
           </div>
           <div id="labGrid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
@@ -217,7 +217,7 @@
   <al-site-footer id="contact" class="block scroll-mt-24"></al-site-footer>
 
   <script type="module">
-    import { openLightbox } from './assets/app.js?v=20261217';
+    import { openLightbox } from './assets/app.js?v=20261217b';
 
     const LAB_PROJECTS = [
       {
@@ -316,7 +316,7 @@
         cat: 'Infra & AI',
         stack: 'React 19 · TS · Tailwind v4',
         img: 'assets/lab-calculus.png',
-        desc: 'Swedish AMA/MER Anläggning 26 excavation and trench calculator I rebuilt in Vite, React 19, TypeScript, Tailwind v4, Zustand, and Recharts. Covers 5 trench modules (EL, FV, FB, TR, VA), CAD SVG cross-sections, SheetJS Excel import and AMA checks, project budgets, and SV/EN toggle.',
+        desc: 'Swedish AMA/MER 26 trench calculator built in React 19, TypeScript, and Tailwind v4. Covers 5 modules (EL, FV, FB, TR, VA), CAD SVG sections, Excel import/auditor, and SV/EN toggle.',
         primary: { label: 'GitHub Repo', url: 'https://github.com/axelsarassamit/calculus', external: true },
         secondary: { label: 'Live App', url: 'https://axelsarassamit.github.io/calculus/', external: true }
       }
