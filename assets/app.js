@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Axel Loosme — Chassis v2 Interactive Engine (ES2024+ Native Web Components)
+   Axel Loosme - Chassis v2 Interactive Engine (ES2024+ Native Web Components)
    Zero framework bloat: Custom Elements, 60fps CAD Canvas, Native <dialog>,
    Architectural Mega-Menu, Command Palette (Cmd/Ctrl+K) & Theme Sync.
    ========================================================================== */
@@ -40,13 +40,13 @@ const SITE_PAGES = [
   { title: 'PathMove, PathOps & PathAssure', sub: 'React/TS · Content Contract · RBAC & Firestore Tx', url: 'product-engineering.html', tag: 'LAB' },
   { title: 'RideDeck 3-App Screenshot Gallery', sub: 'RideDeck · Yamaha Edition · Dash (33 Captures + Repos)', url: 'ridedeck-gallery.html', tag: 'LAB' },
   { title: 'Pictalune Windows Photo Uploader', sub: 'PySide6 · Google Photos · SHA-256 Verification', url: 'pictalune/index.html', tag: 'APP' },
-  { title: 'Calculus Pro — AMA/MER 26 Engine (GitHub)', sub: 'Vite · React 19 · TS · Tailwind v4 · 5 Trench Modules · Excel Auditor & CAD SVG', url: 'https://github.com/axelsarassamit/calculus', tag: 'GIT' },
+  { title: 'Calculus Pro: AMA/MER 26 Engine (GitHub)', sub: 'Vite · React 19 · TS · Tailwind v4 · 5 Trench Modules · Excel Auditor & CAD SVG', url: 'https://github.com/axelsarassamit/calculus', tag: 'GIT' },
   { title: 'Applied AI, Coding Agents & Local SLMs', sub: 'Gemini/OpenAI API · Antigravity/Codex/Claude Code · Ollama · AIOps', url: 'index.html#ai', tag: 'AI' },
   { title: 'Full Integrated Resume (1996 to 2026)', sub: 'Career Timeline · Core Skills Matrix · Print / PDF', url: 'resume.html', tag: 'CV' },
   { title: 'TryHackMe & Certifications (17)', sub: 'SEC0 · SEC1 · SAL1 · SAL2 · AI Security · Defending Azure · SOC L1/L2 · BEC C1 · TOEIC 880', url: 'resume.html#certifications', tag: 'CERTS' },
   { title: 'Build Gallery (21 Field & App Photos)', sub: 'Rack & Cabling · Control4 · Apps · Press Clippings', url: 'lab.html#gallery', tag: 'MEDIA' },
   { title: 'GitHub & Software Lab (12 Builds)', sub: 'TZClock · Atomator · RideDeck · PathOne · Calculus Pro', url: 'lab.html', tag: 'LAB' },
-  { title: 'ECHOCLOUD — Original Music & Lyrics', sub: '7 Original Tracks · On-Page Player + Flow Music Album', url: 'lab.html#music', tag: 'MUSIC' },
+  { title: 'ECHOCLOUD: Original Music & Lyrics', sub: '7 Original Tracks · On-Page Player + Flow Music Album', url: 'lab.html#music', tag: 'MUSIC' },
   { title: 'Endorsements & Direct Contact', sub: 'Thomas Nord · Virpi Andersson · Direct Email', url: 'index.html#endorsements', tag: 'INFO' }
 ];
 
@@ -166,7 +166,7 @@ function ensureDialogs() {
     <dialog id="alSearchDialog" class="cad-dialog w-full max-w-xl" style="margin-top: 10vh;">
       <div class="flex items-center gap-3 px-4 py-3.5 border-b border-line">
         <span class="text-muted">${ICONS.search}</span>
-        <input id="alSearchInput" type="text" autocomplete="off" placeholder="Jump to Proxmox, Jamf, M365, Control4, TZClock, Atomator, RideDeck..." class="w-full bg-transparent text-sm text-ink placeholder:text-dim focus:outline-none" />
+        <input id="alSearchInput" type="text" autocomplete="off" placeholder="Jump to Proxmox, Jamf, M365, Control4, TZClock, Atomator, RideDeck" class="w-full bg-transparent text-sm text-ink placeholder:text-dim focus:outline-none" />
         <button type="button" data-close-dialog class="font-mono text-[10px] uppercase tracking-widest px-2 py-1 border border-line text-muted hover:text-ink">ESC</button>
       </div>
       <div id="alSearchResults" class="max-h-96 overflow-y-auto divide-y divide-(--line)"></div>
@@ -322,7 +322,7 @@ export function openLightbox(items, idx = 0) {
 }
 
 /* ==========================================================================
-   <al-site-header> — Architectural Header + Full-Width Mega-Menus
+   <al-site-header> - Architectural Header + Full-Width Mega-Menus
    ========================================================================== */
 
 class ALSiteHeader extends HTMLElement {
@@ -418,7 +418,7 @@ class ALSiteHeader extends HTMLElement {
                   <div>
                     <span class="eyebrow-box text-gold">Track Record</span>
                     <div class="font-display font-bold text-lg text-ink mt-3">All Production Case Studies</div>
-                    <p class="text-xs text-muted mt-1.5 leading-relaxed">Interactive blueprints, verified metrics, and honest operational handovers from 1996 to 2026.</p>
+                    <p class="text-xs text-muted mt-1.5 leading-relaxed">Real infrastructure, migration, and cabling work from 1996 to 2026, with clear scope and handover notes.</p>
                   </div>
                   <div class="inline-flex items-center gap-1.5 font-mono text-xs text-red-brand mt-5">
                     <span>Explore Overview</span>${ICONS.arrowRight}
@@ -567,7 +567,7 @@ class ALSiteHeader extends HTMLElement {
 }
 
 /* ==========================================================================
-   <al-ascii-watermark> — Interactive Cropped ASCII / Dot-Matrix Footer Brand
+   <al-ascii-watermark> - Interactive Cropped ASCII / Dot-Matrix Footer Brand
    ========================================================================== */
 
 class ALAsciiWatermark extends HTMLElement {
@@ -668,7 +668,7 @@ class ALAsciiWatermark extends HTMLElement {
 }
 
 /* ==========================================================================
-   <al-site-footer> — Concentric-Rail CTA Chamber + Architectural Footer
+   <al-site-footer> - Concentric-Rail CTA Chamber + Architectural Footer
    ========================================================================== */
 
 class ALSiteFooter extends HTMLElement {
@@ -799,7 +799,7 @@ class ALSiteFooter extends HTMLElement {
 }
 
 /* ==========================================================================
-   <al-hero-canvas> — Subtle 60fps Dot-Matrix Blueprint Telemetry Field
+   <al-hero-canvas> - Subtle 60fps Dot-Matrix Blueprint Telemetry Field
    ========================================================================== */
 
 class ALHeroCanvas extends HTMLElement {
@@ -876,7 +876,7 @@ class ALHeroCanvas extends HTMLElement {
 }
 
 /* ==========================================================================
-   <al-cad-stage> — Interactive 60fps 3-Mode Wireframe & Telemetry Canvas
+   <al-cad-stage> - Interactive 60fps 3-Mode Wireframe & Telemetry Canvas
    Mode 0: Virtualization & Compute (3D Wireframe Rack Aisle + Scale Gauge)
    Mode 1: Multi-Site Networks & Cabling (Live WireGuard/Site Topology)
    Mode 2: MacOps, Endpoints & AI Automation (3D Dotted Fleet Sphere)
