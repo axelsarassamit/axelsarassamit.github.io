@@ -3,13 +3,39 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PathMove Thailand | Objective-First Mobility Platform — Axel Loosme</title>
-  <meta name="description" content="Engineering showcase of PathMove Thailand by PathOne Technologies: objective-first visa and work-permit guidance, Thailand Path Finder, Trust Centre governance, typed content contract, and hardened Firebase deployment." />
-  <meta property="og:title" content="PathMove Thailand | Axel Loosme" />
-  <meta property="og:description" content="React + TypeScript objective-first guidance platform for Thailand visa, work, and mobility pathways with strict content contracts and CSP hardening." />
+  <title>PathMove Thailand – Mobility Guidance App | Axel Loosme</title>
+  <meta name="description" content="I built PathMove in React and TypeScript so newcomers start with what they want to do in Thailand instead of guessing visa codes. Live demo & typed content contract." />
+  <meta name="author" content="Rikard Axel Loosme" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://axelsarassamit.github.io/pathmove/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Axel Loosme" />
+  <meta property="og:url" content="https://axelsarassamit.github.io/pathmove/" />
+  <meta property="og:title" content="PathMove Thailand – Mobility Guidance App | Axel Loosme" />
+  <meta property="og:description" content="Objective-first Thailand visa and work-permit preparation built in React and TypeScript with a strict typed content contract and hardened Firebase headers." />
   <meta property="og:image" content="https://axelsarassamit.github.io/assets/engineering/pathmove-home.webp" />
-  <meta property="og:type" content="article" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="PathMove Thailand – Mobility Guidance App | Axel Loosme" />
+  <meta name="twitter:description" content="Objective-first Thailand visa and work-permit preparation built in React and TypeScript with a strict typed content contract." />
+  <meta name="twitter:image" content="https://axelsarassamit.github.io/assets/engineering/pathmove-home.webp" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "PathMove Thailand",
+    "url": "https://visa-guide-dd231.web.app/",
+    "sameAs": "https://axelsarassamit.github.io/pathmove/",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web",
+    "description": "Objective-first Thailand visa, work, and mobility guidance prototype built in React and TypeScript with a strict typed content contract and hardened CSP headers.",
+    "author": {
+      "@type": "Person",
+      "name": "Rikard Axel Loosme",
+      "alternateName": "Axel Loosme",
+      "url": "https://axelsarassamit.github.io/"
+    }
+  }
+  </script>
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
   <script>
     try { if (localStorage.getItem('axel_chassis_theme') === 'light') document.documentElement.classList.add('light'); } catch (e) {}
@@ -17,7 +43,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/app.css?v=20261217c" />
+  <link rel="stylesheet" href="/assets/app.css?v=20261217h" />
   <script type="module" src="/assets/js/nav.js"></script>
 </head>
 <body>
@@ -51,12 +77,12 @@
               </div>
 
               <h1 class="font-display text-3xl sm:text-5xl lg:text-[54px] font-bold leading-[1.04] tracking-[-0.03em] text-[#f5f2eb]">
-                Move forward with confidence.<br />
-                <span class="text-[#5faab5]">Objective-first Thailand mobility guidance.</span>
+                Start with what you want to do.<br />
+                <span class="text-[#5faab5]">Not a wall of visa codes.</span>
               </h1>
 
               <p class="text-sm sm:text-base text-[#9aa7b8] leading-relaxed max-w-2xl">
-                PathMove is a customer-facing React &amp; TypeScript application built for Thailand visa, work, and mobility preparation. Instead of forcing users to guess visa codes upfront, it starts from the user’s real objective—keeping entry, stay, and work permissions explicitly separated and every unknown fact visible.
+                I built PathMove in React and TypeScript so people trying to live or work in Thailand don’t have to guess visa acronyms before they can even start. You begin with your real goal, and I keep entry, stay, and work permissions separated—never buried in one vague summary.
               </p>
 
               <div class="flex flex-wrap items-center gap-3 pt-1">
@@ -118,23 +144,23 @@
         </div>
 
         <!-- 4-Column Operational Telemetry Strip -->
-        <div class="relative z-10 border-t border-white/12 grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 divide-x divide-white/12 bg-[#0b1220]/90">
-          <div class="px-4 sm:px-6 py-4 space-y-1">
+        <div class="relative z-10 border-t border-white/12 bg-white/12 grid grid-cols-2 lg:grid-cols-4 gap-px">
+          <div class="bg-[#0b1220] px-4 sm:px-6 py-4 space-y-1">
             <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-[#5faab5]">Frontend Stack</div>
             <div class="font-display font-bold text-base sm:text-lg text-[#f5f2eb]">React · TS · Vite</div>
             <div class="text-xs text-[#9aa7b8]">Strict typed content adapter</div>
           </div>
-          <div class="px-4 sm:px-6 py-4 space-y-1">
+          <div class="bg-[#0b1220] px-4 sm:px-6 py-4 space-y-1">
             <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-[#5faab5]">Security Posture</div>
             <div class="font-display font-bold text-base sm:text-lg text-[#f5f2eb]">CSP + DENY Frame</div>
             <div class="text-xs text-[#9aa7b8]">2026-Sept-1 hardened headers</div>
           </div>
-          <div class="px-4 sm:px-6 py-4 space-y-1">
+          <div class="bg-[#0b1220] px-4 sm:px-6 py-4 space-y-1">
             <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-[#dfb044]">Permission Model</div>
             <div class="font-display font-bold text-base sm:text-lg text-[#f5f2eb]">Entry · Stay · Work</div>
             <div class="text-xs text-[#9aa7b8]">Three distinct legal summaries</div>
           </div>
-          <div class="px-4 sm:px-6 py-4 space-y-1">
+          <div class="bg-[#0b1220] px-4 sm:px-6 py-4 space-y-1">
             <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-[#ff3b42]">Demo Boundary</div>
             <div class="font-display font-bold text-base sm:text-lg text-[#f5f2eb]">Device-Local Only</div>
             <div class="text-xs text-[#9aa7b8]">Fictional records, payments off</div>
@@ -150,14 +176,14 @@
           <div class="lg:col-span-5 space-y-4">
             <span class="eyebrow-box">01 // Objective-First Design</span>
             <h2 class="font-display text-2xl sm:text-4xl font-bold text-ink leading-[1.08] tracking-tight">
-              Ask what the person needs to do—never force visa jargon first.
+              Ask what the person wants to do first.
             </h2>
             <p class="text-sm sm:text-base text-muted leading-relaxed">
-              Most immigration sites dump raw visa category acronyms on newcomers. PathMove flips the intake: visitors start with their intended activity in Thailand (<strong class="text-ink">Live, Work, Belong, or Grow</strong>), and the Path Finder asks only the facts that actually change the next step.
+              Most immigration sites dump raw visa category names on newcomers before explaining anything. I flipped the intake so you start with what you actually plan to do in Thailand (<strong class="text-ink">Live, Work, Belong, or Grow</strong>), and the Path Finder only asks what changes your next step.
             </p>
             <div class="status-callout">
-              <strong>Demo Transparency &amp; Scope</strong>
-              The live app at <code class="text-teal">visa-guide-dd231.web.app</code> uses fictional, device-local workflow records. Sign-in, payments, and real document uploads are intentionally disabled until legal-content sign-off and production activation.
+              <strong>What’s Live vs. Demo</strong>
+              The hosted demo at <code class="text-teal">visa-guide-dd231.web.app</code> runs on fictional, device-local records. Sign-in, payments, and real document uploads stay turned off until legal review and live activation are signed off.
             </div>
           </div>
 
@@ -273,10 +299,10 @@
         <div class="space-y-2.5 max-w-3xl">
           <span class="eyebrow-box">03 // Typed Content Contract</span>
           <h2 class="font-display text-2xl sm:text-4xl font-bold text-ink tracking-tight">
-            The frontend validates every response before rendering a single rule.
+            The frontend checks what it receives—no blind rendering.
           </h2>
           <p class="text-sm sm:text-base text-muted leading-relaxed">
-            A strict TypeScript adapter sits between the PathMove UI and published public-safe projections from PathOps. It checks contract version, product/environment context, SHA-256 digest format, review provenance, and rejects unknown fields instead of silently accepting malformed data.
+            I put a strict TypeScript adapter between PathMove and the public-safe projections coming out of PathOps. It checks the contract version, product/environment context, SHA-256 digest format, and review metadata—and rejects unknown fields instead of silently accepting bad data.
           </p>
         </div>
 

@@ -154,14 +154,15 @@ function drawBoxTag(ctx, x, y, w, h, title, sub, accent = PALETTE.teal) {
   ctx.fillStyle = accent;
   ctx.fillRect(x, y, w, 2);
 
+  const maxTextW = Math.max(20, w - 16);
   ctx.fillStyle = PALETTE.ink;
   ctx.font = '600 10px "JetBrains Mono", monospace';
-  ctx.fillText(title, x + 8, y + 16);
+  ctx.fillText(title, x + 8, y + 16, maxTextW);
 
   if (sub) {
     ctx.fillStyle = PALETTE.muted;
     ctx.font = '400 9px "JetBrains Mono", monospace';
-    ctx.fillText(sub, x + 8, y + 29);
+    ctx.fillText(sub, x + 8, y + 29, maxTextW);
   }
 }
 
@@ -234,8 +235,8 @@ class ALCadBlueprint extends HTMLElement {
 
           <!-- Top-Left Engineering Title Block -->
           <div class="absolute top-3 left-3 sm:top-4 sm:left-4 right-3 sm:right-4 flex items-center justify-between gap-2 pointer-events-none font-mono text-[10px] uppercase tracking-[0.14em]">
-            <span data-bp-badge class="px-2.5 py-1 bg-[#060a12]/85 border border-[#5faab5]/35 text-[#dfb044] truncate">${BLUEPRINTS[0].code} // ${BLUEPRINTS[0].title}</span>
-            <span class="hidden sm:inline-flex items-center gap-2 px-2.5 py-1 bg-[#060a12]/85 border border-white/15 text-[#9aa7b8]">
+            <span data-bp-badge class="max-w-full min-w-0 px-2.5 py-1 bg-[#060a12]/85 border border-[#5faab5]/35 text-[#dfb044] truncate">${BLUEPRINTS[0].code} // ${BLUEPRINTS[0].title}</span>
+            <span class="hidden sm:inline-flex items-center gap-2 px-2.5 py-1 bg-[#060a12]/85 border border-white/15 text-[#9aa7b8] shrink-0">
               <span class="status-dot"></span>
               <span>INTERACTIVE CAD // MOVE CURSOR</span>
             </span>
@@ -243,8 +244,8 @@ class ALCadBlueprint extends HTMLElement {
 
           <!-- Bottom Engineering Spec Strip -->
           <div class="absolute bottom-3 left-3 sm:bottom-4 sm:left-4 right-3 sm:right-4 flex flex-wrap items-center justify-between gap-2 pointer-events-none font-mono text-[9px] sm:text-[11px]">
-            <span data-bp-spec class="px-2 py-0.5 bg-[#060a12]/85 border border-white/10 text-[#9aa7b8] truncate">${BLUEPRINTS[0].spec}</span>
-            <span data-bp-scale class="px-2 py-0.5 bg-[#060a12]/85 border border-white/10 text-[#ff3b42]">${BLUEPRINTS[0].scale}</span>
+            <span data-bp-spec class="max-w-full min-w-0 px-2 py-0.5 bg-[#060a12]/85 border border-white/10 text-[#9aa7b8] truncate">${BLUEPRINTS[0].spec}</span>
+            <span data-bp-scale class="px-2 py-0.5 bg-[#060a12]/85 border border-white/10 text-[#ff3b42] shrink-0">${BLUEPRINTS[0].scale}</span>
           </div>
         </div>
       </div>

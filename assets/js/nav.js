@@ -83,7 +83,14 @@ function getActiveSection() {
     p.includes('microsoft365-migration') ||
     p.includes('physical-infrastructure')
   ) return 'infrastructure';
-  if (p.startsWith('/engineering') || p.includes('product-engineering') || p.startsWith('/pictalune')) return 'engineering';
+  if (
+    p.startsWith('/engineering') ||
+    p.includes('product-engineering') ||
+    p.startsWith('/pictalune') ||
+    p.startsWith('/pathmove') ||
+    p.startsWith('/pathops') ||
+    p.startsWith('/pathassure')
+  ) return 'engineering';
   if (p.startsWith('/lab') || p.includes('ridedeck-gallery')) return 'lab';
   if (p.startsWith('/resume')) return 'resume';
   if (p.startsWith('/studio')) return 'studio';
@@ -165,6 +172,14 @@ class ALSiteHeader extends HTMLElement {
               <a href="/lab/" class="min-h-[44px] flex items-center px-3 border border-line bg-elevated text-ink">GitHub Lab</a>
               <a href="/resume/" class="min-h-[44px] flex items-center px-3 border border-line bg-elevated text-ink">Resume &amp; Certs</a>
               <a href="/studio/" class="min-h-[44px] flex items-center px-3 border border-line bg-elevated text-muted">Creative Studio</a>
+            </div>
+          </div>
+          <div class="space-y-2">
+            <div class="font-mono text-[10px] uppercase tracking-[0.16em] text-dim">Live Products</div>
+            <div class="grid grid-cols-3 gap-2 text-[11px] font-mono uppercase tracking-wider">
+              <a href="/pathmove/" class="min-h-[44px] flex items-center justify-center px-2 border border-line bg-elevated text-teal">PathMove</a>
+              <a href="/pathops/" class="min-h-[44px] flex items-center justify-center px-2 border border-line bg-elevated text-teal">PathOps</a>
+              <a href="/pathassure/" class="min-h-[44px] flex items-center justify-center px-2 border border-line bg-elevated text-teal">PathAssure</a>
             </div>
           </div>
           <button type="button" data-open-contact class="w-full min-h-[44px] px-3 bg-red-brand font-mono text-xs uppercase tracking-wider font-semibold cursor-pointer">Contact Axel +</button>

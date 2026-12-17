@@ -3,13 +3,39 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PathOps Staff Operations Console | RBAC &amp; SHA-256 Release Controls — Axel Loosme</title>
-  <meta name="description" content="Engineering showcase of PathOps staff operations console for PathMove: role-scoped review and approval workspaces, server-resolved grants, SHA-256 exact-version digests, and atomic Firestore release transactions." />
-  <meta property="og:title" content="PathOps Staff Operations Console | Axel Loosme" />
-  <meta property="og:description" content="RBAC staff review, approval separation, App Check, SHA-256 exact-version digests, and atomic Firestore transactions powering PathMove." />
+  <title>PathOps Console – RBAC &amp; Release Controls | Axel Loosme</title>
+  <meta name="description" content="I built PathOps to keep staff review, approvals, and release authority separated from PathMove using server-side grants, SHA-256 digests, and atomic Firestore transactions." />
+  <meta name="author" content="Rikard Axel Loosme" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://axelsarassamit.github.io/pathops/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Axel Loosme" />
+  <meta property="og:url" content="https://axelsarassamit.github.io/pathops/" />
+  <meta property="og:title" content="PathOps Console – RBAC &amp; Release Controls | Axel Loosme" />
+  <meta property="og:description" content="Role-scoped staff review, SHA-256 approval digests, App Check, and atomic Firestore release transactions behind PathMove." />
   <meta property="og:image" content="https://axelsarassamit.github.io/assets/engineering/pathops-approvals.webp" />
-  <meta property="og:type" content="article" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="PathOps Console – RBAC &amp; Release Controls | Axel Loosme" />
+  <meta name="twitter:description" content="Role-scoped staff review, SHA-256 approval digests, App Check, and atomic Firestore release transactions." />
+  <meta name="twitter:image" content="https://axelsarassamit.github.io/assets/engineering/pathops-approvals.webp" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "PathOps Staff Operations Console",
+    "url": "https://visa-guide-dd231.web.app/pathops/",
+    "sameAs": "https://axelsarassamit.github.io/pathops/",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Web",
+    "description": "Role-scoped staff review, approvals, and release-preparation console with server-resolved grants, SHA-256 exact-version digests, and atomic Firestore transactions.",
+    "author": {
+      "@type": "Person",
+      "name": "Rikard Axel Loosme",
+      "alternateName": "Axel Loosme",
+      "url": "https://axelsarassamit.github.io/"
+    }
+  }
+  </script>
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
   <script>
     try { if (localStorage.getItem('axel_chassis_theme') === 'light') document.documentElement.classList.add('light'); } catch (e) {}
@@ -17,7 +43,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/app.css?v=20261217c" />
+  <link rel="stylesheet" href="/assets/app.css?v=20261217h" />
   <script type="module" src="/assets/js/nav.js"></script>
 </head>
 <body>
@@ -51,12 +77,12 @@
               </div>
 
               <h1 class="font-display text-3xl sm:text-5xl lg:text-[54px] font-bold leading-[1.04] tracking-[-0.03em] text-[#f5f2eb]">
-                Show the work—and enforce its limits.<br />
-                <span class="text-[#dfb044]">Role-scoped staff operations for PathMove.</span>
+                Show the work—and its limits.<br />
+                <span class="text-[#dfb044]">Staff operations built for separation of duties.</span>
               </h1>
 
               <p class="text-sm sm:text-base text-[#9aa7b8] leading-relaxed max-w-2xl">
-                PathOps is the separated staff review, approvals, and release-preparation console behind PathMove. Authoring, qualified review, and release authority never collapse into one role: permissions resolve on the server, approvals bind to exact SHA-256 digests, and Firestore transactions write the release, audit log, and idempotency receipt atomically.
+                I built PathOps to keep staff review, approvals, and release prep strictly separated from PathMove. The person writing content should never be the same person signing off on it or pushing it live—so grants resolve on the server, approvals lock to an exact SHA-256 hash, and Firestore writes the release, audit log, and retry receipt in one atomic transaction.
               </p>
 
               <div class="flex flex-wrap items-center gap-3 pt-1">
@@ -103,23 +129,23 @@
         </div>
 
         <!-- 4-Column Control Telemetry Strip -->
-        <div class="relative z-10 border-t border-white/12 grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 divide-x divide-white/12 bg-[#0b1220]/90">
-          <div class="px-4 sm:px-6 py-4 space-y-1">
+        <div class="relative z-10 border-t border-white/12 bg-white/12 grid grid-cols-2 lg:grid-cols-4 gap-px">
+          <div class="bg-[#0b1220] px-4 sm:px-6 py-4 space-y-1">
             <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-[#5faab5]">Authority Resolution</div>
             <div class="font-display font-bold text-base sm:text-lg text-[#f5f2eb]">Server-Side Grants</div>
             <div class="text-xs text-[#9aa7b8]">Body role claims never trusted</div>
           </div>
-          <div class="px-4 sm:px-6 py-4 space-y-1">
+          <div class="bg-[#0b1220] px-4 sm:px-6 py-4 space-y-1">
             <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-[#dfb044]">Approval Binding</div>
             <div class="font-display font-bold text-base sm:text-lg text-[#f5f2eb]">SHA-256 Digest</div>
             <div class="text-xs text-[#9aa7b8]">Exact-version tamper check</div>
           </div>
-          <div class="px-4 sm:px-6 py-4 space-y-1">
+          <div class="bg-[#0b1220] px-4 sm:px-6 py-4 space-y-1">
             <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-[#ff3b42]">Write Guarantee</div>
             <div class="font-display font-bold text-base sm:text-lg text-[#f5f2eb]">Atomic Firestore Tx</div>
             <div class="text-xs text-[#9aa7b8]">Release + audit + retry receipt</div>
           </div>
-          <div class="px-4 sm:px-6 py-4 space-y-1">
+          <div class="bg-[#0b1220] px-4 sm:px-6 py-4 space-y-1">
             <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-[#5faab5]">Client Rules</div>
             <div class="font-display font-bold text-base sm:text-lg text-[#f5f2eb]">Deny-All Protected</div>
             <div class="text-xs text-[#9aa7b8]">App Check + versioned projections</div>
@@ -134,10 +160,10 @@
         <div class="space-y-2.5 max-w-3xl">
           <span class="eyebrow-box">01 // Role-Scoped Workspaces</span>
           <h2 class="font-display text-2xl sm:text-4xl font-bold text-ink tracking-tight">
-            Authoring, qualified review, and release authority never merge.
+            Keep authoring, review, and release separate.
           </h2>
           <p class="text-sm sm:text-base text-muted leading-relaxed">
-            PathOps uses one shared staff-area rail with contextual module menus. Disabled buttons are intentional UX: every operator sees the exact governance boundary for their role rather than letting any role trigger every action.
+            I kept one shared sidebar rail across every department so staff don’t have to relearn navigation on every screen. Disabled buttons are intentional—I want every operator to see where their authority stops instead of letting every role click everything.
           </p>
         </div>
 
@@ -199,10 +225,10 @@
         <div class="space-y-2.5 max-w-3xl">
           <span class="eyebrow-box">02 // Implemented Backend Release Controls</span>
           <h2 class="font-display text-2xl sm:text-4xl font-bold text-ink tracking-tight">
-            Prepare only the exact approved digest—in one atomic transaction.
+            A button in a browser never decides authority.
           </h2>
           <p class="text-sm sm:text-base text-muted leading-relaxed">
-            A button in a browser never decides authority. PathOps resolves identity from the authenticated App Check request context, validates a closed schema, checks exact-version SHA-256 approval digests, and commits the prepared release, audit log, and idempotency receipt together.
+            I wired the backend so identity comes from the authenticated App Check request context—never a role string in the body. Before anything is written, the function checks the closed schema, verifies the exact SHA-256 approval hash, and commits the prepared release, audit log, and retry receipt together.
           </p>
         </div>
 

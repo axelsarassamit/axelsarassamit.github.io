@@ -3,21 +3,45 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PathMove, PathOps &amp; PathAssure | Axel Loosme</title>
-  <meta name="description" content="Technical notes on Axel Loosme's PathMove prototype, PathOps operations console and PathAssure concept, with clearly labelled screenshots and implementation boundaries." />
-  <meta property="og:title" content="PathMove, PathOps & PathAssure | Axel Loosme" />
-  <meta property="og:description" content="React/TypeScript customer workflow prototype, RBAC staff console with Firestore release transactions, and operational assurance concept." />
-  <meta property="og:image" content="https://axelsarassamit.github.io/assets/og-banner.png" />
+  <title>PathMove, PathOps &amp; PathAssure Architecture | Axel Loosme</title>
+  <meta name="description" content="Architecture notes on the three PathOne products I built: PathMove customer intake, PathOps RBAC release console, and PathAssure continuous operational assurance." />
+  <meta name="author" content="Rikard Axel Loosme" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#060a12" />
+  <link rel="canonical" href="https://axelsarassamit.github.io/product-engineering.html" />
+  <meta property="og:site_name" content="Axel Loosme" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:title" content="PathMove, PathOps &amp; PathAssure Architecture | Axel Loosme" />
+  <meta property="og:description" content="React/TypeScript customer intake, RBAC staff console with Firestore release transactions, and continuous IT readiness assurance." />
+  <meta property="og:image" content="https://axelsarassamit.github.io/assets/engineering/pathops-approvals.webp" />
+  <meta property="og:url" content="https://axelsarassamit.github.io/product-engineering.html" />
   <meta property="og:type" content="article" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="PathMove, PathOps &amp; PathAssure Architecture | Axel Loosme" />
+  <meta name="twitter:description" content="React/TypeScript customer intake, RBAC staff console with Firestore release transactions, and continuous IT readiness assurance." />
+  <meta name="twitter:image" content="https://axelsarassamit.github.io/assets/engineering/pathops-approvals.webp" />
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "PathMove, PathOps & PathAssure — Suite Architecture & Release Controls",
+    "url": "https://axelsarassamit.github.io/product-engineering.html",
+    "description": "Technical architecture notes on PathMove, PathOps, and PathAssure built by Rikard Axel Loosme.",
+    "author": {
+      "@type": "Person",
+      "name": "Rikard Axel Loosme",
+      "url": "https://axelsarassamit.github.io/"
+    }
+  }
+  </script>
   <script>
     try { if (localStorage.getItem('axel_chassis_theme') === 'light') document.documentElement.classList.add('light'); } catch (e) {}
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/app.css?v=20261217c" />
+  <link rel="stylesheet" href="/assets/app.css?v=20261217h" />
   <script type="module" src="/assets/app.js"></script>
 </head>
 <body>
@@ -41,7 +65,7 @@
           PathMove, PathOps &amp; PathAssure.
         </h1>
         <p class="text-base sm:text-lg text-muted leading-relaxed">
-          Bringing together the customer journey, staff release controls, and an operational readiness and assurance model with clear implementation boundaries.
+          How I split the PathOne suite into three separate tools—customer intake, staff release approval, and operational assurance—so permissions, evidence, and version digests never blur together.
         </p>
         <div class="status-callout">
           <strong>Current Development Scope</strong>

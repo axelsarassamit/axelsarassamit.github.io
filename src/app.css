@@ -131,6 +131,16 @@ html.light {
   h1, h2, h3, h4 {
     font-family: var(--font-display);
     text-wrap: balance;
+    overflow-wrap: break-word;
+  }
+
+  code {
+    overflow-wrap: anywhere;
+  }
+
+  pre {
+    max-width: 100%;
+    overflow-x: auto;
   }
 
   ::selection {
@@ -145,6 +155,7 @@ html.light {
 
 .cad-page {
   padding-inline: 0;
+  overflow-x: clip;
 }
 
 @media (min-width: 640px) {
@@ -164,6 +175,10 @@ html.light {
   margin-inline: auto;
   border-inline: none;
   position: relative;
+}
+
+.cad-frame .grid > * {
+  min-width: 0;
 }
 
 @media (min-width: 640px) {
@@ -1146,6 +1161,49 @@ dialog.al-drawer:not([open]) {
 
 .inline-case-link:hover { text-decoration: underline; }
 
+/* Seamless zero-sharp-edge executive portrait blend */
+.portrait-seamless,
+.portrait-seamless-dark {
+  display: block;
+  object-fit: cover;
+  object-position: 50% 18%;
+  border: 0;
+  border-radius: 9999px;
+  -webkit-mask-image: radial-gradient(
+    circle at 50% 45%,
+    #000000 48%,
+    rgba(0, 0, 0, 0.84) 60%,
+    rgba(0, 0, 0, 0.32) 76%,
+    transparent 96%
+  );
+  mask-image: radial-gradient(
+    circle at 50% 45%,
+    #000000 48%,
+    rgba(0, 0, 0, 0.84) 60%,
+    rgba(0, 0, 0, 0.32) 76%,
+    transparent 96%
+  );
+  user-select: none;
+  pointer-events: none;
+}
+
+html.light .portrait-seamless {
+  -webkit-mask-image: radial-gradient(
+    circle at 50% 47%,
+    #000000 58%,
+    rgba(0, 0, 0, 0.9) 70%,
+    rgba(0, 0, 0, 0.25) 86%,
+    transparent 98%
+  );
+  mask-image: radial-gradient(
+    circle at 50% 47%,
+    #000000 58%,
+    rgba(0, 0, 0, 0.9) 70%,
+    rgba(0, 0, 0, 0.25) 86%,
+    transparent 98%
+  );
+}
+
 @media (prefers-reduced-motion: reduce) {
   .marquee-track { animation: none; }
   html { scroll-behavior: auto; }
@@ -1216,6 +1274,14 @@ dialog.al-drawer:not([open]) {
     border-bottom: 1.5pt solid #0b1b32 !important;
     padding: 0 0 10pt 0 !important;
     margin-bottom: 12pt !important;
+  }
+
+  .portrait-seamless {
+    -webkit-mask-image: none !important;
+    mask-image: none !important;
+    border-radius: 9999px !important;
+    width: 74pt !important;
+    height: 74pt !important;
   }
 
   .cv-role-block,
