@@ -49,10 +49,10 @@ class ALCadStage extends HTMLElement {
         <div class="absolute top-3 sm:top-4 left-3 sm:left-4 right-3 sm:right-4 flex items-center justify-between gap-2 pointer-events-none font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.12em] sm:tracking-[0.14em]">
           <span data-stage-label class="px-2 sm:px-2.5 py-1 bg-black/75 border border-white/15 text-[#dfb044] truncate">${initial.label}</span>
           <div class="flex items-center gap-1.5 pointer-events-auto">
-            <div class="hidden sm:flex items-center gap-1 bg-black/75 border border-white/15 p-0.5">
-              <button type="button" data-stage-btn="0" class="px-1.5 py-0.5 text-[9px] text-[#060a12] bg-[#5faab5] font-semibold cursor-pointer">01</button>
-              <button type="button" data-stage-btn="1" class="px-1.5 py-0.5 text-[9px] text-[#9aa7b8] hover:text-white cursor-pointer">02</button>
-              <button type="button" data-stage-btn="2" class="px-1.5 py-0.5 text-[9px] text-[#9aa7b8] hover:text-white cursor-pointer">03</button>
+            <div class="flex items-center gap-1 bg-black/80 border border-white/15 p-0.5">
+              <button type="button" data-stage-btn="0" class="min-w-[26px] min-h-[24px] px-1.5 py-0.5 text-[9px] text-[#060a12] bg-[#5faab5] font-semibold cursor-pointer">01</button>
+              <button type="button" data-stage-btn="1" class="min-w-[26px] min-h-[24px] px-1.5 py-0.5 text-[9px] text-[#9aa7b8] hover:text-white cursor-pointer">02</button>
+              <button type="button" data-stage-btn="2" class="min-w-[26px] min-h-[24px] px-1.5 py-0.5 text-[9px] text-[#9aa7b8] hover:text-white cursor-pointer">03</button>
             </div>
             <span class="hidden md:flex px-2.5 py-1 bg-black/75 border border-white/15 text-[#98a0ae] items-center gap-1.5 shrink-0 pointer-events-none">
               <span class="status-dot"></span><span>TELEMETRY ACTIVE</span>
@@ -312,7 +312,7 @@ class ALCadStage extends HTMLElement {
         ctx.fill();
       });
 
-      const bw = compact ? Math.min(144, Math.floor(w * 0.44)) : 152;
+      const bw = compact ? Math.min(144, Math.floor((w - 28) / 2)) : 152;
       const bh = compact ? 34 : 38;
       nodes.forEach((n) => {
         ctx.fillStyle = '#0c0e13';

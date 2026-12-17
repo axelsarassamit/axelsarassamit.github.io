@@ -8,6 +8,8 @@
    Auto-pauses offscreen via IntersectionObserver; respects reduced motion.
    ========================================================================== */
 
+import { VENDOR_LOGOS } from './vendor-logos.js';
+
 const REDUCED_MOTION =
   typeof window !== 'undefined' &&
   window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -209,15 +211,15 @@ class ALCadBlueprint extends HTMLElement {
     this.innerHTML = `
       <div class="bg-[#070d17] border border-line cad-corners overflow-hidden">
         <!-- Blueprint Selector Rail -->
-        <div class="grid grid-cols-2 lg:grid-cols-4 border-b border-line bg-[#0b1220] divide-y sm:divide-y-0 divide-x divide-(--line)">
+        <div class="grid grid-cols-2 lg:grid-cols-4 border-b border-line bg-(--line) gap-px">
           ${BLUEPRINTS.map(
             (bp, idx) => `
-            <button type="button" data-bp-idx="${idx}" aria-pressed="${idx === 0}" class="bp-tab group px-4 py-3.5 text-left transition cursor-pointer ${
-              idx === 0 ? 'bg-[#070d17] border-b-2 border-b-[#e11d24]' : 'hover:bg-[#111b2e]'
+            <button type="button" data-bp-idx="${idx}" aria-pressed="${idx === 0}" class="bp-tab group min-h-[56px] px-3 sm:px-4 py-3 text-left transition cursor-pointer ${
+              idx === 0 ? 'bg-[#070d17] border-b-2 border-b-[#e11d24]' : 'bg-[#0b1220] hover:bg-[#111b2e]'
             }">
-              <div class="flex items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-[0.14em]">
+              <div class="flex items-center justify-between gap-1.5 font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.12em] sm:tracking-[0.14em]">
                 <span class="${idx === 0 ? 'text-[#dfb044]' : 'text-[#5faab5]'}">${bp.code}</span>
-                <span class="text-[#67778c]">${bp.tag}</span>
+                <span class="text-[#67778c] truncate">${bp.tag}</span>
               </div>
               <div class="font-display font-bold text-xs sm:text-sm mt-1 truncate ${
                 idx === 0 ? 'text-[#f5f2eb]' : 'text-[#9aa7b8] group-hover:text-[#f5f2eb]'
@@ -298,9 +300,9 @@ class ALCadBlueprint extends HTMLElement {
       const py = (ptr.y - 0.5) * (compact ? 4 : 12);
       const leftX = w * (compact ? 0.25 : 0.24) + px;
       const rightX = w * (compact ? 0.75 : 0.76) + px;
-      const baseY = h * 0.62 + py;
-      const rx = compact ? 52 : 76;
-      const ry = compact ? 24 : 34;
+      const baseY = h * (compact ? 0.58 : 0.62) + py;
+      const rx = compact ? Math.min(46, w * 0.13) : 76;
+      const ry = compact ? 20 : 34;
 
       // Ground reference plane
       ctx.strokeStyle = 'rgba(95,170,181,0.18)';
@@ -411,12 +413,106 @@ class ALCadBlueprint extends HTMLElement {
       }
       ctx.stroke();
 
-      drawBoxTag(ctx, Math.max(14, leftX - 72), h - 108, 146, 38, 'BANGKOK CORE', '61 CLIENTS · PRIMARY', PALETTE.red);
-      drawBoxTag(ctx, Math.min(w - 160, rightX - 72), h - 108, 146, 38, 'HUA HIN EDGE', '16 CLIENTS · AUTO-FAILOVER', PALETTE.green);
+      const tagW = compact ? Math.min(138, Math.floor((w - 28) / 2)) : 146;
+      const tagY = compact ? h - 88 : h - 108;
+      drawBoxTag(ctx, compact ? 10 : Math.max(14, leftX - 72), tagY, tagW, 38, 'BANGKOK CORE', compact ? '61 CLIENTS' : '61 CLIENTS · PRIMARY', PALETTE.red);
+      drawBoxTag(ctx, compact ? w - tagW - 10 : Math.min(w - 160, rightX - 72), tagY, tagW, 38, 'HUA HIN EDGE', compact ? '16 · FAILOVER' : '16 CLIENTS · AUTO-FAILOVER', PALETTE.green);
     };
 
     const drawJamf = (ctx, w, h, t, ptr) => {
       const compact = w < 640;
+
+      if (compact) {
+        // Dedicated 2-tier mobile vertical layout (zero horizontal crowding on phones)
+        const topY = h * 0.28;
+        const stages = [
+          { x: w * 0.18, label: 'ABM', sub: 'DEP', accent: PALETTE.ink },
+          { x: w * 0.50, label: 'JAMF PRO', sub: 'POLICIES', accent: PALETTE.teal },
+          { x: w * 0.82, label: 'MACOPS', sub: 'XDR QA', accent: PALETTE.gold },
+        ];
+        const r = 20;
+
+        for (let i = 0; i < stages.length - 1; i++) {
+          const a = stages[i];
+          const b = stages[i + 1];
+          ctx.strokeStyle = 'rgba(95,170,181,0.5)';
+          ctx.lineWidth = 1.4;
+          ctx.beginPath();
+          ctx.moveTo(a.x + r + 4, topY);
+          ctx.lineTo(b.x - r - 4, topY);
+          ctx.stroke();
+
+          const prog = (t * 0.0005 + i * 0.37) % 1;
+          const px = a.x + r + 4 + (b.x - a.x - (r + 4) * 2) * prog;
+          ctx.fillStyle = i === 0 ? PALETTE.teal : PALETTE.redBright;
+          ctx.fillRect(px - 4, topY - 2, 8, 4);
+        }
+
+        stages.forEach((st, idx) => {
+          ctx.save();
+          ctx.translate(st.x, topY);
+          ctx.rotate(t * 0.00025 * (idx % 2 === 0 ? 1 : -1));
+          ctx.strokeStyle = st.accent;
+          ctx.lineWidth = 1.25;
+          ctx.beginPath();
+          for (let k = 0; k < 6; k++) {
+            const ang = (Math.PI / 3) * k;
+            const x = Math.cos(ang) * r;
+            const y = Math.sin(ang) * r;
+            if (k === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          ctx.closePath();
+          ctx.stroke();
+          ctx.restore();
+
+          ctx.fillStyle = PALETTE.ink;
+          ctx.font = '600 9px "JetBrains Mono", monospace';
+          ctx.textAlign = 'center';
+          ctx.fillText(st.label, st.x, topY + r + 15);
+          ctx.fillStyle = PALETTE.muted;
+          ctx.font = '400 8px "JetBrains Mono", monospace';
+          ctx.fillText(st.sub, st.x, topY + r + 26);
+          ctx.textAlign = 'left';
+        });
+
+        // Vertical drop line into bottom Mac Fleet matrix
+        const gx0 = w * 0.12;
+        const gridW = w * 0.76;
+        const gy0 = h * 0.52;
+        const gridH = h * 0.25;
+        ctx.strokeStyle = 'rgba(223,176,68,0.35)';
+        ctx.beginPath();
+        ctx.moveTo(w * 0.50, topY + r + 30);
+        ctx.lineTo(w * 0.50, gy0 - 6);
+        ctx.stroke();
+
+        const cols = 12;
+        const rows = 4;
+        const sweep = (t * 0.00045) % 1;
+        const cellW = gridW / cols;
+        const cellH = gridH / rows;
+        for (let row = 0; row < rows; row++) {
+          for (let col = 0; col < cols; col++) {
+            const x = gx0 + col * cellW;
+            const y = gy0 + row * cellH;
+            const norm = (row * cols + col) / (rows * cols);
+            const enrolled = norm <= sweep;
+            const activeHead = Math.abs(norm - sweep) < 0.04;
+            ctx.fillStyle = activeHead
+              ? PALETTE.redBright
+              : enrolled
+                ? 'rgba(95,170,181,0.75)'
+                : 'rgba(245,242,235,0.12)';
+            ctx.fillRect(x + 2, y + 2, Math.max(4, cellW - 4), Math.max(4, cellH - 4));
+          }
+        }
+
+        const enrolledCount = Math.round(410 + sweep * 90);
+        drawBoxTag(ctx, (w - 160) / 2, gy0 + gridH + 10, 160, 34, `${enrolledCount} / 500 MACS`, 'ZERO-TOUCH ENROLLED', PALETTE.red);
+        return;
+      }
+
       const cy = h * 0.50 + (ptr.y - 0.5) * 10;
       const stages = [
         { x: w * 0.14, label: 'APPLE ABM', sub: 'ZERO-TOUCH DEP', accent: PALETTE.ink },
@@ -534,10 +630,10 @@ class ALCadBlueprint extends HTMLElement {
 
     const drawRackElevation = (ctx, w, h, t, ptr) => {
       const compact = w < 620;
-      const rackW = compact ? Math.min(220, w * 0.58) : 280;
-      const rackH = h - 120;
-      const rx = w * (compact ? 0.22 : 0.30) + (ptr.x - 0.5) * 14;
-      const ry = 58;
+      const rackW = compact ? Math.min(230, w - 84) : 280;
+      const rackH = h - 114;
+      const rx = compact ? Math.max(52, (w - rackW) / 2 + 14) : w * 0.30 + (ptr.x - 0.5) * 14;
+      const ry = 54;
 
       // Outer 42U Cabinet Chassis
       ctx.strokeStyle = 'rgba(245,242,235,0.45)';
@@ -547,7 +643,7 @@ class ALCadBlueprint extends HTMLElement {
       ctx.strokeRect(rx + 10, ry + 8, rackW - 20, rackH - 16);
 
       // Left U-Height Dimension Rail
-      const railX = rx - 28;
+      const railX = rx - 20;
       ctx.strokeStyle = 'rgba(223,176,68,0.45)';
       ctx.lineWidth = 1;
       ctx.beginPath();
@@ -561,25 +657,25 @@ class ALCadBlueprint extends HTMLElement {
         const y = ry + 8 + u * unitH;
         const labelU = 42 - u * 2;
         ctx.beginPath();
-        ctx.moveTo(railX - (u % 3 === 0 ? 7 : 3), y);
+        ctx.moveTo(railX - (u % 3 === 0 ? 6 : 3), y);
         ctx.lineTo(railX + 3, y);
         ctx.stroke();
         if (u % 3 === 0) {
           ctx.fillStyle = PALETTE.gold;
-          ctx.font = '500 9px "JetBrains Mono", monospace';
-          ctx.fillText(`${String(labelU).padStart(2, '0')}U`, railX - 30, y + 3);
+          ctx.font = '500 8.5px "JetBrains Mono", monospace';
+          ctx.fillText(`${String(labelU).padStart(2, '0')}U`, Math.max(6, railX - 28), y + 3);
         }
       }
 
       // Rack Equipment Modules
       const modules = [
-        { start: 0, span: 2, label: 'FIBER PATCH // OM4 24-PORT', ports: 12, color: PALETTE.teal },
-        { start: 2, span: 2, label: 'ARUBA / MERAKI CORE SW-01', ports: 16, color: PALETTE.teal },
-        { start: 4, span: 2, label: 'PALO ALTO FIREWALL HA', ports: 8, color: PALETTE.redBright },
-        { start: 7, span: 3, label: 'DELL POWEREDGE // PROXMOX-01', ports: 6, color: PALETTE.ink },
-        { start: 10, span: 3, label: 'DELL POWEREDGE // VMWARE-02', ports: 6, color: PALETTE.ink },
-        { start: 14, span: 3, label: 'SAN / ARCSERVE BACKUP ARRAY', ports: 8, color: PALETTE.gold },
-        { start: 18, span: 3, label: 'DUAL-CONVERSION UPS + PDU', ports: 4, color: PALETTE.green },
+        { start: 0, span: 2, label: compact ? 'FIBER PATCH // OM4' : 'FIBER PATCH // OM4 24-PORT', ports: 12, color: PALETTE.teal },
+        { start: 2, span: 2, label: compact ? 'ARUBA / MERAKI CORE' : 'ARUBA / MERAKI CORE SW-01', ports: 16, color: PALETTE.teal },
+        { start: 4, span: 2, label: compact ? 'PALO ALTO FW HA' : 'PALO ALTO FIREWALL HA', ports: 8, color: PALETTE.redBright },
+        { start: 7, span: 3, label: compact ? 'POWEREDGE // PROXMOX' : 'DELL POWEREDGE // PROXMOX-01', ports: 6, color: PALETTE.ink },
+        { start: 10, span: 3, label: compact ? 'POWEREDGE // VMWARE' : 'DELL POWEREDGE // VMWARE-02', ports: 6, color: PALETTE.ink },
+        { start: 14, span: 3, label: compact ? 'SAN // ARCSERVE' : 'SAN / ARCSERVE BACKUP ARRAY', ports: 8, color: PALETTE.gold },
+        { start: 18, span: 3, label: compact ? 'DUAL UPS + PDU' : 'DUAL-CONVERSION UPS + PDU', ports: 4, color: PALETTE.green },
       ];
 
       // Fluke / SignalTEK optical sweep scanline
@@ -759,6 +855,7 @@ class ALCadBlueprint extends HTMLElement {
         const active = i === idx;
         btn.setAttribute('aria-pressed', String(active));
         btn.classList.toggle('bg-[#070d17]', active);
+        btn.classList.toggle('bg-[#0b1220]', !active);
         btn.classList.toggle('border-b-2', active);
         btn.classList.toggle('border-b-[#e11d24]', active);
         btn.classList.toggle('hover:bg-[#111b2e]', !active);
@@ -872,11 +969,15 @@ class ALCadScope extends HTMLElement {
       ctx.lineTo(scanX, h);
       ctx.stroke();
 
-      // Bottom live telemetry readouts
+      // Bottom live telemetry readouts (compact-safe on 360px phones)
       const rtt = (11.2 + Math.sin(t * 0.002) * 0.8).toFixed(1);
       ctx.fillStyle = PALETTE.muted;
-      ctx.font = '500 10px "JetBrains Mono", monospace';
-      ctx.fillText(`WG-RTT: ${rtt}ms  //  UPTIME: 99.94%  //  PACKETS: 0.00% LOSS`, 12, h - 10);
+      ctx.font = w < 460 ? '500 9px "JetBrains Mono", monospace' : '500 10px "JetBrains Mono", monospace';
+      const readout =
+        w < 460
+          ? `WG-RTT: ${rtt}ms // SLA 99.94% // 0% LOSS`
+          : `WG-RTT: ${rtt}ms  //  UPTIME: 99.94%  //  PACKETS: 0.00% LOSS`;
+      ctx.fillText(readout, 12, h - 10);
     };
 
     const drawElevation = (ctx, w, h, t) => {
@@ -1064,7 +1165,55 @@ class ALCadMatrix extends HTMLElement {
 
     const drawPipeline = (ctx, w, h, t) => {
       drawGrid(ctx, w, h, 28);
-      const compact = w < 620;
+      const compact = w < 640;
+
+      if (compact) {
+        // Clean 2x2 serpentine CAD circuit for phone screens
+        const bw = Math.min(144, Math.floor((w - 40) / 2));
+        const bh = 40;
+        const leftX = w * 0.27;
+        const rightX = w * 0.73;
+        const topY = h * 0.36;
+        const botY = h * 0.74;
+        const nodes = [
+          { x: leftX, y: topY, title: 'PATHMOVE', sub: 'OBJECTIVE INTAKE', color: PALETTE.teal },
+          { x: rightX, y: topY, title: 'SHA-256 GATE', sub: 'CONTENT DIGEST', color: PALETTE.gold },
+          { x: rightX, y: botY, title: 'PATHOPS RBAC', sub: 'SCOPED APPROVAL', color: PALETTE.redBright },
+          { x: leftX, y: botY, title: 'PATHASSURE', sub: 'AUDIT + SLM', color: PALETTE.green },
+        ];
+
+        for (let i = 0; i < nodes.length - 1; i++) {
+          const a = nodes[i];
+          const b = nodes[i + 1];
+          ctx.strokeStyle = 'rgba(95,170,181,0.45)';
+          ctx.lineWidth = 1.4;
+          ctx.beginPath();
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(b.x, b.y);
+          ctx.stroke();
+
+          const p = (t * 0.00045 + i * 0.33) % 1;
+          const px = a.x + (b.x - a.x) * p;
+          const py = a.y + (b.y - a.y) * p;
+          ctx.fillStyle = i === 1 ? PALETTE.redBright : PALETTE.gold;
+          ctx.fillRect(px - 3.5, py - 3.5, 7, 7);
+        }
+
+        nodes.forEach((n) => {
+          drawBoxTag(
+            ctx,
+            Math.max(8, Math.min(w - bw - 8, n.x - bw / 2)),
+            n.y - bh / 2,
+            bw,
+            bh,
+            n.title,
+            n.sub,
+            n.color
+          );
+        });
+        return;
+      }
+
       const cy = h * 0.54;
       const nodes = [
         { x: w * 0.14, title: 'PATHMOVE', sub: 'OBJECTIVE INTAKE', color: PALETTE.teal },
@@ -1093,7 +1242,7 @@ class ALCadMatrix extends HTMLElement {
         }
       }
 
-      const bw = compact ? Math.min(92, w * 0.22) : 138;
+      const bw = 138;
       const bh = 42;
       nodes.forEach((n, idx) => {
         // Rotating reticle behind each gate
@@ -1104,17 +1253,18 @@ class ALCadMatrix extends HTMLElement {
         ctx.lineWidth = 1;
         ctx.setLineDash([4, 4]);
         ctx.beginPath();
-        ctx.arc(0, 0, compact ? 22 : 32, 0, Math.PI * 2);
+        ctx.arc(0, 0, 32, 0, Math.PI * 2);
         ctx.stroke();
         ctx.setLineDash([]);
         ctx.restore();
 
-        drawBoxTag(ctx, Math.max(8, Math.min(w - bw - 8, n.x - bw / 2)), cy - bh / 2, bw, bh, n.title, compact ? '' : n.sub, n.color);
+        drawBoxTag(ctx, Math.max(8, Math.min(w - bw - 8, n.x - bw / 2)), cy - bh / 2, bw, bh, n.title, n.sub, n.color);
       });
     };
 
     const drawFleet = (ctx, w, h, t, ptr) => {
       drawGrid(ctx, w, h, 28);
+      const compact = w < 520;
       const repos = [
         'atomator',
         'atomator-android',
@@ -1129,9 +1279,9 @@ class ALCadMatrix extends HTMLElement {
         'portfolio',
       ];
 
-      const cx = w * 0.5 + (ptr.x - 0.5) * 20;
-      const cy = h * 0.55 + (ptr.y - 0.5) * 14;
-      const rx = w * 0.39;
+      const cx = w * 0.5 + (ptr.x - 0.5) * (compact ? 8 : 20);
+      const cy = h * 0.55 + (ptr.y - 0.5) * (compact ? 6 : 14);
+      const rx = w * (compact ? 0.31 : 0.39);
       const ry = h * 0.28;
 
       const pts = repos.map((name, idx) => {
@@ -1174,10 +1324,13 @@ class ALCadMatrix extends HTMLElement {
           ctx.arc(p.x, p.y, 2.5 + front * 3, 0, Math.PI * 2);
           ctx.fill();
 
-          if (w > 520 || front > 0.45) {
+          if (!compact || front > 0.45) {
             ctx.fillStyle = `rgba(245,242,235,${0.4 + front * 0.58})`;
-            ctx.font = '500 9px "JetBrains Mono", monospace';
-            ctx.fillText(p.name, p.x + 8, p.y + 3);
+            ctx.font = compact ? '500 8px "JetBrains Mono", monospace' : '500 9px "JetBrains Mono", monospace';
+            const alignRight = p.x > w * 0.66;
+            ctx.textAlign = alignRight ? 'right' : 'left';
+            ctx.fillText(p.name, alignRight ? p.x - 8 : p.x + 8, p.y + 3);
+            ctx.textAlign = 'left';
           }
         });
     };
@@ -1228,158 +1381,27 @@ class ALCadRuler extends HTMLElement {
 }
 
 /* ==========================================================================
-   5. <al-cad-ecosystem> — Monochrome CAD Enterprise Technology & Vendor Grid
-   16 production platforms operated by Axel with crisp inline SVGs & deep links
+   5. <al-cad-ecosystem> — Official Enterprise Brand Marks (Pure Logos, Zero Text)
+   16 verified official brand SVGs arranged in a 4x4 (mobile) / 8x2 (desktop) CAD grid
    ========================================================================== */
-
-const ECOSYSTEM_VENDORS = [
-  {
-    name: 'Microsoft',
-    role: 'M365 · Entra ID · Intune',
-    href: '/microsoft365-migration.html',
-    hoverAccent: 'group-hover:text-teal',
-    svg: `<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="2" y="2" width="9.2" height="9.2"/><rect x="12.8" y="2" width="9.2" height="9.2"/><rect x="2" y="12.8" width="9.2" height="9.2"/><rect x="12.8" y="12.8" width="9.2" height="9.2"/></svg>`,
-  },
-  {
-    name: 'Jamf',
-    role: 'Jamf Pro · ~500 Macs',
-    href: '/new-wave-infrastructure.html',
-    hoverAccent: 'group-hover:text-teal',
-    svg: `<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5L15.4 5.9L12 9.3L8.6 5.9L12 2.5ZM18.1 8.6L21.5 12L18.1 15.4L14.7 12L18.1 8.6ZM5.9 8.6L9.3 12L5.9 15.4L2.5 12L5.9 8.6ZM12 14.7L15.4 18.1L12 21.5L8.6 18.1L12 14.7Z"/></svg>`,
-  },
-  {
-    name: 'Apple',
-    role: 'ABM · Zero-Touch MDM',
-    href: '/new-wave-infrastructure.html',
-    hoverAccent: 'group-hover:text-ink',
-    svg: `<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.36 12.76c-.02-2.08 1.7-3.09 1.78-3.14-.97-1.42-2.48-1.61-3.01-1.63-1.27-.13-2.5.76-3.15.76-.66 0-1.66-.74-2.73-.72-1.4.02-2.7.82-3.42 2.08-1.47 2.55-.38 6.32 1.04 8.39.7 1.01 1.53 2.14 2.63 2.1 1.06-.04 1.46-.68 2.74-.68 1.28 0 1.64.68 2.75.66 1.14-.02 1.86-1.03 2.55-2.04.81-1.17 1.14-2.31 1.16-2.37-.03-.01-2.22-.85-2.24-3.41zM14.3 6.62c.58-.71.97-1.69.86-2.67-.84.03-1.86.56-2.46 1.26-.53.62-1 1.62-.88 2.58.94.07 1.9-.47 2.48-1.17z"/></svg>`,
-  },
-  {
-    name: 'Proxmox',
-    role: 'Proxmox VE · LXC · ZFS',
-    href: '/sweet-infrastructure.html',
-    hoverAccent: 'group-hover:text-gold',
-    svg: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M4 5l6 7-6 7"/><path d="M20 5l-6 7 6 7"/><path d="M8 4l4 4.5L16 4"/><path d="M8 20l4-4.5L16 20"/></svg>`,
-  },
-  {
-    name: 'VMware',
-    role: 'vSphere · ESXi · SAN',
-    href: '/new-wave-infrastructure.html',
-    hoverAccent: 'group-hover:text-teal',
-    svg: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><rect x="3" y="3" width="11" height="11" rx="2"/><rect x="10" y="10" width="11" height="11" rx="2"/></svg>`,
-  },
-  {
-    name: 'Dell',
-    role: 'PowerEdge · Tape · SAN',
-    href: '/new-wave-infrastructure.html',
-    hoverAccent: 'group-hover:text-ink',
-    svg: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M7.5 14.5V9.5h2.3a2.5 2.5 0 0 1 0 5H7.5zM13.2 14.5l2.8-5M15.8 9.5l1.7 5"/></svg>`,
-  },
-  {
-    name: 'Palo Alto',
-    role: 'GlobalProtect · Cortex XDR',
-    href: '/new-wave-infrastructure.html',
-    hoverAccent: 'group-hover:text-red-brand',
-    svg: `<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 16.5L8.5 11l3 3L6 19.5 3 16.5zm4.5-9L13 2l3 3-5.5 5.5-3-3zm4 9L17 11l3 3-5.5 5.5-3-3z"/></svg>`,
-  },
-  {
-    name: 'Cisco Meraki',
-    role: 'Cloud Switching & Wi-Fi',
-    href: '/new-wave-infrastructure.html',
-    hoverAccent: 'group-hover:text-teal',
-    svg: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 13v3M8 9v7M12 5v11M16 9v7M20 13v3"/></svg>`,
-  },
-  {
-    name: 'Aruba',
-    role: 'Enterprise Core Switching',
-    href: '/new-wave-infrastructure.html',
-    hoverAccent: 'group-hover:text-gold',
-    svg: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><path d="M5 19L12 4l7 15"/><path d="M8.5 13.5h7"/><circle cx="12" cy="17.5" r="1.5" fill="currentColor" stroke="none"/></svg>`,
-  },
-  {
-    name: 'Google Workspace',
-    role: 'Identity & Cloud Ops',
-    href: '/sweet-infrastructure.html',
-    hoverAccent: 'group-hover:text-teal',
-    svg: `<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.2 10.2v3.8h5.4c-.24 1.38-1.6 4.04-5.4 4.04-3.25 0-5.9-2.69-5.9-6.04s2.65-6.04 5.9-6.04c1.85 0 3.09.79 3.8 1.47l2.6-2.51C16.93 3.36 14.78 2.4 12.2 2.4 6.9 2.4 2.6 6.7 2.6 12s4.3 9.6 9.6 9.6c5.54 0 9.22-3.9 9.22-9.38 0-.63-.07-1.11-.15-1.59h-9.07z"/></svg>`,
-  },
-  {
-    name: 'Ansible',
-    role: 'Semaphore · Playbooks',
-    href: '/sweet-infrastructure.html',
-    hoverAccent: 'group-hover:text-red-brand',
-    svg: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M8.3 16.2L12.1 7l3.8 9.2-5.4-4.2"/></svg>`,
-  },
-  {
-    name: 'Terraform',
-    role: 'IaC Provisioning',
-    href: '/sweet-infrastructure.html',
-    hoverAccent: 'group-hover:text-teal',
-    svg: `<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.4 3.5l5.2 3v6l-5.2-3v-6zm6 3.5l5.2 3v6l-5.2-3V7zM3.4 7l5.2 3v6l-5.2-3V7zm6 7.5l5.2 3v6l-5.2-3v-6z"/></svg>`,
-  },
-  {
-    name: 'Zabbix',
-    role: 'Host Agents & Alerting',
-    href: '/sweet-infrastructure.html',
-    hoverAccent: 'group-hover:text-red-brand',
-    svg: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18"/><path d="M8 8h8l-8 8h8"/></svg>`,
-  },
-  {
-    name: 'NetBox',
-    role: 'IPAM · Rack Port Maps',
-    href: '/physical-infrastructure.html',
-    hoverAccent: 'group-hover:text-teal',
-    svg: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3" y="4" width="6" height="6"/><rect x="15" y="4" width="6" height="6"/><rect x="9" y="14" width="6" height="6"/><path d="M9 7h6M6 10v3l3 3M18 10v3l-3 3"/></svg>`,
-  },
-  {
-    name: 'WireGuard',
-    role: 'Site-to-Site Encrypted VPN',
-    href: '/sweet-infrastructure.html',
-    hoverAccent: 'group-hover:text-gold',
-    svg: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l8 3.5v5.5c0 4.6-3.3 8.1-8 9.5-4.7-1.4-8-4.9-8-9.5V6.5L12 3z"/><path d="M8.5 12c1-2 2.5-2 3.5 0s2.5 2 3.5 0"/></svg>`,
-  },
-  {
-    name: 'Control4',
-    role: 'Tech 1 · Smart AV & Cabling',
-    href: '/physical-infrastructure.html',
-    hoverAccent: 'group-hover:text-red-brand',
-    svg: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="12,2.5 20.5,7.2 20.5,16.8 12,21.5 3.5,16.8 3.5,7.2"/><path d="M14.5 9.2a3.5 3.5 0 1 0 0 5.6"/></svg>`,
-  },
-];
 
 class ALCadEcosystem extends HTMLElement {
   connectedCallback() {
     this.innerHTML = `
-      <section class="cad-rule px-4 sm:px-10 lg:px-12 py-12 sm:py-16 space-y-8 bg-canvas">
-        <div class="flex flex-wrap items-end justify-between gap-4">
-          <div class="space-y-2.5 max-w-2xl">
-            <span class="eyebrow-box">Production Ecosystem</span>
-            <h2 class="font-display text-2xl sm:text-3xl font-bold text-ink tracking-tight">
-              Platforms &amp; enterprise vendors operated in production.
-            </h2>
-          </div>
-          <a href="/infrastructure/" class="font-mono text-xs text-gold hover:underline">INSPECT FULL STACK SPECS →</a>
+      <section class="cad-rule px-4 sm:px-10 lg:px-12 py-10 sm:py-14 space-y-6 bg-canvas">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <span class="eyebrow-box">Production Ecosystem</span>
+          <a href="/infrastructure/" class="font-mono text-[11px] uppercase tracking-[0.14em] text-gold hover:underline">Inspect Stack →</a>
         </div>
 
-        <div class="border border-line bg-(--line) grid grid-cols-2 sm:grid-cols-4 gap-px">
-          ${ECOSYSTEM_VENDORS.map(
-            (v, idx) => `
-            <a href="${v.href}" class="group bg-surface hover:bg-elevated p-4 sm:p-5 flex flex-col justify-between gap-4 transition">
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-muted group-hover:text-ink transition">${v.svg}</span>
-                <span class="font-mono text-[10px] text-dim ${v.hoverAccent} transition">${String(idx + 1).padStart(2, '0')}</span>
-              </div>
-              <div class="space-y-0.5">
-                <div class="font-display font-bold text-sm sm:text-base text-ink group-hover:text-teal transition">${v.name}</div>
-                <div class="font-mono text-[10px] text-muted truncate">${v.role}</div>
-              </div>
+        <div class="border border-line bg-(--line) grid grid-cols-4 lg:grid-cols-8 gap-px">
+          ${VENDOR_LOGOS.map(
+            (v) => `
+            <a href="${v.href}" aria-label="${v.name}" title="${v.name}" class="group bg-surface hover:bg-elevated h-20 sm:h-24 flex items-center justify-center p-4 sm:p-5 transition">
+              <span class="w-8 h-8 sm:w-9 sm:h-9 text-ink opacity-85 group-hover:opacity-100 group-hover:scale-110 transition duration-200 flex items-center justify-center">${v.svg}</span>
             </a>`
           ).join('')}
         </div>
-
-        <p class="font-mono text-[10px] text-dim leading-relaxed">
-          Platforms, hardware vendors, and open-source ecosystems engineered &amp; administered across enterprise deployments in Sweden, Benelux, and Thailand. All trademarks belong to their respective owners.
-        </p>
       </section>
     `;
   }

@@ -14,8 +14,16 @@
 }
 
 @theme inline {
+  --color-canvas: var(--bg-canvas);
   --color-surface: var(--bg-surface);
   --color-elevated: var(--bg-elevated);
+  --color-ink: var(--ink);
+  --color-muted: var(--ink-muted);
+  --color-dim: var(--ink-dim);
+  --color-line: var(--line);
+  --color-teal: var(--teal-bright);
+  --color-gold: var(--gold);
+  --color-red-brand: var(--red-bright);
 }
 
 /* Native Multi-Page View Transitions (Zero JS Overhead) */
@@ -102,13 +110,14 @@ html.light {
     scroll-padding-top: 5.5rem;
     background-color: var(--bg-canvas);
     color: var(--ink);
+    overflow-x: clip;
   }
 
   body {
     background-color: var(--bg-canvas);
     color: var(--ink);
     font-family: var(--font-sans);
-    overflow-x: hidden;
+    overflow-x: clip;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -600,20 +609,35 @@ al-ascii-watermark {
   display: inline-block;
 }
 
-/* CAD Segmented Filter / Toggle Bar */
+/* CAD Segmented Filter / Toggle Bar (horizontally swipeable on narrow phones) */
 .segmented-bar {
   display: inline-flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
   gap: 2px;
   padding: 3px;
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
   background-color: var(--bg-elevated);
   border: 1px solid var(--line);
   border-radius: 2px;
 }
 
+.segmented-bar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .segmented-bar {
+    flex-wrap: wrap;
+    overflow-x: visible;
+  }
+}
+
 .seg-btn {
-  padding: 0.425rem 0.85rem;
+  min-height: 38px;
+  padding: 0.45rem 0.85rem;
   border-radius: 2px;
   font-family: var(--font-mono);
   font-size: 0.72rem;
@@ -645,7 +669,9 @@ dialog.al-dialog {
   background-color: var(--bg-surface);
   color: var(--ink);
   border-radius: 2px;
-  max-width: calc(100vw - 2rem);
+  max-width: calc(100vw - 1.5rem);
+  max-height: 90dvh;
+  overflow-y: auto;
   box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
 }
 
@@ -718,7 +744,13 @@ dialog.al-drawer:not([open]) {
   background-color: #060a12;
   user-select: none;
   touch-action: pan-y;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 4 / 3;
+}
+
+@media (min-width: 640px) {
+  .compare-slider {
+    aspect-ratio: 16 / 10;
+  }
 }
 
 .compare-slider img {

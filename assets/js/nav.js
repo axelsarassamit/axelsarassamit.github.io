@@ -132,13 +132,13 @@ class ALSiteHeader extends HTMLElement {
             </nav>
 
             <div class="flex items-center gap-2 shrink-0">
-              <button type="button" data-open-search class="inline-flex items-center gap-2 px-2.5 sm:px-3 py-1.5 border border-line bg-surface hover:border-(--teal-bright) text-xs font-mono text-muted hover:text-ink transition cursor-pointer" aria-label="Open command palette">
+              <button type="button" data-open-search class="inline-flex items-center justify-center gap-2 min-w-[40px] h-10 sm:h-9 px-2.5 sm:px-3 border border-line bg-surface hover:border-(--teal-bright) text-xs font-mono text-muted hover:text-ink transition cursor-pointer" aria-label="Open command palette">
                 ${ICONS.search}
                 <span class="hidden sm:inline">Search</span>
                 <kbd class="hidden md:inline text-[10px] px-1 py-0.5 border border-line text-dim">⌘K</kbd>
               </button>
 
-              <button type="button" data-theme-toggle class="w-9 h-9 border border-line bg-surface hover:border-(--teal-bright) flex items-center justify-center text-muted hover:text-ink transition cursor-pointer" aria-label="Toggle Light and Dark theme" title="Toggle Obsidian Dark / Paper Cream Light">
+              <button type="button" data-theme-toggle class="w-10 h-10 sm:w-9 sm:h-9 border border-line bg-surface hover:border-(--teal-bright) flex items-center justify-center text-muted hover:text-ink transition cursor-pointer" aria-label="Toggle Light and Dark theme" title="Toggle Obsidian Dark / Paper Cream Light">
                 <span data-theme-icon>${isLightMode() ? ICONS.moon : ICONS.sun}</span>
               </button>
 
@@ -147,7 +147,7 @@ class ALSiteHeader extends HTMLElement {
                 <span>+</span>
               </button>
 
-              <button type="button" data-mobile-toggle aria-expanded="false" aria-label="Toggle navigation menu" class="lg:hidden w-9 h-9 border border-line bg-surface flex items-center justify-center text-ink cursor-pointer">
+              <button type="button" data-mobile-toggle aria-expanded="false" aria-label="Toggle navigation menu" class="lg:hidden w-10 h-10 border border-line bg-surface flex items-center justify-center text-ink cursor-pointer">
                 ${ICONS.menu}
               </button>
             </div>
@@ -155,19 +155,19 @@ class ALSiteHeader extends HTMLElement {
         </div>
 
         <!-- Mobile Drawer -->
-        <div data-mobile-drawer class="hidden lg:hidden border-t border-line bg-surface px-4 py-4 space-y-4">
+        <div data-mobile-drawer class="hidden lg:hidden border-t border-line bg-surface px-4 py-4 space-y-4 max-h-[82dvh] overflow-y-auto">
           <div class="space-y-2">
             <div class="font-mono text-[10px] uppercase tracking-[0.16em] text-dim">Sections</div>
             <div class="grid grid-cols-2 gap-2 text-xs font-mono uppercase tracking-wider">
-              <a href="/" class="py-2.5 px-3 border border-line bg-elevated text-ink">Overview</a>
-              <a href="/infrastructure/" class="py-2.5 px-3 border border-line bg-elevated text-ink">Infrastructure</a>
-              <a href="/engineering/" class="py-2.5 px-3 border border-line bg-elevated text-gold font-semibold">Engineering &amp; AI</a>
-              <a href="/lab/" class="py-2.5 px-3 border border-line bg-elevated text-ink">GitHub Lab</a>
-              <a href="/resume/" class="py-2.5 px-3 border border-line bg-elevated text-ink">Resume &amp; Certs</a>
-              <a href="/studio/" class="py-2.5 px-3 border border-line bg-elevated text-muted">Creative Studio</a>
+              <a href="/" class="min-h-[44px] flex items-center px-3 border border-line bg-elevated text-ink">Overview</a>
+              <a href="/infrastructure/" class="min-h-[44px] flex items-center px-3 border border-line bg-elevated text-ink">Infrastructure</a>
+              <a href="/engineering/" class="min-h-[44px] flex items-center px-3 border border-line bg-elevated text-gold font-semibold">Engineering &amp; AI</a>
+              <a href="/lab/" class="min-h-[44px] flex items-center px-3 border border-line bg-elevated text-ink">GitHub Lab</a>
+              <a href="/resume/" class="min-h-[44px] flex items-center px-3 border border-line bg-elevated text-ink">Resume &amp; Certs</a>
+              <a href="/studio/" class="min-h-[44px] flex items-center px-3 border border-line bg-elevated text-muted">Creative Studio</a>
             </div>
           </div>
-          <button type="button" data-open-contact class="w-full py-2.5 px-3 bg-red-brand font-mono text-xs uppercase tracking-wider font-semibold cursor-pointer">Contact Axel +</button>
+          <button type="button" data-open-contact class="w-full min-h-[44px] px-3 bg-red-brand font-mono text-xs uppercase tracking-wider font-semibold cursor-pointer">Contact Axel +</button>
         </div>
       </header>
     `;
