@@ -22,9 +22,12 @@
   --color-dim: var(--ink-dim);
   --color-line: var(--line);
   --color-teal: var(--teal-bright);
+  --color-accent: var(--accent);
   --color-gold: var(--gold);
   --color-red-brand: var(--red-bright);
 }
+
+@custom-variant light (&:where(.light, .light *));
 
 /* Native Multi-Page View Transitions (Zero JS Overhead) */
 @view-transition {

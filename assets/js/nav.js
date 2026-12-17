@@ -257,10 +257,16 @@ class ALHeroCanvas extends HTMLElement {
       my = -999;
     });
 
+    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(resize) : null;
+    ro?.observe(this);
     window.addEventListener('resize', resize);
     resize();
     draw(0);
-    this._cleanup = () => cancelAnimationFrame(raf);
+    this._cleanup = () => {
+      cancelAnimationFrame(raf);
+      ro?.disconnect();
+      window.removeEventListener('resize', resize);
+    };
   }
 
   disconnectedCallback() {
@@ -356,6 +362,9 @@ class ALAsciiWatermark extends HTMLElement {
     window.addEventListener('resize', buildGrid);
     window.addEventListener('al:theme-change', draw);
     setTimeout(buildGrid, 60);
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(buildGrid);
+    }
   }
 }
 
