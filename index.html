@@ -12,15 +12,15 @@
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://axelsarassamit.github.io/assets/og-banner.png" />
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
   <script>
     try { if (localStorage.getItem('axel_chassis_theme') === 'light') document.documentElement.classList.add('light'); } catch (e) {}
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/app.css?v=20261217b" />
-  <script type="module" src="assets/app.js?v=20261217b"></script>
+  <link rel="stylesheet" href="/assets/app.css" />
+  <script type="module" src="/assets/js/nav.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#top">Skip to content</a>
@@ -28,14 +28,13 @@
 
   <main id="top" class="cad-page">
     <div class="cad-frame">
-
-      <!-- 01 // CANVA DIAGONAL-SPLIT × ONEQODE CAD HERO + NANO BANANA 3 RACK VISUAL -->
+      <!-- 01 // ORIGINAL CANVA DIAGONAL-SPLIT × ONEQODE CAD HERO + NANO BANANA 3 RACK VISUAL -->
       <section class="relative overflow-hidden bg-[#060a12] text-[#f5f2eb] cad-corners">
         <al-hero-canvas class="absolute inset-0 pointer-events-none opacity-85"></al-hero-canvas>
 
-        <div class="relative z-10 grid lg:grid-cols-12 min-h-[540px] lg:min-h-[640px]">
+        <div class="relative z-10 grid lg:grid-cols-12 min-h-[540px] lg:min-h-[620px]">
           <!-- Left Editorial Column (58%) -->
-          <div class="lg:col-span-7 px-4 sm:px-10 lg:px-14 py-8 sm:py-16 lg:py-20 flex flex-col justify-between gap-7 sm:gap-10">
+          <div class="lg:col-span-7 px-4 sm:px-10 lg:px-14 py-8 sm:py-14 lg:py-16 flex flex-col justify-between gap-7 sm:gap-9">
             <div class="space-y-5 sm:space-y-6">
               <div class="inline-flex flex-wrap items-center gap-2 sm:gap-3 px-3 sm:px-3.5 py-1.5 bg-[#0b1220]/90 border border-[#5faab5]/30 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.12em] sm:tracking-[0.14em]">
                 <span class="inline-flex items-center gap-2 text-[#f5f2eb]">
@@ -46,52 +45,52 @@
                 <span class="text-[#dfb044] font-semibold">Available Immediately</span>
               </div>
 
-              <h1 class="font-display text-[34px] sm:text-5xl lg:text-[64px] font-bold leading-[1.01] tracking-[-0.03em] text-[#f5f2eb]">
+              <h1 class="font-display text-[34px] sm:text-5xl lg:text-[62px] font-bold leading-[1.01] tracking-[-0.03em] text-[#f5f2eb]">
                 No shortcuts.<br />
                 <span class="text-[#ff3b42]">Fix the root cause.</span>
               </h1>
 
-              <!-- Canva Steel-Teal Architectural Rule + Signature Tagline -->
+              <!-- Signature Steel-Teal Architectural Rule + Tagline -->
               <div class="max-w-xl space-y-3 pt-1">
                 <div class="w-32 sm:w-40 h-[2px] bg-[#5faab5]"></div>
                 <p class="font-display text-lg sm:text-xl font-semibold text-[#5faab5] tracking-tight">
                   From the technical design to the working system.
                 </p>
                 <p class="text-sm sm:text-base text-[#9aa7b8] leading-relaxed">
-                  I'm Rikard Axel Loosme (Axel), a Swedish IT infrastructure and operations lead in Bangkok. I've worked with servers, networks, endpoints, and cabling since 1996. Two Proxmox hosts on a tight budget, ~500 Macs in Jamf Pro, or the cables behind a rack: I want the system clean, documented, and working.
+                  I'm Rikard Axel Loosme (Axel), a Swedish IT infrastructure and operations lead in Bangkok. Working with servers, networks, endpoints, and structured cabling since 1996—two Proxmox hosts on a tight budget, ~500 Macs in Jamf Pro, or the cables behind a rack: clean, documented, and working.
                 </p>
               </div>
 
               <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3 pt-1">
-                <a href="resume.html" class="inline-flex items-center justify-center gap-2 px-4 sm:px-6 py-3 sm:py-3.5 rounded-[2px] bg-[#f5f2eb] text-[#060a12] text-xs sm:text-sm font-semibold hover:opacity-90 transition">
+                <a href="/resume/" class="inline-flex items-center justify-center gap-2 px-4 sm:px-6 py-3 sm:py-3.5 rounded-[2px] bg-[#f5f2eb] text-[#060a12] text-xs sm:text-sm font-semibold hover:opacity-90 transition">
                   <span>View Full Resume</span>
                   <span class="font-mono">→</span>
                 </a>
-                <button id="contactHeroBtn" type="button" class="inline-flex items-center justify-center gap-2 px-4 sm:px-6 py-3 sm:py-3.5 rounded-[2px] border border-[#5faab5]/45 bg-[#0b1220]/70 text-[#f5f2eb] text-xs sm:text-sm font-medium hover:border-[#f5f2eb] hover:bg-white/10 transition">
+                <button id="contactHeroBtn" type="button" class="inline-flex items-center justify-center gap-2 px-4 sm:px-6 py-3 sm:py-3.5 rounded-[2px] border border-[#5faab5]/45 bg-[#0b1220]/70 text-[#f5f2eb] text-xs sm:text-sm font-medium hover:border-[#f5f2eb] hover:bg-white/10 transition cursor-pointer">
                   <span>Contact Axel</span>
                   <span class="font-mono">+</span>
                 </button>
-                <button id="copyEmailHero" type="button" class="col-span-2 sm:col-auto inline-flex items-center justify-center gap-2 px-3 py-2 border border-white/15 bg-black/35 font-mono text-xs text-[#9aa7b8] hover:text-white hover:border-[#dfb044] transition">
+                <button id="copyEmailHero" type="button" class="col-span-2 sm:col-auto inline-flex items-center justify-center gap-2 px-3 py-2 border border-white/15 bg-black/35 font-mono text-xs text-[#9aa7b8] hover:text-white hover:border-[#dfb044] transition cursor-pointer">
                   <span class="text-[#dfb044]">COPY //</span>
                   <span>axel.sarassamit@gmail.com</span>
                 </button>
               </div>
             </div>
 
-            <!-- Signature Canva 6-Column Hairline Quick-Jump Bar -->
+            <!-- Signature 6-Column Hairline Quick-Jump Bar -->
             <div class="border border-[#5faab5]/30 bg-[#5faab5]/25 backdrop-blur-sm grid grid-cols-2 sm:grid-cols-6 gap-px font-mono text-[10px] uppercase tracking-[0.12em]">
-              <a href="#systems" class="bg-[#0b1220] px-2.5 py-2.5 sm:py-3 text-[#f5f2eb] hover:bg-[#5faab5]/15 hover:text-[#5faab5] transition text-center">Career Cases</a>
-              <a href="#ai" class="bg-[#0b1220] px-2.5 py-2.5 sm:py-3 text-[#dfb044] hover:bg-[#5faab5]/15 hover:text-[#f5f2eb] transition text-center font-semibold">Applied AI</a>
-              <a href="resume.html" class="bg-[#0b1220] px-2.5 py-2.5 sm:py-3 text-[#f5f2eb] hover:bg-[#5faab5]/15 hover:text-[#5faab5] transition text-center">Resume &amp; CV</a>
-              <a href="resume.html#certifications" class="bg-[#0b1220] px-2.5 py-2.5 sm:py-3 text-[#f5f2eb] hover:bg-[#5faab5]/15 hover:text-[#5faab5] transition text-center">10 THM Certs</a>
-              <a href="lab.html" class="bg-[#0b1220] px-2.5 py-2.5 sm:py-3 text-[#f5f2eb] hover:bg-[#5faab5]/15 hover:text-[#5faab5] transition text-center">GitHub Lab</a>
-              <a href="lab.html#gallery" class="bg-[#0b1220] px-2.5 py-2.5 sm:py-3 text-[#f5f2eb] hover:bg-[#5faab5]/15 hover:text-[#5faab5] transition text-center">Build Photos</a>
+              <a href="/infrastructure/" class="bg-[#0b1220] px-2.5 py-2.5 sm:py-3 text-[#f5f2eb] hover:bg-[#5faab5]/15 hover:text-[#5faab5] transition text-center">Infra Cases</a>
+              <a href="/engineering/" class="bg-[#0b1220] px-2.5 py-2.5 sm:py-3 text-[#dfb044] hover:bg-[#5faab5]/15 hover:text-[#f5f2eb] transition text-center font-semibold">Products &amp; AI</a>
+              <a href="/resume/" class="bg-[#0b1220] px-2.5 py-2.5 sm:py-3 text-[#f5f2eb] hover:bg-[#5faab5]/15 hover:text-[#5faab5] transition text-center">Resume &amp; CV</a>
+              <a href="/resume/#certifications" class="bg-[#0b1220] px-2.5 py-2.5 sm:py-3 text-[#f5f2eb] hover:bg-[#5faab5]/15 hover:text-[#5faab5] transition text-center">17 Certs</a>
+              <a href="/lab/" class="bg-[#0b1220] px-2.5 py-2.5 sm:py-3 text-[#f5f2eb] hover:bg-[#5faab5]/15 hover:text-[#5faab5] transition text-center">GitHub Lab</a>
+              <a href="/ridedeck-gallery.html" class="bg-[#0b1220] px-2.5 py-2.5 sm:py-3 text-[#f5f2eb] hover:bg-[#5faab5]/15 hover:text-[#5faab5] transition text-center">RideDeck UI</a>
             </div>
           </div>
 
           <!-- Right 11° Diagonally Clipped Nano Banana 3 Rack Showcase (42%) -->
           <div class="lg:col-span-5 relative min-h-[250px] sm:min-h-[340px] lg:min-h-full diag-right overflow-hidden border-t lg:border-t-0 border-[#5faab5]/30">
-            <img src="assets/nb-hero-rack.jpg" alt="Precision enterprise server rack aisle with steel-teal fiber optics and crimson status indicators" class="absolute inset-0 w-full h-full object-cover object-center" />
+            <img src="/assets/nb-hero-rack.jpg" alt="Precision enterprise server rack aisle with steel-teal fiber optics and crimson status indicators" referrerPolicy="no-referrer" class="absolute inset-0 w-full h-full object-cover object-center" />
             <div class="absolute inset-0 bg-gradient-to-t from-[#060a12]/90 via-[#060a12]/20 to-[#060a12]/40 pointer-events-none"></div>
 
             <!-- Floating Frosted Telemetry Cards -->
@@ -107,92 +106,73 @@
 
               <div class="frosted-kpi p-3 sm:p-4 lg:max-w-[260px] lg:self-end border-l-2 border-l-[#e11d24] space-y-1 sm:space-y-1.5">
                 <div class="font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.12em] sm:tracking-[0.14em] text-[#dfb044]">ACTIVE GITHUB &amp; LAB</div>
-                <div class="font-display font-bold text-xs sm:text-sm text-[#f5f2eb]">TZClock · Atomator · RideDeck</div>
-                <div class="font-mono text-[10px] sm:text-[11px] text-[#9aa7b8]">12 builds · 8 public GitHub repos</div>
+                <div class="font-display font-bold text-xs sm:text-sm text-[#f5f2eb]">Atomator · RideDeck · Axel AI</div>
+                <div class="font-mono text-[10px] sm:text-[11px] text-[#9aa7b8]">11 public repos · live telemetry</div>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- 4-Column Hairline Telemetry Strip -->
+        <!-- 4-Column Hairline Operational Metrics Strip -->
         <div class="relative z-10 border-t border-white/12 bg-white/12">
           <div class="grid grid-cols-2 lg:grid-cols-4 gap-px">
             <div class="bg-[#080e1a] p-4 sm:p-6">
-              <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-[#5faab5]">01 // Tenure</div>
-              <div class="font-display text-xl sm:text-3xl font-bold mt-1 tabular-nums text-[#f5f2eb]">Since 1996</div>
-              <div class="text-xs text-[#9aa7b8] mt-1">Central IT, manufacturing, hospitality &amp; SMEs</div>
+              <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-[#5faab5]">01 // Uptime &amp; Resilience</div>
+              <div class="font-display text-xl sm:text-3xl font-bold mt-1 tabular-nums text-[#f5f2eb]">99.9%</div>
+              <div class="text-xs text-[#9aa7b8] mt-1">Proxmox VE, VMware ESXi &amp; Hua Hin failover</div>
             </div>
             <div class="bg-[#080e1a] p-4 sm:p-6">
-              <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-[#5faab5]">02 // MacOps Lead</div>
-              <div class="font-display text-xl sm:text-3xl font-bold mt-1 tabular-nums text-[#ff3b42]">~500 Macs</div>
-              <div class="text-xs text-[#9aa7b8] mt-1">Jamf Pro + ABM zero-touch at New Wave Group</div>
+              <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-[#5faab5]">02 // Ansible Efficiency</div>
+              <div class="font-display text-xl sm:text-3xl font-bold mt-1 tabular-nums text-[#ff3b42]">70% Faster</div>
+              <div class="text-xs text-[#9aa7b8] mt-1">Automated deployment via Ansible, Semaphore &amp; Atomator</div>
             </div>
             <div class="bg-[#080e1a] p-4 sm:p-6">
-              <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-[#5faab5]">03 // Multi-Site Linux</div>
-              <div class="font-display text-xl sm:text-3xl font-bold mt-1 tabular-nums text-[#f5f2eb]">77 Endpoints</div>
-              <div class="text-xs text-[#9aa7b8] mt-1">61 Bangkok + 16 Hua Hin on 2 Proxmox hosts</div>
+              <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-[#5faab5]">03 // Zabbix Detection</div>
+              <div class="font-display text-xl sm:text-3xl font-bold mt-1 tabular-nums text-[#f5f2eb]">50% Faster</div>
+              <div class="text-xs text-[#9aa7b8] mt-1">Proactive host agents &amp; structured incident triage</div>
             </div>
             <div class="bg-[#080e1a] p-4 sm:p-6">
-              <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-[#5faab5]">04 // Cloud Migration</div>
-              <div class="font-display text-xl sm:text-3xl font-bold mt-1 tabular-nums text-[#dfb044]">~30 Entities</div>
-              <div class="text-xs text-[#9aa7b8] mt-1">Subsidiary SharePoint migrations (5,000+ users)</div>
+              <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-[#5faab5]">04 // Enterprise Scale</div>
+              <div class="font-display text-xl sm:text-3xl font-bold mt-1 tabular-nums text-[#dfb044]">5,000+ Users</div>
+              <div class="text-xs text-[#9aa7b8] mt-1">25+ countries · ~500 Macs in Jamf · ~30 M365 entities</div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- 02 // PLATFORM & STACK MARQUEE -->
-      <div class="cad-rule py-5 bg-surface">
+      <!-- 02 // LIVE CAD TELEMETRY OSCILLOSCOPE + PLATFORM MARQUEE -->
+      <div class="cad-rule bg-[#060a12]">
+        <al-cad-scope variant="latency"></al-cad-scope>
+      </div>
+
+      <div class="cad-rule py-4 bg-surface">
         <div class="marquee-mask">
-          <div class="marquee-track font-mono text-xs uppercase tracking-[0.2em] text-muted select-none">
-            <span>PROXMOX VE</span><span class="text-teal">●</span>
-            <span>FREEIPA</span><span class="text-red-brand">●</span>
-            <span>JAMF PRO</span><span class="text-teal">●</span>
-            <span>VMWARE vSPHERE</span><span class="text-red-brand">●</span>
-            <span>MICROSOFT 365</span><span class="text-teal">●</span>
-            <span>ENTRA ID</span><span class="text-red-brand">●</span>
-            <span>INTUNE</span><span class="text-teal">●</span>
-            <span>WIREGUARD VPN</span><span class="text-red-brand">●</span>
-            <span>ANSIBLE</span><span class="text-teal">●</span>
-            <span>TERRAFORM</span><span class="text-red-brand">●</span>
-            <span>ZABBIX</span><span class="text-teal">●</span>
-            <span>NETBOX</span><span class="text-red-brand">●</span>
-            <span>PALO ALTO</span><span class="text-teal">●</span>
-            <span>ARUBA / MERAKI</span><span class="text-red-brand">●</span>
-            <span>CONTROL4</span><span class="text-teal">●</span>
-            <span>GEMINI &amp; OPENAI API</span><span class="text-red-brand">●</span>
-            <span>LOCAL SLMS / OLLAMA</span><span class="text-teal">●</span>
-            <span>CODING AGENTS / MCP</span><span class="text-red-brand">●</span>
-            <span>PYTHON / AIOPS</span><span class="text-teal">●</span>
-            <span>TRYHACKME SEC0 · SEC1 · SAL1 · SAL2</span><span class="text-red-brand">●</span>
-            <!-- Seamless duplicate -->
-            <span>PROXMOX VE</span><span class="text-teal">●</span>
-            <span>FREEIPA</span><span class="text-red-brand">●</span>
-            <span>JAMF PRO</span><span class="text-teal">●</span>
-            <span>VMWARE vSPHERE</span><span class="text-red-brand">●</span>
-            <span>MICROSOFT 365</span><span class="text-teal">●</span>
-            <span>ENTRA ID</span><span class="text-red-brand">●</span>
-            <span>INTUNE</span><span class="text-teal">●</span>
-            <span>WIREGUARD VPN</span><span class="text-red-brand">●</span>
-            <span>ANSIBLE</span><span class="text-teal">●</span>
-            <span>TERRAFORM</span><span class="text-red-brand">●</span>
-            <span>ZABBIX</span><span class="text-teal">●</span>
-            <span>NETBOX</span><span class="text-red-brand">●</span>
-            <span>PALO ALTO</span><span class="text-teal">●</span>
-            <span>ARUBA / MERAKI</span><span class="text-red-brand">●</span>
-            <span>CONTROL4</span><span class="text-teal">●</span>
-            <span>GEMINI &amp; OPENAI API</span><span class="text-red-brand">●</span>
-            <span>LOCAL SLMS / OLLAMA</span><span class="text-teal">●</span>
-            <span>CODING AGENTS / MCP</span><span class="text-red-brand">●</span>
-            <span>PYTHON / AIOPS</span><span class="text-teal">●</span>
-            <span>TRYHACKME SEC0 · SEC1 · SAL1 · SAL2</span><span class="text-red-brand">●</span>
+          <div class="marquee-track font-mono text-xs uppercase tracking-[0.16em] text-muted">
+            <span>Proxmox VE</span><span class="text-red-brand">•</span>
+            <span>VMware vSphere</span><span class="text-teal">•</span>
+            <span>Jamf Pro &amp; ABM</span><span class="text-red-brand">•</span>
+            <span>Microsoft 365 &amp; Entra ID</span><span class="text-teal">•</span>
+            <span>FreeIPA &amp; WireGuard</span><span class="text-red-brand">•</span>
+            <span>Ansible &amp; Terraform</span><span class="text-teal">•</span>
+            <span>Zabbix &amp; NetBox</span><span class="text-red-brand">•</span>
+            <span>Control4 &amp; Fluke</span><span class="text-teal">•</span>
+            <span>Proxmox VE</span><span class="text-red-brand">•</span>
+            <span>VMware vSphere</span><span class="text-teal">•</span>
+            <span>Jamf Pro &amp; ABM</span><span class="text-red-brand">•</span>
+            <span>Microsoft 365 &amp; Entra ID</span><span class="text-teal">•</span>
+            <span>FreeIPA &amp; WireGuard</span><span class="text-red-brand">•</span>
+            <span>Ansible &amp; Terraform</span><span class="text-teal">•</span>
+            <span>Zabbix &amp; NetBox</span><span class="text-red-brand">•</span>
+            <span>Control4 &amp; Fluke</span><span class="text-teal">•</span>
           </div>
         </div>
       </div>
 
-      <!-- 03 // WHAT I DO - 3 NANO BANANA 3 STUDIO CAPABILITY PLATES -->
+      <al-cad-ruler code="SEC-01" label="WHAT I DO // CORE DISCIPLINES" coords="BKK 13.7563° N · 100.5018° E"></al-cad-ruler>
+
+      <!-- 03 // WHAT I DO (3 NANO BANANA 3 STUDIO PLATES) -->
       <section class="cad-rule">
-        <div class="px-4 py-10 sm:p-10 lg:p-14 max-w-4xl space-y-5">
+        <div class="px-4 py-10 sm:p-10 lg:p-14 max-w-3xl space-y-4">
           <span class="eyebrow-box">What I Do</span>
           <h2 class="font-display text-3xl sm:text-4xl lg:text-[44px] font-bold leading-[1.08] tracking-[-0.025em]">
             I build infrastructure that stays up, makes sense on paper, and doesn't fall apart when I walk away.
@@ -202,7 +182,7 @@
         <div class="cad-rule grid md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-(--line)">
           <article class="group px-4 py-7 sm:p-8 flex flex-col gap-5 bg-surface/40 hover:bg-surface/80 transition">
             <div class="halftone-media aspect-[4/3] border border-line">
-              <img src="assets/nb-compute-towers.jpg" alt="Isometric cutaway of twin virtualization server towers with steel-teal circuits and crimson status bars" loading="lazy" class="w-full h-full object-cover group-hover:scale-[1.03] transition duration-500" />
+              <img src="/assets/nb-compute-towers.jpg" alt="Isometric cutaway of twin virtualization server towers with steel-teal circuits and crimson status bars" loading="lazy" referrerPolicy="no-referrer" class="w-full h-full object-cover group-hover:scale-[1.03] transition duration-500" />
             </div>
             <div class="space-y-2">
               <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-teal">01 // The Whole Chain</div>
@@ -213,7 +193,7 @@
 
           <article class="group px-4 py-7 sm:p-8 flex flex-col gap-5 bg-surface/40 hover:bg-surface/80 transition">
             <div class="halftone-media aspect-[4/3] border border-line">
-              <img src="assets/nb-cabling.jpg" alt="Precision combed matte-black structured cabling and fiber patch panel with steel-teal LEDs and gold collars" loading="lazy" class="w-full h-full object-cover group-hover:scale-[1.03] transition duration-500" />
+              <img src="/assets/nb-cabling.jpg" alt="Precision combed matte-black structured cabling and fiber patch panel with steel-teal LEDs and gold collars" loading="lazy" referrerPolicy="no-referrer" class="w-full h-full object-cover group-hover:scale-[1.03] transition duration-500" />
             </div>
             <div class="space-y-2">
               <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-gold">02 // Cables &amp; Records</div>
@@ -224,7 +204,7 @@
 
           <article class="group px-4 py-7 sm:p-8 flex flex-col gap-5 bg-surface/40 hover:bg-surface/80 transition">
             <div class="halftone-media aspect-[4/3] border border-line">
-              <img src="assets/nb-telemetry.jpg" alt="Precision carbon-fiber and gunmetal telemetry module with gold calibrated ring, crimson needle, and steel-teal circuit traces" loading="lazy" class="w-full h-full object-cover group-hover:scale-[1.03] transition duration-500" />
+              <img src="/assets/nb-telemetry.jpg" alt="Precision carbon-fiber and gunmetal telemetry module with gold calibrated ring, crimson needle, and steel-teal circuit traces" loading="lazy" referrerPolicy="no-referrer" class="w-full h-full object-cover group-hover:scale-[1.03] transition duration-500" />
             </div>
             <div class="space-y-2">
               <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-red-brand">03 // Repeatable Work</div>
@@ -246,17 +226,17 @@
               I work from the cable in the wall to the script that keeps it running.
             </h2>
             <div>
-              <a href="#systems" class="btn-ghost text-xs font-mono uppercase tracking-wider">
+              <a href="/infrastructure/" class="btn-ghost text-xs font-mono uppercase tracking-wider">
                 <span>Read the Case Studies</span>
                 <span>→</span>
               </a>
             </div>
 
             <div id="cadPillars" class="pt-4">
-              <div class="pillar-item" data-stage-idx="0" data-active="true">
+              <div class="pillar-item" role="button" tabindex="0" aria-pressed="true" data-stage-idx="0" data-active="true">
                 <div class="flex items-center justify-between gap-2">
                   <h3 class="font-display text-lg font-bold">01 // Servers &amp; Virtualization</h3>
-                  <span class="font-mono text-[10px] uppercase tracking-widest text-teal">COMPUTE</span>
+                  <span data-pillar-tag class="font-mono text-[10px] uppercase tracking-widest text-teal">COMPUTE</span>
                 </div>
                 <p class="pillar-desc text-sm text-muted leading-relaxed mt-2">
                   I build around what the business needs and can afford. Proxmox VE, VMware vSphere/ESXi, Dell PowerEdge, FreeIPA, and Active Directory. I test Arcserve restores instead of trusting backup jobs.
@@ -264,10 +244,10 @@
                 <div class="pillar-bar"><div class="pillar-bar-fill"></div></div>
               </div>
 
-              <div class="pillar-item" data-stage-idx="1" data-active="false">
+              <div class="pillar-item" role="button" tabindex="0" aria-pressed="false" data-stage-idx="1" data-active="false">
                 <div class="flex items-center justify-between gap-2">
                   <h3 class="font-display text-lg font-bold text-muted">02 // Networks, Sites &amp; Cabling</h3>
-                  <span class="font-mono text-[10px] uppercase tracking-widest text-dim">NETWORK</span>
+                  <span data-pillar-tag class="font-mono text-[10px] uppercase tracking-widest text-dim">NETWORK</span>
                 </div>
                 <p class="pillar-desc hidden text-sm text-muted leading-relaxed mt-2">
                   I link sites with WireGuard VPN and local failover. I segment VLANs and configure Palo Alto, Aruba, and Meraki. I handle copper, fiber, and Control4 installations myself when needed.
@@ -275,10 +255,10 @@
                 <div class="pillar-bar"><div class="pillar-bar-fill"></div></div>
               </div>
 
-              <div class="pillar-item" data-stage-idx="2" data-active="false">
+              <div class="pillar-item" role="button" tabindex="0" aria-pressed="false" data-stage-idx="2" data-active="false">
                 <div class="flex items-center justify-between gap-2">
                   <h3 class="font-display text-lg font-bold text-muted">03 // Endpoints, Fleet &amp; AI Tools</h3>
-                  <span class="font-mono text-[10px] uppercase tracking-widest text-dim">AUTOMATION</span>
+                  <span data-pillar-tag class="font-mono text-[10px] uppercase tracking-widest text-dim">AUTOMATION</span>
                 </div>
                 <p class="pillar-desc hidden text-sm text-muted leading-relaxed mt-2">
                   I built New Wave's Jamf Pro and Apple Business Manager setup for ~500 Macs from scratch. I led the 10-person KACE-to-Intune Windows MDM migration team. I also build open-source Linux fleet tools, Android apps, and AI workflows.
@@ -294,488 +274,171 @@
         </div>
       </section>
 
-      <div class="cad-hatch"></div>
+      <al-cad-ruler code="SEC-03" label="LIVE SYSTEM BLUEPRINTS // INTERACTIVE CAD DRAFTING BOARD" coords="SCALE 1:1 // 60FPS VECTOR"></al-cad-ruler>
 
-      <!-- 05 // INTERACTIVE TABBED CASE STUDIES WITH FROSTED KPI OVERLAYS -->
-      <section id="systems" class="cad-rule">
-        <div class="px-4 py-10 sm:p-10 lg:p-14 flex flex-wrap items-end justify-between gap-6">
-          <div class="max-w-2xl space-y-4">
-            <span class="eyebrow-box text-red-brand">Case Studies</span>
-            <h2 class="font-display text-3xl sm:text-4xl lg:text-[42px] font-bold leading-[1.08] tracking-[-0.025em]">
-              Real systems I built, migrated, and kept running.
-            </h2>
-          </div>
-          <p class="font-mono text-xs text-muted max-w-sm">
-            Pick a project to see what I was handed, how I built it, and the full technical write-up.
-          </p>
-        </div>
-
-        <div id="caseTabs" class="grid grid-cols-2 lg:grid-cols-4 gap-px bg-(--line) border-y border-line"></div>
-        <div id="caseShowcase" class="grid lg:grid-cols-12"></div>
-      </section>
-
-      <div class="cad-hatch"></div>
-
-      <!-- 06 // APPLIED AI HIGHLIGHTS & VERIFIED CREDENTIALS SNAPSHOT -->
-      <section id="ai" class="cad-rule bg-canvas text-ink px-4 py-10 sm:p-10 lg:p-14">
-        <div class="flex flex-wrap items-end justify-between gap-6 mb-8">
-          <div class="max-w-3xl space-y-4">
-            <span class="eyebrow-box text-gold">Applied AI &amp; Security // Practical, Not Hype</span>
-            <h2 class="font-display text-3xl sm:text-4xl lg:text-[42px] font-bold leading-[1.08] tracking-[-0.025em]">
-              I use AI to ship faster, spot faults earlier, and keep a person in charge.
-            </h2>
-            <p class="text-sm sm:text-base text-muted leading-relaxed max-w-2xl">
-              Practical work with coding agents, multimodal LLM APIs, local SLMs, and AIOps troubleshooting. Backed by security training and human-in-the-loop controls.
-            </p>
-          </div>
-          <div class="flex flex-wrap gap-2 no-print font-mono text-xs">
-            <a href="resume.html#certifications" class="btn-primary py-2.5 px-4 text-xs"><span>Resume &amp; All 17 Certs</span><span class="font-mono">→</span></a>
-          </div>
-        </div>
-
-        <div class="grid md:grid-cols-3 gap-px bg-(--line) border border-line">
-          <article class="p-5 sm:p-7 bg-surface flex flex-col justify-between gap-4">
-            <div class="space-y-3">
-              <div class="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.14em]">
-                <span class="text-teal font-semibold">01 // Agents &amp; APIs</span>
-                <span class="text-dim">MCP · VISION</span>
-              </div>
-              <h3 class="font-display text-lg font-bold">Coding Agents &amp; LLM APIs</h3>
-              <p class="text-sm text-muted leading-relaxed">
-                I work with Antigravity, Codex, and Claude Code over MCP to build and test software faster. I also wire Gemini and OpenAI APIs into working apps like Axel AI Writer and TZClock.
-              </p>
-            </div>
-            <div class="flex flex-wrap gap-1.5 font-mono text-[10px] text-muted pt-2 border-t border-line">
-              <span class="px-2 py-0.5 bg-elevated border border-line">Antigravity</span>
-              <span class="px-2 py-0.5 bg-elevated border border-line">Codex</span>
-              <span class="px-2 py-0.5 bg-elevated border border-line">Claude Code</span>
-              <span class="px-2 py-0.5 bg-elevated border border-line">Gemini API</span>
-            </div>
-          </article>
-
-          <article class="p-5 sm:p-7 bg-surface flex flex-col justify-between gap-4">
-            <div class="space-y-3">
-              <div class="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.14em]">
-                <span class="text-red-brand font-semibold">02 // Private &amp; Ops</span>
-                <span class="text-dim">NO CLOUD</span>
-              </div>
-              <h3 class="font-display text-lg font-bold">Local SLMs &amp; Applied AIOps</h3>
-              <p class="text-sm text-muted leading-relaxed">
-                Not every host log belongs in a public cloud. I run local models through Ollama and LM Studio, build local SLM workflows for Atomator, and tested AI-assisted DNS failover and Zabbix checks at Sweet.
-              </p>
-            </div>
-            <div class="flex flex-wrap gap-1.5 font-mono text-[10px] text-muted pt-2 border-t border-line">
-              <span class="px-2 py-0.5 bg-elevated border border-line">Ollama</span>
-              <span class="px-2 py-0.5 bg-elevated border border-line">LM Studio</span>
-              <span class="px-2 py-0.5 bg-elevated border border-line">Python / Zabbix</span>
-              <span class="px-2 py-0.5 bg-elevated border border-line">Atomator SLM</span>
-            </div>
-          </article>
-
-          <article class="p-5 sm:p-7 bg-surface flex flex-col justify-between gap-4">
-            <div class="space-y-3">
-              <div class="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.14em]">
-                <span class="text-gold font-semibold">03 // Control &amp; Security</span>
-                <span class="text-dim">AUDIT + THM</span>
-              </div>
-              <h3 class="font-display text-lg font-bold">Governance &amp; AI Security</h3>
-              <p class="text-sm text-muted leading-relaxed">
-                Explainable rules, SHA-256 verification, and explicit RBAC boundaries in PathOps and PathAssure. Paired with TryHackMe's AI Security Path, Defending Azure, and SAL1/SAL2 training.
-              </p>
-            </div>
-            <div class="flex flex-wrap gap-1.5 font-mono text-[10px] text-muted pt-2 border-t border-line">
-              <span class="px-2 py-0.5 bg-elevated border border-line">Human Review</span>
-              <span class="px-2 py-0.5 bg-elevated border border-line">SHA-256</span>
-              <span class="px-2 py-0.5 bg-elevated border border-line">RBAC Limits</span>
-              <span class="px-2 py-0.5 bg-elevated border border-line">AI Security Path</span>
-            </div>
-          </article>
-        </div>
-
-        <!-- Compact Credentials & Certifications Bar -->
-        <div class="mt-4 p-4 sm:p-5 bg-elevated border border-line flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div class="space-y-1">
-            <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-gold font-semibold">Certifications // TryHackMe (10) · Network &amp; AV (5) · English (2)</div>
-            <div class="text-xs sm:text-sm text-muted">
-              <strong class="text-ink">TryHackMe:</strong> SEC0, SEC1, SAL1 &amp; SAL2 Certs + AI Security, Defending Azure, Security Engineer, SOC L1/L2 &amp; Advanced Endpoint Paths · <strong class="text-ink">Also:</strong> Araknis PCNA L1/L2, Control4 Tech 1, BEC C1 &amp; TOEIC 880.
-            </div>
-          </div>
-          <a href="resume.html#certifications" class="btn-red py-2.5 px-4 text-xs font-mono uppercase tracking-wider shrink-0">See All 17 Certs →</a>
-        </div>
-      </section>
-
-      <div class="cad-hatch"></div>
-
-      <!-- 07 // FEATURED LAB BUILDS & BUILD PHOTOS PREVIEW -->
-      <section id="software" class="cad-rule px-4 py-10 sm:p-10 lg:p-14 space-y-8">
-        <div class="flex flex-wrap items-end justify-between gap-6">
+      <!-- 05 // INTERACTIVE 4-BLUEPRINT CAD DRAFTING BOARD -->
+      <section id="blueprints" class="cad-rule px-4 sm:px-10 lg:px-12 py-12 sm:py-16 space-y-8 bg-surface/50">
+        <div class="flex flex-wrap items-end justify-between gap-4">
           <div class="space-y-3 max-w-2xl">
-            <span class="eyebrow-box text-teal">GitHub Lab &amp; Build Gallery // Featured Highlights</span>
+            <span class="eyebrow-box text-red-brand">Live CAD Blueprints</span>
             <h2 class="font-display text-3xl sm:text-4xl font-bold leading-[1.08] tracking-[-0.025em]">
-              Built from a real need, on screen and in the rack.
+              Inspect the real architectures in motion.
             </h2>
-            <p class="text-sm text-muted">
-              Four highlighted builds and four field photos below. The Lab page has all 12 builds (8 public GitHub repos) and 21 photos.
+            <p class="text-sm text-muted leading-relaxed">
+              Switch between four live engineering schematics from production systems I built—hover across the blueprint viewport to pan the CAD projection and trace active links.
             </p>
           </div>
-          <div class="flex flex-wrap gap-2 no-print font-mono text-xs">
-            <a href="lab.html" class="btn-primary py-2.5 px-4 text-xs"><span>All 12 Lab Builds</span><span class="font-mono">→</span></a>
-            <a href="lab.html#gallery" class="btn-ghost py-2.5 px-4 text-xs font-mono uppercase tracking-wider">All 21 Photos →</a>
+          <div class="flex flex-wrap gap-2">
+            <a href="/infrastructure/" class="btn-ghost text-xs font-mono uppercase tracking-wider">Infrastructure Specs →</a>
+            <a href="/lab/" class="btn-ghost text-xs font-mono uppercase tracking-wider">Open GitHub Lab →</a>
           </div>
         </div>
 
-        <div id="featuredLabGrid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
-
-        <div class="pt-6 border-t border-line space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="font-mono text-[11px] uppercase tracking-[0.14em] text-gold">Field Hardware &amp; Build Captures (Click to Inspect)</div>
-            <a href="lab.html#gallery" class="font-mono text-xs text-teal hover:underline">Open Full 21-Photo Gallery →</a>
-          </div>
-          <div id="featuredGalleryGrid" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4"></div>
-        </div>
+        <al-cad-blueprint></al-cad-blueprint>
       </section>
 
       <div class="cad-hatch"></div>
 
-      <!-- 08 // ENDORSEMENTS -->
-      <section id="endorsements" class="cad-rule px-4 py-10 sm:p-10 lg:p-14">
-        <div class="space-y-3 mb-8">
-          <span class="eyebrow-box text-gold">Endorsements</span>
-          <h2 class="font-display text-2xl sm:text-3xl font-bold tracking-tight">From people I've worked with.</h2>
+      <!-- 06 // LEAN 4-PORTAL ROUTING GRID -->
+      <section id="systems" class="cad-rule px-4 sm:px-10 lg:px-12 py-12 sm:py-16 space-y-8">
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <div class="space-y-2">
+            <div class="eyebrow-box">Engineering Portals</div>
+            <h2 class="font-display text-2xl sm:text-4xl font-bold text-ink tracking-tight">Choose a system domain</h2>
+          </div>
+          <p class="font-mono text-xs text-muted">Press <kbd class="px-1.5 py-0.5 border border-line bg-elevated text-gold">Ctrl/⌘ + K</kbd> anywhere to jump straight to any repo or system.</p>
         </div>
+
         <div class="grid md:grid-cols-2 gap-6">
-          <article class="p-6 sm:p-8 bg-surface border border-line teal-rule-top flex flex-col justify-between gap-4">
-            <div class="space-y-3">
-              <div class="font-mono text-[11px] uppercase tracking-[0.14em] text-gold">LinkedIn Recommendation // 15 Sep 2026</div>
-              <blockquote class="text-base sm:text-lg font-medium text-ink leading-relaxed">
-                "I highly recommend Rikard for your day-to-day IT support."
-              </blockquote>
-              <p class="text-xs sm:text-sm text-muted">
-                <strong class="text-ink">Thomas Nord</strong>, Creative Director &amp; Head of Design, KANSO SPORTS
-              </p>
+          <a href="/infrastructure/" class="group surface-card surface-card-interactive overflow-hidden flex flex-col">
+            <div class="aspect-[16/9] halftone-media border-b border-line">
+              <img src="/assets/rack-build-02.jpg" alt="Structured data center cabling and enterprise rack build" loading="lazy" referrerPolicy="no-referrer" class="w-full h-full object-cover group-hover:scale-[1.03] transition duration-300" />
             </div>
-            <a href="https://www.linkedin.com/in/rikardloosme/details/recommendations/" target="_blank" rel="noopener noreferrer" class="font-mono text-xs text-red-brand hover:underline">Read full recommendation on LinkedIn ↗</a>
-          </article>
-          <article class="p-6 sm:p-8 bg-surface border border-line red-rule-top flex flex-col justify-between gap-4">
-            <div class="space-y-3">
-              <div class="font-mono text-[11px] uppercase tracking-[0.14em] text-gold">LinkedIn Recommendation // 12 Sep 2026</div>
-              <blockquote class="text-base sm:text-lg font-medium text-ink leading-relaxed">
-                "Rikard has a very high competence within the infrastructure area, can lead a team, has a positive attitude and willingness to learn."
-              </blockquote>
-              <p class="text-xs sm:text-sm text-muted">
-                <strong class="text-ink">Virpi Andersson</strong>, IT Project Manager / Business Analyst
-              </p>
+            <div class="p-6 flex-1 flex flex-col justify-between gap-4">
+              <div class="space-y-2">
+                <div class="font-mono text-[11px] uppercase tracking-[0.14em] text-teal">Data Center · Proxmox · M365 · Jamf MDM</div>
+                <h3 class="font-display text-xl font-bold text-ink group-hover:text-red-brand transition">Enterprise Infrastructure</h3>
+                <p class="text-sm text-muted leading-relaxed">
+                  Filterable index covering Sweet Communication, New Wave Group, 30-subsidiary M365 migrations, and physical rack builds with before/after sliders &amp; stack drawers.
+                </p>
+              </div>
+              <span class="font-mono text-xs font-semibold text-gold">OPEN INFRASTRUCTURE →</span>
             </div>
-            <a href="https://www.linkedin.com/in/rikardloosme/details/recommendations/" target="_blank" rel="noopener noreferrer" class="font-mono text-xs text-red-brand hover:underline">Read full recommendation on LinkedIn ↗</a>
-          </article>
+          </a>
+
+          <a href="/engineering/" class="group surface-card surface-card-interactive overflow-hidden flex flex-col">
+            <div class="aspect-[16/9] bg-[#070d17] border-b border-line p-2 flex items-center justify-center overflow-hidden">
+              <img src="/assets/engineering/pathops-approvals.webp" alt="PathOps RBAC staff approval workspace" loading="lazy" referrerPolicy="no-referrer" class="max-w-full max-h-full w-auto h-auto object-contain group-hover:scale-[1.02] transition duration-300" />
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between gap-4">
+              <div class="space-y-2">
+                <div class="font-mono text-[11px] uppercase tracking-[0.14em] text-teal">PathOne Suite · Pictalune · Applied AI</div>
+                <h3 class="font-display text-xl font-bold text-ink group-hover:text-red-brand transition">Products &amp; AI Systems</h3>
+                <p class="text-sm text-muted leading-relaxed">
+                  PathMove, PathOps, and PathAssure software architecture alongside Pictalune Windows desktop sync and local SLM / AIOps governance.
+                </p>
+              </div>
+              <span class="font-mono text-xs font-semibold text-gold">OPEN ENGINEERING →</span>
+            </div>
+          </a>
+
+          <a href="/lab/" class="group surface-card surface-card-interactive overflow-hidden flex flex-col">
+            <div class="aspect-[16/9] bg-[#070d17] border-b border-line p-2 flex items-center justify-center overflow-hidden">
+              <img src="/assets/ridedeck/yamaha-dark-landscape.webp" alt="RideDeck for Yamaha real dashboard UI" loading="lazy" referrerPolicy="no-referrer" class="max-w-full max-h-full w-auto h-auto object-contain group-hover:scale-[1.02] transition duration-300" />
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between gap-4">
+              <div class="space-y-2">
+                <div class="font-mono text-[11px] uppercase tracking-[0.14em] text-teal">Atomator · Calculus Pro · TZClock · RideDeck · Axel AI</div>
+                <h3 class="font-display text-xl font-bold text-ink group-hover:text-red-brand transition">Open-Source &amp; GitHub Lab</h3>
+                <p class="text-sm text-muted leading-relaxed">
+                  Every public repository from <span class="font-mono text-ink">github.com/axelsarassamit</span> with unaltered real app interfaces, live GitHub telemetry, and the RideDeck device switcher.
+                </p>
+              </div>
+              <span class="font-mono text-xs font-semibold text-gold">OPEN GITHUB LAB →</span>
+            </div>
+          </a>
+
+          <a href="/resume/" class="group surface-card surface-card-interactive overflow-hidden flex flex-col">
+            <div class="aspect-[16/9] bg-elevated border-b border-line p-6 flex flex-col justify-between">
+              <div class="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.14em] text-teal">
+                <span>1996 – 2026</span>
+                <span class="text-gold">17 Verified Credentials</span>
+              </div>
+              <div class="grid grid-cols-3 gap-3">
+                <div class="p-3 bg-surface border border-line">
+                  <div class="font-display text-xl font-bold tabular-nums text-red-brand">10</div>
+                  <div class="font-mono text-[11px] text-muted">TryHackMe</div>
+                </div>
+                <div class="p-3 bg-surface border border-line">
+                  <div class="font-display text-xl font-bold tabular-nums text-ink">5</div>
+                  <div class="font-mono text-[11px] text-muted">Network &amp; AV</div>
+                </div>
+                <div class="p-3 bg-surface border border-line">
+                  <div class="font-display text-xl font-bold tabular-nums text-gold">C1</div>
+                  <div class="font-mono text-[11px] text-muted">BEC · 880 TOEIC</div>
+                </div>
+              </div>
+              <div class="font-mono text-[11px] text-dim">
+                SEC0 · SEC1 · SAL1 · SAL2 · AI Security · Defending Azure · Control4 Tech 1
+              </div>
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between gap-4">
+              <div class="space-y-2">
+                <div class="font-mono text-[11px] uppercase tracking-[0.14em] text-teal">Executive vs. Technical Toggle · A4 Print CV</div>
+                <h3 class="font-display text-xl font-bold text-ink group-hover:text-red-brand transition">Interactive Resume &amp; Certs</h3>
+                <p class="text-sm text-muted leading-relaxed">
+                  Clear separation of Sweet Communication, New Wave Group, and LOBIC Solutions AB with an instant A4 white-header portrait print stylesheet.
+                </p>
+              </div>
+              <span class="font-mono text-xs font-semibold text-gold">OPEN INTERACTIVE CV →</span>
+            </div>
+          </a>
         </div>
       </section>
 
+      <!-- 06 // ENDORSEMENTS -->
+      <section id="endorsements" class="cad-rule bg-surface px-4 sm:px-10 lg:px-12 py-12 sm:py-16 space-y-6">
+        <div class="space-y-2">
+          <div class="eyebrow-box text-gold">Endorsements</div>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-ink">From colleagues I’ve built with</h2>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6">
+          <figure class="p-6 bg-canvas border border-line border-t-2 border-t-(--teal) flex flex-col justify-between gap-4">
+            <blockquote class="text-base text-ink leading-relaxed">
+              “Rikard has a very high competence within the infrastructure area, can lead a team, has a positive attitude and willingness to learn.”
+            </blockquote>
+            <figcaption class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-muted pt-3 border-t border-line">
+              <span><strong class="text-ink">Virpi Andersson</strong> · IT Project Manager / BA</span>
+              <a href="https://www.linkedin.com/in/rikardloosme/details/recommendations/" target="_blank" rel="noopener noreferrer" class="text-gold hover:underline">LinkedIn ↗</a>
+            </figcaption>
+          </figure>
+
+          <figure class="p-6 bg-canvas border border-line border-t-2 border-t-(--red) flex flex-col justify-between gap-4">
+            <blockquote class="text-base text-ink leading-relaxed">
+              “I highly recommend Rikard for your day-to-day IT support.”
+            </blockquote>
+            <figcaption class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-muted pt-3 border-t border-line">
+              <span><strong class="text-ink">Thomas Nord</strong> · Creative Director, KANSO SPORTS</span>
+              <a href="https://www.linkedin.com/in/rikardloosme/details/recommendations/" target="_blank" rel="noopener noreferrer" class="text-gold hover:underline">LinkedIn ↗</a>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
     </div>
   </main>
 
-  <al-site-footer id="contact" class="block scroll-mt-24"></al-site-footer>
-
-  <!-- Native Quick Brief Dialog -->
-  <dialog id="caseBriefDialog" class="cad-dialog w-full max-w-2xl">
-    <div class="p-6 sm:p-8 space-y-5 max-h-[85vh] overflow-y-auto">
-      <div class="flex items-start justify-between gap-4">
-        <div>
-          <div id="cmMeta" class="font-mono text-[11px] uppercase tracking-[0.14em] text-gold"></div>
-          <h3 id="cmTitle" class="font-display text-2xl sm:text-3xl font-bold mt-1"></h3>
-        </div>
-        <button id="closeCaseBrief" type="button" aria-label="Close brief" class="w-8 h-8 border border-line bg-elevated flex items-center justify-center text-muted hover:text-ink shrink-0">✕</button>
-      </div>
-      <div id="cmBody" class="space-y-4 text-sm text-muted leading-relaxed"></div>
-      <div id="cmTags" class="flex flex-wrap gap-1.5 pt-4 border-t border-line"></div>
-    </div>
-  </dialog>
+  <al-site-footer></al-site-footer>
 
   <script type="module">
-    import { openContact, openLightbox, copyText } from './assets/app.js?v=20261217b';
-
-    const CASES = [
-      {
-        id: 'sweet',
-        tab: '01 // Sweet Infra',
-        cat: 'Enterprise & Multi-Site',
-        period: 'Sep 2025 to Feb 2026',
-        org: 'Sweet Communication Co., Ltd. | Thailand',
-        title: 'Two-City Infrastructure on Two Proxmox Hosts',
-        metric: '61 Bangkok + 16 Hua Hin endpoints | Local Hua Hin failover',
-        kpis: [
-          { val: '77', label: 'Endpoints supported across Bangkok & Hua Hin' },
-          { val: '2x', label: 'Repurposed PCs turned into Proxmox VE hosts with FreeIPA & Zabbix' }
-        ],
-        img: 'assets/rack-build-06-masked.png',
-        imgAlt: 'Structured rear rack wiring and hardware infrastructure',
-        challenge: 'The budget was tight. Replacing all machines was not an option. I needed to keep 77 call-centre computers running across two cities and cut out repeat manual fixes.',
-        architecture: 'I turned two existing PCs into Proxmox VE hosts and split services cleanly: FreeIPA identity, WireGuard VPN with local Hua Hin failover, VLANs, Zabbix, and Google Workspace.',
-        outcome: 'I automated workstation work with Ansible/Semaphore, Terraform, Jenkins, Bash, and Perl, and moved site records into BookStack and NetBox. My Bash scripts grew into Atomator.',
-        tags: ['Proxmox VE', 'FreeIPA', 'WireGuard', 'Ansible', 'Terraform', 'Zabbix', 'Google Workspace'],
-        links: [{ label: 'Read Sweet Infra Notes', url: 'sweet-infrastructure.html' }]
-      },
-      {
-        id: 'newwave',
-        tab: '02 // New Wave Group',
-        cat: 'Enterprise & Multi-Site',
-        period: 'Jan 2023 to Feb 2025',
-        org: 'Orrefors Kosta Boda AB / New Wave Group | Sweden',
-        title: 'Jamf Pro MacOps & 30-Subsidiary SharePoint Migration',
-        metric: '~500 Mac users/devices | 5,000+ users across 25+ countries',
-        kpis: [
-          { val: '~500', label: 'Mac users & devices brought under Jamf Pro + ABM zero-touch' },
-          { val: '~30', label: 'Subsidiary legacy file migrations into Microsoft 365 SharePoint' }
-        ],
-        img: 'assets/network-patching-01-masked.png',
-        imgAlt: 'Structured switch and patch panel organization',
-        challenge: 'Central IT served 5,000+ users across 25+ countries. Creative catalogue dates, finance deadlines, and aging file servers all pulled at the migration schedule.',
-        architecture: 'I built Jamf Pro with ABM zero-touch from scratch and formed the MacOps team. I also led the 12-person M365 SharePoint team and the 10-person KACE-to-Intune team.',
-        outcome: 'I also worked hands-on in the Kosta server rooms (VMware ESXi, AD, Aruba/Meraki/Palo Alto, Arcserve restore drills, SysAid) and supported Kosta Hotel and CRAFT Arena.',
-        tags: ['Jamf Pro', 'ABM', 'SharePoint', 'Entra ID', 'VMware ESXi', 'Palo Alto', 'SysAid'],
-        links: [
-          { label: 'New Wave Site IT', url: 'new-wave-infrastructure.html' },
-          { label: 'M365 Migration Notes', url: 'microsoft365-migration.html' }
-        ]
-      },
-      {
-        id: 'lobic',
-        tab: '03 // LOBIC Solutions',
-        cat: 'Cabling & Delivery',
-        period: 'Apr 2018 to Jan 2023',
-        org: 'LOBIC Solutions AB / Elon Ljud & Bild | Sweden',
-        title: 'From Paper Floor Plans to Commissioned Racks & Control4',
-        metric: 'Full ownership from site survey and costed quote to handover',
-        kpis: [
-          { val: '100%', label: 'Project ownership from site survey & costing to training' },
-          { val: 'C4', label: 'Control4 Tech 1 certified + Fluke / SignalTEK tests' }
-        ],
-        img: 'assets/installation-planning-detail.png',
-        imgAlt: 'Annotated installation floor plan and port layout',
-        challenge: 'When something fails later, I need to know where the cable goes. Customer sites needed networking, Wi-Fi, fiber, AV, and Control4 to work as one system on budget.',
-        architecture: 'I handled site surveys, floor plans, quotes, purchasing, copper and fiber terminations (tested with Fluke/SignalTEK), racks, VLANs, VPNs, Control4, and AWS EC2 management.',
-        outcome: 'I redesigned a 3D-printed cable comb so bundles stay tidy while faulty cables stay easy to pull. Every project ended with port labels and customer training.',
-        tags: ['Fiber & Copper', 'Fluke / SignalTEK', 'Control4', 'VLAN / VPN', 'AWS EC2', 'Project Costing'],
-        links: [{ label: 'Racks, Cabling & Plans', url: 'physical-infrastructure.html' }]
-      },
-      {
-        id: 'atomator',
-        tab: '04 // GitHub & Lab',
-        cat: 'Software & AI',
-        period: 'Open Source & Prototypes',
-        org: 'Personal Engineering | github.com/axelsarassamit',
-        title: 'Atomator, TZClock, RideDeck & PathOne Builds',
-        metric: '12 personal builds | 8 public GitHub repos | 75+ Android tests',
-        kpis: [
-          { val: '12', label: 'Tools, Android apps & prototypes built' },
-          { val: '8', label: 'Public GitHub repos with code, tests & releases' }
-        ],
-        img: 'assets/ridedeck/yamaha-dark-landscape.webp',
-        imgAlt: 'RideDeck Yamaha dark telemetry interface',
-        challenge: 'When existing software gets in the way or locks local hardware behind a monthly cloud fee, I build my own tool instead.',
-        architecture: 'I built Atomator (60+ SSH scripts + Flutter app), TZClock, the 3-app RideDeck suite, Pictalune (PySide6), PathOne prototypes, and Calculus Pro (React 19 + TypeScript).',
-        outcome: 'Writing and testing my own code across Bash, Python, TypeScript, React, Flutter, Java, and Kotlin keeps my troubleshooting sharp and lets me fix real problems directly.',
-        tags: ['Atomator', 'TZClock', 'RideDeck', 'Calculus Pro', 'React / TS', 'Flutter', 'Kotlin / Java'],
-        links: [
-          { label: 'Open Lab & Gallery', url: 'lab.html' },
-          { label: 'RideDeck Gallery', url: 'ridedeck-gallery.html' }
-        ]
-      }
-    ];
-
-    const FEATURED_LAB = [
-      {
-        name: 'TZClock Android Widget',
-        cat: 'Android & Hardware',
-        stack: 'Kotlin · TypeScript',
-        img: 'assets/lab-tzclock.png',
-        desc: 'Native 4×2 Android world clock widget with 4 optional city clocks, live NOAA aviation weather, and real solar sky phases.',
-        primary: { label: 'GitHub Repo', url: 'https://github.com/axelsarassamit/tzclock-widget', external: true }
-      },
-      {
-        name: 'Atomator CLI',
-        cat: 'Infra & AI',
-        stack: 'Shell · Parallel SSH',
-        img: 'assets/lab-atomator-cli.png',
-        desc: '60+ parallel SSH Bash scripts for Debian/Ubuntu fleets. Started at Sweet so routine work stays repeatable.',
-        primary: { label: 'GitHub Repo', url: 'https://github.com/axelsarassamit/atomator', external: true }
-      },
-      {
-        name: 'RideDeck for Yamaha',
-        cat: 'Android & Hardware',
-        stack: 'Kotlin · MapLibre · BLE',
-        img: 'assets/ridedeck/yamaha-dark-landscape.webp',
-        desc: 'Motorcycle edition with native MapLibre turn guidance, flattened display settings, and Bluetooth HCI Y-Connect research.',
-        primary: { label: 'GitHub Repo', url: 'https://github.com/axelsarassamit/RideDeck-for-Yamaha', external: true },
-        secondary: { label: 'Gallery', url: 'ridedeck-gallery.html#yamaha', external: false }
-      },
-      {
-        name: 'PathMove & PathOps',
-        cat: 'Product Prototypes',
-        stack: 'React · Firestore Tx',
-        img: 'assets/engineering/pathops-approvals.webp',
-        desc: 'Typed content contract, staff review and approval flows, and Firestore release checks with clear RBAC audit logs.',
-        primary: { label: 'Engineering Notes', url: 'product-engineering.html', external: false }
-      }
-    ];
-
-    const FEATURED_GALLERY = [
-      { title: 'Structured Rack Build 01', cat: 'Rack & Cabling', caption: 'Clean rack dressing, switching, and AV/network integration.', src: 'assets/rack-build-01-masked.png' },
-      { title: 'LOBIC AV & Network Rack', cat: 'Rack & Cabling', caption: 'Full equipment rack build and structured patching for customer delivery.', src: 'assets/lobic-av-rack.png' },
-      { title: 'On-Site Installation Planning', cat: 'Planning & Control4', caption: 'Paper floor plans and site survey documentation prior to cabling.', src: 'assets/installation-planning-onsite.png' },
-      { title: 'Atomator Tools Overview', cat: 'Apps & Product UI', caption: 'Open-source Linux SSH fleet automation and mobile companion.', src: 'assets/atomator-tools.jpg' }
-    ];
-
-    let activeCaseIdx = 0;
-
-    const stage = document.getElementById('cadStage');
-    const pillarEls = document.querySelectorAll('#cadPillars .pillar-item');
-    pillarEls.forEach((el) => {
-      el.addEventListener('click', () => {
-        const idx = Number(el.dataset.stageIdx);
-        pillarEls.forEach((p, i) => {
-          const active = i === idx;
-          p.dataset.active = String(active);
-          p.querySelector('h3').classList.toggle('text-muted', !active);
-          p.querySelector('.pillar-desc').classList.toggle('hidden', !active);
-        });
-        stage?.setMode?.(idx);
-      });
-    });
-
-    function renderCaseShowcase() {
-      const tabs = document.getElementById('caseTabs');
-      tabs.innerHTML = CASES.map((c, idx) => `
-        <button type="button" data-cidx="${idx}" class="case-tab px-4 py-4 text-left font-mono text-xs uppercase tracking-wider transition ${
-          idx === activeCaseIdx
-            ? 'bg-elevated text-ink font-semibold border-b-2 border-b-[#e11d24]'
-            : 'bg-surface text-muted hover:text-ink hover:bg-elevated/50'
-        }">${c.tab}</button>
-      `).join('');
-
-      tabs.querySelectorAll('.case-tab').forEach((btn) =>
-        btn.addEventListener('click', () => {
-          activeCaseIdx = Number(btn.dataset.cidx);
-          renderCaseShowcase();
-        })
-      );
-
-      const c = CASES[activeCaseIdx];
-      document.getElementById('caseShowcase').innerHTML = `
-        <div class="lg:col-span-6 px-4 py-7 sm:p-10 lg:p-12 flex flex-col justify-between gap-6 bg-surface lg:border-r border-line">
-          <div class="space-y-4">
-            <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-wider">
-              <span class="text-teal font-semibold">${c.cat}</span>
-              <span class="text-gold">${c.period}</span>
-            </div>
-            <h3 class="font-display text-2xl sm:text-3xl font-bold leading-snug tracking-tight">${c.title}</h3>
-            <div class="font-mono text-xs text-muted">${c.org}</div>
-            <p class="text-sm text-muted leading-relaxed">${c.architecture}</p>
-            <p class="text-sm text-muted leading-relaxed">${c.outcome}</p>
-            <div class="flex flex-wrap gap-1.5 pt-1">
-              ${c.tags.map((t) => `<span class="px-2 py-0.5 bg-elevated border border-line font-mono text-[11px] text-muted">${t}</span>`).join('')}
-            </div>
-          </div>
-
-          <div class="flex flex-wrap items-center gap-3 pt-4 border-t border-line">
-            ${c.links
-              .map(
-                (l) => `<a href="${l.url}" class="btn-primary text-xs py-2.5 px-4"><span>${l.label}</span><span class="font-mono">→</span></a>`
-              )
-              .join('')}
-            <button type="button" id="openCaseBriefBtn" class="btn-ghost text-xs py-2.5 px-4 font-mono uppercase tracking-wider">Quick Brief +</button>
-          </div>
-        </div>
-
-        <div class="lg:col-span-6 relative min-h-[250px] sm:min-h-[400px] halftone-media flex items-end p-4 sm:p-8">
-          <img src="${c.img}" alt="${c.imgAlt}" class="absolute inset-0 w-full h-full object-cover opacity-55" />
-          <div class="absolute inset-0 bg-gradient-to-t from-[#060a12]/95 via-[#060a12]/40 to-[#060a12]/25 pointer-events-none"></div>
-          <div class="relative z-10 w-full grid grid-cols-2 gap-2.5 sm:gap-4">
-            ${c.kpis
-              .map(
-                (k) => `
-              <div class="frosted-kpi p-3.5 sm:p-5 space-y-1.5 sm:space-y-2">
-                <div class="font-display text-2xl sm:text-4xl font-bold tabular-nums text-[#f5f2eb]">${k.val}</div>
-                <div class="text-[11px] sm:text-xs text-[#9aa7b8] leading-snug">${k.label}</div>
-              </div>`
-              )
-              .join('')}
-          </div>
-        </div>
-      `;
-
-      document.getElementById('openCaseBriefBtn')?.addEventListener('click', () => openBrief(c));
-    }
-
-    const briefDlg = document.getElementById('caseBriefDialog');
-    document.getElementById('closeCaseBrief')?.addEventListener('click', () => briefDlg.close());
-    briefDlg?.addEventListener('click', (e) => { if (e.target === briefDlg) briefDlg.close(); });
-
-    function openBrief(c) {
-      document.getElementById('cmMeta').textContent = `${c.org} // ${c.period}`;
-      document.getElementById('cmTitle').textContent = c.title;
-      document.getElementById('cmBody').innerHTML = `
-        <div class="p-3.5 bg-elevated border border-line font-mono text-xs text-teal">${c.metric}</div>
-        <div><h4 class="font-mono text-[11px] uppercase tracking-[0.14em] text-gold mb-1">Challenge</h4><p>${c.challenge}</p></div>
-        <div><h4 class="font-mono text-[11px] uppercase tracking-[0.14em] text-gold mb-1">Architecture</h4><p>${c.architecture}</p></div>
-        <div><h4 class="font-mono text-[11px] uppercase tracking-[0.14em] text-gold mb-1">Outcome</h4><p>${c.outcome}</p></div>
-        <div class="flex flex-wrap gap-2 pt-2">${c.links
-          .map((l) => `<a href="${l.url}" class="btn-red py-2 px-4 text-xs font-mono uppercase tracking-wider">${l.label} →</a>`)
-          .join('')}</div>
-      `;
-      document.getElementById('cmTags').innerHTML = c.tags
-        .map((t) => `<span class="px-2 py-1 bg-elevated border border-line font-mono text-[11px]">${t}</span>`)
-        .join('');
-      briefDlg.showModal();
-    }
-
-    function renderFeaturedLab() {
-      document.getElementById('featuredLabGrid').innerHTML = FEATURED_LAB.map(
-        (p) => `
-        <article class="group bg-surface border border-line hover:border-(--red) transition overflow-hidden flex flex-col justify-between">
-          <div>
-            <a href="${p.primary.url}" ${p.primary.external ? 'target="_blank" rel="noopener noreferrer"' : ''} class="block aspect-video bg-[#070d17] overflow-hidden border-b border-line">
-              <img src="${p.img}" alt="${p.name}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
-            </a>
-            <div class="p-5 space-y-2">
-              <div class="flex items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-[0.12em]">
-                <span class="text-gold">${p.stack}</span>
-                <span class="text-teal">${p.cat}</span>
-              </div>
-              <h3 class="font-display font-bold text-base text-ink">${p.name}</h3>
-              <p class="text-xs text-muted leading-relaxed">${p.desc}</p>
-            </div>
-          </div>
-          <div class="px-5 py-3 border-t border-line bg-elevated/40 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px]">
-            <a href="${p.primary.url}" ${p.primary.external ? 'target="_blank" rel="noopener noreferrer"' : ''} class="text-red-brand font-semibold hover:underline">${p.primary.label} ${p.primary.external ? '↗' : '→'}</a>
-            ${p.secondary ? `<a href="${p.secondary.url}" ${p.secondary.external ? 'target="_blank" rel="noopener noreferrer"' : ''} class="text-teal hover:underline">${p.secondary.label} ${p.secondary.external ? '↗' : '→'}</a>` : ''}
-          </div>
-        </article>`
-      ).join('');
-
-      const galGrid = document.getElementById('featuredGalleryGrid');
-      galGrid.innerHTML = FEATURED_GALLERY.map(
-        (g, idx) => `
-        <button type="button" data-fgidx="${idx}" class="fg-card group text-left bg-surface border border-line hover:border-(--teal) overflow-hidden transition flex flex-col">
-          <div class="halftone-media aspect-[4/3] w-full border-b border-line">
-            <img src="${g.src}" alt="${g.title}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
-          </div>
-          <div class="p-3 sm:p-4 space-y-1">
-            <div class="font-mono text-[9.5px] uppercase tracking-[0.14em] text-teal">${g.cat}</div>
-            <div class="font-display font-bold text-xs sm:text-sm leading-snug text-ink">${g.title}</div>
-          </div>
-        </button>`
-      ).join('');
-      galGrid.querySelectorAll('.fg-card').forEach((btn) =>
-        btn.addEventListener('click', () => openLightbox(FEATURED_GALLERY, Number(btn.dataset.fgidx)))
-      );
-    }
-
-    renderCaseShowcase();
-    renderFeaturedLab();
+    import { openContact } from '/assets/js/nav.js';
+    import { EMAIL, copyText } from '/assets/js/theme.js';
+    import { initCadPillars } from '/assets/js/cad-stage.js';
+    import '/assets/js/cad-graphics.js';
 
     document.getElementById('contactHeroBtn')?.addEventListener('click', openContact);
-    document.getElementById('copyEmailHero')?.addEventListener('click', () => copyText('axel.sarassamit@gmail.com', 'Email copied'));
+    document.getElementById('copyEmailHero')?.addEventListener('click', () => copyText(EMAIL, 'Email copied'));
+    initCadPillars('#cadPillars', 'cadStage');
   </script>
 </body>
 </html>

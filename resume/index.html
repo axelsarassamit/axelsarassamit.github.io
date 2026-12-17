@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resume &amp; Certifications | Rikard Axel Loosme</title>
+  <meta name="description" content="Interactive CV and printable A4 resume of Rikard Axel Loosme (Axel): Sweet Communication, New Wave Group / Orrefors Kosta Boda, LOBIC Solutions AB, and 17 certifications." />
+  <meta property="og:title" content="Resume &amp; Certifications | Rikard Axel Loosme" />
+  <meta property="og:description" content="IT Infrastructure, Operations &amp; Systems Engineering Lead — Executive Summary &amp; Full Technical Stack CV with A4 print view." />
+  <meta property="og:image" content="https://axelsarassamit.github.io/assets/og-banner.png" />
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+  <script>
+    try { if (localStorage.getItem('axel_chassis_theme') === 'light') document.documentElement.classList.add('light'); } catch (e) {}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/app.css" />
+  <script type="module" src="/assets/js/nav.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <al-site-header></al-site-header>
+
+  <main id="main" class="cad-page">
+    <div class="cad-frame px-4 sm:px-8 lg:px-10 pb-12 pt-10 sm:pt-14 space-y-10">
+    <!-- White-Header A4 Print & Screen CV Header -->
+    <header class="surface-card cv-print-header p-6 sm:p-10 space-y-6">
+      <div class="flex flex-wrap items-start justify-between gap-6">
+        <div class="space-y-2.5 max-w-3xl">
+          <div class="font-mono text-xs text-accent">Curriculum Vitae · Bangkok, Thailand &amp; Sweden</div>
+          <h1 class="text-3xl sm:text-5xl font-bold text-ink leading-[1.06]">
+            Rikard Axel Loosme
+          </h1>
+          <p class="text-base sm:text-lg font-medium text-muted">
+            IT Infrastructure, Operations &amp; Systems Engineering Lead
+          </p>
+          <p class="text-sm text-muted leading-relaxed pt-1">
+            Swedish infrastructure and operations engineer with 15+ years spanning structured cabling and hardware builds, enterprise VMware/Proxmox virtualization, Jamf Pro &amp; Intune MDM, Microsoft 365 migrations across 5,000+ users, and open-source Linux automation.
+          </p>
+        </div>
+
+        <div class="flex flex-col sm:items-end gap-2 text-xs font-mono text-muted">
+          <a href="mailto:axel.sarassamit@gmail.com" class="text-ink font-semibold hover:text-accent">axel.sarassamit@gmail.com</a>
+          <a href="https://www.linkedin.com/in/rikardaxelloosme" target="_blank" rel="noopener noreferrer" class="hover:text-accent">linkedin.com/in/rikardaxelloosme</a>
+          <a href="https://github.com/axelsarassamit" target="_blank" rel="noopener noreferrer" class="hover:text-accent">github.com/axelsarassamit</a>
+          <div class="flex flex-wrap gap-2 pt-2 no-print">
+            <button type="button" id="printCvBtn" class="btn-primary text-xs cursor-pointer">Print A4 CV</button>
+            <a href="/infrastructure/" class="btn-secondary text-xs">Case Studies</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Operational Metrics Strip -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 pt-5 border-t border-line">
+        <div class="space-y-0.5">
+          <div class="font-display text-2xl font-bold tabular-nums text-ink">99.9%</div>
+          <div class="text-xs text-muted">Operational Uptime Across Managed Sites</div>
+        </div>
+        <div class="space-y-0.5">
+          <div class="font-display text-2xl font-bold tabular-nums text-ink">5,000+</div>
+          <div class="text-xs text-muted">Users Served Across 25+ Countries</div>
+        </div>
+        <div class="space-y-0.5">
+          <div class="font-display text-2xl font-bold tabular-nums text-ink">70%</div>
+          <div class="text-xs text-muted">Deployment Time Cut via Ansible &amp; Scripts</div>
+        </div>
+        <div class="space-y-0.5">
+          <div class="font-display text-2xl font-bold tabular-nums text-ink">50%</div>
+          <div class="text-xs text-muted">Faster Incident Detection via Zabbix</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Interactive View Mode & Role Filter Controls -->
+    <section class="flex flex-wrap items-center justify-between gap-4 no-print" aria-label="Resume view controls">
+      <div class="flex flex-wrap items-center gap-3">
+        <span class="font-mono text-xs text-muted">View Depth:</span>
+        <div id="viewModeBar" class="segmented-bar" role="group" aria-label="Toggle Executive Summary or Full Technical Stack">
+          <button type="button" data-mode="executive" aria-pressed="false" class="seg-btn cursor-pointer">Executive Summary</button>
+          <button type="button" data-mode="technical" aria-pressed="true" class="seg-btn cursor-pointer">Full Technical Stack</button>
+        </div>
+      </div>
+
+      <div id="roleFilterBar" class="segmented-bar" role="group" aria-label="Filter career timeline">
+        <button type="button" data-role="all" aria-pressed="true" class="seg-btn cursor-pointer">All Roles</button>
+        <button type="button" data-role="infra" aria-pressed="false" class="seg-btn cursor-pointer">IT Leadership &amp; Infra</button>
+        <button type="button" data-role="consulting" aria-pressed="false" class="seg-btn cursor-pointer">Consulting &amp; Web</button>
+        <button type="button" data-role="ops" aria-pressed="false" class="seg-btn cursor-pointer">Retail &amp; Operations</button>
+      </div>
+    </section>
+
+    <!-- Core Experience: Separated Clearly by Organization -->
+    <section id="experience" class="space-y-6">
+      <div class="space-y-1">
+        <p class="font-mono text-xs text-accent">01. Experience</p>
+        <h2 class="text-2xl sm:text-3xl font-bold text-ink">Career Timeline</h2>
+      </div>
+
+      <div id="rolesContainer" class="space-y-5">
+        <!-- Role 1: Sweet Communication -->
+        <article data-role-cat="infra" class="surface-card cv-role-block p-6 sm:p-8 space-y-4">
+          <div class="flex flex-wrap items-start justify-between gap-3">
+            <div class="space-y-1">
+              <div class="font-mono text-xs text-accent">Sweet Communication Co., Ltd. · Bangkok &amp; Hua Hin, Thailand</div>
+              <h3 class="text-xl font-bold text-ink">IT Infrastructure &amp; System Administrator</h3>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="font-mono text-xs text-muted">Sep 2025 – Feb 2026</span>
+              <a href="/sweet-infrastructure.html" class="font-mono text-xs font-semibold text-accent hover:underline no-print">Case Study →</a>
+            </div>
+          </div>
+
+          <p class="text-sm text-muted leading-relaxed">
+            Built and operated a low-cost, security-hardened open-source Linux infrastructure supporting 77 client computers (61 Bangkok, 16 Hua Hin) on two repurposed Proxmox VE hosts integrated with Google Workspace.
+          </p>
+
+          <ul class="list-disc pl-5 space-y-2 text-sm text-muted leading-relaxed">
+            <li>Architected two Proxmox VE servers running segmented VMs/LXCs for identity (FreeIPA + SSSD + directory replica), WireGuard inter-site VPN, Zabbix monitoring, NetBox IPAM, and BookStack knowledge base.</li>
+            <li>Engineered local Hua Hin identity/service failover so remote staff stayed operational even if the Bangkok VPN link dropped.</li>
+            <li>Cut workstation provisioning and maintenance effort by 70% using Ansible, Semaphore, Terraform, Jenkins, and custom Bash/Perl tooling—originating the open-source <span class="font-mono text-xs text-ink">Atomator</span> fleet CLI &amp; Android app.</li>
+            <li data-tech-only>Administered 57 Xubuntu 24.04 LTS desktops, 4 Windows endpoints, Google Workspace onboarding/offboarding lifecycles, and NFS-backed FreeIPA home directories.</li>
+            <li data-tech-only>Cut incident detection times by 50% with Zabbix agent monitoring, bilingual Swedish/English quick-triage guides, and Laravel/PHP internal tooling; prototyped AI-assisted DNS failover during ISP instability.</li>
+          </ul>
+
+          <div data-tech-only class="pt-3 border-t border-line font-mono text-xs text-dim">
+            Stack: Proxmox VE · FreeIPA · SSSD · WireGuard · Ansible · Semaphore · Terraform · Jenkins · Zabbix · NetBox · BookStack · Xubuntu 24.04 · Google Workspace · PHP/Laravel · Bash/Perl
+          </div>
+        </article>
+
+        <!-- Role 2: New Wave Group / Orrefors Kosta Boda -->
+        <article data-role-cat="infra" class="surface-card cv-role-block p-6 sm:p-8 space-y-4">
+          <div class="flex flex-wrap items-start justify-between gap-3">
+            <div class="space-y-1">
+              <div class="font-mono text-xs text-accent">Orrefors Kosta Boda AB / New Wave Group Central IT · Sweden, Belgium &amp; Netherlands</div>
+              <h3 class="text-xl font-bold text-ink">IT Infrastructure Technician, System Administrator &amp; Jamf Team Lead</h3>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="font-mono text-xs text-muted">Jan 2023 – Feb 2025</span>
+              <a href="/new-wave-infrastructure.html" class="font-mono text-xs font-semibold text-accent hover:underline no-print">Case Study →</a>
+            </div>
+          </div>
+
+          <p class="text-sm text-muted leading-relaxed">
+            Central IT engineer and cross-subsidiary team lead serving 5,000+ users across 25+ countries—connecting group IT in Sweden, Belgium, and the Netherlands with data centers, manufacturing, hospitality, and venue launches.
+          </p>
+
+          <ul class="list-disc pl-5 space-y-2 text-sm text-muted leading-relaxed">
+            <li><strong class="text-ink">Jamf Pro MacOps Lead:</strong> Designed and launched the group’s Jamf Pro + Apple Business Manager zero-touch platform from scratch and formed the 2–3 person MacOps team managing ~500 Macs across creative and corporate units.</li>
+            <li><strong class="text-ink">M365 &amp; Intune Migrations:</strong> Led the 12-person Active Directory / file-server-to-Microsoft 365 (SharePoint, OneDrive, Entra ID) migration team across ~30 subsidiaries and the separate 10-person KACE-to-Intune Windows MDM migration team.</li>
+            <li><strong class="text-ink">Hospitality, Arena &amp; Factory Launches:</strong> Delivered full site IT for the Kosta Boda Art Hotel reopening (Hotsoft PMS, POS, guest/staff Wi-Fi separation, key-cards, conference AV), new CRAFT Arena venue build, and glassworks/warehouse Zebra logistics systems.</li>
+            <li data-tech-only><strong class="text-ink">Data Center, Backup &amp; Security:</strong> Managed VMware vSphere/ESXi, Dell PowerEdge/SAN/UPS hardware, Aruba/Meraki switching, Palo Alto GlobalProtect/Cortex XDR, Arcserve + Dell tape restore drills (2-person backup team), print (3-person team), Exchange (4-person team), NetBox port audits, and emergency server-room cooling response.</li>
+            <li data-tech-only><strong class="text-ink">Vendor &amp; PMO Delivery:</strong> Negotiated hardware/cabling procurement savings, ran SysAid SLA/change workflows, and travelled to Belgium and the Netherlands for cross-border IT standardization.</li>
+          </ul>
+
+          <div data-tech-only class="pt-3 border-t border-line font-mono text-xs text-dim">
+            Stack: Jamf Pro · Apple Business Manager · Microsoft 365 · Entra ID · Intune · VMware vSphere/ESXi · Windows Server / AD · Aruba · Meraki · Palo Alto · Arcserve · NetBox · SysAid · Fluke/SignalTEK
+          </div>
+        </article>
+
+        <!-- Role 3: LOBIC Solutions AB -->
+        <article data-role-cat="infra" class="surface-card cv-role-block p-6 sm:p-8 space-y-4">
+          <div class="flex flex-wrap items-start justify-between gap-3">
+            <div class="space-y-1">
+              <div class="font-mono text-xs text-accent">LOBIC Solutions AB / Elon Ljud &amp; Bild · Sweden</div>
+              <h3 class="text-xl font-bold text-ink">Network &amp; AV Systems Integrator / Project Manager</h3>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="font-mono text-xs text-muted">Apr 2018 – Jan 2023</span>
+              <a href="/physical-infrastructure.html" class="font-mono text-xs font-semibold text-accent hover:underline no-print">Case Study →</a>
+            </div>
+          </div>
+
+          <p class="text-sm text-muted leading-relaxed">
+            End-to-end delivery lead from site survey and CAD/floor-plan design through copper/fiber cabling, custom rack builds, smart-building Control4 automation, commissioning, people management, and commercial costing.
+          </p>
+
+          <ul class="list-disc pl-5 space-y-2 text-sm text-muted leading-relaxed">
+            <li>Engineered and commissioned structured copper/fiber networks, segmented VLAN/Wi-Fi deployments (Araknis, Pakedge, EnGenius, Ubiquiti), and multi-room Control4 &amp; Triad/Marantz AV racks with Fluke/SignalTEK verification.</li>
+            <li>Owned project management, purchasing, BOM costing, subcontractor coordination, and formal people management for technicians on commercial and high-end residential builds.</li>
+            <li data-tech-only>Configured remote cloud monitoring and AWS EC2 management hosts, designed custom 3D-printed cable combs for repeatable rack dressing, and authored clear as-built handover documentation.</li>
+          </ul>
+
+          <div data-tech-only class="pt-3 border-t border-line font-mono text-xs text-dim">
+            Stack: Control4 Tech 1 · Araknis · Pakedge · EnGenius · Ubiquiti · Structured Copper &amp; Fiber · VLANs · AWS EC2 · Fluke / SignalTEK · Rack Architecture · Purchasing &amp; People Management
+          </div>
+        </article>
+
+        <!-- Earlier & Consulting Roles -->
+        <div class="grid md:grid-cols-2 gap-5">
+          <article data-role-cat="consulting" class="surface-card cv-role-block p-6 space-y-2.5">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="font-mono text-xs text-accent">Loosme Management · Sweden</div>
+                <h3 class="text-base font-bold text-ink">Founder, IT Consultant &amp; Web Developer</h3>
+              </div>
+              <span class="font-mono text-xs text-muted shrink-0">Mar 2013 – Jan 2023</span>
+            </div>
+            <p class="text-sm text-muted leading-relaxed">
+              Independent consulting delivering SMB networks, WordPress/PHP web platforms, digital restaurant menu systems, e-commerce logistics (Lantkassen), and commercial advisory.
+            </p>
+          </article>
+
+          <article data-role-cat="consulting" class="surface-card cv-role-block p-6 space-y-2.5">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="font-mono text-xs text-accent">Pata Invest · Sweden</div>
+                <h3 class="text-base font-bold text-ink">Business Development &amp; Operations</h3>
+              </div>
+              <span class="font-mono text-xs text-muted shrink-0">Jun 2015 – Jan 2017</span>
+            </div>
+            <p class="text-sm text-muted leading-relaxed">
+              Commercial vendor negotiations, operational scaling, and technology rollouts across portfolio holdings and regional retail/food ventures.
+            </p>
+          </article>
+
+          <article data-role-cat="ops" class="surface-card cv-role-block p-6 space-y-2.5">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="font-mono text-xs text-accent">jem &amp; fix · Sweden</div>
+                <h3 class="text-base font-bold text-ink">Store Operations &amp; Commercial Lead</h3>
+              </div>
+              <span class="font-mono text-xs text-muted shrink-0">Jun 2007 – Mar 2017</span>
+            </div>
+            <p class="text-sm text-muted leading-relaxed">
+              High-volume retail operations, inventory logistics, POS troubleshooting, team scheduling, and customer service delivery across nearly a decade.
+            </p>
+          </article>
+
+          <article data-role-cat="ops consulting" class="surface-card cv-role-block p-6 space-y-2.5">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="font-mono text-xs text-accent">Flextronics · RiC System · Lantkassen</div>
+                <h3 class="text-base font-bold text-ink">Electronics Assembly &amp; Early IT Ventures</h3>
+              </div>
+              <span class="font-mono text-xs text-muted shrink-0">1996 – 2016</span>
+            </div>
+            <p class="text-sm text-muted leading-relaxed">
+              Industrial electronics production at Flextronics International AB (2012), custom PC/network support via RiC System &amp; Support, and regional digital menu / food-box entrepreneurship.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Technical Skills Matrix (Shown in Full Technical Stack & Print) -->
+    <section id="skills-matrix" data-tech-only class="space-y-5">
+      <div class="space-y-1">
+        <p class="font-mono text-xs text-accent">02. Technical Stack</p>
+        <h2 class="text-2xl sm:text-3xl font-bold text-ink">Core Capabilities Matrix</h2>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div class="surface-card cv-cert-card p-5 space-y-2">
+          <h3 class="font-mono text-xs font-semibold text-accent">Virtualization &amp; Servers</h3>
+          <p class="text-sm text-muted leading-relaxed">Proxmox VE (VMs, LXC, ZFS), VMware vSphere / ESXi, Dell PowerEdge, Windows Server, Ubuntu / Debian / Xubuntu LTS, SAN/NAS, Arcserve &amp; Dell Tape Backup.</p>
+        </div>
+        <div class="surface-card cv-cert-card p-5 space-y-2">
+          <h3 class="font-mono text-xs font-semibold text-accent">Identity &amp; Endpoint MDM</h3>
+          <p class="text-sm text-muted leading-relaxed">Jamf Pro, Apple Business Manager (Zero-Touch), Microsoft Intune, Entra ID, Active Directory, FreeIPA, SSSD, Google Workspace, Microsoft 365 &amp; SharePoint.</p>
+        </div>
+        <div class="surface-card cv-cert-card p-5 space-y-2">
+          <h3 class="font-mono text-xs font-semibold text-accent">Networking &amp; Security</h3>
+          <p class="text-sm text-muted leading-relaxed">WireGuard VPN, VLAN Segmentation, Aruba, Cisco Meraki, Palo Alto (GlobalProtect, Cortex XDR), Araknis, Pakedge, Ubiquiti, SOC L1/L2 &amp; Azure Defense.</p>
+        </div>
+        <div class="surface-card cv-cert-card p-5 space-y-2">
+          <h3 class="font-mono text-xs font-semibold text-accent">Automation &amp; Observability</h3>
+          <p class="text-sm text-muted leading-relaxed">Ansible, Semaphore, Terraform, Jenkins, Zabbix, NetBox IPAM, BookStack, SysAid, Bash, Perl, Python, Parallel SSH fleet tooling.</p>
+        </div>
+        <div class="surface-card cv-cert-card p-5 space-y-2">
+          <h3 class="font-mono text-xs font-semibold text-accent">Physical Infra &amp; AV</h3>
+          <p class="text-sm text-muted leading-relaxed">Structured Copper &amp; Fiber Cabling, Fluke &amp; SignalTEK Certification, Custom Rack Fabrication, UPS &amp; Cooling Response, Control4 Automation.</p>
+        </div>
+        <div class="surface-card cv-cert-card p-5 space-y-2">
+          <h3 class="font-mono text-xs font-semibold text-accent">Software &amp; Applied AI</h3>
+          <p class="text-sm text-muted leading-relaxed">TypeScript, React, Vite, Kotlin, Dart/Flutter, Python (PySide6), PHP/Laravel, Local SLMs (Ollama/LM Studio), Gemini API, Firestore Transactions.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- All 17 Certifications -->
+    <section id="certifications" class="space-y-5">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div class="space-y-1">
+          <p class="font-mono text-xs text-accent">03. Verified Credentials</p>
+          <h2 class="text-2xl sm:text-3xl font-bold text-ink">17 Certifications &amp; Security Paths</h2>
+        </div>
+        <span class="font-mono text-xs text-muted">10 TryHackMe · 5 Network &amp; AV · 2 English</span>
+      </div>
+
+      <al-cad-scope variant="radar" class="block no-print"></al-cad-scope>
+
+      <div class="grid lg:grid-cols-3 gap-5">
+        <!-- TryHackMe (10) -->
+        <div class="surface-card cv-cert-card p-6 space-y-3 lg:col-span-2">
+          <div class="flex items-center justify-between border-b border-line pb-2.5">
+            <h3 class="font-display font-bold text-base text-ink">Cybersecurity &amp; SOC (TryHackMe — 10)</h3>
+            <span class="font-mono text-xs text-accent">2026</span>
+          </div>
+          <div class="grid sm:grid-cols-2 gap-x-6 gap-y-2 text-sm text-muted">
+            <div class="flex justify-between gap-2"><span class="text-ink font-medium">SAL2 — Security Analyst Level 2</span><span class="font-mono text-xs">Apr 2026</span></div>
+            <div class="flex justify-between gap-2"><span class="text-ink font-medium">SAL1 — Security Analyst Level 1</span><span class="font-mono text-xs">Apr 2026</span></div>
+            <div class="flex justify-between gap-2"><span class="text-ink font-medium">AI Security Learning Path</span><span class="font-mono text-xs">Apr 2026</span></div>
+            <div class="flex justify-between gap-2"><span class="text-ink font-medium">Defending Azure Learning Path</span><span class="font-mono text-xs">Apr 2026</span></div>
+            <div class="flex justify-between gap-2"><span class="text-ink font-medium">SEC1 — Cyber Security 101</span><span class="font-mono text-xs">Mar 2026</span></div>
+            <div class="flex justify-between gap-2"><span class="text-ink font-medium">SEC0 — Pre Security</span><span class="font-mono text-xs">Mar 2026</span></div>
+            <div class="flex justify-between gap-2"><span>Security Engineer Path</span><span class="font-mono text-xs">Mar 2026</span></div>
+            <div class="flex justify-between gap-2"><span>SOC Level 1 Path</span><span class="font-mono text-xs">Mar 2026</span></div>
+            <div class="flex justify-between gap-2"><span>SOC Level 2 Path</span><span class="font-mono text-xs">Mar 2026</span></div>
+            <div class="flex justify-between gap-2"><span>Advanced Endpoint Investigations</span><span class="font-mono text-xs">2026</span></div>
+          </div>
+        </div>
+
+        <!-- Network, AV & English (7) -->
+        <div class="surface-card cv-cert-card p-6 space-y-4">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between border-b border-line pb-2">
+              <h3 class="font-display font-bold text-base text-ink">Network &amp; AV (5)</h3>
+              <span class="font-mono text-xs text-accent">1998–2021</span>
+            </div>
+            <div class="space-y-1.5 text-sm text-muted">
+              <div class="flex justify-between gap-2"><span>Araknis PCNA Level 1 &amp; 2</span><span class="font-mono text-xs">Jan 2021</span></div>
+              <div class="flex justify-between gap-2"><span>Control4 Automation Tech 1</span><span class="font-mono text-xs">Feb 2019</span></div>
+              <div class="flex justify-between gap-2"><span>Pakedge Network Certification</span><span class="font-mono text-xs">Jan 2019</span></div>
+              <div class="flex justify-between gap-2"><span>EnGenius Network Certification</span><span class="font-mono text-xs">Jan 2018</span></div>
+              <div class="flex justify-between gap-2"><span>Cisco CCNA (1998) &amp; CCNP (2006)</span><span class="font-mono text-xs">Historical</span></div>
+            </div>
+          </div>
+
+          <div class="space-y-2 pt-2 border-t border-line">
+            <h3 class="font-display font-bold text-sm text-ink">English Proficiency (2)</h3>
+            <div class="space-y-1 text-sm text-muted">
+              <div class="flex justify-between gap-2"><span>Cambridge BEC Vantage (C1)</span><span class="font-mono text-xs">Jan 2013</span></div>
+              <div class="flex justify-between gap-2"><span>TOEIC Listening &amp; Reading (880)</span><span class="font-mono text-xs">Jan 2013</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education & Languages -->
+    <section class="grid md:grid-cols-2 gap-5">
+      <div class="surface-card cv-cert-card p-6 space-y-3">
+        <p class="font-mono text-xs text-accent">04. Education</p>
+        <div class="space-y-2.5 text-sm text-muted">
+          <div>
+            <div class="font-semibold text-ink">Advanced Higher Vocational Diploma (SeQF / EQF Level 6)</div>
+            <div>Key Account Manager / Qualified B2B Sales · Hermods Yrkeshögskola (2013)</div>
+          </div>
+          <div>
+            <div class="font-semibold text-ink">Linnaeus University</div>
+            <div>Business Organisation &amp; Leadership coursework</div>
+          </div>
+          <div>
+            <div class="font-semibold text-ink">Blekinge Institute of Technology (2004)</div>
+            <div>Information Economics</div>
+          </div>
+          <div>
+            <div class="font-semibold text-ink">Rodengymnasiet (1999 – 2002)</div>
+            <div>Electrician Installation Programme (Industrial &amp; Building Electrical)</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="surface-card cv-cert-card p-6 space-y-3">
+        <p class="font-mono text-xs text-accent">05. Languages &amp; Availability</p>
+        <div class="space-y-2 text-sm text-muted">
+          <div class="flex justify-between gap-3"><span class="font-semibold text-ink">Swedish</span><span>Native</span></div>
+          <div class="flex justify-between gap-3"><span class="font-semibold text-ink">English</span><span>Fluent (BEC C1 · TOEIC 880)</span></div>
+          <div class="flex justify-between gap-3"><span class="font-semibold text-ink">Danish</span><span>Professional comprehension</span></div>
+          <div class="flex justify-between gap-3"><span class="font-semibold text-ink">Thai &amp; Vietnamese</span><span>Basic spoken</span></div>
+        </div>
+        <div class="pt-3 border-t border-line text-xs text-muted">
+          Based in Bangkok, Thailand. Available for senior IT Infrastructure, Operations Lead, MDM, and Systems Engineering roles across APAC, Europe, or remote international teams.
+        </div>
+      </div>
+    </section>
+    </div>
+  </main>
+
+  <al-site-footer></al-site-footer>
+
+  <script type="module">
+    import '/assets/js/cad-graphics.js';
+    const modeBtns = document.querySelectorAll('#viewModeBar [data-mode]');
+    const techEls = document.querySelectorAll('[data-tech-only]');
+    let currentMode = 'technical';
+
+    function setViewMode(mode) {
+      currentMode = mode;
+      modeBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.mode === mode)));
+      techEls.forEach((el) => el.classList.toggle('hidden', mode === 'executive'));
+    }
+
+    modeBtns.forEach((btn) => btn.addEventListener('click', () => setViewMode(btn.dataset.mode)));
+
+    // Role category filter
+    const roleBtns = document.querySelectorAll('#roleFilterBar [data-role]');
+    const roleBlocks = document.querySelectorAll('[data-role-cat]');
+    roleBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.role;
+        roleBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        roleBlocks.forEach((block) => {
+          const cats = (block.dataset.roleCat || '').split(' ');
+          block.classList.toggle('hidden', target !== 'all' && !cats.includes(target));
+        });
+      });
+    });
+
+    // Print A4 CV cleanly in Full Technical Stack mode
+    document.getElementById('printCvBtn')?.addEventListener('click', () => {
+      const prev = currentMode;
+      setViewMode('technical');
+      roleBlocks.forEach((block) => block.classList.remove('hidden'));
+      window.print();
+      if (prev === 'executive') setViewMode('executive');
+    });
+  </script>
+</body>
+</html>

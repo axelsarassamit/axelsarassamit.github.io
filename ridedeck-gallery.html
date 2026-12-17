@@ -3,315 +3,169 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RideDeck Screenshot Gallery | Axel Loosme</title>
-  <meta name="description" content="Screenshots from Axel Loosme's RideDeck, RideDeck for Yamaha, and RideDeck Dash Android apps in Light and Dark modes, portrait and landscape." />
-  <meta property="og:title" content="RideDeck Screenshot Gallery | Axel Loosme" />
-  <meta property="og:description" content="Three Android motorcycle apps (RideDeck, Yamaha Edition, Dash) tested across Light/Dark themes and portrait/landscape layouts." />
-  <meta property="og:image" content="https://axelsarassamit.github.io/assets/og-banner.png" />
-  <meta property="og:type" content="article" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <title>RideDeck Interactive Device Switcher | Axel Loosme</title>
+  <meta name="description" content="Interactive device preview of Axel Loosme's RideDeck, RideDeck for Yamaha, and RideDeck Dash Android apps across Light/Dark themes and Portrait/Landscape orientations." />
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
   <script>
     try { if (localStorage.getItem('axel_chassis_theme') === 'light') document.documentElement.classList.add('light'); } catch (e) {}
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/app.css?v=20261217b" />
-  <script type="module" src="assets/app.js?v=20261217b"></script>
+  <link rel="stylesheet" href="/assets/app.css" />
+  <script type="module" src="/assets/js/nav.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <al-site-header></al-site-header>
 
   <main id="main" class="cad-page">
-    <div class="cad-frame">
-    <!-- Hero -->
-    <section class="cad-corners bg-surface/60">
-      <div class="px-4 sm:px-10 lg:px-12 py-8 sm:py-14 space-y-6">
-        <div class="flex flex-wrap items-center justify-between gap-3 font-mono text-xs">
-          <div class="flex items-center gap-2 text-muted">
-            <a href="lab.html" class="inline-flex items-center gap-1.5 text-red-brand font-semibold hover:underline">
-              <span class="font-mono text-red-brand">←</span>
-              <span>Software Lab</span>
-            </a>
-            <span>/</span>
-            <span class="uppercase tracking-wider">RideDeck Suite</span>
-          </div>
-          <span class="uppercase tracking-widest text-gold font-semibold">Android Suite // October 2026</span>
-        </div>
-
-        <div class="max-w-4xl space-y-4">
-          <h1 class="font-display text-3xl sm:text-5xl font-bold leading-[1.06] tracking-tight">
-            RideDeck <span class="text-red-brand">screenshots.</span>
-          </h1>
-          <p class="text-base sm:text-lg text-muted leading-relaxed">
-            Screenshots from my installed apps in Light and Dark, portrait and landscape. Road scenes, telemetry, calls, email and maps use sample data.
-          </p>
-          <div class="flex flex-wrap items-center gap-2.5 pt-1 font-mono text-xs">
-            <a href="https://github.com/axelsarassamit/RideDeck" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 border border-line bg-elevated text-ink hover:border-(--red) transition">RideDeck Repo ↗</a>
-            <a href="https://github.com/axelsarassamit/RideDeck-for-Yamaha" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 border border-line bg-elevated text-ink hover:border-(--red) transition">RideDeck-for-Yamaha Repo ↗</a>
-            <a href="https://github.com/axelsarassamit/RideDeck-Dash" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 border border-line bg-elevated text-ink hover:border-(--red) transition">RideDeck-Dash Repo ↗</a>
-          </div>
-          <div class="status-callout">
-            <strong>What I Am Showing Here</strong>
-            I develop RideDeck as three separate Android apps: the main phone companion, the Yamaha edition and Dash. They share a design, but they have different jobs and separate source and signed update builds. These screenshots come from the installed apps to verify controls, settings, and layout across portrait, landscape, Light, and Dark modes. Motorcycle-display hardware, real-call audio, GPS accuracy and long or screen-off recording need their own checks.
-          </div>
-        </div>
+    <div class="cad-frame px-4 sm:px-8 lg:px-10 pb-12 pt-10 sm:pt-14 space-y-12">
+    <header class="space-y-4 max-w-3xl">
+      <div class="flex items-center gap-2 text-xs font-mono text-muted">
+        <a href="/lab/" class="text-accent hover:underline">Open-Source Lab</a>
+        <span aria-hidden="true">/</span>
+        <span>RideDeck Device Switcher</span>
       </div>
-
-      <!-- Spec Strip -->
-      <div class="cad-rule bg-surface">
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-px bg-(--line)">
-          <div class="bg-surface p-4 sm:p-6">
-            <div class="font-mono text-[11px] uppercase tracking-wider text-muted">01 // App Family</div>
-            <div class="font-display text-xl sm:text-2xl font-bold mt-0.5 text-red-brand">3 Android Apps</div>
-            <div class="text-xs text-muted">RideDeck, Yamaha Edition &amp; Dash</div>
-          </div>
-          <div class="bg-surface p-4 sm:p-6">
-            <div class="font-mono text-[11px] uppercase tracking-wider text-muted">02 // Captures</div>
-            <div class="font-display text-xl sm:text-2xl font-bold mt-0.5">33 Screens</div>
-            <div class="text-xs text-muted">Portrait &amp; landscape, Light &amp; Dark</div>
-          </div>
-          <div class="bg-surface p-4 sm:p-6">
-            <div class="font-mono text-[11px] uppercase tracking-wider text-muted">03 // Research</div>
-            <div class="font-display text-xl sm:text-2xl font-bold mt-0.5">BLE &amp; <span class="whitespace-nowrap">Y-Connect</span></div>
-            <div class="text-xs text-muted">Bluetooth HCI capture &amp; service inspection</div>
-          </div>
-          <div class="bg-surface p-4 sm:p-6">
-            <div class="font-mono text-[11px] uppercase tracking-wider text-muted">04 // Verification</div>
-            <div class="font-display text-xl sm:text-2xl font-bold mt-0.5 text-gold">75+ Auto Tests</div>
-            <div class="text-xs text-muted">Click any screen to open full Lightbox</div>
-          </div>
-        </div>
+      <h1 class="text-3xl sm:text-5xl font-bold text-ink leading-[1.08]">
+        RideDeck Interactive Preview
+      </h1>
+      <p class="text-base text-muted leading-relaxed">
+        Three separate Android apps—RideDeck, RideDeck for Yamaha, and RideDeck Dash—tested across Dark/Light themes and Portrait/Landscape layouts. Switch edition, theme, orientation, and screen live inside the hardware frame below.
+      </p>
+      <div class="flex flex-wrap items-center gap-2.5 pt-1 text-xs font-mono text-muted">
+        <span>3 Android apps</span>
+        <span aria-hidden="true">·</span>
+        <span>33 WebP captures</span>
+        <span aria-hidden="true">·</span>
+        <span>75+ automated tests</span>
+        <span aria-hidden="true">·</span>
+        <span>BLE &amp; Y-Connect HCI research</span>
       </div>
+    </header>
+
+    <!-- Live Interactive Phone-Frame Switcher -->
+    <section class="surface-card p-6 sm:p-8">
+      <div id="ridedeckSwitcher"></div>
     </section>
 
-    <div class="cad-hatch"></div>
-    <!-- Sticky App & Mode Filter Bar -->
-    <div class="cad-rule bg-surface no-print">
-      <div class="px-4 sm:px-10 lg:px-12 py-4 flex flex-wrap items-center justify-between gap-3">
-        <div class="flex flex-wrap items-center gap-2">
-          <span class="font-mono text-[11px] uppercase tracking-widest text-muted mr-1">Jump to:</span>
-          <a href="#standard" class="px-3 py-1.5 border border-line bg-elevated font-mono text-xs hover:border-(--red) transition">01 // RideDeck (6)</a>
-          <a href="#yamaha" class="px-3 py-1.5 border border-line bg-elevated font-mono text-xs hover:border-(--red) transition">02 // Yamaha Edition (13)</a>
-          <a href="#dash" class="px-3 py-1.5 border border-line bg-elevated font-mono text-xs hover:border-(--red) transition">03 // RideDeck Dash (14)</a>
+    <!-- Scope Note -->
+    <section class="status-callout">
+      <strong>Testing Scope &amp; Sample Data</strong>
+      These captures come directly from installed builds to verify controls, settings, and layout across portrait, landscape, Light, and Dark modes. Road scenes, telemetry, calls, email, and maps use sample data. Motorcycle display hardware, live call audio, GPS accuracy, and long screen-off recording are verified separately.
+    </section>
+
+    <!-- Collapsible Full 33-Screen Reference Index -->
+    <section class="space-y-6">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div class="space-y-1">
+          <p class="font-mono text-xs text-accent">Complete Capture Archive</p>
+          <h2 class="text-2xl font-bold text-ink">All 33 installed-app screenshots</h2>
+          <p class="text-sm text-muted">Click any capture to inspect full resolution in the lightbox.</p>
         </div>
-        <div id="rideModeFilter" class="flex items-center gap-1.5">
-          <button type="button" data-mode="all" class="rm-btn px-3 py-1.5 text-xs font-mono border border-transparent bg-red-brand font-semibold transition">All Modes</button>
-          <button type="button" data-mode="dark" class="rm-btn px-3 py-1.5 text-xs font-mono bg-elevated border border-line text-muted hover:border-(--red) transition">Dark UI</button>
-          <button type="button" data-mode="light" class="rm-btn px-3 py-1.5 text-xs font-mono bg-elevated border border-line text-muted hover:border-(--red) transition">Light UI</button>
+        <div id="archiveFilter" class="segmented-bar" role="group" aria-label="Filter archive by edition">
+          <button type="button" data-ed="all" aria-pressed="true" class="seg-btn cursor-pointer">All (33)</button>
+          <button type="button" data-ed="standard" aria-pressed="false" class="seg-btn cursor-pointer">Standard (6)</button>
+          <button type="button" data-ed="yamaha" aria-pressed="false" class="seg-btn cursor-pointer">Yamaha (13)</button>
+          <button type="button" data-ed="dash" aria-pressed="false" class="seg-btn cursor-pointer">Dash (14)</button>
         </div>
       </div>
+
+      <div id="archiveGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <div class="grid sm:grid-cols-2 gap-4 pt-2 no-print">
+      <a href="/lab/" class="surface-card surface-card-interactive p-5 flex flex-col justify-between gap-2">
+        <span class="font-mono text-xs text-muted">Back to Lab</span>
+        <span class="font-display font-bold text-base text-ink">← Open-Source &amp; Field Tools</span>
+      </a>
+      <a href="/engineering/" class="surface-card surface-card-interactive p-5 flex flex-col justify-between gap-2 sm:text-right">
+        <span class="font-mono text-xs text-accent">Next Section</span>
+        <span class="font-display font-bold text-base text-ink">Products &amp; AI Systems →</span>
+      </a>
     </div>
-
-    <!-- Gallery Sections -->
-    <div class="cad-rule px-4 sm:px-10 lg:px-12 py-10 sm:py-14 space-y-10 tech-prose">
-      <!-- 01 Standard -->
-      <section id="standard" class="tech-section">
-        <div class="tech-eyebrow">01 // Main Phone Companion</div>
-        <h2>RideDeck</h2>
-        <p>The main app brings phone controls, music, readable messages and external navigation into one place. It opens the selected map app rather than treating every navigation service as the same built-in system.</p>
-        <p>I want the routine controls to be easy to find. The main-screen captures show the music area and message box, while the appearance and Setup screens show how the common choices are organized.</p>
-        <p>The Light, Dark, portrait and landscape views are different checks of the same interface. A layout that looks right in one orientation still needs to keep the controls and message area readable when the phone is turned.</p>
-
-        <div class="ride-shots">
-          <figure class="tech-figure" data-ui="dark">
-            <a href="assets/ridedeck/standard-appearance-dark-portrait.webp" class="shot-stage"><img src="assets/ridedeck/standard-appearance-dark-portrait.webp" width="1220" height="2567" loading="lazy" alt="Standard appearance choices and colour theme, Dark." /></a>
-            <figcaption>Standard appearance choices and colour theme, Dark.</figcaption>
-          </figure>
-          <figure class="tech-figure" data-ui="dark">
-            <a href="assets/ridedeck/standard-dark-landscape.webp" class="shot-stage"><img src="assets/ridedeck/standard-dark-landscape.webp" width="2712" height="1220" loading="lazy" alt="Standard main screen, Dark, landscape. Music controls and readable message box." /></a>
-            <figcaption>Standard main screen, Dark, landscape. Music controls and readable message box.</figcaption>
-          </figure>
-          <figure class="tech-figure" data-ui="dark">
-            <a href="assets/ridedeck/standard-dark-portrait.webp" class="shot-stage"><img src="assets/ridedeck/standard-dark-portrait.webp" width="1220" height="2712" loading="lazy" alt="Standard main screen, Dark, portrait. Music controls and readable message box." /></a>
-            <figcaption>Standard main screen, Dark, portrait. Music controls and readable message box.</figcaption>
-          </figure>
-          <figure class="tech-figure" data-ui="light">
-            <a href="assets/ridedeck/standard-light-landscape.webp" class="shot-stage"><img src="assets/ridedeck/standard-light-landscape.webp" width="2712" height="1220" loading="lazy" alt="Standard main screen, Light, landscape. Music controls and readable message box." /></a>
-            <figcaption>Standard main screen, Light, landscape. Music controls and readable message box.</figcaption>
-          </figure>
-          <figure class="tech-figure" data-ui="light">
-            <a href="assets/ridedeck/standard-light-portrait.webp" class="shot-stage"><img src="assets/ridedeck/standard-light-portrait.webp" width="1220" height="2712" loading="lazy" alt="Standard main screen, Light, portrait. Music controls and readable message box." /></a>
-            <figcaption>Standard main screen, Light, portrait. Music controls and readable message box.</figcaption>
-          </figure>
-          <figure class="tech-figure" data-ui="dark">
-            <a href="assets/ridedeck/standard-setup-dark-portrait.webp" class="shot-stage"><img src="assets/ridedeck/standard-setup-dark-portrait.webp" width="1220" height="2567" loading="lazy" alt="Standard common Setup, General categories, Dark." /></a>
-            <figcaption>Standard common Setup, General categories, Dark.</figcaption>
-          </figure>
-        </div>
-      </section>
-
-      <!-- 02 Yamaha -->
-      <section id="yamaha" class="tech-section">
-        <div class="tech-eyebrow">02 // Motorcycle Display &amp; Navigation</div>
-        <h2>RideDeck for Yamaha</h2>
-        <p>The Yamaha edition adds its own navigation tools and a separate motorcycle-map display. I grouped the Yamaha controls together and flattened the Bike display and maps settings so the related choices can be followed on one page.</p>
-        <p>The gallery includes the app-rendered motorcycle-display preview with a sample route. It also shows what happens to a long turn instruction inside the fixed guidance area. That lets me check the text behaviour without presenting the preview as a test of a connected motorcycle display.</p>
-        <p>The call and email examples show the interface using sample content. Email is read-only and includes Read aloud. The call-presentation work is implemented in the interface, while real-call audio remains a separate test.</p>
-        <p>This work also connects to my investigation of how Y-Connect communicates with my motorcycle. I captured Bluetooth traffic, inspected services and compared controlled tests.</p>
-
-        <div class="ride-shots">
-          <figure class="tech-figure" data-ui="dark">
-            <a href="assets/ridedeck/yamaha-bike-preview-demo.webp" class="shot-stage"><img src="assets/ridedeck/yamaha-bike-preview-demo.webp" width="480" height="240" loading="lazy" alt="Yamaha app-rendered motorcycle display preview with a sample map and sample route." /></a>
-            <figcaption>Yamaha app-rendered motorcycle display preview with a sample map and sample route.</figcaption>
-          </figure>
-          <figure class="tech-figure" data-ui="dark">
-            <a href="assets/ridedeck/yamaha-call-demo-dark-portrait.webp" class="shot-stage"><img src="assets/ridedeck/yamaha-call-demo-dark-portrait.webp" width="1220" height="2612" loading="lazy" alt="Yamaha incoming-call presentation with a sample caller." /></a>
-            <figcaption>Yamaha incoming-call presentation with a sample caller.</figcaption>
-          </figure>
-          <figure class="tech-figure" data-ui="dark">
-            <a href="assets/ridedeck/yamaha-dark-landscape-music-demo.webp" class="shot-stage"><img src="assets/ridedeck/yamaha-dark-landscape-music-demo.webp" width="2712" height="1220" loading="lazy" alt="Yamaha landscape music panel with sample metadata and an empty message box." /></a>
-            <figcaption>Yamaha landscape music panel with sample metadata and an empty message box.</figcaption>
-          </figure>
-          <figure class="tech-figure" data-ui="dark">
-            <a href="assets/ridedeck/yamaha-dark-landscape.webp" class="shot-stage"><img src="assets/ridedeck/yamaha-dark-landscape.webp" width="2712" height="1220" loading="lazy" alt="Yamaha main screen, Dark, landscape. Music controls and readable message box." /></a>
-            <figcaption>Yamaha main screen, Dark, landscape. Music controls and readable message box.</figcaption>
-          </figure>
-          <figure class="tech-figure" data-ui="dark">
-            <a href="assets/ridedeck/yamaha-dark-portrait.webp" class="shot-stage"><img src="assets/ridedeck/yamaha-dark-portrait.webp" width="1220" height="2712" loading="lazy" alt="Yamaha main screen, Dark, portrait. Music controls and readable message box." /></a>
-            <figcaption>Yamaha main screen, Dark, portrait. Music controls and readable message box.</figcaption>
-          </figure>
-          <figure class="tech-figure" data-ui="dark">
-            <a href="assets/ridedeck/yamaha-email-demo-dark-portrait.webp" class="shot-stage"><img src="assets/ridedeck/yamaha-email-demo-dark-portrait.webp" width="1220" height="2612" loading="lazy" alt="Yamaha read-only email reader with sample email and Read aloud. No Reply action." /></a>
-            <figcaption>Yamaha read-only email reader with sample email and Read aloud. No Reply action.</figcaption>
-          </figure>
-          <figure class="tech-figure" data-ui="dark">
-            <a href="assets/ridedeck/yamaha-fixed-guidance-dark-landscape-detail.webp" class="shot-stage"><img src="assets/ridedeck/yamaha-fixed-guidance-dark-landscape-detail.webp" width="2712" height="1030" loading="lazy" alt="Yamaha fixed-size turn guidance with a long sample instruction; text shrinks to fit." /></a>
-            <figcaption>Yamaha fixed-size turn guidance with a long sample instruction; text shrinks to fit.</figcaption>
-          </figure>
-          <figure class="tech-figure" data-ui="dark">
-            <a href="assets/ridedeck/yamaha-fixed-guidance-dark-portrait.webp" class="shot-stage"><img src="assets/ridedeck/yamaha-fixed-guidance-dark-portrait.webp" width="1220" height="2612" loading="lazy" alt="Yamaha fixed-size turn guidance with a long sample instruction; text shrinks to fit." /></a>
-            <figcaption>Yamaha fixed-size turn guidance with a long sample instruction; text shrinks to fit.</figcaption>
-          </figure>
-          <figure class="tech-figure" data-ui="dark">
-            <a href="assets/ridedeck/yamaha-flat-map-settings-dark-portrait.webp" class="shot-stage"><img src="assets/ridedeck/yamaha-flat-map-settings-dark-portrait.webp" width="1220" height="2567" loading="lazy" alt="Yamaha flat Bike display &amp; maps settings, Dark. Panel and guidance controls on one scrolling page." /></a>
-            <figcaption>Yamaha flat Bike display &amp; maps settings, Dark. Panel and guidance controls on one scrolling page.</figcaption>
-          </figure>
-          <figure class="tech-figure" data-ui="light">
-            <a href="assets/ridedeck/yamaha-light-landscape.webp" class="shot-stage"><img src="assets/ridedeck/yamaha-light-landscape.webp" width="2712" height="1220" loading="lazy" alt="Yamaha main screen, Light, landscape. Music controls and readable message box." /></a>
-            <figcaption>Yamaha main screen, Light, landscape. Music controls and readable message box.</figcaption>
-          </figure>
-          <figure class="tech-figure" data-ui="light">
-            <a href="assets/ridedeck/yamaha-light-portrait.webp" class="shot-stage"><img src="assets/ridedeck/yamaha-light-portrait.webp" width="1220" height="2712" loading="lazy" alt="Yamaha main screen, Light, portrait. Music controls and readable message box." /></a>
-            <figcaption>Yamaha main screen, Light, portrait. Music controls and readable message box.</figcaption>
-          </figure>
-          <figure class="tech-figure" data-ui="dark">
-            <a href="assets/ridedeck/yamaha-setup-dark-portrait.webp" class="shot-stage"><img src="assets/ridedeck/yamaha-setup-dark-portrait.webp" width="1220" height="2567" loading="lazy" alt="Yamaha common Setup, General categories, Dark." /></a>
-            <figcaption>Yamaha common Setup, General categories, Dark.</figcaption>
-          </figure>
-          <figure class="tech-figure" data-ui="dark">
-            <a href="assets/ridedeck/yamaha-specific-settings-dark-portrait.webp" class="shot-stage"><img src="assets/ridedeck/yamaha-specific-settings-dark-portrait.webp" width="1220" height="2567" loading="lazy" alt="Yamaha-specific settings collected under one tab, Dark." /></a>
-            <figcaption>Yamaha-specific settings collected under one tab, Dark.</figcaption>
-          </figure>
-        </div>
-      </section>
-
-      <!-- 03 Dash -->
-      <section id="dash" class="tech-section">
-        <div class="tech-eyebrow">03 // Recording &amp; Video Editor Companion</div>
-        <h2>RideDeck Dash</h2>
-        <p>Dash is the recording companion. The interface brings together a framed camera view, Record, Stop and Protect controls, saved clips and a video editor. The editor includes trimming, framing, audio and telemetry choices.</p>
-        <p>The road pictures and clips in these examples are synthetic. They let me check the interface and editor without publishing someone’s real ride. The saved-clip screens include a clearly named demo clip.</p>
-        <p>Dash can follow the host app’s appearance through authenticated synchronization or keep its own override. I checked the themes and the editor in both orientations because the recording screen and editing controls have different space requirements.</p>
-        <p>Background recording depends on the authenticated companion ride session and remains subject to the phone’s power limits. A working screen or a loaded editor is not the same thing as a long recording test, so I keep those checks separate.</p>
-
-        <div class="ride-shots">
-          <figure class="tech-figure" data-ui="dark">
-            <a href="assets/ridedeck/dash-appearance-dark-portrait.webp" class="shot-stage"><img src="assets/ridedeck/dash-appearance-dark-portrait.webp" width="1220" height="2712" loading="lazy" alt="Dash appearance choices and colour theme, Dark." /></a>
-            <figcaption>Dash appearance choices and colour theme, Dark.</figcaption>
-          </figure>
-          <figure class="tech-figure" data-ui="light">
-            <a href="assets/ridedeck/dash-appearance-light-portrait.webp" class="shot-stage"><img src="assets/ridedeck/dash-appearance-light-portrait.webp" width="1220" height="2712" loading="lazy" alt="Dash appearance choices and colour theme, Light." /></a>
-            <figcaption>Dash appearance choices and colour theme, Light.</figcaption>
-          </figure>
-          <figure class="tech-figure" data-ui="dark">
-            <a href="assets/ridedeck/dash-dark-landscape.webp" class="shot-stage"><img src="assets/ridedeck/dash-dark-landscape.webp" width="2712" height="1220" loading="lazy" alt="Dash Dark, landscape. Sample road image and sample telemetry; not recording." /></a>
-            <figcaption>Dash Dark, landscape. Sample road image and sample telemetry; not recording.</figcaption>
-          </figure>
-          <figure class="tech-figure" data-ui="dark">
-            <a href="assets/ridedeck/dash-dark-portrait.webp" class="shot-stage"><img src="assets/ridedeck/dash-dark-portrait.webp" width="1220" height="2712" loading="lazy" alt="Dash Dark, portrait. Sample road image and sample telemetry; not recording." /></a>
-            <figcaption>Dash Dark, portrait. Sample road image and sample telemetry; not recording.</figcaption>
-          </figure>
-          <figure class="tech-figure" data-ui="dark">
-            <a href="assets/ridedeck/dash-editor-dark-landscape.webp" class="shot-stage"><img src="assets/ridedeck/dash-editor-dark-landscape.webp" width="2712" height="1130" loading="lazy" alt="Dash video editor, Dark, landscape. Sample road clip." /></a>
-            <figcaption>Dash video editor, Dark, landscape. Sample road clip.</figcaption>
-          </figure>
-          <figure class="tech-figure" data-ui="dark">
-            <a href="assets/ridedeck/dash-editor-dark-portrait.webp" class="shot-stage"><img src="assets/ridedeck/dash-editor-dark-portrait.webp" width="1220" height="2567" loading="lazy" alt="Dash video editor, Dark, portrait. Sample road clip." /></a>
-            <figcaption>Dash video editor, Dark, portrait. Sample road clip.</figcaption>
-          </figure>
-          <figure class="tech-figure" data-ui="light">
-            <a href="assets/ridedeck/dash-editor-light-landscape.webp" class="shot-stage"><img src="assets/ridedeck/dash-editor-light-landscape.webp" width="2712" height="1130" loading="lazy" alt="Dash video editor, Light, landscape. Sample road clip." /></a>
-            <figcaption>Dash video editor, Light, landscape. Sample road clip.</figcaption>
-          </figure>
-          <figure class="tech-figure" data-ui="light">
-            <a href="assets/ridedeck/dash-editor-light-portrait.webp" class="shot-stage"><img src="assets/ridedeck/dash-editor-light-portrait.webp" width="1220" height="2567" loading="lazy" alt="Dash video editor, Light, portrait. Sample road clip." /></a>
-            <figcaption>Dash video editor, Light, portrait. Sample road clip.</figcaption>
-          </figure>
-          <figure class="tech-figure" data-ui="light">
-            <a href="assets/ridedeck/dash-light-landscape.webp" class="shot-stage"><img src="assets/ridedeck/dash-light-landscape.webp" width="2712" height="1220" loading="lazy" alt="Dash Light, landscape. Sample road image and sample telemetry; not recording." /></a>
-            <figcaption>Dash Light, landscape. Sample road image and sample telemetry; not recording.</figcaption>
-          </figure>
-          <figure class="tech-figure" data-ui="light">
-            <a href="assets/ridedeck/dash-light-portrait.webp" class="shot-stage"><img src="assets/ridedeck/dash-light-portrait.webp" width="1220" height="2712" loading="lazy" alt="Dash Light, portrait. Sample road image and sample telemetry; not recording." /></a>
-            <figcaption>Dash Light, portrait. Sample road image and sample telemetry; not recording.</figcaption>
-          </figure>
-          <figure class="tech-figure" data-ui="dark">
-            <a href="assets/ridedeck/dash-recordings-dark-portrait.webp" class="shot-stage"><img src="assets/ridedeck/dash-recordings-dark-portrait.webp" width="1220" height="2712" loading="lazy" alt="Dash saved clips, Dark. Includes a clearly named synthetic demo clip." /></a>
-            <figcaption>Dash saved clips, Dark. Includes a clearly named synthetic demo clip.</figcaption>
-          </figure>
-          <figure class="tech-figure" data-ui="light">
-            <a href="assets/ridedeck/dash-recordings-light-portrait.webp" class="shot-stage"><img src="assets/ridedeck/dash-recordings-light-portrait.webp" width="1220" height="2712" loading="lazy" alt="Dash saved clips, Light. Includes a clearly named synthetic demo clip." /></a>
-            <figcaption>Dash saved clips, Light. Includes a clearly named synthetic demo clip.</figcaption>
-          </figure>
-          <figure class="tech-figure" data-ui="dark">
-            <a href="assets/ridedeck/dash-setup-dark-portrait.webp" class="shot-stage"><img src="assets/ridedeck/dash-setup-dark-portrait.webp" width="1220" height="2421" loading="lazy" alt="Dash common Setup, General categories, Dark." /></a>
-            <figcaption>Dash common Setup, General categories, Dark.</figcaption>
-          </figure>
-          <figure class="tech-figure" data-ui="light">
-            <a href="assets/ridedeck/dash-setup-light-portrait.webp" class="shot-stage"><img src="assets/ridedeck/dash-setup-light-portrait.webp" width="1220" height="2421" loading="lazy" alt="Dash common Setup, General categories, Light." /></a>
-            <figcaption>Dash common Setup, General categories, Light.</figcaption>
-          </figure>
-        </div>
-      </section>
-
-      <!-- Related Navigation -->
-      <div class="grid sm:grid-cols-2 gap-4 pt-2 no-print">
-        <a href="product-engineering.html" class="p-5 bg-surface border border-line hover:border-(--red) transition flex flex-col justify-between gap-2">
-          <span class="font-mono text-[11px] uppercase tracking-wider text-muted">Previous Deep-Dive</span>
-          <span class="font-display font-bold text-base flex items-center gap-2"><span class="font-mono text-red-brand">←</span><span>PathMove, PathOps &amp; PathAssure</span></span>
-        </a>
-        <a href="lab.html" class="p-5 bg-surface border border-line hover:border-(--red) transition flex flex-col justify-between gap-2 sm:text-right">
-          <span class="font-mono text-[11px] uppercase tracking-wider text-gold">Back to Lab</span>
-          <span class="font-display font-bold text-base flex items-center sm:justify-end gap-2"><span>All 12 GitHub &amp; Lab Builds</span><span class="font-mono text-red-brand">→</span></span>
-        </a>
-      </div>
     </div>
-      </div>
   </main>
 
   <al-site-footer></al-site-footer>
-  <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      const btns = document.querySelectorAll('.rm-btn');
-      const cards = document.querySelectorAll('.ride-shots figure[data-ui]');
-      btns.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const mode = btn.dataset.mode;
-          btns.forEach((b) => {
-            const active = b === btn;
-            b.className = active
-              ? 'rm-btn px-3 py-1.5 text-xs font-mono bg-red-brand font-semibold transition'
-              : 'rm-btn px-3 py-1.5 text-xs font-mono bg-elevated border border-line text-muted hover:border-(--red) transition';
-          });
-          cards.forEach((fig) => {
-            fig.style.display = mode === 'all' || fig.dataset.ui === mode ? '' : 'none';
-          });
-        });
-      });
-    });
+
+  <script type="module">
+    import { initRideDeckSwitcher } from '/assets/js/ridedeck-switcher.js';
+    import { openLightbox } from '/assets/js/lightbox.js';
+
+    initRideDeckSwitcher('ridedeckSwitcher');
+
+    const ALL_SHOTS = [
+      { ed: 'standard', cat: 'RideDeck', title: 'Standard Main · Dark Landscape', src: '/assets/ridedeck/standard-dark-landscape.webp' },
+      { ed: 'standard', cat: 'RideDeck', title: 'Standard Main · Dark Portrait', src: '/assets/ridedeck/standard-dark-portrait.webp' },
+      { ed: 'standard', cat: 'RideDeck', title: 'Standard Main · Light Landscape', src: '/assets/ridedeck/standard-light-landscape.webp' },
+      { ed: 'standard', cat: 'RideDeck', title: 'Standard Main · Light Portrait', src: '/assets/ridedeck/standard-light-portrait.webp' },
+      { ed: 'standard', cat: 'RideDeck', title: 'Standard Appearance · Dark', src: '/assets/ridedeck/standard-appearance-dark-portrait.webp' },
+      { ed: 'standard', cat: 'RideDeck', title: 'Standard Setup · Dark', src: '/assets/ridedeck/standard-setup-dark-portrait.webp' },
+      { ed: 'yamaha', cat: 'Yamaha Edition', title: 'Yamaha Main · Dark Landscape', src: '/assets/ridedeck/yamaha-dark-landscape.webp' },
+      { ed: 'yamaha', cat: 'Yamaha Edition', title: 'Yamaha Main · Dark Portrait', src: '/assets/ridedeck/yamaha-dark-portrait.webp' },
+      { ed: 'yamaha', cat: 'Yamaha Edition', title: 'Yamaha Main · Light Landscape', src: '/assets/ridedeck/yamaha-light-landscape.webp' },
+      { ed: 'yamaha', cat: 'Yamaha Edition', title: 'Yamaha Main · Light Portrait', src: '/assets/ridedeck/yamaha-light-portrait.webp' },
+      { ed: 'yamaha', cat: 'Yamaha Edition', title: 'Bike Display Route Preview', src: '/assets/ridedeck/yamaha-bike-preview-demo.webp' },
+      { ed: 'yamaha', cat: 'Yamaha Edition', title: 'Fixed Turn Guidance · Portrait', src: '/assets/ridedeck/yamaha-fixed-guidance-dark-portrait.webp' },
+      { ed: 'yamaha', cat: 'Yamaha Edition', title: 'Fixed Turn Guidance · Landscape', src: '/assets/ridedeck/yamaha-fixed-guidance-dark-landscape-detail.webp' },
+      { ed: 'yamaha', cat: 'Yamaha Edition', title: 'Landscape Music Panel Demo', src: '/assets/ridedeck/yamaha-dark-landscape-music-demo.webp' },
+      { ed: 'yamaha', cat: 'Yamaha Edition', title: 'Incoming Call Presentation', src: '/assets/ridedeck/yamaha-call-demo-dark-portrait.webp' },
+      { ed: 'yamaha', cat: 'Yamaha Edition', title: 'Read-Only Email Reader', src: '/assets/ridedeck/yamaha-email-demo-dark-portrait.webp' },
+      { ed: 'yamaha', cat: 'Yamaha Edition', title: 'Flattened Bike & Map Settings', src: '/assets/ridedeck/yamaha-flat-map-settings-dark-portrait.webp' },
+      { ed: 'yamaha', cat: 'Yamaha Edition', title: 'Yamaha Common Setup', src: '/assets/ridedeck/yamaha-setup-dark-portrait.webp' },
+      { ed: 'yamaha', cat: 'Yamaha Edition', title: 'Yamaha-Specific Settings Tab', src: '/assets/ridedeck/yamaha-specific-settings-dark-portrait.webp' },
+      { ed: 'dash', cat: 'RideDeck Dash', title: 'Dash Camera · Dark Landscape', src: '/assets/ridedeck/dash-dark-landscape.webp' },
+      { ed: 'dash', cat: 'RideDeck Dash', title: 'Dash Camera · Dark Portrait', src: '/assets/ridedeck/dash-dark-portrait.webp' },
+      { ed: 'dash', cat: 'RideDeck Dash', title: 'Dash Camera · Light Landscape', src: '/assets/ridedeck/dash-light-landscape.webp' },
+      { ed: 'dash', cat: 'RideDeck Dash', title: 'Dash Camera · Light Portrait', src: '/assets/ridedeck/dash-light-portrait.webp' },
+      { ed: 'dash', cat: 'RideDeck Dash', title: 'Video Editor · Dark Landscape', src: '/assets/ridedeck/dash-editor-dark-landscape.webp' },
+      { ed: 'dash', cat: 'RideDeck Dash', title: 'Video Editor · Dark Portrait', src: '/assets/ridedeck/dash-editor-dark-portrait.webp' },
+      { ed: 'dash', cat: 'RideDeck Dash', title: 'Video Editor · Light Landscape', src: '/assets/ridedeck/dash-editor-light-landscape.webp' },
+      { ed: 'dash', cat: 'RideDeck Dash', title: 'Video Editor · Light Portrait', src: '/assets/ridedeck/dash-editor-light-portrait.webp' },
+      { ed: 'dash', cat: 'RideDeck Dash', title: 'Saved Clips · Dark', src: '/assets/ridedeck/dash-recordings-dark-portrait.webp' },
+      { ed: 'dash', cat: 'RideDeck Dash', title: 'Saved Clips · Light', src: '/assets/ridedeck/dash-recordings-light-portrait.webp' },
+      { ed: 'dash', cat: 'RideDeck Dash', title: 'Dash Appearance · Dark', src: '/assets/ridedeck/dash-appearance-dark-portrait.webp' },
+      { ed: 'dash', cat: 'RideDeck Dash', title: 'Dash Appearance · Light', src: '/assets/ridedeck/dash-appearance-light-portrait.webp' },
+      { ed: 'dash', cat: 'RideDeck Dash', title: 'Dash Setup · Dark', src: '/assets/ridedeck/dash-setup-dark-portrait.webp' },
+      { ed: 'dash', cat: 'RideDeck Dash', title: 'Dash Setup · Light', src: '/assets/ridedeck/dash-setup-light-portrait.webp' }
+    ];
+
+    let activeEd = 'all';
+    const grid = document.getElementById('archiveGrid');
+    const btns = document.querySelectorAll('#archiveFilter [data-ed]');
+
+    function renderArchive() {
+      const list = activeEd === 'all' ? ALL_SHOTS : ALL_SHOTS.filter((s) => s.ed === activeEd);
+      grid.innerHTML = list
+        .map(
+          (item, idx) => `
+          <button type="button" data-idx="${idx}" class="surface-card surface-card-interactive overflow-hidden text-left flex flex-col cursor-pointer">
+            <div class="aspect-[16/10] bg-slate-950 flex items-center justify-center p-3 border-b border-line">
+              <img src="${item.src}" alt="${item.title}" loading="lazy" referrerPolicy="no-referrer" class="max-h-full max-w-full object-contain" />
+            </div>
+            <div class="px-4 py-3 flex items-center justify-between gap-2">
+              <span class="text-xs font-medium text-ink truncate">${item.title}</span>
+              <span class="font-mono text-[11px] text-dim shrink-0">${item.cat}</span>
+            </div>
+          </button>`
+        )
+        .join('');
+
+      grid.querySelectorAll('[data-idx]').forEach((b) =>
+        b.addEventListener('click', () => openLightbox(list, Number(b.dataset.idx)))
+      );
+    }
+
+    btns.forEach((btn) =>
+      btn.addEventListener('click', () => {
+        activeEd = btn.dataset.ed;
+        btns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        renderArchive();
+      })
+    );
+
+    renderArchive();
   </script>
 </body>
 </html>

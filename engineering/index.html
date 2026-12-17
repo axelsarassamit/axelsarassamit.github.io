@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Products &amp; AI Systems | Axel Loosme</title>
+  <meta name="description" content="Product engineering and applied AI systems by Axel Loosme: PathMove, PathOps, PathAssure, Pictalune Windows uploader, coding agents, and local SLMs." />
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+  <script>
+    try { if (localStorage.getItem('axel_chassis_theme') === 'light') document.documentElement.classList.add('light'); } catch (e) {}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/app.css" />
+  <script type="module" src="/assets/js/nav.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <al-site-header></al-site-header>
+
+  <main id="main" class="cad-page">
+    <div class="cad-frame px-4 sm:px-8 lg:px-10 pb-12 pt-10 sm:pt-14 space-y-14">
+    <header class="space-y-4 max-w-3xl">
+      <div class="flex items-center gap-2 text-xs font-mono text-muted">
+        <a href="/" class="text-accent hover:underline">Hub</a>
+        <span aria-hidden="true">/</span>
+        <span>Products &amp; AI Systems</span>
+      </div>
+      <h1 class="text-3xl sm:text-5xl font-bold text-ink leading-[1.08]">
+        Products, Release Controls &amp; Applied AI
+      </h1>
+      <p class="text-base text-muted leading-relaxed">
+        Consolidating the PathOne product prototypes (PathMove, PathOps, PathAssure), the Pictalune desktop uploader, and practical local SLM / AIOps engineering with explicit governance boundaries.
+      </p>
+    </header>
+
+    <!-- PathOne Suite -->
+    <section class="space-y-6">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div class="space-y-1.5">
+          <p class="font-mono text-xs text-accent">01. PathOne Suite</p>
+          <h2 class="text-2xl sm:text-3xl font-bold text-ink">Customer intake, staff RBAC &amp; operational assurance</h2>
+        </div>
+        <a href="/product-engineering.html" class="btn-primary text-xs">Read Full Architecture Write-Up →</a>
+      </div>
+
+      <div class="grid lg:grid-cols-3 gap-6">
+        <article class="surface-card overflow-hidden flex flex-col">
+          <button type="button" data-zoom-src="/assets/engineering/pathmove-intake.webp" data-zoom-title="PathMove — Real Objective Selection UI" data-zoom-caption="Actual local demo capture of PathMove objective-first intake workflow." class="aspect-[16/11] bg-slate-950 border-b border-line p-2 flex items-center justify-center overflow-hidden cursor-zoom-in">
+            <img src="/assets/engineering/pathmove-intake.webp" alt="PathMove objective selection interface" loading="lazy" referrerPolicy="no-referrer" class="max-w-full max-h-full w-auto h-auto object-contain rounded" />
+          </button>
+          <div class="p-6 flex-1 flex flex-col justify-between gap-4">
+            <div class="space-y-3">
+              <div class="product-logo-frame !my-0">
+                <img src="/assets/brands/pathmove-official.png" alt="PathMove" referrerPolicy="no-referrer" class="!h-7" />
+              </div>
+              <div class="text-xs font-mono text-muted">React · TypeScript · Typed Content Contract</div>
+              <h3 class="text-lg font-bold text-ink">PathMove</h3>
+              <p class="text-sm text-muted leading-relaxed">
+                Starts with the user’s objective rather than forcing visa jargon upfront. Uses a strict typed adapter that validates content digests, review context, and explicit error states.
+              </p>
+            </div>
+            <a href="/product-engineering.html#pathmove-engineering" class="text-sm font-semibold text-accent hover:underline">PathMove notes →</a>
+          </div>
+        </article>
+
+        <article class="surface-card overflow-hidden flex flex-col">
+          <button type="button" data-zoom-src="/assets/engineering/pathops-approvals.webp" data-zoom-title="PathOps — Real Approval Console UI" data-zoom-caption="Actual PathOps staff approval workspace showing role-scoped disabled actions and exact-version digests." class="aspect-[16/11] bg-slate-950 border-b border-line p-2 flex items-center justify-center overflow-hidden cursor-zoom-in">
+            <img src="/assets/engineering/pathops-approvals.webp" alt="PathOps approval workspace showing role limits" loading="lazy" referrerPolicy="no-referrer" class="max-w-full max-h-full w-auto h-auto object-contain rounded" />
+          </button>
+          <div class="p-6 flex-1 flex flex-col justify-between gap-4">
+            <div class="space-y-3">
+              <div class="product-logo-frame !my-0">
+                <img src="/assets/brands/pathops-official.png" alt="PathOps" referrerPolicy="no-referrer" class="!h-7" />
+              </div>
+              <div class="text-xs font-mono text-muted">Firestore Transactions · SHA-256 · App Check</div>
+              <h3 class="text-lg font-bold text-ink">PathOps</h3>
+              <p class="text-sm text-muted leading-relaxed">
+                Staff review and release-preparation console keeping authoring, qualified review, and release authority separated with server-resolved grants and atomic audit receipts.
+              </p>
+            </div>
+            <a href="/product-engineering.html#pathops-engineering" class="text-sm font-semibold text-accent hover:underline">PathOps notes →</a>
+          </div>
+        </article>
+
+        <article class="surface-card overflow-hidden flex flex-col">
+          <button type="button" data-zoom-src="/assets/engineering/pathassure-concept.webp" data-zoom-title="PathAssure — Operational Readiness Concept" data-zoom-caption="PathAssure concept mockup linking controls, verifiable evidence, and go-live blockers." class="aspect-[16/11] bg-slate-950 border-b border-line p-2 flex items-center justify-center overflow-hidden cursor-zoom-in">
+            <img src="/assets/engineering/pathassure-concept.webp" alt="PathAssure readiness and assurance concept mockup" loading="lazy" referrerPolicy="no-referrer" class="max-w-full max-h-full w-auto h-auto object-contain rounded" />
+          </button>
+          <div class="p-6 flex-1 flex flex-col justify-between gap-4">
+            <div class="space-y-3">
+              <div class="text-xs font-mono text-amber">Concept &amp; Operational Model</div>
+              <h3 class="text-lg font-bold text-ink">PathAssure</h3>
+              <p class="text-sm text-muted leading-relaxed">
+                Operational readiness and ongoing assurance concept linking controls, verifiable evidence, expiry dates, and go-live blockers so critical risks never hide behind a summary score.
+              </p>
+            </div>
+            <a href="/product-engineering.html#pathassure-engineering" class="text-sm font-semibold text-accent hover:underline">Assurance model →</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Pictalune Desktop Product -->
+    <section class="surface-card overflow-hidden grid lg:grid-cols-12">
+      <div class="lg:col-span-6 p-6 sm:p-10 flex flex-col justify-between gap-6">
+        <div class="space-y-4">
+          <div class="flex items-center gap-3">
+            <img src="/pictalune/pictalune.svg" alt="Pictalune icon" referrerPolicy="no-referrer" class="w-9 h-9" />
+            <div>
+              <p class="font-mono text-xs text-accent">02. Desktop Utility · Python &amp; PySide6</p>
+              <h2 class="text-2xl font-bold text-ink">Pictalune</h2>
+            </div>
+          </div>
+          <p class="text-sm sm:text-base text-muted leading-relaxed">
+            Windows photo uploader that maps selected local folders directly to matching Google Photos albums—with zero developer-operated relay server. Before any local file qualifies for separately confirmed Recycle Bin cleanup, Pictalune re-downloads the cloud copy and verifies exact byte size and SHA-256 hash.
+          </p>
+          <div class="text-xs font-mono text-dim">
+            Direct Google Photos API · Local SHA-256 receipts · RAW support · Private testing
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <a href="/pictalune/" class="btn-primary text-xs">Open Pictalune Page →</a>
+          <a href="/pictalune/privacy.html" class="btn-secondary text-xs">Privacy Policy</a>
+        </div>
+      </div>
+      <button type="button" data-zoom-src="/pictalune/app.png" data-zoom-title="Pictalune — Windows Desktop Interface" data-zoom-caption="Actual PySide6 desktop interface mapping local folders to Google Photos albums with SHA-256 verification." class="lg:col-span-6 bg-slate-950 border-t lg:border-t-0 lg:border-l border-line flex items-center justify-center p-4 cursor-zoom-in">
+        <img src="/pictalune/app.png" alt="Pictalune Windows desktop interface" loading="lazy" referrerPolicy="no-referrer" class="w-full h-auto object-contain rounded-lg border border-white/10" />
+      </button>
+    </section>
+
+    <!-- Applied AI & Governance -->
+    <section id="ai" class="space-y-6">
+      <div class="space-y-1.5 max-w-3xl">
+        <p class="font-mono text-xs text-accent">03. Applied AI &amp; Security</p>
+        <h2 class="text-2xl sm:text-3xl font-bold text-ink">Practical AI with a human in charge</h2>
+        <p class="text-sm text-muted leading-relaxed">
+          Using coding agents, local Small Language Models, and verifiable guardrails to ship faster and detect operational faults earlier—without handing blind authority to a model.
+        </p>
+      </div>
+
+      <al-cad-matrix variant="pipeline"></al-cad-matrix>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <article class="surface-card p-6 space-y-3">
+          <div class="font-mono text-xs text-accent">Agents &amp; Multimodal APIs</div>
+          <h3 class="text-lg font-bold text-ink">Coding Agents &amp; MCP</h3>
+          <p class="text-sm text-muted leading-relaxed">
+            Daily engineering with Antigravity, Codex, and Claude Code over MCP to prototype, test, and refactor faster. Gemini and OpenAI APIs integrated directly into Axel AI Writer and TZClock.
+          </p>
+        </article>
+
+        <article class="surface-card p-6 space-y-3">
+          <div class="font-mono text-xs text-accent">Private &amp; Local Ops</div>
+          <h3 class="text-lg font-bold text-ink">Local SLMs &amp; AIOps</h3>
+          <p class="text-sm text-muted leading-relaxed">
+            Host logs don’t belong in public clouds. Running local models via Ollama and LM Studio, building the Atomator SLM module, and testing AI-assisted DNS failover and Zabbix triage.
+          </p>
+        </article>
+
+        <article class="surface-card p-6 space-y-3">
+          <div class="font-mono text-xs text-accent">Controls &amp; Verification</div>
+          <h3 class="text-lg font-bold text-ink">Governance &amp; AI Security</h3>
+          <p class="text-sm text-muted leading-relaxed">
+            Explainable rules, SHA-256 verification, and explicit RBAC boundaries backed by TryHackMe’s AI Security Path, Defending Azure, and SAL1/SAL2 certifications.
+          </p>
+        </article>
+      </div>
+    </section>
+    </div>
+  </main>
+
+  <al-site-footer></al-site-footer>
+  <script type="module">
+    import { bindZoomTriggers } from '/assets/js/lightbox.js';
+    import '/assets/js/cad-graphics.js';
+    bindZoomTriggers();
+  </script>
+</body>
+</html>

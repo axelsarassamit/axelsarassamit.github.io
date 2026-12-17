@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Enterprise Infrastructure Delivery | Axel Loosme</title>
+  <meta name="description" content="Enterprise infrastructure case studies by Axel Loosme: Proxmox VE, VMware vSphere, Jamf Pro MacOps, Microsoft 365 migrations, structured cabling, and Control4." />
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+  <script>
+    try { if (localStorage.getItem('axel_chassis_theme') === 'light') document.documentElement.classList.add('light'); } catch (e) {}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/app.css" />
+  <script type="module" src="/assets/js/nav.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <al-site-header></al-site-header>
+
+  <main id="main" class="cad-page">
+    <div class="cad-frame px-4 sm:px-8 lg:px-10 pb-12 pt-10 sm:pt-14 space-y-12">
+    <header class="grid lg:grid-cols-12 gap-8 items-center">
+      <div class="lg:col-span-6 space-y-4">
+        <div class="flex items-center gap-2 text-xs font-mono text-muted">
+          <a href="/" class="text-accent hover:underline">Hub</a>
+          <span aria-hidden="true">/</span>
+          <span>Enterprise Infrastructure</span>
+        </div>
+        <h1 class="text-3xl sm:text-5xl font-bold text-ink leading-[1.08]">
+          Enterprise Delivery &amp; Case Studies
+        </h1>
+        <p class="text-base text-muted leading-relaxed">
+          Production infrastructure built, migrated, documented, and handed over across Sweden and Thailand. Filter by discipline or inspect individual platforms in the specification drawer.
+        </p>
+      </div>
+      <div class="lg:col-span-6">
+        <al-cad-scope variant="elevation"></al-cad-scope>
+      </div>
+    </header>
+
+    <al-cad-ruler code="INFRA-01" label="PRODUCTION CASE STUDIES // SWEDEN &amp; THAILAND" coords="PROXMOX · VMWARE · JAMF · M365"></al-cad-ruler>
+
+    <!-- Interactive Category Filter -->
+    <section class="space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div id="infraFilters" class="segmented-bar" role="group" aria-label="Filter infrastructure case studies">
+          <button type="button" data-cat="all" aria-pressed="true" class="seg-btn cursor-pointer">All Delivery (4)</button>
+          <button type="button" data-cat="cabling" aria-pressed="false" class="seg-btn cursor-pointer">Data Center &amp; Cabling</button>
+          <button type="button" data-cat="proxmox" aria-pressed="false" class="seg-btn cursor-pointer">Virtualization &amp; Proxmox</button>
+          <button type="button" data-cat="m365" aria-pressed="false" class="seg-btn cursor-pointer">Identity &amp; M365</button>
+          <button type="button" data-cat="jamf" aria-pressed="false" class="seg-btn cursor-pointer">Apple &amp; Jamf MDM</button>
+        </div>
+        <span id="infraCount" class="font-mono text-xs text-muted tabular-nums">Showing 4 case studies</span>
+      </div>
+
+      <div id="infraGrid" class="grid md:grid-cols-2 gap-6">
+        <!-- Sweet Communication -->
+        <article data-cats="proxmox m365" class="surface-card surface-card-interactive overflow-hidden flex flex-col">
+          <a href="/sweet-infrastructure.html" class="block aspect-[16/10] bg-slate-900 overflow-hidden border-b border-line">
+            <img src="/assets/rack-build-06-masked.webp" alt="Structured rear rack wiring and hardware infrastructure" loading="lazy" referrerPolicy="no-referrer" class="w-full h-full object-cover hover:scale-[1.02] transition duration-300" />
+          </a>
+          <div class="p-6 flex-1 flex flex-col justify-between gap-5">
+            <div class="space-y-2.5">
+              <div class="flex flex-wrap items-center gap-2 text-xs font-mono text-muted">
+                <span class="text-accent">Virtualization &amp; Linux</span>
+                <span aria-hidden="true">·</span>
+                <span>Sep 2025 – Feb 2026</span>
+                <span aria-hidden="true">·</span>
+                <span>Bangkok &amp; Hua Hin</span>
+              </div>
+              <h2 class="text-xl font-bold text-ink">
+                <a href="/sweet-infrastructure.html" class="hover:text-accent transition">Sweet Communication: Two-City Proxmox &amp; FreeIPA Core</a>
+              </h2>
+              <p class="text-sm text-muted leading-relaxed">
+                Converted two existing PCs into Proxmox VE hosts serving 77 endpoints (61 Bangkok, 16 Hua Hin) with FreeIPA identity, WireGuard site-to-site failover, Zabbix monitoring, and Ansible/Semaphore automation.
+              </p>
+            </div>
+            <div class="pt-4 border-t border-line flex items-center justify-between gap-3">
+              <span class="font-mono text-xs text-dim">Proxmox · FreeIPA · WireGuard · Zabbix</span>
+              <a href="/sweet-infrastructure.html" class="text-sm font-semibold text-accent whitespace-nowrap">Read Notes →</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- New Wave Group -->
+        <article data-cats="jamf proxmox cabling" class="surface-card surface-card-interactive overflow-hidden flex flex-col">
+          <a href="/new-wave-infrastructure.html" class="block aspect-[16/10] bg-slate-900 overflow-hidden border-b border-line">
+            <img src="/assets/network-patching-01-masked.webp" alt="Structured switch and patch panel organization" loading="lazy" referrerPolicy="no-referrer" class="w-full h-full object-cover hover:scale-[1.02] transition duration-300" />
+          </a>
+          <div class="p-6 flex-1 flex flex-col justify-between gap-5">
+            <div class="space-y-2.5">
+              <div class="flex flex-wrap items-center gap-2 text-xs font-mono text-muted">
+                <span class="text-accent">Apple MDM &amp; Site IT</span>
+                <span aria-hidden="true">·</span>
+                <span>Jan 2023 – Feb 2025</span>
+                <span aria-hidden="true">·</span>
+                <span>Sweden &amp; Benelux</span>
+              </div>
+              <h2 class="text-xl font-bold text-ink">
+                <a href="/new-wave-infrastructure.html" class="hover:text-accent transition">New Wave Group: Jamf Pro MacOps &amp; Multi-Site Operations</a>
+              </h2>
+              <p class="text-sm text-muted leading-relaxed">
+                Built Jamf Pro + Apple Business Manager zero-touch enrollment from scratch (~500 Macs), formed MacOps, supported Kosta VMware data centers, Arcserve restore drills, Kosta Boda Art Hotel, and CRAFT Arena.
+              </p>
+            </div>
+            <div class="pt-4 border-t border-line flex items-center justify-between gap-3">
+              <span class="font-mono text-xs text-dim">Jamf Pro · VMware ESXi · Palo Alto · Aruba</span>
+              <a href="/new-wave-infrastructure.html" class="text-sm font-semibold text-accent whitespace-nowrap">Read Notes →</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Microsoft 365 Migration -->
+        <article data-cats="m365" class="surface-card surface-card-interactive overflow-hidden flex flex-col">
+          <a href="/microsoft365-migration.html" class="block aspect-[16/10] bg-slate-900 overflow-hidden border-b border-line">
+            <img src="/assets/nb-compute-towers.jpg" alt="Enterprise virtualization and cloud migration infrastructure" loading="lazy" referrerPolicy="no-referrer" class="w-full h-full object-cover hover:scale-[1.02] transition duration-300" />
+          </a>
+          <div class="p-6 flex-1 flex flex-col justify-between gap-5">
+            <div class="space-y-2.5">
+              <div class="flex flex-wrap items-center gap-2 text-xs font-mono text-muted">
+                <span class="text-accent">Identity &amp; Cloud Migration</span>
+                <span aria-hidden="true">·</span>
+                <span>2023 – 2025</span>
+                <span aria-hidden="true">·</span>
+                <span>~30 Subsidiaries</span>
+              </div>
+              <h2 class="text-xl font-bold text-ink">
+                <a href="/microsoft365-migration.html" class="hover:text-accent transition">Microsoft 365, SharePoint &amp; Entra ID Migration</a>
+              </h2>
+              <p class="text-sm text-muted leading-relaxed">
+                Led the 12-person M365 migration team and 10-person KACE-to-Intune Windows MDM team across 5,000+ users—aligning legacy server decommissioning with finance and creative catalogue deadlines.
+              </p>
+            </div>
+            <div class="pt-4 border-t border-line flex items-center justify-between gap-3">
+              <span class="font-mono text-xs text-dim">Entra ID · SharePoint · OneDrive · Intune</span>
+              <a href="/microsoft365-migration.html" class="text-sm font-semibold text-accent whitespace-nowrap">Read Notes →</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Physical Infrastructure -->
+        <article data-cats="cabling" class="surface-card surface-card-interactive overflow-hidden flex flex-col">
+          <a href="/physical-infrastructure.html" class="block aspect-[16/10] bg-slate-900 overflow-hidden border-b border-line">
+            <img src="/assets/rack-build-01-masked.webp" alt="Commissioned structured rack build with dressed cabling" loading="lazy" referrerPolicy="no-referrer" class="w-full h-full object-cover hover:scale-[1.02] transition duration-300" />
+          </a>
+          <div class="p-6 flex-1 flex flex-col justify-between gap-5">
+            <div class="space-y-2.5">
+              <div class="flex flex-wrap items-center gap-2 text-xs font-mono text-muted">
+                <span class="text-accent">Physical Layer &amp; Handover</span>
+                <span aria-hidden="true">·</span>
+                <span>Apr 2018 – Feb 2025</span>
+                <span aria-hidden="true">·</span>
+                <span>LOBIC &amp; New Wave</span>
+              </div>
+              <h2 class="text-xl font-bold text-ink">
+                <a href="/physical-infrastructure.html" class="hover:text-accent transition">Racks, Structured Cabling, Control4 &amp; NetBox</a>
+              </h2>
+              <p class="text-sm text-muted leading-relaxed">
+                End-to-end delivery from site surveys and annotated floor plans to copper/fiber fabrication, Fluke &amp; SignalTEK verification, Control4 Tech 1 programming, and interactive before/after rack builds.
+              </p>
+            </div>
+            <div class="pt-4 border-t border-line flex items-center justify-between gap-3">
+              <span class="font-mono text-xs text-dim">Fluke · SignalTEK · Control4 · NetBox</span>
+              <a href="/physical-infrastructure.html" class="text-sm font-semibold text-accent whitespace-nowrap">Read + Slider →</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Interactive Stack Specification Drawer Triggers -->
+    <section class="surface-card p-6 sm:p-8 space-y-5">
+      <div class="space-y-1.5">
+        <p class="font-mono text-xs text-accent">Interactive Stack Specifications</p>
+        <h2 class="text-xl sm:text-2xl font-bold text-ink">Inspect architecture &amp; production scope by technology</h2>
+        <p class="text-sm text-muted">Select any platform below to open its deployment notes and linked case study in a side drawer.</p>
+      </div>
+      <div class="flex flex-wrap gap-2.5">
+        <button type="button" data-spec="proxmox" class="spec-trigger">Proxmox VE</button>
+        <button type="button" data-spec="zfs" class="spec-trigger">ZFS / Storage &amp; Backups</button>
+        <button type="button" data-spec="wireguard" class="spec-trigger">WireGuard VPN</button>
+        <button type="button" data-spec="freeipa" class="spec-trigger">FreeIPA &amp; SSSD</button>
+        <button type="button" data-spec="netbox" class="spec-trigger">NetBox &amp; BookStack</button>
+        <button type="button" data-spec="ansible" class="spec-trigger">Ansible &amp; Semaphore</button>
+        <button type="button" data-spec="jamf" class="spec-trigger">Jamf Pro &amp; ABM</button>
+        <button type="button" data-spec="control4" class="spec-trigger">Control4 &amp; Cabling</button>
+      </div>
+    </section>
+    </div>
+  </main>
+
+  <al-site-footer></al-site-footer>
+
+  <script type="module">
+    import { initSpecDrawers } from '/assets/js/spec-drawer.js';
+    import '/assets/js/cad-graphics.js';
+    initSpecDrawers();
+
+    const filterBtns = document.querySelectorAll('#infraFilters [data-cat]');
+    const cards = document.querySelectorAll('#infraGrid article');
+    const countEl = document.getElementById('infraCount');
+
+    filterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const cat = btn.dataset.cat;
+        filterBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        let shown = 0;
+        cards.forEach((card) => {
+          const cats = (card.dataset.cats || '').split(' ');
+          const match = cat === 'all' || cats.includes(cat);
+          card.classList.toggle('hidden', !match);
+          if (match) shown++;
+        });
+        countEl.textContent = `Showing ${shown} case ${shown === 1 ? 'study' : 'studies'}`;
+      });
+    });
+  </script>
+</body>
+</html>

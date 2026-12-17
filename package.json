@@ -4,11 +4,17 @@
   "private": true,
   "description": "Rikard Axel Loosme — IT Infrastructure, Operations & Systems Engineering Portfolio",
   "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js",
     "build": "tailwindcss -i ./src/app.css -o ./assets/app.css --minify",
-    "watch": "tailwindcss -i ./src/app.css -o ./assets/app.css --watch"
+    "watch": "tailwindcss -i ./src/app.css -o ./assets/app.css --watch",
+    "lint": "node --check server.js && node --check assets/app.js && node --check assets/js/nav.js && node --check assets/js/cad-stage.js && node --check assets/js/cad-graphics.js && node --check assets/js/command-palette.js && node --check assets/js/ridedeck-switcher.js && node --check assets/js/github-stats.js && node --check assets/js/compare-slider.js && node --check assets/js/spec-drawer.js && node --check assets/js/lightbox.js && node --check assets/js/theme.js"
   },
   "devDependencies": {
     "@tailwindcss/cli": "^4.1.0",
     "tailwindcss": "^4.1.0"
+  },
+  "dependencies": {
+    "express": "^5.3.0"
   }
 }

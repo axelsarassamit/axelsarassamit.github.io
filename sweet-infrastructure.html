@@ -10,120 +10,99 @@
   <meta property="og:image" content="https://axelsarassamit.github.io/assets/og-banner.png" />
   <meta property="og:type" content="article" />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
   <script>
     try { if (localStorage.getItem('axel_chassis_theme') === 'light') document.documentElement.classList.add('light'); } catch (e) {}
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/app.css?v=20261217b" />
-  <script type="module" src="assets/app.js?v=20261217b"></script>
+  <link rel="stylesheet" href="/assets/app.css" />
+  <script type="module" src="/assets/app.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <al-site-header></al-site-header>
 
   <main id="main" class="cad-page">
-    <div class="cad-frame">
-    <!-- Case Study Hero -->
-    <section class="cad-corners bg-surface/60">
-      <div class="px-4 sm:px-10 lg:px-12 py-8 sm:py-14 space-y-6">
-        <div class="flex flex-wrap items-center justify-between gap-3 font-mono text-xs">
-          <div class="flex items-center gap-2 text-muted">
-            <a href="index.html#systems" class="inline-flex items-center gap-1.5 text-red-brand font-semibold hover:underline">
-              <span class="font-mono text-red-brand">←</span>
-              <span>Case Studies</span>
-            </a>
-            <span>/</span>
-            <span class="uppercase tracking-wider">Sweet Communication</span>
-          </div>
-          <span class="uppercase tracking-widest text-gold font-semibold">Bangkok &amp; Hua Hin // Sep 2025 to Feb 2026</span>
+    <div class="cad-frame px-4 sm:px-8 lg:px-10 pb-12 pt-10 sm:pt-14 space-y-12">
+    <section class="surface-card p-6 sm:p-10 space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-3 font-mono text-xs text-muted">
+        <div class="flex items-center gap-2">
+          <a href="/infrastructure/" class="text-accent hover:underline">Infrastructure</a>
+          <span aria-hidden="true">/</span>
+          <span>Sweet Communication</span>
         </div>
+        <span>Bangkok &amp; Hua Hin · Sep 2025 – Feb 2026</span>
+      </div>
 
-        <div class="max-w-4xl space-y-4">
-          <h1 class="font-display text-3xl sm:text-5xl font-bold leading-[1.06] tracking-tight">
-            I built the infrastructure <span class="text-red-brand">and supported it.</span>
-          </h1>
-          <p class="text-base sm:text-lg text-muted leading-relaxed">
-            I took two existing computers, made them into Proxmox servers and built an open-source environment around the work the company needed to do. I also looked after the computers, accounts, support and documentation afterwards.
+      <div class="max-w-4xl space-y-4">
+        <h1 class="text-3xl sm:text-5xl font-bold leading-[1.08] text-ink">
+          I built the infrastructure and supported it.
+        </h1>
+        <p class="text-base sm:text-lg text-muted leading-relaxed">
+          I took two existing computers, made them into Proxmox servers, and built an open-source environment around the work the company needed to do. I also looked after the computers, accounts, support, and documentation afterwards.
+        </p>
+        <div class="grid md:grid-cols-2 gap-4 pt-2 text-sm text-muted leading-relaxed">
+          <p>
+            The environment supported 77 client computers across two sites: 61 in Bangkok and 16 in Hua Hin. The budget was limited, and replacing every piece of equipment was not an option. I had to work with what was there, make it manageable, and stop the same small problems from taking up the whole day.
           </p>
-          <div class="grid md:grid-cols-2 gap-4 pt-2 text-sm text-muted leading-relaxed">
-            <p>
-              The environment supported 77 client computers across two sites: 61 in Bangkok and 16 in Hua Hin. The budget was limited, and replacing every piece of equipment was not an option. I had to work with what was there, make it manageable and stop the same small problems from taking up the whole day.
-            </p>
-            <p>
-              This was a call-centre environment. A working computer was only one part of someone being able to work. The browser, headset, network connection, business tools and user access all needed attention. I needed a way to support those together.
-            </p>
-          </div>
+          <p>
+            This was a call-centre environment. A working computer was only one part of someone being able to work. The browser, headset, network connection, business tools, and user access all needed attention.
+          </p>
         </div>
       </div>
 
-      <!-- Spec Strip -->
-      <div class="cad-rule bg-surface">
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-px bg-(--line)">
-          <div class="bg-surface p-4 sm:p-6">
-            <div class="font-mono text-[11px] uppercase tracking-wider text-muted">01 // Footprint</div>
-            <div class="font-display text-xl sm:text-2xl font-bold mt-0.5">77 Endpoints</div>
-            <div class="text-xs text-muted">61 Bangkok + 16 Hua Hin</div>
-          </div>
-          <div class="bg-surface p-4 sm:p-6">
-            <div class="font-mono text-[11px] uppercase tracking-wider text-muted">02 // Compute</div>
-            <div class="font-display text-xl sm:text-2xl font-bold mt-0.5 text-red-brand">2x Proxmox VE</div>
-            <div class="text-xs text-muted">Repurposed hardware, VMs &amp; LXC</div>
-          </div>
-          <div class="bg-surface p-4 sm:p-6">
-            <div class="font-mono text-[11px] uppercase tracking-wider text-muted">03 // Identity &amp; VPN</div>
-            <div class="font-display text-xl sm:text-2xl font-bold mt-0.5">FreeIPA + WireGuard</div>
-            <div class="text-xs text-muted">Local Hua Hin failover replica</div>
-          </div>
-          <div class="bg-surface p-4 sm:p-6">
-            <div class="font-mono text-[11px] uppercase tracking-wider text-muted">04 // Automation</div>
-            <div class="font-display text-xl sm:text-2xl font-bold mt-0.5 text-gold">Ansible &amp; Atomator</div>
-            <div class="text-xs text-muted">Semaphore, Terraform, Jenkins, Zabbix</div>
-          </div>
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 pt-4 border-t border-line">
+        <div class="space-y-1">
+          <div class="font-mono text-xs text-accent">Footprint</div>
+          <div class="font-display text-lg font-bold tabular-nums text-ink">77 Endpoints</div>
+          <div class="text-xs text-muted">61 Bangkok + 16 Hua Hin</div>
+        </div>
+        <div class="space-y-1">
+          <div class="font-mono text-xs text-accent">Compute</div>
+          <div class="font-display text-lg font-bold text-ink">2x Proxmox VE</div>
+          <div class="text-xs text-muted">Repurposed hardware, VMs &amp; LXC</div>
+        </div>
+        <div class="space-y-1">
+          <div class="font-mono text-xs text-accent">Identity &amp; VPN</div>
+          <div class="font-display text-lg font-bold text-ink">FreeIPA + WireGuard</div>
+          <div class="text-xs text-muted">Local Hua Hin failover replica</div>
+        </div>
+        <div class="space-y-1">
+          <div class="font-mono text-xs text-accent">Automation</div>
+          <div class="font-display text-lg font-bold text-ink">Ansible &amp; Atomator</div>
+          <div class="text-xs text-muted">Semaphore, Terraform, Jenkins, Zabbix</div>
         </div>
       </div>
     </section>
 
-    <div class="cad-hatch"></div>
-    <!-- Main Reading Shell -->
-    <section class="cad-rule px-4 sm:px-10 lg:px-12 py-8 sm:py-14">
-      <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-        <!-- Sticky TOC Rail -->
-        <aside class="lg:col-span-3 lg:sticky lg:top-24 space-y-4 no-print">
-          <div class="p-4 bg-surface border border-line red-rule-top">
-            <div class="font-mono text-[11px] uppercase tracking-widest text-gold font-semibold mb-3">On This Page</div>
-            <nav aria-label="Page sections" class="flex flex-col gap-0.5">
-              <a class="toc-link" href="#architecture">01 // Servers &amp; Services</a>
-              <a class="toc-link" href="#identity">02 // Identity &amp; Sites</a>
-              <a class="toc-link" href="#workstations">03 // Workstations</a>
-              <a class="toc-link" href="#operations">04 // Automation &amp; Dev</a>
-              <a class="toc-link" href="#monitoring">05 // Monitoring</a>
-              <a class="toc-link" href="#access">06 // Onboarding &amp; Access</a>
-              <a class="toc-link" href="#documentation">07 // Documentation</a>
-              <a class="toc-link" href="#experiments">08 // AI Experiments</a>
-            </nav>
-          </div>
-          <div class="p-4 bg-elevated border border-line space-y-2 text-xs">
-            <div class="font-mono uppercase tracking-widest text-red-brand font-semibold">Core Stack</div>
-            <div class="flex flex-wrap gap-1.5 font-mono text-[11px] text-muted">
-              <span class="px-2 py-0.5 bg-surface border border-line">Proxmox VE</span>
-              <span class="px-2 py-0.5 bg-surface border border-line">FreeIPA</span>
-              <span class="px-2 py-0.5 bg-surface border border-line">WireGuard</span>
-              <span class="px-2 py-0.5 bg-surface border border-line">Ansible</span>
-              <span class="px-2 py-0.5 bg-surface border border-line">Terraform</span>
-              <span class="px-2 py-0.5 bg-surface border border-line">Zabbix</span>
-              <span class="px-2 py-0.5 bg-surface border border-line">NetBox</span>
-              <span class="px-2 py-0.5 bg-surface border border-line">BookStack</span>
-            </div>
-          </div>
-        </aside>
+    <section class="grid lg:grid-cols-12 gap-8 items-start">
+      <aside class="lg:col-span-3 lg:sticky lg:top-24 space-y-5 no-print">
+        <div class="surface-card p-4 space-y-3">
+          <div class="font-mono text-xs text-accent">On This Page</div>
+          <nav aria-label="Page sections" class="flex flex-col gap-0.5">
+            <a class="toc-link" href="#architecture">01. Servers &amp; Services</a>
+            <a class="toc-link" href="#identity">02. Identity &amp; Sites</a>
+            <a class="toc-link" href="#workstations">03. Workstations</a>
+            <a class="toc-link" href="#operations">04. Automation &amp; Dev</a>
+            <a class="toc-link" href="#monitoring">05. Monitoring</a>
+            <a class="toc-link" href="#access">06. Onboarding &amp; Access</a>
+            <a class="toc-link" href="#documentation">07. Documentation</a>
+            <a class="toc-link" href="#experiments">08. AI Experiments</a>
+          </nav>
+        </div>
+        <div class="surface-card p-4 space-y-2.5 text-xs">
+          <div class="font-mono text-accent">Core Stack</div>
+          <p class="font-mono text-muted leading-relaxed">
+            Proxmox VE · FreeIPA · WireGuard · Ansible · Terraform · Zabbix · NetBox · BookStack
+          </p>
+        </div>
+      </aside>
 
-        <!-- Content Column -->
-        <div class="lg:col-span-9 space-y-6 tech-prose">
+      <div class="lg:col-span-9 space-y-6 tech-prose">
           <section id="architecture" class="tech-section">
-            <div class="tech-eyebrow">01 // Building the Environment</div>
+            <div class="tech-eyebrow">01. Building the Environment</div>
             <h2>Two Proxmox servers and the services around them</h2>
             <p>All hosted services ran in VMs across the two Proxmox servers. I separated the services by their jobs: identity, configuration management, monitoring, remote access, inventory, documentation and automation.</p>
             <p>That separation made the environment easier to understand. If the problem concerned a user account, a workstation setup or a network connection, I could work from the relevant service and its documentation rather than treating the whole installation as one unknown system.</p>
@@ -145,7 +124,7 @@
           </section>
 
           <section id="identity" class="tech-section">
-            <div class="tech-eyebrow">02 // Identity and User Environments</div>
+            <div class="tech-eyebrow">02. Identity and User Environments</div>
             <h2>I wanted central administration instead of separate computers.</h2>
             <p>I used FreeIPA for centralized identity and SSSD to connect the Linux workstations to it. The environment also included a directory replica. This gave me a common way to work with identity and access across the computers.</p>
             <p>The December 2025 Bangkok workstation record had 57 Xubuntu 24.04 LTS computers and four Windows endpoints. My infrastructure work was mainly Linux-focused. I also administered Google Workspace for the company.</p>
@@ -160,7 +139,7 @@
           </section>
 
           <section id="workstations" class="tech-section">
-            <div class="tech-eyebrow">03 // The Computer Someone Actually Works On</div>
+            <div class="tech-eyebrow">03. The Computer Someone Actually Works On</div>
             <h2>A ready workstation includes the headset and the connection.</h2>
             <p>I handled workstation provisioning, setup, patching and troubleshooting. In a call-centre environment, that also meant checking the equipment people used for calls and the browser-based tools they worked in.</p>
             <p>The onboarding checklist included making sure the PC, headset and internet connection were ready at the assigned seat. That sounds simple, but an account can be created correctly while the person still cannot do their work because one of those other parts is missing.</p>
@@ -171,7 +150,7 @@
           </section>
 
           <section id="operations" class="tech-section">
-            <div class="tech-eyebrow">04 // Automation and Development</div>
+            <div class="tech-eyebrow">04. Automation and Development</div>
             <h2>I could not spend all day running around fixing computers.</h2>
             <p>My reason for automating was practical. If all my time went into repeating the same installation or maintenance steps, I could not spend it on the infrastructure, the documentation or finding the cause of the next problem.</p>
             <p>I developed Bash and Perl scripts for workstation deployment and administration. I used Ansible and Semaphore for configuration management and provisioning, Terraform for infrastructure automation and Jenkins for jobs and CI/CD.</p>
@@ -184,7 +163,7 @@
           </section>
 
           <section id="monitoring" class="tech-section">
-            <div class="tech-eyebrow">05 // Monitoring and Troubleshooting</div>
+            <div class="tech-eyebrow">05. Monitoring and Troubleshooting</div>
             <h2>I need to know whether it is one computer or the whole office.</h2>
             <p>I used Zabbix for infrastructure monitoring and workstation agents. Monitoring gave me another way to understand a report, alongside what the user was seeing and the equipment records.</p>
             <p>The quick guides made a distinction between one affected computer and several affected computers. If several people lost the same function at once, I needed that information early. The reporting template asked for the approximate number affected and the area of the office.</p>
@@ -195,7 +174,7 @@
           </section>
 
           <section id="access" class="tech-section">
-            <div class="tech-eyebrow">06 // Onboarding and Offboarding</div>
+            <div class="tech-eyebrow">06. Onboarding and Offboarding</div>
             <h2>The account has a beginning and an end.</h2>
             <p>I documented the onboarding steps around a person’s start date, the required business-tool accounts, the right group or role, and the workstation they would use. Google Workspace was part of that process when a company email account was needed.</p>
             <p>The process linked IT with the people coordinating the team and the office. A new user needed the right access and a ready workstation, not simply a name added to one system.</p>
@@ -205,7 +184,7 @@
           </section>
 
           <section id="documentation" class="tech-section">
-            <div class="tech-eyebrow">07 // Documentation and Support</div>
+            <div class="tech-eyebrow">07. Documentation and Support</div>
             <h2>Someone else needs to be able to take over.</h2>
             <p>I wrote the infrastructure map, service inventory, installation instructions, onboarding and offboarding checklists, troubleshooting guides and IT-policy material. I kept English and Swedish user guides so the instructions were useful to the people working there.</p>
             <p>BookStack held the knowledge base. NetBox held the network and device records. Those were different kinds of information, but they helped with the same support work: identify the equipment, understand the service and follow the right procedure.</p>
@@ -214,7 +193,7 @@
           </section>
 
           <section id="experiments" class="tech-section">
-            <div class="tech-eyebrow">08 // What I Started Exploring</div>
+            <div class="tech-eyebrow">08. What I Started Exploring</div>
             <h2>Could I see a connectivity problem earlier?</h2>
             <p>I had an idea for a self-healing network long before this project. At Sweet I started exploring how AI could help me understand connectivity problems and prepare the computers for them.</p>
             <p>I could not replace all the upstream equipment. I could work on the computers and the way they reached services. I experimented with AI-assisted troubleshooting and changes to client DNS settings during connectivity problems.</p>
@@ -227,19 +206,18 @@
 
           <!-- Related Navigation -->
           <div class="grid sm:grid-cols-2 gap-4 pt-2 no-print">
-            <a href="resume.html" class="p-5 bg-surface border border-line hover:border-(--red) transition flex flex-col justify-between gap-2">
-              <span class="font-mono text-[11px] uppercase tracking-wider text-muted">Back to Resume</span>
-              <span class="font-display font-bold text-base flex items-center gap-2"><span class="font-mono text-red-brand">←</span><span>Full Career Timeline</span></span>
+            <a href="/infrastructure/" class="surface-card surface-card-interactive p-5 flex flex-col justify-between gap-2">
+              <span class="font-mono text-xs text-muted">Back to Index</span>
+              <span class="font-display font-bold text-base text-ink flex items-center gap-2"><span class="font-mono text-accent">←</span><span>Enterprise Infrastructure</span></span>
             </a>
-            <a href="new-wave-infrastructure.html" class="p-5 bg-surface border border-line hover:border-(--red) transition flex flex-col justify-between gap-2 sm:text-right">
-              <span class="font-mono text-[11px] uppercase tracking-wider text-gold">Next Case Study</span>
-              <span class="font-display font-bold text-base flex items-center sm:justify-end gap-2"><span>New Wave Infrastructure &amp; Site IT</span><span class="font-mono text-red-brand">→</span></span>
+            <a href="/new-wave-infrastructure.html" class="surface-card surface-card-interactive p-5 flex flex-col justify-between gap-2 sm:text-right">
+              <span class="font-mono text-xs text-accent">Next Case Study</span>
+              <span class="font-display font-bold text-base text-ink flex items-center sm:justify-end gap-2"><span>New Wave Infrastructure &amp; Site IT</span><span class="font-mono text-accent">→</span></span>
             </a>
           </div>
-        </div>
       </div>
     </section>
-      </div>
+    </div>
   </main>
 
   <al-site-footer></al-site-footer>

@@ -10,117 +10,95 @@
   <meta property="og:image" content="https://axelsarassamit.github.io/assets/og-banner.png" />
   <meta property="og:type" content="article" />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
   <script>
     try { if (localStorage.getItem('axel_chassis_theme') === 'light') document.documentElement.classList.add('light'); } catch (e) {}
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/app.css?v=20261217b" />
-  <script type="module" src="assets/app.js?v=20261217b"></script>
+  <link rel="stylesheet" href="/assets/app.css" />
+  <script type="module" src="/assets/app.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <al-site-header></al-site-header>
 
   <main id="main" class="cad-page">
-    <div class="cad-frame">
-    <!-- Hero -->
-    <section class="cad-corners bg-surface/60">
-      <div class="px-4 sm:px-10 lg:px-12 py-8 sm:py-14 space-y-6">
-        <div class="flex flex-wrap items-center justify-between gap-3 font-mono text-xs">
-          <div class="flex items-center gap-2 text-muted">
-            <a href="lab.html" class="inline-flex items-center gap-1.5 text-red-brand font-semibold hover:underline">
-              <span class="font-mono text-red-brand">←</span>
-              <span>Software Lab</span>
-            </a>
-            <span>/</span>
-            <span class="uppercase tracking-wider">Product Engineering</span>
-          </div>
-          <span class="uppercase tracking-widest text-gold font-semibold">PathOne Suite // Personal Engineering</span>
+    <div class="cad-frame px-4 sm:px-8 lg:px-10 pb-12 pt-10 sm:pt-14 space-y-12">
+    <section class="surface-card p-6 sm:p-10 space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-3 font-mono text-xs text-muted">
+        <div class="flex items-center gap-2">
+          <a href="/engineering/" class="text-accent hover:underline">Products &amp; AI Systems</a>
+          <span aria-hidden="true">/</span>
+          <span>PathOne Architecture</span>
         </div>
+        <span>PathOne Suite · Technical Notes</span>
+      </div>
 
-        <div class="max-w-4xl space-y-4">
-          <h1 class="font-display text-3xl sm:text-5xl font-bold leading-[1.06] tracking-tight">
-            PathMove, PathOps <span class="text-red-brand">&amp; PathAssure.</span>
-          </h1>
-          <p class="text-base sm:text-lg text-muted leading-relaxed">
-            These projects bring together the customer journey, the work staff need to do and my idea for following an operation from preparation through daily use.
-          </p>
-          <p class="text-sm text-muted leading-relaxed">
-            I am building PathMove as the customer-facing experience and PathOps as the staff operations layer. PathAssure is a separate concept for operational readiness and assurance. They address different problems, even where the ideas about evidence, permissions and handover connect.
-          </p>
-          <div class="status-callout">
-            <strong>Current Development Scope</strong>
-            PathMove is a working demo with fictional, device-local records. PathOps combines a synthetic staff console with implemented release-preparation and public-content functions. The console’s role switching is a demo, not live authentication. PathAssure is a concept with mockups, not an implemented platform.
-          </div>
+      <div class="max-w-4xl space-y-4">
+        <h1 class="text-3xl sm:text-5xl font-bold leading-[1.08] text-ink">
+          PathMove, PathOps &amp; PathAssure.
+        </h1>
+        <p class="text-base sm:text-lg text-muted leading-relaxed">
+          Bringing together the customer journey, staff release controls, and an operational readiness and assurance model with clear implementation boundaries.
+        </p>
+        <div class="status-callout">
+          <strong>Current Development Scope</strong>
+          PathMove is a working demo with fictional, device-local records. PathOps combines a synthetic staff console with implemented release-preparation and public-content functions. The console’s role switching is a demo, not live authentication. PathAssure is a concept with mockups, not an implemented platform.
         </div>
       </div>
 
-      <!-- Spec Strip -->
-      <div class="cad-rule bg-surface">
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-px bg-(--line)">
-          <div class="bg-surface p-4 sm:p-6">
-            <div class="font-mono text-[11px] uppercase tracking-wider text-muted">01 // PathMove</div>
-            <div class="font-display text-xl sm:text-2xl font-bold mt-0.5">React + TypeScript</div>
-            <div class="text-xs text-muted">Typed content contract &amp; guided intake demo</div>
-          </div>
-          <div class="bg-surface p-4 sm:p-6">
-            <div class="font-mono text-[11px] uppercase tracking-wider text-muted">02 // PathOps</div>
-            <div class="font-display text-xl sm:text-2xl font-bold mt-0.5 text-red-brand">RBAC &amp; Audit</div>
-            <div class="text-xs text-muted">Exact-version SHA-256 release preparation</div>
-          </div>
-          <div class="bg-surface p-4 sm:p-6">
-            <div class="font-mono text-[11px] uppercase tracking-wider text-muted">03 // Backend</div>
-            <div class="font-display text-xl sm:text-2xl font-bold mt-0.5">Atomic Transactions</div>
-            <div class="text-xs text-muted">App Check, deny-all rules &amp; idempotency</div>
-          </div>
-          <div class="bg-surface p-4 sm:p-6">
-            <div class="font-mono text-[11px] uppercase tracking-wider text-muted">04 // PathAssure</div>
-            <div class="font-display text-xl sm:text-2xl font-bold mt-0.5 text-gold">Assurance Concept</div>
-            <div class="text-xs text-muted">Controls, evidence &amp; go-live readiness model</div>
-          </div>
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 pt-4 border-t border-line">
+        <div class="space-y-1">
+          <div class="font-mono text-xs text-accent">PathMove</div>
+          <div class="font-display text-lg font-bold text-ink">React + TypeScript</div>
+          <div class="text-xs text-muted">Typed content contract &amp; guided intake demo</div>
+        </div>
+        <div class="space-y-1">
+          <div class="font-mono text-xs text-accent">PathOps</div>
+          <div class="font-display text-lg font-bold text-ink">RBAC &amp; Audit</div>
+          <div class="text-xs text-muted">Exact-version SHA-256 release preparation</div>
+        </div>
+        <div class="space-y-1">
+          <div class="font-mono text-xs text-accent">Backend</div>
+          <div class="font-display text-lg font-bold text-ink">Atomic Transactions</div>
+          <div class="text-xs text-muted">App Check, deny-all rules &amp; idempotency</div>
+        </div>
+        <div class="space-y-1">
+          <div class="font-mono text-xs text-accent">PathAssure</div>
+          <div class="font-display text-lg font-bold text-ink">Assurance Concept</div>
+          <div class="text-xs text-muted">Controls, evidence &amp; go-live readiness model</div>
         </div>
       </div>
     </section>
 
-    <div class="cad-hatch"></div>
-    <!-- Main Reading Shell -->
-    <section class="cad-rule px-4 sm:px-10 lg:px-12 py-8 sm:py-14">
-      <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-        <!-- Sticky TOC Rail -->
-        <aside class="lg:col-span-3 lg:sticky lg:top-24 space-y-4 no-print">
-          <div class="p-4 bg-surface border border-line red-rule-top">
-            <div class="font-mono text-[11px] uppercase tracking-widest text-gold font-semibold mb-3">On This Page</div>
-            <nav aria-label="Page sections" class="flex flex-col gap-0.5">
-              <a class="toc-link" href="#separation">01 // Responsibilities</a>
-              <a class="toc-link" href="#pathmove-engineering">02 // PathMove</a>
-              <a class="toc-link" href="#content-contract">03 // Content Contract</a>
-              <a class="toc-link" href="#pathops-engineering">04 // PathOps</a>
-              <a class="toc-link" href="#release-controls">05 // Release Controls</a>
-              <a class="toc-link" href="#pathassure-engineering">06 // PathAssure</a>
-              <a class="toc-link" href="#assurance-model">07 // Evidence &amp; Scoring</a>
-              <a class="toc-link" href="#verification">08 // Testing &amp; Next Work</a>
-            </nav>
-          </div>
-          <div class="p-4 bg-elevated border border-line space-y-2 text-xs">
-            <div class="font-mono uppercase tracking-widest text-red-brand font-semibold">Stack &amp; Controls</div>
-            <div class="flex flex-wrap gap-1.5 font-mono text-[11px] text-muted">
-              <span class="px-2 py-0.5 bg-surface border border-line">React / Vite</span>
-              <span class="px-2 py-0.5 bg-surface border border-line">TypeScript</span>
-              <span class="px-2 py-0.5 bg-surface border border-line">Firestore Tx</span>
-              <span class="px-2 py-0.5 bg-surface border border-line">SHA-256 Digest</span>
-              <span class="px-2 py-0.5 bg-surface border border-line">App Check</span>
-              <span class="px-2 py-0.5 bg-surface border border-line">Emulator Tests</span>
-            </div>
-          </div>
-        </aside>
+    <section class="grid lg:grid-cols-12 gap-8 items-start">
+      <aside class="lg:col-span-3 lg:sticky lg:top-24 space-y-5 no-print">
+        <div class="surface-card p-4 space-y-3">
+          <div class="font-mono text-xs text-accent">On This Page</div>
+          <nav aria-label="Page sections" class="flex flex-col gap-0.5">
+            <a class="toc-link" href="#separation">01. Responsibilities</a>
+            <a class="toc-link" href="#pathmove-engineering">02. PathMove</a>
+            <a class="toc-link" href="#content-contract">03. Content Contract</a>
+            <a class="toc-link" href="#pathops-engineering">04. PathOps</a>
+            <a class="toc-link" href="#release-controls">05. Release Controls</a>
+            <a class="toc-link" href="#pathassure-engineering">06. PathAssure</a>
+            <a class="toc-link" href="#assurance-model">07. Evidence &amp; Scoring</a>
+            <a class="toc-link" href="#verification">08. Testing &amp; Next Work</a>
+          </nav>
+        </div>
+        <div class="surface-card p-4 space-y-2.5 text-xs">
+          <div class="font-mono text-accent">Stack &amp; Controls</div>
+          <p class="font-mono text-muted leading-relaxed">
+            React · Vite · TypeScript · Firestore Transactions · SHA-256 Digest · App Check · Emulator Tests
+          </p>
+        </div>
+      </aside>
 
-        <!-- Content Column -->
-        <div class="lg:col-span-9 space-y-6 tech-prose">
+      <div class="lg:col-span-9 space-y-6 tech-prose">
           <section id="separation" class="tech-section">
-            <div class="tech-eyebrow">01 // Separating the Jobs</div>
+            <div class="tech-eyebrow">01. Separating the Jobs</div>
             <h2>The customer and the reviewer need different things.</h2>
             <p>A customer needs to understand the next step in their own journey. A member of staff needs to understand the work assigned to them, the information behind it and which actions they are allowed to take. A release needs to identify exactly which version was approved.</p>
             <p>I am keeping those responsibilities separate. PathMove presents the customer journey and customer-safe content. PathOps holds the staff workflows and release controls. The content contract defines what can cross between them.</p>
@@ -129,9 +107,9 @@
           </section>
 
           <section id="pathmove-engineering" class="tech-section">
-            <div class="tech-eyebrow">02 // PathMove</div>
+            <div class="tech-eyebrow">02. PathMove</div>
             <div class="product-logo-frame">
-              <img width="320" height="107" src="assets/brands/pathmove-official.png" alt="PathMove by PathOne Technologies" />
+              <img width="320" height="107" src="/assets/brands/pathmove-official.png" referrerPolicy="no-referrer" alt="PathMove by PathOne Technologies" />
             </div>
             <h2>Ask what the person wants to do first.</h2>
             <p>I built the frontend in React and TypeScript with Vite. The journey starts with the person’s objective rather than expecting them to know a visa name or understand the professional terminology before they can begin.</p>
@@ -140,7 +118,7 @@
             <p>The frontend includes journeys for individuals, recruiters, employers and agencies. These roles do not all approach the work in the same way. An individual is following their own preparation, while a professional workspace needs to organize information and handover around a different responsibility.</p>
             <p>I have modelled preparation state, next actions, pathway guidance and checklists in the demo. Fictional records let me work through those interactions without collecting real customer documents or creating a payment.</p>
             <figure class="tech-figure">
-              <img src="assets/engineering/pathmove-intake.webp" width="1440" height="1000" loading="lazy" alt="Local PathMove objective-selection screen" />
+              <img src="/assets/engineering/pathmove-intake.webp" width="1440" height="1000" loading="lazy" referrerPolicy="no-referrer" alt="Local PathMove objective-selection screen" />
               <figcaption>PathMove objective selection, local demo. Click to inspect full size.</figcaption>
             </figure>
             <h3>Preparation and handover</h3>
@@ -150,13 +128,13 @@
             <p>The current demo uses fictional, device-local records and a same-origin sample-content fixture. Payments are disabled and document handling is visual-only. This gives me a way to develop the user journey while keeping live service activation separate from the interface work.</p>
             <p>The homepage and intake screenshots are actual captures from that local demo. They show the state of the frontend and the sample journey I was testing.</p>
             <figure class="tech-figure">
-              <img src="assets/engineering/pathmove-home.webp" width="1425" height="990" loading="lazy" alt="Local PathMove homepage with demonstration notice" />
+              <img src="/assets/engineering/pathmove-home.webp" width="1425" height="990" loading="lazy" referrerPolicy="no-referrer" alt="Local PathMove homepage with demonstration notice" />
               <figcaption>PathMove homepage, local demo.</figcaption>
             </figure>
           </section>
 
           <section id="content-contract" class="tech-section">
-            <div class="tech-eyebrow">03 // The Content Contract</div>
+            <div class="tech-eyebrow">03. The Content Contract</div>
             <h2>The frontend checks what it receives.</h2>
             <p>I built a typed adapter between the customer interface and the content it reads. The adapter carries the product, environment and contract version, then parses the response before the interface uses it.</p>
             <p>The public page shape includes a title, summary, body and page type. It also carries a canonical path and indexability state, review information, source information and separate entry, stay and work summaries.</p>
@@ -170,9 +148,9 @@
           </section>
 
           <section id="pathops-engineering" class="tech-section">
-            <div class="tech-eyebrow">04 // PathOps</div>
+            <div class="tech-eyebrow">04. PathOps</div>
             <div class="product-logo-frame">
-              <img width="320" height="110" src="assets/brands/pathops-official.png" alt="PathOps by PathOne Technologies" />
+              <img width="320" height="110" src="/assets/brands/pathops-official.png" referrerPolicy="no-referrer" alt="PathOps by PathOne Technologies" />
             </div>
             <h2>The staff tools need to show the work and its limits.</h2>
             <p>I built the React staff console around role-specific workspaces, queues, reviews, approvals and audit views. The demonstration uses fictional records so I can examine the workflow and the information staff would need at each step.</p>
@@ -181,14 +159,14 @@
             <p>The demonstration covers staff functions such as platform administration, content preparation, qualified review, release operation, customer service, finance, privacy and marketing/growth. The current role picker also includes more specific departmental and manager views.</p>
             <p>Switching a fictional role changes the navigation and available demo actions. That helps me work through the interface. It does not establish an authenticated identity or replace server-side authorization.</p>
             <figure class="tech-figure">
-              <img src="assets/engineering/pathops-review.webp" width="1425" height="1025" loading="lazy" alt="Synthetic PathOps content review showing source evidence and shadow comparison" />
+              <img src="/assets/engineering/pathops-review.webp" width="1425" height="1025" loading="lazy" referrerPolicy="no-referrer" alt="Synthetic PathOps content review showing source evidence and shadow comparison" />
               <figcaption>PathOps review workspace with sample records.</figcaption>
             </figure>
             <h3>Keep review, approval and release separate.</h3>
             <p>A person preparing content is not automatically the person qualified to approve it, and approval is not automatically publication. The console separates those stages so the assigned work and the decision can be examined.</p>
             <p>The review workspace includes source evidence and baseline-versus-shadow comparison. The approval workspace shows the selected version and the actions available to the demo role. Disabled actions are part of showing the intended limit rather than letting every role do everything.</p>
             <figure class="tech-figure">
-              <img src="assets/engineering/pathops-approvals.webp" width="1425" height="990" loading="lazy" alt="Synthetic PathOps approvals page with some actions disabled for the selected role" />
+              <img src="/assets/engineering/pathops-approvals.webp" width="1425" height="990" loading="lazy" referrerPolicy="no-referrer" alt="Synthetic PathOps approvals page with some actions disabled for the selected role" />
               <figcaption>PathOps approval workspace. Disabled actions follow the selected demo role.</figcaption>
             </figure>
             <h3>Marketing and growth is also an operations workspace.</h3>
@@ -198,7 +176,7 @@
           </section>
 
           <section id="release-controls" class="tech-section">
-            <div class="tech-eyebrow">05 // The Implemented Backend Work</div>
+            <div class="tech-eyebrow">05. The Implemented Backend Work</div>
             <h2>Prepare the approved version, with the right authority.</h2>
             <p>I implemented backend functions for content-release preparation and reading public-safe content. The release-preparation operation requires an already-approved version whose SHA-256 digest matches the content being prepared.</p>
             <p>That function prepares a release record. Publishing or cutting over a production service is a separate action. I have kept the first backend operation small enough to examine the permission checks, approval relationship, audit and retry behaviour together.</p>
@@ -226,7 +204,7 @@
           </section>
 
           <section id="pathassure-engineering" class="tech-section">
-            <div class="tech-eyebrow">06 // PathAssure</div>
+            <div class="tech-eyebrow">06. PathAssure</div>
             <h2>Are we ready, are we under control, and what may go wrong next?</h2>
             <p>PathAssure is my concept for operational readiness and assurance. I developed it around the gap between having separate checklists, monitoring screens, project plans and documents, and being able to make a supported decision about the operation.</p>
             <p>The proposed lifecycle is prepare, validate, go live, operate, monitor, predict and improve. The same record should remain useful after launch, rather than losing the readiness work when the project is handed over.</p>
@@ -237,13 +215,13 @@
             <p>In assurance mode, the same operational record would retain the readiness history and add controls, telemetry, incidents, maintenance, evidence renewal and vendor performance. The question changes from whether we can launch to whether we can show that the operation remains under control.</p>
             <p>This could be useful for a hotel opening, a new production line, an IT go-live, a site expansion or a management handover. These are proposed use cases, not completed PathAssure customer deployments.</p>
             <figure class="tech-figure">
-              <img src="assets/engineering/pathassure-concept.webp" width="1280" height="908" loading="lazy" alt="PathAssure concept dashboard, labelled fictional and not implemented" />
+              <img src="/assets/engineering/pathassure-concept.webp" width="1280" height="908" loading="lazy" referrerPolicy="no-referrer" alt="PathAssure concept dashboard, labelled fictional and not implemented" />
               <figcaption>Concept mockup under the earlier AssuranceOS name. All values, sites, forecasts and certification indicators are examples. Identifying labels are masked.</figcaption>
             </figure>
           </section>
 
           <section id="assurance-model" class="tech-section">
-            <div class="tech-eyebrow">07 // The Proposed Assurance Model</div>
+            <div class="tech-eyebrow">07. The Proposed Assurance Model</div>
             <h2>Keep the evidence behind the status.</h2>
             <p>The concept separates the control, the evidence and the risk. A control describes what needs to work and how it should be checked. Evidence records what was actually checked, when it was collected, who owns it and when it needs renewal. A risk can follow from a failed control, missing evidence, an incident or an unresolved dependency.</p>
             <h3>A backup example</h3>
@@ -260,7 +238,7 @@
           </section>
 
           <section id="verification" class="tech-section">
-            <div class="tech-eyebrow">08 // Testing and Next Work</div>
+            <div class="tech-eyebrow">08. Testing and Next Work</div>
             <h2>I want to know what the implementation actually does.</h2>
             <p>The PathOps local tests cover successful release preparation, missing or inactive identity, product/environment denial, invalid requests, approval mismatch, repeated requests and changed input using the same retry key. Emulator records also cover direct-access denial and the transaction that creates the release, audit and receipt.</p>
             <p>The PathMove adapter has contract and parsing checks around the permitted public response. I also captured the local interfaces to check that the demo states and navigation were understandable in the browser.</p>
@@ -272,19 +250,18 @@
 
           <!-- Related Navigation -->
           <div class="grid sm:grid-cols-2 gap-4 pt-2 no-print">
-            <a href="physical-infrastructure.html" class="p-5 bg-surface border border-line hover:border-(--red) transition flex flex-col justify-between gap-2">
-              <span class="font-mono text-[11px] uppercase tracking-wider text-muted">Previous Case Study</span>
-              <span class="font-display font-bold text-base flex items-center gap-2"><span class="font-mono text-red-brand">←</span><span>Racks, Cabling &amp; Control4</span></span>
+            <a href="/engineering/" class="surface-card surface-card-interactive p-5 flex flex-col justify-between gap-2">
+              <span class="font-mono text-xs text-muted">Back to Index</span>
+              <span class="font-display font-bold text-base text-ink flex items-center gap-2"><span class="font-mono text-accent">←</span><span>Products &amp; AI Systems</span></span>
             </a>
-            <a href="ridedeck-gallery.html" class="p-5 bg-surface border border-line hover:border-(--red) transition flex flex-col justify-between gap-2 sm:text-right">
-              <span class="font-mono text-[11px] uppercase tracking-wider text-gold">Next Deep-Dive</span>
-              <span class="font-display font-bold text-base flex items-center sm:justify-end gap-2"><span>RideDeck Screenshot Gallery</span><span class="font-mono text-red-brand">→</span></span>
+            <a href="/ridedeck-gallery.html" class="surface-card surface-card-interactive p-5 flex flex-col justify-between gap-2 sm:text-right">
+              <span class="font-mono text-xs text-accent">Next Deep-Dive</span>
+              <span class="font-display font-bold text-base text-ink flex items-center sm:justify-end gap-2"><span>RideDeck Interactive Preview</span><span class="font-mono text-accent">→</span></span>
             </a>
           </div>
-        </div>
       </div>
     </section>
-      </div>
+    </div>
   </main>
 
   <al-site-footer></al-site-footer>
