@@ -443,8 +443,9 @@ class ALSiteFooter extends HTMLElement {
                   <ul class="space-y-2.5">
                     <li><a href="/lab/" class="${linkCls('/lab/')}">All GitHub Repos</a></li>
                     <li><a href="/engineering/" class="${linkCls('/engineering/')}">Products &amp; AI</a></li>
+                    <li><a href="/pathmove/" class="${linkCls('/pathmove/')}">PathMove Thailand</a></li>
+                    <li><a href="/pathops/" class="${linkCls('/pathops/')}">PathOps Console</a></li>
                     <li><a href="/ridedeck-gallery.html" class="${linkCls('/ridedeck-gallery.html')}">RideDeck Switcher</a></li>
-                    <li><a href="/product-engineering.html" class="${linkCls('/product-engineering.html')}">PathOne Suite</a></li>
                     <li><a href="/pictalune/" class="${linkCls('/pictalune/')}">Pictalune App</a></li>
                   </ul>
                 </div>

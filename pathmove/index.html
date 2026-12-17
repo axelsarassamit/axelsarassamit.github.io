@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PathMove Thailand | Objective-First Mobility Platform — Axel Loosme</title>
+  <meta name="description" content="Engineering showcase of PathMove Thailand by PathOne Technologies: objective-first visa and work-permit guidance, Thailand Path Finder, Trust Centre governance, typed content contract, and hardened Firebase deployment." />
+  <meta property="og:title" content="PathMove Thailand | Axel Loosme" />
+  <meta property="og:description" content="React + TypeScript objective-first guidance platform for Thailand visa, work, and mobility pathways with strict content contracts and CSP hardening." />
+  <meta property="og:image" content="https://axelsarassamit.github.io/assets/engineering/pathmove-home.webp" />
+  <meta property="og:type" content="article" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+  <script>
+    try { if (localStorage.getItem('axel_chassis_theme') === 'light') document.documentElement.classList.add('light'); } catch (e) {}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/app.css?v=20261217c" />
+  <script type="module" src="/assets/js/nav.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <al-site-header></al-site-header>
+
+  <main id="main" class="cad-page">
+    <div class="cad-frame">
+      <!-- HERO // PATHMOVE PRODUCT SHOWCASE -->
+      <section class="relative overflow-hidden bg-[#060a12] text-[#f5f2eb] cad-corners">
+        <al-hero-canvas class="absolute inset-0 pointer-events-none opacity-75"></al-hero-canvas>
+        <div class="relative z-10 px-4 sm:px-10 lg:px-14 py-10 sm:py-16 space-y-8">
+          <div class="flex flex-wrap items-center justify-between gap-3 font-mono text-xs text-[#9aa7b8]">
+            <div class="flex items-center gap-2">
+              <a href="/" class="text-[#5faab5] hover:underline">Hub</a>
+              <span aria-hidden="true">/</span>
+              <a href="/engineering/" class="text-[#5faab5] hover:underline">Engineering &amp; AI</a>
+              <span aria-hidden="true">/</span>
+              <span class="text-[#f5f2eb]">PathMove</span>
+            </div>
+            <span class="inline-flex items-center gap-2 px-2.5 py-1 bg-[#0b1220] border border-[#5faab5]/35 text-[10px] uppercase tracking-[0.14em] text-[#dfb044]">
+              <span class="status-dot"></span>
+              <span>LIVE FIREBASE DEMO // PATHONE TECHNOLOGIES</span>
+            </span>
+          </div>
+
+          <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+            <div class="lg:col-span-7 space-y-6">
+              <div class="product-logo-frame !my-0">
+                <img src="/assets/brands/pathmove-official.png" alt="PathMove by PathOne Technologies" width="240" height="80" class="!h-9 w-auto" />
+              </div>
+
+              <h1 class="font-display text-3xl sm:text-5xl lg:text-[54px] font-bold leading-[1.04] tracking-[-0.03em] text-[#f5f2eb]">
+                Move forward with confidence.<br />
+                <span class="text-[#5faab5]">Objective-first Thailand mobility guidance.</span>
+              </h1>
+
+              <p class="text-sm sm:text-base text-[#9aa7b8] leading-relaxed max-w-2xl">
+                PathMove is a customer-facing React &amp; TypeScript application built for Thailand visa, work, and mobility preparation. Instead of forcing users to guess visa codes upfront, it starts from the user’s real objective—keeping entry, stay, and work permissions explicitly separated and every unknown fact visible.
+              </p>
+
+              <div class="flex flex-wrap items-center gap-3 pt-1">
+                <a href="https://visa-guide-dd231.web.app/" target="_blank" rel="noopener noreferrer" class="btn-red font-mono text-xs uppercase tracking-wider">
+                  <span>Open Live PathMove Demo</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+                <a href="/pathops/" class="px-4 py-3 border border-white/20 bg-[#0b1220] hover:border-[#5faab5] text-[#f5f2eb] font-mono text-xs uppercase tracking-wider transition">
+                  <span>Inspect PathOps Console →</span>
+                </a>
+                <a href="/product-engineering.html#pathmove-engineering" class="px-4 py-3 border border-white/15 bg-transparent hover:border-[#dfb044] text-[#9aa7b8] hover:text-[#f5f2eb] font-mono text-xs uppercase tracking-wider transition">
+                  <span>Architecture Notes</span>
+                </a>
+              </div>
+
+              <!-- Live Route Quick-Launch Bar -->
+              <div class="pt-2 space-y-2">
+                <div class="font-mono text-[10px] uppercase tracking-[0.16em] text-[#67778c]">Direct Live Demo Routes (visa-guide-dd231.web.app)</div>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-px bg-white/12 border border-white/12 font-mono text-[11px]">
+                  <a href="https://visa-guide-dd231.web.app/path-finder/" target="_blank" rel="noopener noreferrer" class="bg-[#0b1220] hover:bg-[#5faab5]/15 px-3 py-2.5 text-[#f5f2eb] hover:text-[#5faab5] transition flex items-center justify-between gap-2">
+                    <span>Path Finder</span><span aria-hidden="true">↗</span>
+                  </a>
+                  <a href="https://visa-guide-dd231.web.app/trust/" target="_blank" rel="noopener noreferrer" class="bg-[#0b1220] hover:bg-[#5faab5]/15 px-3 py-2.5 text-[#f5f2eb] hover:text-[#5faab5] transition flex items-center justify-between gap-2">
+                    <span>Trust Centre</span><span aria-hidden="true">↗</span>
+                  </a>
+                  <a href="https://visa-guide-dd231.web.app/routes/" target="_blank" rel="noopener noreferrer" class="bg-[#0b1220] hover:bg-[#5faab5]/15 px-3 py-2.5 text-[#f5f2eb] hover:text-[#5faab5] transition flex items-center justify-between gap-2">
+                    <span>Route Library</span><span aria-hidden="true">↗</span>
+                  </a>
+                  <a href="https://visa-guide-dd231.web.app/privacy/" target="_blank" rel="noopener noreferrer" class="bg-[#0b1220] hover:bg-[#5faab5]/15 px-3 py-2.5 text-[#f5f2eb] hover:text-[#5faab5] transition flex items-center justify-between gap-2">
+                    <span>Data &amp; Privacy</span><span aria-hidden="true">↗</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Interactive Real Capture Stage (Unaltered Product Screenshots) -->
+            <div class="lg:col-span-5 space-y-3">
+              <div class="border border-[#5faab5]/35 bg-[#070d17] overflow-hidden">
+                <div class="px-3.5 py-2.5 border-b border-white/10 bg-[#0b1220] flex flex-wrap items-center justify-between gap-2">
+                  <span id="pmShotBadge" class="font-mono text-[10px] uppercase tracking-[0.14em] text-[#5faab5]">CAPTURE 01 // PUBLIC HOMEPAGE</span>
+                  <div class="inline-flex border border-white/15 bg-[#060a12]" role="group" aria-label="Switch PathMove capture">
+                    <button type="button" data-pm-shot="home" aria-pressed="true" class="px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider bg-[#e11d24] text-white cursor-pointer transition">Home</button>
+                    <button type="button" data-pm-shot="intake" aria-pressed="false" class="px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-[#9aa7b8] hover:text-white cursor-pointer transition">Intake</button>
+                  </div>
+                </div>
+                <button type="button" id="pmShotZoom" data-zoom-src="/assets/engineering/pathmove-home.webp" data-zoom-title="PathMove Thailand — Live Homepage Capture" data-zoom-caption="Unaltered PathMove homepage showing Live · Work · Belong · Grow pathways and explicit demo transparency notice." class="w-full aspect-[16/11] bg-[#04070d] p-2.5 flex items-center justify-center cursor-zoom-in">
+                  <img id="pmShotImg" src="/assets/engineering/pathmove-home.webp" alt="PathMove Thailand homepage interface capture" class="max-w-full max-h-full w-auto h-auto object-contain rounded-[2px]" />
+                </button>
+                <div class="px-3.5 py-2.5 border-t border-white/10 bg-[#0b1220] flex items-center justify-between gap-3">
+                  <span id="pmShotCaption" class="font-mono text-[10px] text-[#9aa7b8] truncate">Unaltered PathMove capture · Click image to inspect full size</span>
+                  <span class="font-mono text-[10px] text-[#dfb044] shrink-0">ZOOM +</span>
+                </div>
+              </div>
+              <p class="font-mono text-[10px] text-[#67778c] leading-relaxed">
+                Note: Live deployment enforces <code class="text-[#5faab5]">X-Frame-Options: DENY</code> and <code class="text-[#5faab5]">CSP frame-ancestors 'none'</code>, so the interactive demo opens directly in its own browser tab rather than inside an iframe.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4-Column Operational Telemetry Strip -->
+        <div class="relative z-10 border-t border-white/12 grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 divide-x divide-white/12 bg-[#0b1220]/90">
+          <div class="px-4 sm:px-6 py-4 space-y-1">
+            <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-[#5faab5]">Frontend Stack</div>
+            <div class="font-display font-bold text-base sm:text-lg text-[#f5f2eb]">React · TS · Vite</div>
+            <div class="text-xs text-[#9aa7b8]">Strict typed content adapter</div>
+          </div>
+          <div class="px-4 sm:px-6 py-4 space-y-1">
+            <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-[#5faab5]">Security Posture</div>
+            <div class="font-display font-bold text-base sm:text-lg text-[#f5f2eb]">CSP + DENY Frame</div>
+            <div class="text-xs text-[#9aa7b8]">2026-Sept-1 hardened headers</div>
+          </div>
+          <div class="px-4 sm:px-6 py-4 space-y-1">
+            <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-[#dfb044]">Permission Model</div>
+            <div class="font-display font-bold text-base sm:text-lg text-[#f5f2eb]">Entry · Stay · Work</div>
+            <div class="text-xs text-[#9aa7b8]">Three distinct legal summaries</div>
+          </div>
+          <div class="px-4 sm:px-6 py-4 space-y-1">
+            <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-[#ff3b42]">Demo Boundary</div>
+            <div class="font-display font-bold text-base sm:text-lg text-[#f5f2eb]">Device-Local Only</div>
+            <div class="text-xs text-[#9aa7b8]">Fictional records, payments off</div>
+          </div>
+        </div>
+      </section>
+
+      <al-cad-ruler code="PM-01" label="PATHMOVE // OBJECTIVE-FIRST GUIDED JOURNEY & WORKSPACES" coords="LIVE · WORK · BELONG · GROW"></al-cad-ruler>
+
+      <!-- 01 // CORE JOURNEY & PATH FINDER -->
+      <section class="cad-rule px-4 sm:px-10 lg:px-12 py-12 sm:py-16 space-y-10 bg-canvas">
+        <div class="grid lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-5 space-y-4">
+            <span class="eyebrow-box">01 // Objective-First Design</span>
+            <h2 class="font-display text-2xl sm:text-4xl font-bold text-ink leading-[1.08] tracking-tight">
+              Ask what the person needs to do—never force visa jargon first.
+            </h2>
+            <p class="text-sm sm:text-base text-muted leading-relaxed">
+              Most immigration sites dump raw visa category acronyms on newcomers. PathMove flips the intake: visitors start with their intended activity in Thailand (<strong class="text-ink">Live, Work, Belong, or Grow</strong>), and the Path Finder asks only the facts that actually change the next step.
+            </p>
+            <div class="status-callout">
+              <strong>Demo Transparency &amp; Scope</strong>
+              The live app at <code class="text-teal">visa-guide-dd231.web.app</code> uses fictional, device-local workflow records. Sign-in, payments, and real document uploads are intentionally disabled until legal-content sign-off and production activation.
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 space-y-4">
+            <div class="grid sm:grid-cols-3 gap-px bg-(--line) border border-line">
+              <div class="bg-surface p-5 space-y-2.5">
+                <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-teal">Phase 01</div>
+                <h3 class="font-display font-bold text-lg text-ink">Understand</h3>
+                <p class="text-xs text-muted leading-relaxed">
+                  Clear, structured breakdowns of Thailand visa pathways, work opportunities, and compliance rules—keeping missing or unknown facts explicitly visible.
+                </p>
+              </div>
+              <div class="bg-surface p-5 space-y-2.5">
+                <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-gold">Phase 02</div>
+                <h3 class="font-display font-bold text-lg text-ink">Prepare</h3>
+                <p class="text-xs text-muted leading-relaxed">
+                  Turn plans into practical checklists, preparation states, and structured handover packages for individuals, employers, recruiters, or agencies.
+                </p>
+              </div>
+              <div class="bg-surface p-5 space-y-2.5">
+                <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-red-brand">Phase 03</div>
+                <h3 class="font-display font-bold text-lg text-ink">Move Forward</h3>
+                <p class="text-xs text-muted leading-relaxed">
+                  Receive a controlled next step showing what is known, what remains uncertain, and when a qualified human review is required.
+                </p>
+              </div>
+            </div>
+
+            <!-- 4 Workspace Roles -->
+            <div class="border border-line bg-surface p-5 sm:p-6 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="font-mono text-[11px] uppercase tracking-[0.14em] text-teal">Four Role-Matched Workspaces</span>
+                <span class="font-mono text-[10px] text-dim">Staff access isolated in /pathops/</span>
+              </div>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+                <div class="border border-line bg-canvas p-3 space-y-1">
+                  <div class="font-display font-bold text-ink">Individuals</div>
+                  <div class="text-muted leading-snug">Personal checklist &amp; preparation tracking</div>
+                </div>
+                <div class="border border-line bg-canvas p-3 space-y-1">
+                  <div class="font-display font-bold text-ink">Employers</div>
+                  <div class="text-muted leading-snug">Employer readiness &amp; work-permit handover</div>
+                </div>
+                <div class="border border-line bg-canvas p-3 space-y-1">
+                  <div class="font-display font-bold text-ink">Recruiters</div>
+                  <div class="text-muted leading-snug">Candidate pathway coordination</div>
+                </div>
+                <div class="border border-line bg-canvas p-3 space-y-1">
+                  <div class="font-display font-bold text-ink">Agencies</div>
+                  <div class="text-muted leading-snug">Structured client review handover</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="cad-hatch"></div>
+
+      <!-- 02 // TRUST CENTRE PRINCIPLES -->
+      <section class="cad-rule px-4 sm:px-10 lg:px-12 py-12 sm:py-16 space-y-8 bg-surface/50">
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <div class="space-y-2.5 max-w-2xl">
+            <span class="eyebrow-box">02 // Trust Centre Governance</span>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-ink tracking-tight">
+              How guidance is built, sourced, reviewed, and corrected.
+            </h2>
+          </div>
+          <a href="https://visa-guide-dd231.web.app/trust/" target="_blank" rel="noopener noreferrer" class="font-mono text-xs text-gold hover:underline">OPEN LIVE TRUST CENTRE ↗</a>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6">
+          <article class="surface-card p-6 border-t-2 border-t-(--teal) space-y-3">
+            <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-teal">Principle 01</div>
+            <h3 class="font-display font-bold text-lg text-ink">Independent Decision Support</h3>
+            <p class="text-sm text-muted leading-relaxed">
+              PathMove is not a Thai government service, immigration authority, law firm, or visa agency. It explains approved structured rules and coordinates preparation without ever guaranteeing approval.
+            </p>
+          </article>
+
+          <article class="surface-card p-6 border-t-2 border-t-(--gold) space-y-3">
+            <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-gold">Principle 02</div>
+            <h3 class="font-display font-bold text-lg text-ink">Authority Before Commentary</h3>
+            <p class="text-sm text-muted leading-relaxed">
+              Central Thai authorities take precedence for national rules; embassy and consulate instructions retain their mission-specific scope. Articles and news are discovery inputs—never legal authority.
+            </p>
+          </article>
+
+          <article class="surface-card p-6 border-t-2 border-t-(--red) space-y-3">
+            <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-red-brand">Principle 03</div>
+            <h3 class="font-display font-bold text-lg text-ink">Permissions Stay Separate</h3>
+            <p class="text-sm text-muted leading-relaxed">
+              Permission to enter, permission to stay, permission to work, employer readiness, and ongoing compliance are modeled as distinct fields—never collapsed into one ambiguous statement.
+            </p>
+          </article>
+        </div>
+
+        <div class="border border-line bg-canvas p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="space-y-1">
+            <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-teal">Human-in-Charge AI Boundary</div>
+            <p class="text-sm text-muted leading-relaxed max-w-3xl">
+              In the Thailand Path Finder, AI may help explain already-approved material, but it <strong class="text-ink">cannot approve a rule, decide an eligibility case, silently assume missing facts, or replace an official source</strong>.
+            </p>
+          </div>
+          <a href="https://visa-guide-dd231.web.app/path-finder/" target="_blank" rel="noopener noreferrer" class="btn-ghost text-xs font-mono uppercase tracking-wider shrink-0">Try Path Finder ↗</a>
+        </div>
+      </section>
+
+      <al-cad-ruler code="PM-02" label="TYPED CONTENT CONTRACT &amp; SHA-256 VERIFICATION PIPELINE" coords="CLOSED SCHEMA // 7 EXPLICIT FAILURE STATES"></al-cad-ruler>
+
+      <!-- 03 // LIVE CAD PIPELINE + TYPED CONTENT CONTRACT EXPLORER -->
+      <section class="cad-rule px-4 sm:px-10 lg:px-12 py-12 sm:py-16 space-y-8 bg-canvas">
+        <div class="space-y-2.5 max-w-3xl">
+          <span class="eyebrow-box">03 // Typed Content Contract</span>
+          <h2 class="font-display text-2xl sm:text-4xl font-bold text-ink tracking-tight">
+            The frontend validates every response before rendering a single rule.
+          </h2>
+          <p class="text-sm sm:text-base text-muted leading-relaxed">
+            A strict TypeScript adapter sits between the PathMove UI and published public-safe projections from PathOps. It checks contract version, product/environment context, SHA-256 digest format, review provenance, and rejects unknown fields instead of silently accepting malformed data.
+          </p>
+        </div>
+
+        <!-- 60fps CAD Pipeline Visualizer -->
+        <al-cad-matrix variant="pipeline"></al-cad-matrix>
+
+        <!-- Interactive Failure & Freshness State Inspector -->
+        <div class="border border-line bg-surface">
+          <div class="px-4 sm:px-6 py-4 border-b border-line flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-teal">Interactive Contract State Inspector</div>
+              <div class="font-display font-bold text-base text-ink">Click any adapter state to inspect how PathMove handles it</div>
+            </div>
+            <div class="segmented-bar" id="pmStateTabs" role="group" aria-label="Contract adapter states">
+              <button type="button" class="seg-btn" data-pm-state="current" aria-pressed="true">Current</button>
+              <button type="button" class="seg-btn" data-pm-state="stale" aria-pressed="false">Stale</button>
+              <button type="button" class="seg-btn" data-pm-state="offline" aria-pressed="false">Offline</button>
+              <button type="button" class="seg-btn" data-pm-state="unsupported" aria-pressed="false">Unsupported Ver</button>
+              <button type="button" class="seg-btn" data-pm-state="forbidden" aria-pressed="false">Forbidden</button>
+              <button type="button" class="seg-btn" data-pm-state="invalid" aria-pressed="false">Invalid Payload</button>
+            </div>
+          </div>
+
+          <div class="grid lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-(--line)">
+            <div class="lg:col-span-7 p-5 sm:p-6 space-y-3">
+              <div class="flex items-center gap-2.5">
+                <span id="pmStateTag" class="px-2 py-0.5 bg-[#5faab5]/20 border border-[#5faab5]/40 font-mono text-[10px] uppercase tracking-wider text-teal">STATE: CURRENT</span>
+                <span id="pmStateCode" class="font-mono text-[11px] text-dim">CONTRACT v1 · DIGEST VERIFIED</span>
+              </div>
+              <h3 id="pmStateTitle" class="font-display font-bold text-xl text-ink">Verified Public-Safe Projection</h3>
+              <p id="pmStateDesc" class="text-sm text-muted leading-relaxed">
+                Product, environment, contract version, SHA-256 content digest, review timestamp, and source records all validate. PathMove renders separate Entry, Stay, and Work summaries with explicit review metadata.
+              </p>
+            </div>
+            <div class="lg:col-span-5 bg-[#060a12] p-4 sm:p-5 font-mono text-xs text-[#f5f2eb] overflow-x-auto">
+              <pre id="pmStateJson" class="leading-relaxed text-[11px] sm:text-xs">{
+  "status": "current",
+  "product": "pathmove",
+  "environment": "demo",
+  "digest": "sha256:verified_exact_version",
+  "summaries": ["entry", "stay", "work"],
+  "unknownFields": "rejected_by_parser"
+}</pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="cad-hatch"></div>
+
+      <!-- 04 // LIVE SECURITY HARDENING -->
+      <section class="cad-rule px-4 sm:px-10 lg:px-12 py-12 sm:py-16 space-y-8 bg-surface/50">
+        <div class="grid lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-5 space-y-3">
+            <span class="eyebrow-box">04 // Live Security Hardening</span>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-ink tracking-tight">
+              Hardened HTTP response headers verified in production.
+            </h2>
+            <p class="text-sm text-muted leading-relaxed">
+              Even in demo mode (<code class="text-teal">2026-September-1-security-hardening</code>), PathMove enforces strict clickjacking protection, closed script/object policies, and HTTPS upgrades at the Firebase Hosting edge.
+            </p>
+          </div>
+          <div class="lg:col-span-7 border border-line bg-[#060a12] text-[#f5f2eb] p-5 sm:p-6 font-mono text-xs space-y-3 overflow-x-auto">
+            <div class="text-[10px] uppercase tracking-[0.14em] text-[#dfb044]">LIVE RESPONSE HEADERS // HTTPS://VISA-GUIDE-DD231.WEB.APP/</div>
+            <pre class="leading-relaxed text-[11px] sm:text-xs text-[#9aa7b8]"><span class="text-[#5faab5]">x-frame-options:</span> DENY
+<span class="text-[#5faab5]">content-security-policy:</span>
+  default-src 'self';
+  base-uri 'self';
+  object-src 'none';
+  frame-ancestors 'none';
+  form-action 'self';
+  script-src 'self' https://www.gstatic.com https://www.google.com https://www.recaptcha.net;
+  upgrade-insecure-requests
+<span class="text-[#5faab5]">meta[visa-guide-demo-revision]:</span> 2026-September-1-security-hardening</pre>
+          </div>
+        </div>
+
+        <!-- Cross-Navigation -->
+        <div class="grid sm:grid-cols-2 gap-4 pt-2">
+          <a href="/pathops/" class="surface-card surface-card-interactive p-5 sm:p-6 flex flex-col justify-between gap-2">
+            <span class="font-mono text-[11px] uppercase tracking-[0.14em] text-red-brand">Companion Staff Console</span>
+            <span class="font-display font-bold text-lg text-ink flex items-center justify-between gap-2">
+              <span>Explore PathOps (RBAC &amp; Release Controls)</span>
+              <span class="font-mono text-teal">→</span>
+            </span>
+          </a>
+          <a href="/product-engineering.html" class="surface-card surface-card-interactive p-5 sm:p-6 flex flex-col justify-between gap-2">
+            <span class="font-mono text-[11px] uppercase tracking-[0.14em] text-gold">Full Technical Write-Up</span>
+            <span class="font-display font-bold text-lg text-ink flex items-center justify-between gap-2">
+              <span>PathMove, PathOps &amp; PathAssure Architecture</span>
+              <span class="font-mono text-teal">→</span>
+            </span>
+          </a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <al-site-footer></al-site-footer>
+
+  <script type="module">
+    import { bindZoomTriggers } from '/assets/js/lightbox.js';
+    import '/assets/js/cad-graphics.js';
+
+    bindZoomTriggers();
+
+    // Real Capture Switcher (Home vs Intake)
+    const SHOTS = {
+      home: {
+        badge: 'CAPTURE 01 // PUBLIC HOMEPAGE',
+        src: '/assets/engineering/pathmove-home.webp',
+        title: 'PathMove Thailand — Live Homepage Capture',
+        caption: 'Unaltered PathMove homepage showing Live · Work · Belong · Grow pathways and explicit demo transparency notice.',
+        alt: 'PathMove Thailand homepage interface capture',
+      },
+      intake: {
+        badge: 'CAPTURE 02 // OBJECTIVE-FIRST INTAKE',
+        src: '/assets/engineering/pathmove-intake.webp',
+        title: 'PathMove Thailand — Objective-First Intake Capture',
+        caption: 'Unaltered PathMove objective-selection workflow asking what the user needs to do before surfacing pathway steps.',
+        alt: 'PathMove Thailand objective selection intake capture',
+      },
+    };
+
+    const shotButtons = document.querySelectorAll('[data-pm-shot]');
+    const shotImg = document.getElementById('pmShotImg');
+    const shotZoom = document.getElementById('pmShotZoom');
+    const shotBadge = document.getElementById('pmShotBadge');
+    const shotCaption = document.getElementById('pmShotCaption');
+
+    shotButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.pmShot;
+        const item = SHOTS[key];
+        if (!item) return;
+        shotButtons.forEach((b) => {
+          const active = b.dataset.pmShot === key;
+          b.setAttribute('aria-pressed', String(active));
+          b.classList.toggle('bg-[#e11d24]', active);
+          b.classList.toggle('text-white', active);
+          b.classList.toggle('text-[#9aa7b8]', !active);
+        });
+        if (shotImg) {
+          shotImg.src = item.src;
+          shotImg.alt = item.alt;
+        }
+        if (shotZoom) {
+          shotZoom.setAttribute('data-zoom-src', item.src);
+          shotZoom.setAttribute('data-zoom-title', item.title);
+          shotZoom.setAttribute('data-zoom-caption', item.caption);
+        }
+        if (shotBadge) shotBadge.textContent = item.badge;
+        if (shotCaption) shotCaption.textContent = item.caption;
+      });
+    });
+
+    // Interactive Contract State Inspector
+    const STATES = {
+      current: {
+        tag: 'STATE: CURRENT',
+        code: 'CONTRACT v1 · DIGEST VERIFIED',
+        title: 'Verified Public-Safe Projection',
+        desc: 'Product, environment, contract version, SHA-256 content digest, review timestamp, and source records all validate. PathMove renders separate Entry, Stay, and Work summaries with explicit review metadata.',
+        json: `{
+  "status": "current",
+  "product": "pathmove",
+  "environment": "demo",
+  "digest": "sha256:verified_exact_version",
+  "summaries": ["entry", "stay", "work"],
+  "unknownFields": "rejected_by_parser"
+}`,
+      },
+      stale: {
+        tag: 'STATE: STALE',
+        code: 'FRESHNESS EXPIRED · REVIEW REQUIRED',
+        title: 'Stale Freshness Warning Surfaced',
+        desc: 'When content freshness falls behind the review window, PathMove does not quietly pretend it is current. Freshness status is preserved so users see that verification is overdue.',
+        json: `{
+  "status": "stale",
+  "freshness": "expired",
+  "lastReviewed": "2026-07-01T00:00:00Z",
+  "action": "display_freshness_warning",
+  "fallback": "do_not_hide_review_age"
+}`,
+      },
+      offline: {
+        tag: 'STATE: OFFLINE / UNAVAILABLE',
+        code: 'NETWORK OR TRANSPORT FAILURE',
+        title: 'Distinguished Offline & Retryable Conditions',
+        desc: 'Offline transport, unavailable service, and retryable backend errors are typed separately so the interface explains the exact condition instead of showing a generic blank screen.',
+        json: `{
+  "status": "offline",
+  "retryable": true,
+  "correlationId": "req_8f2a9c10",
+  "uiAction": "preserve_local_progress_and_offer_retry"
+}`,
+      },
+      unsupported: {
+        tag: 'STATE: UNSUPPORTED VERSION',
+        code: 'CONTRACT VERSION MISMATCH',
+        title: 'Strict Contract Version Gate',
+        desc: 'If an upstream response arrives with an incompatible contract version or wrong product/environment binding, the parser rejects it outright before it can corrupt guidance UI.',
+        json: `{
+  "status": "unsupported_version",
+  "expectedContract": "v1",
+  "receivedContract": "v2-incompatible",
+  "decision": "block_render_and_prompt_refresh"
+}`,
+      },
+      forbidden: {
+        tag: 'STATE: FORBIDDEN / CONFLICT',
+        code: 'SCOPE OR AUTHORITY REJECTION',
+        title: 'Explicit Boundary & Conflict Handling',
+        desc: 'Protected staff collections enforce deny-all client rules. Only versioned public-safe projections cross into PathMove; scope mismatches return stable codes with correlation IDs.',
+        json: `{
+  "status": "forbidden",
+  "code": "ACCESS_BOUNDARY_DENIED",
+  "staffCollectionDirectRead": false,
+  "correlationId": "cor_41d8e0b2"
+}`,
+      },
+      invalid: {
+        tag: 'STATE: INVALID RESPONSE',
+        code: 'CLOSED SCHEMA PARSER REJECTION',
+        title: 'Unknown Fields & Bad Digests Rejected',
+        desc: 'The parser validates every required field shape, canonical path, identifier, and SHA-256 digest format. Unexpected keys or malformed payloads are never silently coerced into rendered advice.',
+        json: `{
+  "status": "invalid_response",
+  "reason": "unknown_field_or_digest_mismatch",
+  "strictSchema": true,
+  "renderGuidance": false
+}`,
+      },
+    };
+
+    const stateBtns = document.querySelectorAll('[data-pm-state]');
+    const stTag = document.getElementById('pmStateTag');
+    const stCode = document.getElementById('pmStateCode');
+    const stTitle = document.getElementById('pmStateTitle');
+    const stDesc = document.getElementById('pmStateDesc');
+    const stJson = document.getElementById('pmStateJson');
+
+    stateBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.pmState;
+        const st = STATES[key];
+        if (!st) return;
+        stateBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.pmState === key)));
+        if (stTag) stTag.textContent = st.tag;
+        if (stCode) stCode.textContent = st.code;
+        if (stTitle) stTitle.textContent = st.title;
+        if (stDesc) stDesc.textContent = st.desc;
+        if (stJson) stJson.textContent = st.json;
+      });
+    });
+  </script>
+</body>
+</html>

@@ -5,6 +5,8 @@
 @source "../lab/*.html";
 @source "../resume/*.html";
 @source "../studio/*.html";
+@source "../pathmove/*.html";
+@source "../pathops/*.html";
 @source "../assets/js/*.js";
 
 @theme {

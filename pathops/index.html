@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PathOps Staff Operations Console | RBAC &amp; SHA-256 Release Controls — Axel Loosme</title>
+  <meta name="description" content="Engineering showcase of PathOps staff operations console for PathMove: role-scoped review and approval workspaces, server-resolved grants, SHA-256 exact-version digests, and atomic Firestore release transactions." />
+  <meta property="og:title" content="PathOps Staff Operations Console | Axel Loosme" />
+  <meta property="og:description" content="RBAC staff review, approval separation, App Check, SHA-256 exact-version digests, and atomic Firestore transactions powering PathMove." />
+  <meta property="og:image" content="https://axelsarassamit.github.io/assets/engineering/pathops-approvals.webp" />
+  <meta property="og:type" content="article" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+  <script>
+    try { if (localStorage.getItem('axel_chassis_theme') === 'light') document.documentElement.classList.add('light'); } catch (e) {}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/app.css?v=20261217c" />
+  <script type="module" src="/assets/js/nav.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <al-site-header></al-site-header>
+
+  <main id="main" class="cad-page">
+    <div class="cad-frame">
+      <!-- HERO // PATHOPS STAFF CONSOLE SHOWCASE -->
+      <section class="relative overflow-hidden bg-[#060a12] text-[#f5f2eb] cad-corners">
+        <al-hero-canvas class="absolute inset-0 pointer-events-none opacity-75"></al-hero-canvas>
+        <div class="relative z-10 px-4 sm:px-10 lg:px-14 py-10 sm:py-16 space-y-8">
+          <div class="flex flex-wrap items-center justify-between gap-3 font-mono text-xs text-[#9aa7b8]">
+            <div class="flex items-center gap-2">
+              <a href="/" class="text-[#5faab5] hover:underline">Hub</a>
+              <span aria-hidden="true">/</span>
+              <a href="/engineering/" class="text-[#5faab5] hover:underline">Engineering &amp; AI</a>
+              <span aria-hidden="true">/</span>
+              <span class="text-[#f5f2eb]">PathOps</span>
+            </div>
+            <span class="inline-flex items-center gap-2 px-2.5 py-1 bg-[#0b1220] border border-[#e11d24]/45 text-[10px] uppercase tracking-[0.14em] text-[#ff3b42]">
+              <span class="status-dot"></span>
+              <span>STAFF CONSOLE DEMO // RBAC &amp; AUDIT CONTROLS</span>
+            </span>
+          </div>
+
+          <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+            <div class="lg:col-span-7 space-y-6">
+              <div class="product-logo-frame !my-0">
+                <img src="/assets/brands/pathops-official.png" alt="PathOps by PathOne Technologies" width="240" height="82" class="!h-9 w-auto" />
+              </div>
+
+              <h1 class="font-display text-3xl sm:text-5xl lg:text-[54px] font-bold leading-[1.04] tracking-[-0.03em] text-[#f5f2eb]">
+                Show the work—and enforce its limits.<br />
+                <span class="text-[#dfb044]">Role-scoped staff operations for PathMove.</span>
+              </h1>
+
+              <p class="text-sm sm:text-base text-[#9aa7b8] leading-relaxed max-w-2xl">
+                PathOps is the separated staff review, approvals, and release-preparation console behind PathMove. Authoring, qualified review, and release authority never collapse into one role: permissions resolve on the server, approvals bind to exact SHA-256 digests, and Firestore transactions write the release, audit log, and idempotency receipt atomically.
+              </p>
+
+              <div class="flex flex-wrap items-center gap-3 pt-1">
+                <a href="https://visa-guide-dd231.web.app/pathops/" target="_blank" rel="noopener noreferrer" class="btn-red font-mono text-xs uppercase tracking-wider">
+                  <span>Open Live PathOps Console</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+                <a href="/pathmove/" class="px-4 py-3 border border-white/20 bg-[#0b1220] hover:border-[#5faab5] text-[#f5f2eb] font-mono text-xs uppercase tracking-wider transition">
+                  <span>Inspect PathMove App →</span>
+                </a>
+                <a href="/product-engineering.html#pathops-engineering" class="px-4 py-3 border border-white/15 bg-transparent hover:border-[#dfb044] text-[#9aa7b8] hover:text-[#f5f2eb] font-mono text-xs uppercase tracking-wider transition">
+                  <span>Architecture Notes</span>
+                </a>
+              </div>
+
+              <div class="border border-white/12 bg-[#0b1220]/85 px-4 py-3 font-mono text-[11px] text-[#9aa7b8] leading-relaxed">
+                <span class="text-[#dfb044]">DEMO SCOPE:</span> The hosted PathOps demo at <code class="text-[#5faab5]">visa-guide-dd231.web.app/pathops/</code> uses synthetic staff records and a client-side demo role switcher to inspect workflows and disabled boundaries. Server-side grant checks, App Check, and atomic release-preparation functions are implemented in the backend with emulator tests.
+              </div>
+            </div>
+
+            <!-- Interactive Real Capture Switcher (Review vs Approvals) -->
+            <div class="lg:col-span-5 space-y-3">
+              <div class="border border-[#5faab5]/35 bg-[#070d17] overflow-hidden">
+                <div class="px-3.5 py-2.5 border-b border-white/10 bg-[#0b1220] flex flex-wrap items-center justify-between gap-2">
+                  <span id="poShotBadge" class="font-mono text-[10px] uppercase tracking-[0.14em] text-[#dfb044]">CAPTURE 01 // APPROVALS &amp; ROLE LIMITS</span>
+                  <div class="inline-flex border border-white/15 bg-[#060a12]" role="group" aria-label="Switch PathOps capture">
+                    <button type="button" data-po-shot="approvals" aria-pressed="true" class="px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider bg-[#e11d24] text-white cursor-pointer transition">Approvals</button>
+                    <button type="button" data-po-shot="review" aria-pressed="false" class="px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-[#9aa7b8] hover:text-white cursor-pointer transition">Review</button>
+                  </div>
+                </div>
+                <button type="button" id="poShotZoom" data-zoom-src="/assets/engineering/pathops-approvals.webp" data-zoom-title="PathOps — Approval Workspace & Role-Scoped Limits" data-zoom-caption="Unaltered PathOps approval console showing exact-version digests and disabled actions governed by the selected role." class="w-full aspect-[16/11] bg-[#04070d] p-2.5 flex items-center justify-center cursor-zoom-in">
+                  <img id="poShotImg" src="/assets/engineering/pathops-approvals.webp" alt="PathOps approval workspace showing role-scoped disabled actions" class="max-w-full max-h-full w-auto h-auto object-contain rounded-[2px]" />
+                </button>
+                <div class="px-3.5 py-2.5 border-t border-white/10 bg-[#0b1220] flex items-center justify-between gap-3">
+                  <span id="poShotCaption" class="font-mono text-[10px] text-[#9aa7b8] truncate">Unaltered PathOps capture · Click image to inspect full size</span>
+                  <span class="font-mono text-[10px] text-[#dfb044] shrink-0">ZOOM +</span>
+                </div>
+              </div>
+              <p class="font-mono text-[10px] text-[#67778c] leading-relaxed">
+                Staff isolation: hosted with <code class="text-[#5faab5]">robots: noindex, nofollow</code>, <code class="text-[#5faab5]">X-Frame-Options: DENY</code>, and <code class="text-[#5faab5]">CSP frame-ancestors 'none'</code>.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4-Column Control Telemetry Strip -->
+        <div class="relative z-10 border-t border-white/12 grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 divide-x divide-white/12 bg-[#0b1220]/90">
+          <div class="px-4 sm:px-6 py-4 space-y-1">
+            <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-[#5faab5]">Authority Resolution</div>
+            <div class="font-display font-bold text-base sm:text-lg text-[#f5f2eb]">Server-Side Grants</div>
+            <div class="text-xs text-[#9aa7b8]">Body role claims never trusted</div>
+          </div>
+          <div class="px-4 sm:px-6 py-4 space-y-1">
+            <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-[#dfb044]">Approval Binding</div>
+            <div class="font-display font-bold text-base sm:text-lg text-[#f5f2eb]">SHA-256 Digest</div>
+            <div class="text-xs text-[#9aa7b8]">Exact-version tamper check</div>
+          </div>
+          <div class="px-4 sm:px-6 py-4 space-y-1">
+            <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-[#ff3b42]">Write Guarantee</div>
+            <div class="font-display font-bold text-base sm:text-lg text-[#f5f2eb]">Atomic Firestore Tx</div>
+            <div class="text-xs text-[#9aa7b8]">Release + audit + retry receipt</div>
+          </div>
+          <div class="px-4 sm:px-6 py-4 space-y-1">
+            <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-[#5faab5]">Client Rules</div>
+            <div class="font-display font-bold text-base sm:text-lg text-[#f5f2eb]">Deny-All Protected</div>
+            <div class="text-xs text-[#9aa7b8]">App Check + versioned projections</div>
+          </div>
+        </div>
+      </section>
+
+      <al-cad-ruler code="PO-01" label="PATHOPS // INTERACTIVE ROLE &amp; AUTHORITY SEPARATION MATRIX" coords="SEPARATION OF DUTIES // ZERO SELF-APPROVAL"></al-cad-ruler>
+
+      <!-- 01 // INTERACTIVE ROLE & AUTHORITY EXPLORER -->
+      <section class="cad-rule px-4 sm:px-10 lg:px-12 py-12 sm:py-16 space-y-8 bg-canvas">
+        <div class="space-y-2.5 max-w-3xl">
+          <span class="eyebrow-box">01 // Role-Scoped Workspaces</span>
+          <h2 class="font-display text-2xl sm:text-4xl font-bold text-ink tracking-tight">
+            Authoring, qualified review, and release authority never merge.
+          </h2>
+          <p class="text-sm sm:text-base text-muted leading-relaxed">
+            PathOps uses one shared staff-area rail with contextual module menus. Disabled buttons are intentional UX: every operator sees the exact governance boundary for their role rather than letting any role trigger every action.
+          </p>
+        </div>
+
+        <div class="border border-line bg-surface">
+          <div class="px-4 sm:px-6 py-4 border-b border-line flex flex-wrap items-center justify-between gap-3">
+            <div class="font-mono text-[11px] uppercase tracking-[0.14em] text-teal">Select a PathOps Staff Role to Inspect Boundaries</div>
+            <div class="segmented-bar" id="poRoleTabs" role="group" aria-label="PathOps staff roles">
+              <button type="button" class="seg-btn" data-po-role="analyst" aria-pressed="true">Content Analyst</button>
+              <button type="button" class="seg-btn" data-po-role="reviewer" aria-pressed="false">Qualified Reviewer</button>
+              <button type="button" class="seg-btn" data-po-role="release" aria-pressed="false">Release Operator</button>
+              <button type="button" class="seg-btn" data-po-role="privacy" aria-pressed="false">Privacy Operator</button>
+              <button type="button" class="seg-btn" data-po-role="finance" aria-pressed="false">Finance</button>
+              <button type="button" class="seg-btn" data-po-role="growth" aria-pressed="false">Marketing &amp; Growth</button>
+            </div>
+          </div>
+
+          <div class="grid lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-(--line)">
+            <div class="lg:col-span-5 p-5 sm:p-6 space-y-4">
+              <div class="space-y-1">
+                <div id="poRoleScope" class="font-mono text-[10px] uppercase tracking-[0.14em] text-gold">WORKSPACE // LEGAL &amp; CONTENT PREPARATION</div>
+                <h3 id="poRoleTitle" class="font-display font-bold text-2xl text-ink">Content Analyst</h3>
+              </div>
+              <p id="poRoleSummary" class="text-sm text-muted leading-relaxed">
+                Prepares structured Thailand visa &amp; work guidance drafts, links official authority sources, and compares baseline-vs-shadow versions before submitting for review.
+              </p>
+              <div class="border border-line bg-canvas p-3.5 font-mono text-[11px] text-muted">
+                <span class="text-teal">SERVER GRANT KEY:</span> <span id="poRoleGrant" class="text-ink">pathmove:demo:content.prepare</span>
+              </div>
+            </div>
+
+            <div class="lg:col-span-7 grid sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-(--line)">
+              <div class="p-5 sm:p-6 space-y-3">
+                <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-teal flex items-center gap-2">
+                  <span class="status-dot"></span><span>Permitted Scope</span>
+                </div>
+                <ul id="poRoleAllowed" class="space-y-2 text-sm text-ink">
+                  <li class="flex items-start gap-2"><span class="font-mono text-teal">+</span><span>Author &amp; edit draft pathway guidance</span></li>
+                  <li class="flex items-start gap-2"><span class="font-mono text-teal">+</span><span>Attach official authority source evidence</span></li>
+                  <li class="flex items-start gap-2"><span class="font-mono text-teal">+</span><span>Inspect baseline-vs-shadow diffs</span></li>
+                </ul>
+              </div>
+              <div class="p-5 sm:p-6 space-y-3 bg-canvas/50">
+                <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-red-brand">Explicitly Disabled / Denied</div>
+                <ul id="poRoleDenied" class="space-y-2 text-sm text-muted">
+                  <li class="flex items-start gap-2"><span class="font-mono text-red-brand">×</span><span>Cannot self-approve legal content versions</span></li>
+                  <li class="flex items-start gap-2"><span class="font-mono text-red-brand">×</span><span>Cannot trigger release preparation or cutover</span></li>
+                  <li class="flex items-start gap-2"><span class="font-mono text-red-brand">×</span><span>Cannot bypass product/environment grants</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="cad-hatch"></div>
+
+      <!-- 02 // LIVE CAD PIPELINE + ATOMIC RELEASE TRANSACTION -->
+      <section class="cad-rule px-4 sm:px-10 lg:px-12 py-12 sm:py-16 space-y-8 bg-surface/50">
+        <div class="space-y-2.5 max-w-3xl">
+          <span class="eyebrow-box">02 // Implemented Backend Release Controls</span>
+          <h2 class="font-display text-2xl sm:text-4xl font-bold text-ink tracking-tight">
+            Prepare only the exact approved digest—in one atomic transaction.
+          </h2>
+          <p class="text-sm sm:text-base text-muted leading-relaxed">
+            A button in a browser never decides authority. PathOps resolves identity from the authenticated App Check request context, validates a closed schema, checks exact-version SHA-256 approval digests, and commits the prepared release, audit log, and idempotency receipt together.
+          </p>
+        </div>
+
+        <al-cad-matrix variant="pipeline"></al-cad-matrix>
+
+        <div class="grid lg:grid-cols-12 gap-6 items-start">
+          <div class="lg:col-span-6 border border-line bg-[#060a12] text-[#f5f2eb] p-5 sm:p-6 space-y-3">
+            <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-[#dfb044]">6-STEP RELEASE PREPARATION SEQUENCE</div>
+            <pre class="font-mono text-xs leading-loose text-[#f5f2eb] overflow-x-auto"><span class="text-[#5faab5]">01.</span> Verify authenticated actor &amp; Firebase App Check
+<span class="text-[#5faab5]">02.</span> Validate closed schema (product, env, action, version)
+<span class="text-[#5faab5]">03.</span> Resolve active grants on server (ignore body role claims)
+<span class="text-[#5faab5]">04.</span> Confirm approval record matches exact SHA-256 digest
+<span class="text-[#dfb044]">05.</span> Atomic Firestore Tx:
+      ├─ write prepared release record
+      ├─ write immutable audit intent
+      └─ write idempotency retry receipt
+<span class="text-[#5faab5]">06.</span> Return prepared projection or stable error + correlation ID</pre>
+          </div>
+
+          <div class="lg:col-span-6 space-y-4">
+            <div class="border border-line bg-surface p-5 space-y-3">
+              <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-teal">Idempotency &amp; Conflict Matrix</div>
+              <div class="space-y-2.5 text-xs">
+                <div class="border border-line bg-canvas p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <span class="font-mono text-ink">Same retry key + identical payload</span>
+                  <span class="font-mono text-teal shrink-0">→ Return stored receipt</span>
+                </div>
+                <div class="border border-line bg-canvas p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <span class="font-mono text-ink">Same retry key + mutated payload</span>
+                  <span class="font-mono text-red-brand shrink-0">→ 409 Conflict rejected</span>
+                </div>
+                <div class="border border-line bg-canvas p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <span class="font-mono text-ink">Content edited after sign-off</span>
+                  <span class="font-mono text-red-brand shrink-0">→ SHA-256 digest mismatch</span>
+                </div>
+                <div class="border border-line bg-canvas p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <span class="font-mono text-ink">Direct client read on staff collections</span>
+                  <span class="font-mono text-red-brand shrink-0">→ Denied by Firestore rules</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <al-cad-ruler code="PO-02" label="GROWTH COMMAND CENTRE &amp; EMULATOR VERIFICATION" coords="SYNTHETIC DEMO RECORDS // ZERO EXTERNAL SENDS"></al-cad-ruler>
+
+      <!-- 03 // GROWTH COMMAND CENTRE & EMULATOR TESTS -->
+      <section class="cad-rule px-4 sm:px-10 lg:px-12 py-12 sm:py-16 space-y-8 bg-canvas">
+        <div class="grid md:grid-cols-2 gap-6">
+          <article class="surface-card p-6 sm:p-7 space-y-4">
+            <span class="eyebrow-box">Growth &amp; Operations Workspace</span>
+            <h3 class="font-display font-bold text-xl text-ink">Marketing, SEO &amp; AI-visibility under governance</h3>
+            <p class="text-sm text-muted leading-relaxed">
+              PathOps treats marketing and growth as an accountable operations surface—not an unreviewed side channel. The console includes a priority queue, in-place detail drawer, objectives register, campaign records, page work, search and AI-visibility observations, social assets, partnerships, and experiments.
+            </p>
+            <p class="font-mono text-[11px] text-dim leading-relaxed">
+              All growth records are synthetic in the demo: the interface inspects proposed work, evidence, and approval ownership without launching campaigns, posting socially, syncing audiences, or contacting customers.
+            </p>
+          </article>
+
+          <article class="surface-card p-6 sm:p-7 space-y-4">
+            <span class="eyebrow-box">Emulator Verification Suite</span>
+            <h3 class="font-display font-bold text-xl text-ink">Tested against failure &amp; abuse paths</h3>
+            <p class="text-sm text-muted leading-relaxed">
+              Local Firebase Emulator tests verify the real backend behavior—not just happy paths:
+            </p>
+            <ul class="space-y-2 text-xs font-mono text-muted">
+              <li class="flex items-start gap-2"><span class="text-teal">✓</span><span>Successful exact-version release preparation + atomic audit &amp; receipt</span></li>
+              <li class="flex items-start gap-2"><span class="text-teal">✓</span><span>Missing/inactive actor identity &amp; cross-product/env grant denial</span></li>
+              <li class="flex items-start gap-2"><span class="text-teal">✓</span><span>Closed-schema rejection of unknown or malformed fields</span></li>
+              <li class="flex items-start gap-2"><span class="text-teal">✓</span><span>Approval SHA-256 mismatch &amp; idempotency retry/conflict handling</span></li>
+              <li class="flex items-start gap-2"><span class="text-teal">✓</span><span>Direct client Firestore access denial on protected collections</span></li>
+            </ul>
+          </article>
+        </div>
+
+        <!-- Cross-Navigation -->
+        <div class="grid sm:grid-cols-2 gap-4 pt-2">
+          <a href="/pathmove/" class="surface-card surface-card-interactive p-5 sm:p-6 flex flex-col justify-between gap-2">
+            <span class="font-mono text-[11px] uppercase tracking-[0.14em] text-teal">Customer-Facing App</span>
+            <span class="font-display font-bold text-lg text-ink flex items-center justify-between gap-2">
+              <span>Explore PathMove Thailand</span>
+              <span class="font-mono text-teal">→</span>
+            </span>
+          </a>
+          <a href="/product-engineering.html" class="surface-card surface-card-interactive p-5 sm:p-6 flex flex-col justify-between gap-2">
+            <span class="font-mono text-[11px] uppercase tracking-[0.14em] text-gold">Combined Architecture</span>
+            <span class="font-display font-bold text-lg text-ink flex items-center justify-between gap-2">
+              <span>PathMove, PathOps &amp; PathAssure Notes</span>
+              <span class="font-mono text-teal">→</span>
+            </span>
+          </a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <al-site-footer></al-site-footer>
+
+  <script type="module">
+    import { bindZoomTriggers } from '/assets/js/lightbox.js';
+    import '/assets/js/cad-graphics.js';
+
+    bindZoomTriggers();
+
+    // Real Capture Switcher (Approvals vs Review)
+    const SHOTS = {
+      approvals: {
+        badge: 'CAPTURE 01 // APPROVALS & ROLE LIMITS',
+        src: '/assets/engineering/pathops-approvals.webp',
+        title: 'PathOps — Approval Workspace & Role-Scoped Limits',
+        caption: 'Unaltered PathOps approval console showing exact-version digests and disabled actions governed by the selected role.',
+        alt: 'PathOps approval workspace showing role-scoped disabled actions',
+      },
+      review: {
+        badge: 'CAPTURE 02 // CONTENT REVIEW & SHADOW DIFF',
+        src: '/assets/engineering/pathops-review.webp',
+        title: 'PathOps — Content Review & Baseline-vs-Shadow Comparison',
+        caption: 'Unaltered PathOps review workspace displaying source evidence and baseline-versus-shadow comparison.',
+        alt: 'PathOps content review workspace with source evidence and shadow comparison',
+      },
+    };
+
+    const shotButtons = document.querySelectorAll('[data-po-shot]');
+    const shotImg = document.getElementById('poShotImg');
+    const shotZoom = document.getElementById('poShotZoom');
+    const shotBadge = document.getElementById('poShotBadge');
+    const shotCaption = document.getElementById('poShotCaption');
+
+    shotButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.poShot;
+        const item = SHOTS[key];
+        if (!item) return;
+        shotButtons.forEach((b) => {
+          const active = b.dataset.poShot === key;
+          b.setAttribute('aria-pressed', String(active));
+          b.classList.toggle('bg-[#e11d24]', active);
+          b.classList.toggle('text-white', active);
+          b.classList.toggle('text-[#9aa7b8]', !active);
+        });
+        if (shotImg) {
+          shotImg.src = item.src;
+          shotImg.alt = item.alt;
+        }
+        if (shotZoom) {
+          shotZoom.setAttribute('data-zoom-src', item.src);
+          shotZoom.setAttribute('data-zoom-title', item.title);
+          shotZoom.setAttribute('data-zoom-caption', item.caption);
+        }
+        if (shotBadge) shotBadge.textContent = item.badge;
+        if (shotCaption) shotCaption.textContent = item.caption;
+      });
+    });
+
+    // Interactive Role & Authority Separation Explorer
+    const ROLES = {
+      analyst: {
+        scope: 'WORKSPACE // LEGAL & CONTENT PREPARATION',
+        title: 'Content Analyst',
+        summary: 'Prepares structured Thailand visa & work guidance drafts, links official authority sources, and compares baseline-vs-shadow versions before submitting for review.',
+        grant: 'pathmove:demo:content.prepare',
+        allowed: [
+          'Author & edit draft pathway guidance',
+          'Attach official authority source evidence',
+          'Inspect baseline-vs-shadow diffs',
+        ],
+        denied: [
+          'Cannot self-approve legal content versions',
+          'Cannot trigger release preparation or cutover',
+          'Cannot bypass product/environment grants',
+        ],
+      },
+      reviewer: {
+        scope: 'WORKSPACE // QUALIFIED LEGAL & POLICY REVIEW',
+        title: 'Qualified Reviewer',
+        summary: 'Audits source citations, verifies Entry / Stay / Work permission separation, and records formal sign-off bound to an exact SHA-256 content digest.',
+        grant: 'pathmove:demo:content.approve',
+        allowed: [
+          'Inspect source evidence & shadow comparisons',
+          'Approve or reject exact-version content digests',
+          'Record formal review timestamp & effective date',
+        ],
+        denied: [
+          'Cannot prepare or publish production releases',
+          'Approval invalidates automatically if draft changes',
+          'Cannot alter immutable audit history',
+        ],
+      },
+      release: {
+        scope: 'WORKSPACE // RELEASE OPERATIONS',
+        title: 'Release Operator',
+        summary: 'Executes the atomic Firestore release-preparation transaction for already-approved SHA-256 digests and verifies projection readiness before any production cutover.',
+        grant: 'pathmove:demo:release.prepare',
+        allowed: [
+          'Prepare release for an approved SHA-256 version',
+          'Inspect audit trail & idempotency retry receipts',
+          'Validate public-safe customer projections',
+        ],
+        denied: [
+          'Cannot prepare unapproved or modified drafts',
+          'Cannot reuse a retry key with mutated input (409)',
+          'Cannot grant themselves reviewer authority',
+        ],
+      },
+      privacy: {
+        scope: 'WORKSPACE // DATA GOVERNANCE & PRIVACY',
+        title: 'Privacy Operator',
+        summary: 'Monitors data-handling boundaries, retention controls, privacy notices, and confirms sensitive customer records stay strictly out of public-safe projections.',
+        grant: 'pathmove:demo:privacy.review',
+        allowed: [
+          'Audit data-handling & privacy disclosures',
+          'Inspect collection boundary & retention controls',
+          'Flag privacy blockers prior to launch',
+        ],
+        denied: [
+          'Cannot approve legal immigration guidance',
+          'Cannot trigger content release transactions',
+          'No live PII export in demo environment',
+        ],
+      },
+      finance: {
+        scope: 'WORKSPACE // FINANCE OPERATIONS',
+        title: 'Finance Assistant',
+        summary: 'Reviews operational fee schedules, partner billing structures, and synthetic transaction records inside an isolated departmental view.',
+        grant: 'pathmove:demo:finance.view',
+        allowed: [
+          'Inspect fee schedules & operational ledgers',
+          'Review departmental reconciliation queues',
+          'Export synthetic audit summaries',
+        ],
+        denied: [
+          'Payments & live charges disabled in demo',
+          'Cannot access content approval or release queues',
+          'Cannot modify staff role assignments',
+        ],
+      },
+      growth: {
+        scope: 'WORKSPACE // MARKETING & GROWTH COMMAND CENTRE',
+        title: 'Marketing Assistant / Growth',
+        summary: 'Manages the priority queue, objectives register, campaign briefs, search & AI-visibility observations, and social asset reviews under explicit governance.',
+        grant: 'pathmove:demo:growth.queue',
+        allowed: [
+          'Triage priority queue with in-place detail drawer',
+          'Track SEO, AI-visibility & partnership briefs',
+          'Submit campaign drafts for governance review',
+        ],
+        denied: [
+          'Cannot launch live campaigns or social posts',
+          'Cannot sync external audiences or contact users',
+          'Cannot bypass content review for public claims',
+        ],
+      },
+    };
+
+    const roleBtns = document.querySelectorAll('[data-po-role]');
+    const rScope = document.getElementById('poRoleScope');
+    const rTitle = document.getElementById('poRoleTitle');
+    const rSummary = document.getElementById('poRoleSummary');
+    const rGrant = document.getElementById('poRoleGrant');
+    const rAllowed = document.getElementById('poRoleAllowed');
+    const rDenied = document.getElementById('poRoleDenied');
+
+    roleBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.poRole;
+        const role = ROLES[key];
+        if (!role) return;
+        roleBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.poRole === key)));
+        if (rScope) rScope.textContent = role.scope;
+        if (rTitle) rTitle.textContent = role.title;
+        if (rSummary) rSummary.textContent = role.summary;
+        if (rGrant) rGrant.textContent = role.grant;
+        if (rAllowed) {
+          rAllowed.innerHTML = role.allowed
+            .map((a) => `<li class="flex items-start gap-2"><span class="font-mono text-teal">+</span><span>${a}</span></li>`)
+            .join('');
+        }
+        if (rDenied) {
+          rDenied.innerHTML = role.denied
+            .map((d) => `<li class="flex items-start gap-2"><span class="font-mono text-red-brand">×</span><span>${d}</span></li>`)
+            .join('');
+        }
+      });
+    });
+  </script>
+</body>
+</html>

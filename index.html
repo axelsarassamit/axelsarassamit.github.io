@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/app.css?v=20261217c" />
+  <link rel="stylesheet" href="/assets/app.css?v=20261217d" />
   <script type="module" src="/assets/js/nav.js"></script>
 </head>
 <body>
@@ -172,9 +172,9 @@
 
       <!-- 03 // WHAT I DO (3 NANO BANANA 3 STUDIO PLATES) -->
       <section class="cad-rule">
-        <div class="px-4 py-10 sm:p-10 lg:p-14 max-w-3xl space-y-4">
+        <div class="px-4 py-6 sm:px-8 sm:py-7 lg:px-10 lg:py-8 space-y-2.5">
           <span class="eyebrow-box">What I Do</span>
-          <h2 class="font-display text-3xl sm:text-4xl lg:text-[44px] font-bold leading-[1.08] tracking-[-0.025em]">
+          <h2 class="font-display text-[clamp(1.25rem,1.72vw,1.55rem)] font-bold leading-[1.2] tracking-[-0.025em] text-wrap">
             I build infrastructure that stays up, makes sense on paper, and doesn't fall apart when I walk away.
           </h2>
         </div>
@@ -326,21 +326,30 @@
             </div>
           </a>
 
-          <a href="/engineering/" class="group surface-card surface-card-interactive overflow-hidden flex flex-col">
-            <div class="aspect-[16/9] bg-[#070d17] border-b border-line p-2 flex items-center justify-center overflow-hidden">
+          <article class="group surface-card surface-card-interactive overflow-hidden flex flex-col">
+            <a href="/engineering/" class="aspect-[16/9] bg-[#070d17] border-b border-line p-2 flex items-center justify-center overflow-hidden">
               <img src="/assets/engineering/pathops-approvals.webp" alt="PathOps RBAC staff approval workspace" loading="lazy" referrerPolicy="no-referrer" class="max-w-full max-h-full w-auto h-auto object-contain group-hover:scale-[1.02] transition duration-300" />
-            </div>
+            </a>
             <div class="p-6 flex-1 flex flex-col justify-between gap-4">
               <div class="space-y-2">
-                <div class="font-mono text-[11px] uppercase tracking-[0.14em] text-teal">PathOne Suite · Pictalune · Applied AI</div>
-                <h3 class="font-display text-xl font-bold text-ink group-hover:text-red-brand transition">Products &amp; AI Systems</h3>
+                <div class="font-mono text-[11px] uppercase tracking-[0.14em] text-teal">PathMove · PathOps · Pictalune · Applied AI</div>
+                <a href="/engineering/" class="block">
+                  <h3 class="font-display text-xl font-bold text-ink group-hover:text-red-brand transition">Products &amp; AI Systems</h3>
+                </a>
                 <p class="text-sm text-muted leading-relaxed">
-                  PathMove, PathOps, and PathAssure software architecture alongside Pictalune Windows desktop sync and local SLM / AIOps governance.
+                  Dedicated product pages &amp; live Firebase demos for PathMove and PathOps alongside PathAssure, Pictalune, and local SLM / AIOps governance.
                 </p>
               </div>
-              <span class="font-mono text-xs font-semibold text-gold">OPEN ENGINEERING →</span>
+              <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-line font-mono text-xs">
+                <a href="/engineering/" class="font-semibold text-gold hover:underline">OPEN ENGINEERING →</a>
+                <div class="flex items-center gap-3">
+                  <a href="/pathmove/" class="text-teal hover:underline">PathMove</a>
+                  <span class="text-dim">/</span>
+                  <a href="/pathops/" class="text-teal hover:underline">PathOps</a>
+                </div>
+              </div>
             </div>
-          </a>
+          </article>
 
           <a href="/lab/" class="group surface-card surface-card-interactive overflow-hidden flex flex-col">
             <div class="aspect-[16/9] bg-[#070d17] border-b border-line p-2 flex items-center justify-center overflow-hidden">
