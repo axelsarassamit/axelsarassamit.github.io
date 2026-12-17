@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PathAssure | Operational Readiness &amp; Continuous Assurance — Axel Loosme</title>
+  <meta name="description" content="Engineering showcase of PathAssure (pathassure.ai.studio): Firebase-backed operational readiness and continuous IT assurance platform combining evidence-backed controls, multi-site risk management, go-live governance, dependency impact analysis, and explainable AI insights." />
+  <meta property="og:title" content="PathAssure — Operational Readiness & Continuous Assurance | Axel Loosme" />
+  <meta property="og:description" content="Prove operational readiness before go-live, maintain continuous control after launch, and anticipate emerging operational risks." />
+  <meta property="og:image" content="https://axelsarassamit.github.io/assets/engineering/pathassure-concept.webp" />
+  <meta property="og:type" content="article" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+  <script>
+    try { if (localStorage.getItem('axel_chassis_theme') === 'light') document.documentElement.classList.add('light'); } catch (e) {}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/app.css?v=20261217f" />
+  <script type="module" src="/assets/js/nav.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <al-site-header></al-site-header>
+
+  <main id="main" class="cad-page">
+    <div class="cad-frame">
+      <!-- HERO // PATHASSURE PLATFORM SHOWCASE -->
+      <section class="relative overflow-hidden bg-[#060a12] text-[#f5f2eb] cad-corners">
+        <al-hero-canvas class="absolute inset-0 pointer-events-none opacity-75"></al-hero-canvas>
+        <div class="relative z-10 px-4 sm:px-10 lg:px-14 py-10 sm:py-16 space-y-8">
+          <div class="flex flex-wrap items-center justify-between gap-3 font-mono text-xs text-[#9aa7b8]">
+            <div class="flex items-center gap-2">
+              <a href="/" class="text-[#5faab5] hover:underline">Hub</a>
+              <span aria-hidden="true">/</span>
+              <a href="/engineering/" class="text-[#5faab5] hover:underline">Engineering &amp; AI</a>
+              <span aria-hidden="true">/</span>
+              <span class="text-[#f5f2eb]">PathAssure</span>
+            </div>
+            <span class="inline-flex items-center gap-2 px-2.5 py-1 bg-[#0b1220] border border-[#5faab5]/40 text-[10px] uppercase tracking-[0.14em] text-[#5faab5]">
+              <span class="status-dot"></span>
+              <span>LIVE APP // PATHASSURE.AI.STUDIO</span>
+            </span>
+          </div>
+
+          <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+            <div class="lg:col-span-7 space-y-6">
+              <div class="inline-flex items-center gap-3 px-3.5 py-2 border border-[#5faab5]/35 bg-[#0b1220]/90">
+                <span class="w-8 h-8 rounded-[2px] bg-[#5faab5] text-[#060a12] font-mono text-xs font-bold flex items-center justify-center">PA</span>
+                <div class="leading-tight">
+                  <div class="font-display font-bold text-sm tracking-tight text-[#f5f2eb]">PathAssure</div>
+                  <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-[#dfb044]">Operational Readiness &amp; Continuous Assurance</div>
+                </div>
+              </div>
+
+              <h1 class="font-display text-3xl sm:text-5xl lg:text-[54px] font-bold leading-[1.04] tracking-[-0.03em] text-[#f5f2eb]">
+                Prove you are ready to launch.<br />
+                <span class="text-[#5faab5]">Stay in control after go-live.</span>
+              </h1>
+
+              <p class="text-sm sm:text-base text-[#9aa7b8] leading-relaxed max-w-2xl">
+                PathAssure unifies pre-opening readiness, continuous control verification, evidence provenance, multi-site dependency impact analysis, and explainable operational forecasting in one Firebase-backed workspace—so critical go-live blockers never hide behind a high summary score.
+              </p>
+
+              <div class="flex flex-wrap items-center gap-3 pt-1">
+                <a href="https://pathassure.ai.studio" target="_blank" rel="noopener noreferrer" class="btn-red font-mono text-xs uppercase tracking-wider">
+                  <span>Open Live PathAssure App</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+                <a href="/pathmove/" class="px-4 py-3 border border-white/20 bg-[#0b1220] hover:border-[#5faab5] text-[#f5f2eb] font-mono text-xs uppercase tracking-wider transition">
+                  <span>PathMove →</span>
+                </a>
+                <a href="/pathops/" class="px-4 py-3 border border-white/20 bg-[#0b1220] hover:border-[#dfb044] text-[#f5f2eb] font-mono text-xs uppercase tracking-wider transition">
+                  <span>PathOps →</span>
+                </a>
+                <a href="/product-engineering.html#pathassure-engineering" class="px-4 py-3 border border-white/15 bg-transparent hover:border-[#5faab5] text-[#9aa7b8] hover:text-[#f5f2eb] font-mono text-xs uppercase tracking-wider transition">
+                  <span>Architecture Notes</span>
+                </a>
+              </div>
+
+              <div class="border border-white/12 bg-[#0b1220]/85 px-4 py-3 font-mono text-[11px] text-[#9aa7b8] leading-relaxed">
+                <span class="text-[#dfb044]">LIVE WORKSPACE:</span> Launch <code class="text-[#5faab5]">https://pathassure.ai.studio</code> to initialize a tenant workspace with the full 7-site seeded Thailand demo portfolio (or start empty), trigger real-time Firestore telemetry outage drills, and inspect the append-only audit trail.
+              </div>
+            </div>
+
+            <!-- Right Column: Visual Capture + Live Workspace Modules Toggle -->
+            <div class="lg:col-span-5 space-y-3">
+              <div class="border border-[#5faab5]/35 bg-[#070d17] overflow-hidden">
+                <div class="px-3.5 py-2.5 border-b border-white/10 bg-[#0b1220] flex flex-wrap items-center justify-between gap-2">
+                  <span id="paViewBadge" class="font-mono text-[10px] uppercase tracking-[0.14em] text-[#5faab5]">PREVIEW // ASSURANCE DASHBOARD</span>
+                  <div class="inline-flex border border-white/15 bg-[#060a12]" role="group" aria-label="Switch PathAssure preview">
+                    <button type="button" data-pa-view="visual" aria-pressed="true" class="px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider bg-[#e11d24] text-white cursor-pointer transition">Visual</button>
+                    <button type="button" data-pa-view="modules" aria-pressed="false" class="px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-[#9aa7b8] hover:text-white cursor-pointer transition">10 Modules</button>
+                  </div>
+                </div>
+
+                <!-- View 1: Unaltered Dashboard Capture -->
+                <div id="paVisualPane">
+                  <button type="button" data-zoom-src="/assets/engineering/pathassure-concept.webp" data-zoom-title="PathAssure — Operational Readiness & Assurance Dashboard" data-zoom-caption="PathAssure operational readiness and assurance direction showing site scores, evidence freshness, and go-live blockers." class="w-full aspect-[16/11] bg-[#04070d] p-2.5 flex items-center justify-center cursor-zoom-in">
+                    <img src="/assets/engineering/pathassure-concept.webp" alt="PathAssure operational readiness and continuous assurance interface" referrerPolicy="no-referrer" class="max-w-full max-h-full w-auto h-auto object-contain rounded-[2px]" />
+                  </button>
+                  <div class="px-3.5 py-2.5 border-t border-white/10 bg-[#0b1220] flex items-center justify-between gap-3">
+                    <span class="font-mono text-[10px] text-[#9aa7b8] truncate">PathAssure visual capture · Click image to inspect full size</span>
+                    <span class="font-mono text-[10px] text-[#dfb044] shrink-0">ZOOM +</span>
+                  </div>
+                </div>
+
+                <!-- View 2: 10 Live Workspace Modules -->
+                <div id="paModulesPane" class="hidden p-4 bg-[#04070d] space-y-2.5">
+                  <div class="grid grid-cols-2 gap-2 font-mono text-[11px]">
+                    <div class="border border-white/12 bg-[#0b1220] px-2.5 py-2 text-[#f5f2eb]"><span class="text-[#5faab5] mr-1">01</span>Portfolio Overview</div>
+                    <div class="border border-white/12 bg-[#0b1220] px-2.5 py-2 text-[#f5f2eb]"><span class="text-[#5faab5] mr-1">02</span>Live Monitor &amp; Ops</div>
+                    <div class="border border-white/12 bg-[#0b1220] px-2.5 py-2 text-[#f5f2eb]"><span class="text-[#5faab5] mr-1">03</span>Setup Connections</div>
+                    <div class="border border-white/12 bg-[#0b1220] px-2.5 py-2 text-[#f5f2eb]"><span class="text-[#5faab5] mr-1">04</span>Sites &amp; Lifecycle</div>
+                    <div class="border border-white/12 bg-[#0b1220] px-2.5 py-2 text-[#f5f2eb]"><span class="text-[#dfb044] mr-1">05</span>Go-Live Decisions</div>
+                    <div class="border border-white/12 bg-[#0b1220] px-2.5 py-2 text-[#f5f2eb]"><span class="text-[#dfb044] mr-1">06</span>Controls &amp; Evidence</div>
+                    <div class="border border-white/12 bg-[#0b1220] px-2.5 py-2 text-[#f5f2eb]"><span class="text-[#ff3b42] mr-1">07</span>Risks &amp; Actions</div>
+                    <div class="border border-white/12 bg-[#0b1220] px-2.5 py-2 text-[#f5f2eb]"><span class="text-[#5faab5] mr-1">08</span>Systems &amp; Vendors</div>
+                    <div class="border border-white/12 bg-[#0b1220] px-2.5 py-2 text-[#f5f2eb]"><span class="text-[#dfb044] mr-1">09</span>AI Insights &amp; Assistant</div>
+                    <div class="border border-white/12 bg-[#0b1220] px-2.5 py-2 text-[#f5f2eb]"><span class="text-[#ff3b42] mr-1">10</span>Reports &amp; Audit Trail</div>
+                  </div>
+                  <div class="pt-1 flex items-center justify-between gap-2 font-mono text-[10px] text-[#9aa7b8]">
+                    <span>All 10 views live inside the Firebase workspace</span>
+                    <a href="https://pathassure.ai.studio" target="_blank" rel="noopener noreferrer" class="text-[#dfb044] hover:underline shrink-0">Launch ↗</a>
+                  </div>
+                </div>
+              </div>
+              <p class="font-mono text-[10px] text-[#67778c] leading-relaxed">
+                Formula version <code class="text-[#5faab5]">PA-RULES-v1.0</code> · React + TypeScript + Firebase Firestore · Append-only audit stream.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4-Column Operational Telemetry Strip -->
+        <div class="relative z-10 border-t border-white/12 grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 divide-x divide-white/12 bg-[#0b1220]/90">
+          <div class="px-4 sm:px-6 py-4 space-y-1">
+            <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-[#5faab5]">Scoring Engine</div>
+            <div class="font-display font-bold text-base sm:text-lg text-[#f5f2eb]">PA-RULES-v1.0</div>
+            <div class="text-xs text-[#9aa7b8]">Readiness · Assurance · Confidence</div>
+          </div>
+          <div class="px-4 sm:px-6 py-4 space-y-1">
+            <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-[#dfb044]">Seeded Portfolio</div>
+            <div class="font-display font-bold text-base sm:text-lg text-[#f5f2eb] tabular-nums">7 Multi-Site Ops</div>
+            <div class="text-xs text-[#9aa7b8]">NOC, resorts, plant, office &amp; WMS</div>
+          </div>
+          <div class="px-4 sm:px-6 py-4 space-y-1">
+            <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-[#ff3b42]">Telemetry Collectors</div>
+            <div class="font-display font-bold text-base sm:text-lg text-[#f5f2eb] tabular-nums">12 Templates</div>
+            <div class="text-xs text-[#9aa7b8]">AWS, Azure, FortiGate, Zabbix, Veeam</div>
+          </div>
+          <div class="px-4 sm:px-6 py-4 space-y-1">
+            <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-[#5faab5]">Audit Integrity</div>
+            <div class="font-display font-bold text-base sm:text-lg text-[#f5f2eb]">Append-Only Rules</div>
+            <div class="text-xs text-[#9aa7b8]">Update &amp; delete denied in Firestore</div>
+          </div>
+        </div>
+      </section>
+
+      <al-cad-ruler code="PA-01" label="PATHASSURE // MULTI-SITE READINESS &amp; BLOCKER GATE INSPECTOR" coords="SARASSAMIT GROUP DEMO PORTFOLIO // 7 SITES"></al-cad-ruler>
+
+      <!-- 01 // INTERACTIVE MULTI-SITE READINESS & BLOCKER EXPLORER -->
+      <section class="cad-rule px-4 sm:px-10 lg:px-12 py-12 sm:py-16 space-y-8 bg-canvas">
+        <div class="space-y-2.5 max-w-3xl">
+          <span class="eyebrow-box">01 // Blocker-First Governance</span>
+          <h2 class="font-display text-2xl sm:text-4xl font-bold text-ink tracking-tight">
+            A high score never hides a critical blocker.
+          </h2>
+          <p class="text-sm sm:text-base text-muted leading-relaxed">
+            PathAssure separates <strong class="text-ink">Readiness</strong> (can we launch?), <strong class="text-ink">Assurance</strong> (are live controls still proven?), and <strong class="text-ink">Operational Confidence</strong> (90-day AI forecast). Inspect the 7 real sites seeded in the live workspace to see how critical blockers override summary totals.
+          </p>
+        </div>
+
+        <div class="border border-line bg-surface">
+          <div class="px-4 sm:px-6 py-4 border-b border-line flex flex-wrap items-center justify-between gap-3">
+            <div class="font-mono text-[11px] uppercase tracking-[0.14em] text-teal">Select a Seeded Site from the Live Demo Portfolio</div>
+            <div class="segmented-bar" id="paSiteTabs" role="group" aria-label="PathAssure seeded sites">
+              <button type="button" class="seg-btn" data-pa-site="noc" aria-pressed="true">BKK-NOC-01</button>
+              <button type="button" class="seg-btn" data-pa-site="phuket" aria-pressed="false">PHK-RES-01</button>
+              <button type="button" class="seg-btn" data-pa-site="plant" aria-pressed="false">BKK-MFG-02</button>
+              <button type="button" class="seg-btn" data-pa-site="hotel" aria-pressed="false">BKK-HTL-03</button>
+              <button type="button" class="seg-btn" data-pa-site="cnx" aria-pressed="false">CNX-OFC-04</button>
+              <button type="button" class="seg-btn" data-pa-site="warehouse" aria-pressed="false">PTY-WH-05</button>
+              <button type="button" class="seg-btn" data-pa-site="samui" aria-pressed="false">USM-RES-06</button>
+            </div>
+          </div>
+
+          <div class="grid lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-(--line)">
+            <div class="lg:col-span-5 p-5 sm:p-6 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span id="paSiteMeta" class="font-mono text-[10px] uppercase tracking-[0.14em] text-teal">BKK-NOC-01 · DATACENTER · ASSURANCE MODE</span>
+                <span id="paSiteGate" class="font-mono text-[10px] uppercase tracking-[0.14em] text-teal font-semibold">STATE: OPERATIONAL</span>
+              </div>
+              <div class="space-y-1">
+                <h3 id="paSiteName" class="font-display font-bold text-2xl text-ink">Bangkok Flagship Campus &amp; Cloud NOC</h3>
+                <p id="paSiteRegion" class="font-mono text-xs text-muted">Bangkok, Thailand (Tier-3 Hub) · Site Lead: Kittipong N.</p>
+              </div>
+              <p id="paSiteNote" class="text-sm text-muted leading-relaxed">
+                Zero critical blockers with 100% evidence completeness across dual-WAN BGP core, AWS Direct Connect + Azure ExpressRoute, FortiGate 1800F HA pair, and immutable Veeam S3 Object Lock vaults.
+              </p>
+              <div class="border border-line bg-canvas p-3.5 font-mono text-[11px] text-muted space-y-1">
+                <div><span class="text-teal">NETWORK / EDGE:</span> <span id="paSiteNet" class="text-ink">True 10G DIA + AIS 5G/Fiber · Active-Active ECMP BGP (AS132880)</span></div>
+                <div><span class="text-gold">CLOUD / BACKUP:</span> <span id="paSiteCloud" class="text-ink">AWS Direct Connect 2G + ExpressRoute 2G · Veeam Immutable S3</span></div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-7 p-5 sm:p-6 space-y-5">
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                <div class="border border-line bg-canvas p-3.5 space-y-1">
+                  <div class="font-mono text-[10px] uppercase tracking-wider text-dim">Readiness</div>
+                  <div id="paScoreReadiness" class="font-display text-2xl font-bold tabular-nums text-ink">98%</div>
+                  <div class="font-mono text-[10px] text-muted">Go-live fitness</div>
+                </div>
+                <div class="border border-line bg-canvas p-3.5 space-y-1">
+                  <div class="font-mono text-[10px] uppercase tracking-wider text-dim">Assurance</div>
+                  <div id="paScoreAssurance" class="font-display text-2xl font-bold tabular-nums text-teal">97%</div>
+                  <div class="font-mono text-[10px] text-muted">Live controls</div>
+                </div>
+                <div class="border border-line bg-canvas p-3.5 space-y-1">
+                  <div class="font-mono text-[10px] uppercase tracking-wider text-dim">Confidence</div>
+                  <div id="paScoreConfidence" class="font-display text-2xl font-bold tabular-nums text-gold">96%</div>
+                  <div class="font-mono text-[10px] text-muted">90-day horizon</div>
+                </div>
+                <div class="border border-line bg-canvas p-3.5 space-y-1">
+                  <div class="font-mono text-[10px] uppercase tracking-wider text-dim">Blockers</div>
+                  <div id="paScoreBlockers" class="font-display text-2xl font-bold tabular-nums text-teal">0</div>
+                  <div id="paScoreEvidence" class="font-mono text-[10px] text-muted">100% evidence</div>
+                </div>
+              </div>
+
+              <div class="space-y-2.5">
+                <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-gold">Control Domain Breakdown</div>
+                <div id="paDomains" class="grid sm:grid-cols-2 gap-2.5 text-xs font-mono">
+                  <div class="border border-line bg-canvas px-3 py-2 flex items-center justify-between gap-2"><span class="text-muted">Dual-WAN &amp; BGP Core</span><span class="text-ink font-semibold tabular-nums">99%</span></div>
+                  <div class="border border-line bg-canvas px-3 py-2 flex items-center justify-between gap-2"><span class="text-muted">Cloud Interconnects (AWS/Azure)</span><span class="text-ink font-semibold tabular-nums">98%</span></div>
+                  <div class="border border-line bg-canvas px-3 py-2 flex items-center justify-between gap-2"><span class="text-muted">Zero-Trust Identity &amp; MFA</span><span class="text-ink font-semibold tabular-nums">97%</span></div>
+                  <div class="border border-line bg-canvas px-3 py-2 flex items-center justify-between gap-2"><span class="text-muted">Immutable Backup &amp; DR</span><span class="text-ink font-semibold tabular-nums">96%</span></div>
+                  <div class="border border-line bg-canvas px-3 py-2 flex items-center justify-between gap-2"><span class="text-muted">Firewall &amp; IPS Security</span><span class="text-ink font-semibold tabular-nums">98%</span></div>
+                  <div class="border border-line bg-canvas px-3 py-2 flex items-center justify-between gap-2"><span class="text-muted">24/7 NOC Runbooks</span><span class="text-ink font-semibold tabular-nums">97%</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="cad-hatch"></div>
+
+      <!-- 02 // LIFECYCLE, LIVE CAD RADAR & DEPENDENCY ARCHITECTURE -->
+      <section class="cad-rule px-4 sm:px-10 lg:px-12 py-12 sm:py-16 space-y-8 bg-surface/50">
+        <div class="space-y-2.5 max-w-3xl">
+          <span class="eyebrow-box">02 // Continuous Lifecycle &amp; Telemetry</span>
+          <h2 class="font-display text-2xl sm:text-4xl font-bold text-ink tracking-tight">
+            One operational record from pre-opening checklists to live outage drills.
+          </h2>
+          <p class="text-sm sm:text-base text-muted leading-relaxed">
+            Instead of abandoning readiness spreadsheets the day a site launches, PathAssure carries the exact same controls, owners, and dependency graph into live assurance—connecting telemetry collectors across cloud, network, identity, backup, and OT layers.
+          </p>
+        </div>
+
+        <!-- 7-Stage Lifecycle Rail -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-px border border-line bg-(--line) font-mono text-xs">
+          <div class="bg-canvas p-3.5 space-y-1"><div class="text-[10px] text-teal">STAGE 01</div><div class="font-display font-bold text-ink">Prepare</div></div>
+          <div class="bg-canvas p-3.5 space-y-1"><div class="text-[10px] text-teal">STAGE 02</div><div class="font-display font-bold text-ink">Validate</div></div>
+          <div class="bg-canvas p-3.5 space-y-1"><div class="text-[10px] text-gold">STAGE 03</div><div class="font-display font-bold text-ink">Go Live</div></div>
+          <div class="bg-canvas p-3.5 space-y-1"><div class="text-[10px] text-teal">STAGE 04</div><div class="font-display font-bold text-ink">Operate</div></div>
+          <div class="bg-canvas p-3.5 space-y-1"><div class="text-[10px] text-red-brand">STAGE 05</div><div class="font-display font-bold text-ink">Monitor</div></div>
+          <div class="bg-canvas p-3.5 space-y-1"><div class="text-[10px] text-gold">STAGE 06</div><div class="font-display font-bold text-ink">Predict</div></div>
+          <div class="bg-canvas p-3.5 space-y-1 col-span-2 sm:col-span-2 lg:col-span-1"><div class="text-[10px] text-teal">STAGE 07</div><div class="font-display font-bold text-ink">Improve</div></div>
+        </div>
+
+        <al-cad-scope variant="radar"></al-cad-scope>
+
+        <div class="grid lg:grid-cols-12 gap-6 items-start">
+          <!-- 7-Layer Operational Dependency Graph -->
+          <div class="lg:col-span-6 border border-line bg-[#060a12] text-[#f5f2eb] p-5 sm:p-6 space-y-4">
+            <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-[#5faab5]">7-LAYER OPERATIONAL DEPENDENCY GRAPH</div>
+            <p class="text-xs text-[#9aa7b8] leading-relaxed">
+              Every control and telemetry collector maps upstream to business services (for example, tracing Guest Check-In &amp; Billing back to Oracle PMS, Entra ID, Wi-Fi controllers, and BGP uplinks) so an outage immediately reveals blast radius.
+            </p>
+            <div class="grid sm:grid-cols-2 gap-2 font-mono text-xs">
+              <div class="border border-white/12 bg-[#0b1220] px-3 py-2 text-[#f5f2eb]"><span class="text-[#dfb044] mr-2">L1</span>Business Services</div>
+              <div class="border border-white/12 bg-[#0b1220] px-3 py-2 text-[#f5f2eb]"><span class="text-[#5faab5] mr-2">L2</span>Applications</div>
+              <div class="border border-white/12 bg-[#0b1220] px-3 py-2 text-[#f5f2eb]"><span class="text-[#ff3b42] mr-2">L3</span>OT / Production</div>
+              <div class="border border-white/12 bg-[#0b1220] px-3 py-2 text-[#f5f2eb]"><span class="text-[#5faab5] mr-2">L4</span>Identity &amp; MFA</div>
+              <div class="border border-white/12 bg-[#0b1220] px-3 py-2 text-[#f5f2eb]"><span class="text-[#5faab5] mr-2">L5</span>Monitoring &amp; Infra</div>
+              <div class="border border-white/12 bg-[#0b1220] px-3 py-2 text-[#f5f2eb]"><span class="text-[#dfb044] mr-2">L6</span>Network &amp; ISP / BGP</div>
+              <div class="border border-white/12 bg-[#0b1220] px-3 py-2 text-[#f5f2eb] sm:col-span-2"><span class="text-[#ff3b42] mr-2">L7</span>Backup &amp; Recovery (Immutable DR)</div>
+            </div>
+          </div>
+
+          <!-- 12 Telemetry Collector Templates -->
+          <div class="lg:col-span-6 border border-line bg-surface p-5 sm:p-6 space-y-4">
+            <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-gold">12 BUILT-IN TELEMETRY COLLECTOR TEMPLATES</div>
+            <p class="text-xs text-muted leading-relaxed">
+              The Setup Connections workspace ships read-only collector blueprints (IAM Role Assume, REST/mTLS, SNMP/Agent) that stream uptime, latency, and backup verification directly into PathAssure controls:
+            </p>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 font-mono text-[11px] text-ink">
+              <div class="border border-line bg-canvas px-2.5 py-2">AWS Direct Connect</div>
+              <div class="border border-line bg-canvas px-2.5 py-2">Microsoft Azure</div>
+              <div class="border border-line bg-canvas px-2.5 py-2">Google Cloud</div>
+              <div class="border border-line bg-canvas px-2.5 py-2">M365 / Entra ID</div>
+              <div class="border border-line bg-canvas px-2.5 py-2">FortiGate HA</div>
+              <div class="border border-line bg-canvas px-2.5 py-2">Enterprise Wi-Fi</div>
+              <div class="border border-line bg-canvas px-2.5 py-2">Dual-WAN &amp; BGP</div>
+              <div class="border border-line bg-canvas px-2.5 py-2">Zabbix Probes</div>
+              <div class="border border-line bg-canvas px-2.5 py-2">Veeam B&amp;R v12</div>
+              <div class="border border-line bg-canvas px-2.5 py-2">OT &amp; Facilities</div>
+              <div class="border border-line bg-canvas px-2.5 py-2">Business Apps</div>
+              <div class="border border-line bg-canvas px-2.5 py-2">Custom Endpoint</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <al-cad-ruler code="PA-02" label="EVIDENCE PROVENANCE, IMMUTABLE AUDIT &amp; EXPLAINABLE AI" coords="HUMAN-IN-CHARGE GOVERNANCE"></al-cad-ruler>
+
+      <!-- 03 // EVIDENCE WORKFLOW, IMMUTABLE AUDIT & AI ASSISTANT -->
+      <section class="cad-rule px-4 sm:px-10 lg:px-12 py-12 sm:py-16 space-y-8 bg-canvas">
+        <div class="grid md:grid-cols-3 gap-6">
+          <article class="surface-card p-6 space-y-3 border-t-2 border-t-(--teal)">
+            <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-teal">01 // Evidence Lifecycle</div>
+            <h3 class="font-display font-bold text-lg text-ink">Start → Submit Proof → Verify &amp; Close</h3>
+            <p class="text-sm text-muted leading-relaxed">
+              Separates the control definition, verifiable proof, and resulting risk. A backup being configured, its latest job passing, and an actual restore test stay distinct—each carrying owner, timestamp, and expiry date.
+            </p>
+          </article>
+
+          <article class="surface-card p-6 space-y-3 border-t-2 border-t-(--red)">
+            <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-red-brand">02 // Immutable Audit &amp; Drills</div>
+            <h3 class="font-display font-bold text-lg text-ink">Append-Only Firestore Event Stream</h3>
+            <p class="text-sm text-muted leading-relaxed">
+              Every go-live decision, telemetry outage drill, and control verification writes to an append-only audit collection where <code class="font-mono text-xs text-ink">update</code> and <code class="font-mono text-xs text-ink">delete</code> are permanently denied by Firestore security rules, with Markdown executive report export.
+            </p>
+          </article>
+
+          <article class="surface-card p-6 space-y-3 border-t-2 border-t-(--gold)">
+            <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-gold">03 // Explainable AI Assistant</div>
+            <h3 class="font-display font-bold text-lg text-ink">Ranked Risks Over Live Records</h3>
+            <p class="text-sm text-muted leading-relaxed">
+              PathAssure AI queries live Firestore risks, dependencies, vendors, and decisions to surface ranked operational exposures and draft action plans—keeping executive sign-off strictly with accountable humans.
+            </p>
+          </article>
+        </div>
+
+        <!-- Cross-Navigation across the PathOne Suite -->
+        <div class="grid sm:grid-cols-3 gap-4 pt-2">
+          <a href="/pathmove/" class="surface-card surface-card-interactive p-5 sm:p-6 flex flex-col justify-between gap-2">
+            <span class="font-mono text-[11px] uppercase tracking-[0.14em] text-teal">PathOne Suite · 01</span>
+            <span class="font-display font-bold text-lg text-ink flex items-center justify-between gap-2">
+              <span>PathMove Thailand</span>
+              <span class="font-mono text-teal">→</span>
+            </span>
+          </a>
+          <a href="/pathops/" class="surface-card surface-card-interactive p-5 sm:p-6 flex flex-col justify-between gap-2">
+            <span class="font-mono text-[11px] uppercase tracking-[0.14em] text-gold">PathOne Suite · 02</span>
+            <span class="font-display font-bold text-lg text-ink flex items-center justify-between gap-2">
+              <span>PathOps Staff Console</span>
+              <span class="font-mono text-teal">→</span>
+            </span>
+          </a>
+          <a href="/product-engineering.html" class="surface-card surface-card-interactive p-5 sm:p-6 flex flex-col justify-between gap-2">
+            <span class="font-mono text-[11px] uppercase tracking-[0.14em] text-red-brand">Architecture Deep-Dive</span>
+            <span class="font-display font-bold text-lg text-ink flex items-center justify-between gap-2">
+              <span>Combined Technical Notes</span>
+              <span class="font-mono text-teal">→</span>
+            </span>
+          </a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <al-site-footer></al-site-footer>
+
+  <script type="module">
+    import { bindZoomTriggers } from '/assets/js/lightbox.js';
+    import '/assets/js/cad-graphics.js';
+
+    bindZoomTriggers();
+
+    // Preview Toggle (Dashboard Capture vs 10 Live Modules)
+    const viewBtns = document.querySelectorAll('[data-pa-view]');
+    const visualPane = document.getElementById('paVisualPane');
+    const modulesPane = document.getElementById('paModulesPane');
+    const viewBadge = document.getElementById('paViewBadge');
+
+    viewBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const mode = btn.dataset.paView;
+        const isVisual = mode === 'visual';
+        viewBtns.forEach((b) => {
+          const active = b.dataset.paView === mode;
+          b.setAttribute('aria-pressed', String(active));
+          b.classList.toggle('bg-[#e11d24]', active);
+          b.classList.toggle('text-white', active);
+          b.classList.toggle('text-[#9aa7b8]', !active);
+        });
+        visualPane?.classList.toggle('hidden', !isVisual);
+        modulesPane?.classList.toggle('hidden', isVisual);
+        if (viewBadge) {
+          viewBadge.textContent = isVisual
+            ? 'PREVIEW // ASSURANCE DASHBOARD'
+            : 'WORKSPACE // 10 LIVE MODULES';
+        }
+      });
+    });
+
+    // Interactive Multi-Site Readiness & Blocker Explorer (Verified from live PathAssure seeded portfolio)
+    const SITES = {
+      noc: {
+        meta: 'BKK-NOC-01 · DATACENTER · ASSURANCE MODE',
+        gate: 'STATE: OPERATIONAL',
+        gateColor: 'text-teal',
+        name: 'Bangkok Flagship Campus & Cloud NOC',
+        region: 'Bangkok, Thailand (Tier-3 Hub) · Site Lead: Kittipong N.',
+        note: 'Zero critical blockers with 100% evidence completeness across dual-WAN BGP core, AWS Direct Connect + Azure ExpressRoute, FortiGate 1800F HA pair, and immutable Veeam S3 Object Lock vaults.',
+        net: 'True 10G DIA + AIS 5G/Fiber · Active-Active ECMP BGP (AS132880)',
+        cloud: 'AWS Direct Connect 2G + ExpressRoute 2G · Veeam Immutable S3',
+        readiness: '98%',
+        assurance: '97%',
+        confidence: '96%',
+        blockers: '0',
+        blockerColor: 'text-teal',
+        evidence: '100% evidence',
+        domains: [
+          ['Dual-WAN & BGP Core', '99%'],
+          ['Cloud Interconnects (AWS/Azure)', '98%'],
+          ['Zero-Trust Identity & MFA', '97%'],
+          ['Immutable Backup & DR', '96%'],
+          ['Firewall & IPS Security', '98%'],
+          ['24/7 NOC Runbooks', '97%'],
+        ],
+      },
+      phuket: {
+        meta: 'PHK-RES-01 · HOSPITALITY · READINESS MODE',
+        gate: 'STATE: READY WITH CONDITIONS',
+        gateColor: 'text-gold',
+        name: 'Phuket Resort',
+        region: 'Phuket, Thailand · Site Lead: Niran Wattana · Target: 2027-01-30',
+        note: 'Pre-opening readiness stands at 74%, but 1 open critical blocker and incomplete staff training (54%) hold the launch gate in Ready With Conditions until verified evidence closes the gap.',
+        net: 'True 1G Fiber + 3BB 500M Backup · FortiGate 200F HA (3/4 SD-WAN tunnels)',
+        cloud: 'Oracle Cloud + Microsoft 365 · Veeam Local Repo → S3 SG',
+        readiness: '74%',
+        assurance: '68%',
+        confidence: '72%',
+        blockers: '1',
+        blockerColor: 'text-gold',
+        evidence: '76% evidence',
+        domains: [
+          ['Infrastructure', '88%'],
+          ['Systems & Applications', '72%'],
+          ['Vendor Handover', '61%'],
+          ['Staff Training', '54%'],
+          ['Security & Safety', '78%'],
+          ['Documentation', '79%'],
+        ],
+      },
+      plant: {
+        meta: 'BKK-MFG-02 · MANUFACTURING · ASSURANCE MODE',
+        gate: 'STATE: OPERATIONAL',
+        gateColor: 'text-teal',
+        name: 'Bangkok Production Plant',
+        region: 'Samut Prakan, Thailand · Site Lead: Somchai R.',
+        note: 'Live manufacturing operation combining IT & network assurance with OT production lines, utilities (power, water, air), machinery testing, and predictive compressor telemetry alerts.',
+        net: 'Dual-path industrial WAN + segmented OT/IT VLAN architecture',
+        cloud: 'OT & Facilities collectors · Continuous SCADA / compressor monitoring',
+        readiness: '88%',
+        assurance: '82%',
+        confidence: '84%',
+        blockers: '0',
+        blockerColor: 'text-teal',
+        evidence: '91% evidence',
+        domains: [
+          ['Facility Construction', '100%'],
+          ['Production Line Installation', '95%'],
+          ['Utilities (Power, Water, Air)', '100%'],
+          ['IT & Network', '90%'],
+          ['Machinery Testing', '83%'],
+          ['EHS Approvals', '92%'],
+        ],
+      },
+      hotel: {
+        meta: 'BKK-HTL-03 · HOSPITALITY · ASSURANCE MODE',
+        gate: 'STATE: OPERATIONAL',
+        gateColor: 'text-teal',
+        name: 'Bangkok Hotel',
+        region: 'Bangkok, Thailand · Site Lead: Pimchanok S.',
+        note: 'Post-launch assurance tracking Oracle PMS API latency, guest Wi-Fi health, and Veeam backup verification—flagging Backup & DR drift (78%) before it degrades overall operational confidence.',
+        net: 'Redundant hospitality fiber + managed guest & staff Wi-Fi VLANs',
+        cloud: 'Oracle PMS + M365 · Veeam Backup & Replication v12 (REST/mTLS)',
+        readiness: '92%',
+        assurance: '86%',
+        confidence: '88%',
+        blockers: '0',
+        blockerColor: 'text-teal',
+        evidence: '94% evidence',
+        domains: [
+          ['Control Compliance', '94%'],
+          ['Backup & DR', '78%'],
+          ['Network & Wi-Fi', '92%'],
+          ['PMS & Guest Systems', '86%'],
+        ],
+      },
+      cnx: {
+        meta: 'CNX-OFC-04 · CORPORATE OFFICE · ASSURANCE MODE',
+        gate: 'STATE: OPERATIONAL',
+        gateColor: 'text-teal',
+        name: 'Chiang Mai Office',
+        region: 'Chiang Mai, Thailand · Site Lead: Rachel Lim',
+        note: 'High-assurance regional branch office maintaining 96% evidence completeness across Microsoft Entra ID access controls, cloud M365 governance, backup recovery, and vendor SLA renewals.',
+        net: 'Branch SD-WAN tunnel to BKK-NOC-01 + Zabbix ICMP probe telemetry',
+        cloud: 'Microsoft 365 & Entra ID · Automated SLA & certificate tracking',
+        readiness: '95%',
+        assurance: '91%',
+        confidence: '92%',
+        blockers: '0',
+        blockerColor: 'text-teal',
+        evidence: '96% evidence',
+        domains: [
+          ['Identity & Access', '97%'],
+          ['Cloud & M365', '95%'],
+          ['Backup & DR', '94%'],
+          ['Vendor SLAs & Evidence', '91%'],
+        ],
+      },
+      warehouse: {
+        meta: 'PTY-WH-05 · LOGISTICS · READINESS MODE',
+        gate: 'STATE: BLOCKED',
+        gateColor: 'text-red-brand',
+        name: 'Pattaya Warehouse',
+        region: 'Chonburi, Thailand · Site Lead: Kanya Srisuk · Target: 2027-01-12',
+        note: 'Hard go-live gate enforcement in action: 2 unresolved critical blockers across Network / ISP Redundancy (38%) and WMS & Scanning (54%) lock the launch status as BLOCKED despite 68% core infrastructure progress.',
+        net: 'Redundant ISP failover pending verification (critical go-live blocker)',
+        cloud: 'WMS & RF Scanning integration · Backup & Safety proof outstanding',
+        readiness: '58%',
+        assurance: '72%',
+        confidence: '52%',
+        blockers: '2',
+        blockerColor: 'text-red-brand',
+        evidence: '58% evidence',
+        domains: [
+          ['Infrastructure', '68%'],
+          ['WMS & Scanning', '54%'],
+          ['Network / ISP Redundancy', '38%'],
+          ['Safety & Compliance', '64%'],
+        ],
+      },
+      samui: {
+        meta: 'USM-RES-06 · HOSPITALITY · READINESS MODE',
+        gate: 'STATE: READY WITH CONDITIONS',
+        gateColor: 'text-gold',
+        name: 'Samui Resort',
+        region: 'Koh Samui, Thailand · Site Lead: Ananda Chai · Target: 2027-02-20',
+        note: 'Island resort pre-opening program tracking vendor handovers, PMS/connector readiness, and evidence sign-off—flagged with 1 active critical blocker requiring management sign-off conditions.',
+        net: 'Island primary fiber + failover WAN verification in progress',
+        cloud: 'Hospitality PMS + SD-WAN link back to Bangkok Cloud NOC',
+        readiness: '67%',
+        assurance: '63%',
+        confidence: '66%',
+        blockers: '1',
+        blockerColor: 'text-gold',
+        evidence: '69% evidence',
+        domains: [
+          ['Infrastructure', '76%'],
+          ['Systems & Applications', '68%'],
+          ['Vendor Handover', '59%'],
+          ['Audit Evidence', '69%'],
+        ],
+      },
+    };
+
+    const siteBtns = document.querySelectorAll('[data-pa-site]');
+    const elMeta = document.getElementById('paSiteMeta');
+    const elGate = document.getElementById('paSiteGate');
+    const elName = document.getElementById('paSiteName');
+    const elRegion = document.getElementById('paSiteRegion');
+    const elNote = document.getElementById('paSiteNote');
+    const elNet = document.getElementById('paSiteNet');
+    const elCloud = document.getElementById('paSiteCloud');
+    const elReadiness = document.getElementById('paScoreReadiness');
+    const elAssurance = document.getElementById('paScoreAssurance');
+    const elConfidence = document.getElementById('paScoreConfidence');
+    const elBlockers = document.getElementById('paScoreBlockers');
+    const elEvidence = document.getElementById('paScoreEvidence');
+    const elDomains = document.getElementById('paDomains');
+
+    siteBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.paSite;
+        const site = SITES[key];
+        if (!site) return;
+        siteBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.paSite === key)));
+        if (elMeta) elMeta.textContent = site.meta;
+        if (elGate) {
+          elGate.textContent = site.gate;
+          elGate.className = `font-mono text-[10px] uppercase tracking-[0.14em] font-semibold ${site.gateColor}`;
+        }
+        if (elName) elName.textContent = site.name;
+        if (elRegion) elRegion.textContent = site.region;
+        if (elNote) elNote.textContent = site.note;
+        if (elNet) elNet.textContent = site.net;
+        if (elCloud) elCloud.textContent = site.cloud;
+        if (elReadiness) elReadiness.textContent = site.readiness;
+        if (elAssurance) elAssurance.textContent = site.assurance;
+        if (elConfidence) elConfidence.textContent = site.confidence;
+        if (elBlockers) {
+          elBlockers.textContent = site.blockers;
+          elBlockers.className = `font-display text-2xl font-bold tabular-nums ${site.blockerColor}`;
+        }
+        if (elEvidence) elEvidence.textContent = site.evidence;
+        if (elDomains) {
+          elDomains.innerHTML = site.domains
+            .map(
+              ([label, val]) =>
+                `<div class="border border-line bg-canvas px-3 py-2 flex items-center justify-between gap-2"><span class="text-muted">${label}</span><span class="text-ink font-semibold tabular-nums">${val}</span></div>`
+            )
+            .join('');
+        }
+      });
+    });
+  </script>
+</body>
+</html>

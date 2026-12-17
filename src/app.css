@@ -7,6 +7,7 @@
 @source "../studio/*.html";
 @source "../pathmove/*.html";
 @source "../pathops/*.html";
+@source "../pathassure/*.html";
 @source "../assets/js/*.js";
 
 @theme {
