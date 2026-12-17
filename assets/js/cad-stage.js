@@ -44,8 +44,8 @@ class ALCadStage extends HTMLElement {
     const initial = STAGE_META[this.mode] || STAGE_META[0];
 
     this.innerHTML = `
-      <div class="relative w-full h-[300px] sm:h-[440px] lg:h-[520px] bg-[#070d17] border border-line cad-corners overflow-hidden">
-        <canvas class="block w-full h-full cursor-crosshair"></canvas>
+      <div data-cad-wrap class="relative w-full cad-viewport-stage bg-[#070d17] border border-line cad-corners overflow-hidden">
+        <canvas class="absolute inset-0 block w-full h-full cursor-crosshair"></canvas>
         <div class="absolute top-3 sm:top-4 left-3 sm:left-4 right-3 sm:right-4 flex items-center justify-between gap-2 pointer-events-none font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.12em] sm:tracking-[0.14em]">
           <span data-stage-label class="px-2 sm:px-2.5 py-1 bg-black/75 border border-white/15 text-[#dfb044] truncate">${initial.label}</span>
           <div class="flex items-center gap-1.5 pointer-events-auto">
@@ -66,6 +66,7 @@ class ALCadStage extends HTMLElement {
       </div>
     `;
 
+    const wrapEl = this.querySelector('[data-cad-wrap]');
     const canvas = this.querySelector('canvas');
     const ctx = canvas.getContext('2d');
     const labelEl = this.querySelector('[data-stage-label]');
@@ -119,11 +120,22 @@ class ALCadStage extends HTMLElement {
       pointer = { x: 0.5, y: 0.5, active: false };
     };
 
+    let curW = 0;
+    let curH = 0;
+
     const resize = () => {
-      const r = canvas.getBoundingClientRect();
+      const r = wrapEl.getBoundingClientRect();
+      const w = Math.max(1, Math.floor(r.width));
+      const h = Math.max(1, Math.floor(r.height));
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = Math.max(1, Math.round(r.width * dpr));
-      canvas.height = Math.max(1, Math.round(r.height * dpr));
+      const targetW = Math.round(w * dpr);
+      const targetH = Math.round(h * dpr);
+      curW = w;
+      curH = h;
+      if (canvas.width !== targetW || canvas.height !== targetH) {
+        canvas.width = targetW;
+        canvas.height = targetH;
+      }
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       if (REDUCED_MOTION) {
         drawFrame(0);
@@ -412,8 +424,8 @@ class ALCadStage extends HTMLElement {
     };
 
     const drawFrame = (t) => {
-      const w = canvas.clientWidth;
-      const h = canvas.clientHeight;
+      const w = curW;
+      const h = curH;
       if (!w || !h) return;
       ctx.clearRect(0, 0, w, h);
       if (this.mode === 0) drawRackCorridor(w, h, t);
@@ -458,7 +470,7 @@ class ALCadStage extends HTMLElement {
     canvas.addEventListener('pointermove', onMove, { passive: true });
     canvas.addEventListener('pointerleave', onLeave, { passive: true });
     const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(resize) : null;
-    ro?.observe(canvas);
+    ro?.observe(wrapEl);
 
     resize();
     tick(0);

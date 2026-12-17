@@ -29,24 +29,36 @@ const PALETTE = {
 
 /**
  * Shared responsive + visibility-aware animation loop helper for CAD canvases.
+ * Always observes the outer fixed-height wrapper (never the <canvas> itself)
+ * so updating canvas.width/height for DPR can never trigger a resize loop.
  */
-function attachCadLoop(hostEl, canvas, drawFn) {
+function attachCadLoop(hostEl, wrapEl, canvas, drawFn) {
   const ctx = canvas.getContext('2d');
   let raf = 0;
   let visible = true;
   let pointer = { x: 0.5, y: 0.5, active: false };
+  let curW = 0;
+  let curH = 0;
 
   const resize = () => {
-    const r = canvas.getBoundingClientRect();
+    const r = wrapEl.getBoundingClientRect();
+    const w = Math.max(1, Math.floor(r.width));
+    const h = Math.max(1, Math.floor(r.height));
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    canvas.width = Math.max(1, Math.round(r.width * dpr));
-    canvas.height = Math.max(1, Math.round(r.height * dpr));
+    const targetW = Math.round(w * dpr);
+    const targetH = Math.round(h * dpr);
+    curW = w;
+    curH = h;
+    if (canvas.width !== targetW || canvas.height !== targetH) {
+      canvas.width = targetW;
+      canvas.height = targetH;
+    }
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    drawFn(ctx, r.width, r.height, performance.now(), pointer);
+    drawFn(ctx, curW, curH, performance.now(), pointer);
   };
 
   const onMove = (e) => {
-    const r = canvas.getBoundingClientRect();
+    const r = wrapEl.getBoundingClientRect();
     if (!r.width || !r.height) return;
     pointer = {
       x: Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)),
@@ -60,12 +72,8 @@ function attachCadLoop(hostEl, canvas, drawFn) {
   };
 
   const tick = (t) => {
-    if (visible) {
-      const w = canvas.clientWidth;
-      const h = canvas.clientHeight;
-      if (w && h) {
-        drawFn(ctx, w, h, t, pointer);
-      }
+    if (visible && curW && curH) {
+      drawFn(ctx, curW, curH, t, pointer);
     }
     if (!REDUCED_MOTION) {
       raf = requestAnimationFrame(tick);
@@ -84,7 +92,7 @@ function attachCadLoop(hostEl, canvas, drawFn) {
   io?.observe(hostEl);
 
   const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(resize) : null;
-  ro?.observe(canvas);
+  ro?.observe(wrapEl);
   window.addEventListener('resize', resize);
   canvas.addEventListener('pointermove', onMove, { passive: true });
   canvas.addEventListener('pointerleave', onLeave, { passive: true });
@@ -94,9 +102,7 @@ function attachCadLoop(hostEl, canvas, drawFn) {
 
   return {
     redraw: () => {
-      const w = canvas.clientWidth;
-      const h = canvas.clientHeight;
-      if (w && h) drawFn(ctx, w, h, performance.now(), pointer);
+      if (curW && curH) drawFn(ctx, curW, curH, performance.now(), pointer);
     },
     destroy: () => {
       cancelAnimationFrame(raf);
@@ -221,8 +227,8 @@ class ALCadBlueprint extends HTMLElement {
         </div>
 
         <!-- Live 60fps Drafting Viewport -->
-        <div class="relative w-full h-[360px] sm:h-[440px] lg:h-[490px] overflow-hidden">
-          <canvas class="block w-full h-full cursor-crosshair"></canvas>
+        <div data-cad-wrap class="relative w-full cad-viewport-blueprint overflow-hidden">
+          <canvas class="absolute inset-0 block w-full h-full cursor-crosshair"></canvas>
 
           <!-- Top-Left Engineering Title Block -->
           <div class="absolute top-3 left-3 sm:top-4 sm:left-4 right-3 sm:right-4 flex items-center justify-between gap-2 pointer-events-none font-mono text-[10px] uppercase tracking-[0.14em]">
@@ -242,6 +248,7 @@ class ALCadBlueprint extends HTMLElement {
       </div>
     `;
 
+    const wrapEl = this.querySelector('[data-cad-wrap]');
     const canvas = this.querySelector('canvas');
     const badgeEl = this.querySelector('[data-bp-badge]');
     const specEl = this.querySelector('[data-bp-spec]');
@@ -739,7 +746,7 @@ class ALCadBlueprint extends HTMLElement {
       }
     };
 
-    const loop = attachCadLoop(this, canvas, draw);
+    const loop = attachCadLoop(this, wrapEl, canvas, draw);
 
     const selectTab = (idx) => {
       this.activeIdx = idx;
@@ -791,11 +798,11 @@ class ALCadScope extends HTMLElement {
   connectedCallback() {
     const variant = this.getAttribute('variant') || 'latency';
     const heightClass =
-      variant === 'latency'
-        ? 'h-[112px] sm:h-[126px]'
-        : variant === 'elevation'
-          ? 'h-[210px] sm:h-[240px]'
-          : 'h-[220px] sm:h-[250px]';
+      variant === 'elevation'
+        ? 'cad-viewport-scope-elevation'
+        : variant === 'radar'
+          ? 'cad-viewport-scope-radar'
+          : 'cad-viewport-scope-latency';
 
     const labelMap = {
       latency: 'ZABBIX + WIREGUARD LIVE SIGNAL // BKK ↔ HUA HIN',
@@ -804,8 +811,8 @@ class ALCadScope extends HTMLElement {
     };
 
     this.innerHTML = `
-      <div class="relative w-full ${heightClass} bg-[#070d17] border border-line overflow-hidden">
-        <canvas class="block w-full h-full"></canvas>
+      <div data-cad-wrap class="relative w-full ${heightClass} bg-[#070d17] border border-line overflow-hidden">
+        <canvas class="absolute inset-0 block w-full h-full"></canvas>
         <div class="absolute top-2.5 left-3 right-3 flex items-center justify-between gap-2 pointer-events-none font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.14em]">
           <span class="px-2 py-0.5 bg-[#060a12]/85 border border-white/10 text-[#5faab5] truncate">${labelMap[variant] || labelMap.latency}</span>
           <span class="hidden sm:inline-flex items-center gap-1.5 px-2 py-0.5 bg-[#060a12]/85 border border-white/10 text-[#dfb044]">
@@ -815,6 +822,7 @@ class ALCadScope extends HTMLElement {
       </div>
     `;
 
+    const wrapEl = this.querySelector('[data-cad-wrap]');
     const canvas = this.querySelector('canvas');
 
     const drawLatency = (ctx, w, h, t) => {
@@ -1017,7 +1025,7 @@ class ALCadScope extends HTMLElement {
       else drawLatency(ctx, w, h, t);
     };
 
-    const loop = attachCadLoop(this, canvas, draw);
+    const loop = attachCadLoop(this, wrapEl, canvas, draw);
     this._cleanup = () => loop.destroy();
   }
 
@@ -1036,8 +1044,8 @@ class ALCadMatrix extends HTMLElement {
     const variant = this.getAttribute('variant') || 'pipeline';
 
     this.innerHTML = `
-      <div class="relative w-full h-[220px] sm:h-[260px] bg-[#070d17] border border-line cad-corners overflow-hidden">
-        <canvas class="block w-full h-full"></canvas>
+      <div data-cad-wrap class="relative w-full cad-viewport-matrix bg-[#070d17] border border-line cad-corners overflow-hidden">
+        <canvas class="absolute inset-0 block w-full h-full"></canvas>
         <div class="absolute top-2.5 left-3 right-3 flex items-center justify-between gap-2 pointer-events-none font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.14em]">
           <span class="px-2 py-0.5 bg-[#060a12]/85 border border-white/10 text-[#dfb044] truncate">${
             variant === 'pipeline'
@@ -1051,6 +1059,7 @@ class ALCadMatrix extends HTMLElement {
       </div>
     `;
 
+    const wrapEl = this.querySelector('[data-cad-wrap]');
     const canvas = this.querySelector('canvas');
 
     const drawPipeline = (ctx, w, h, t) => {
@@ -1179,7 +1188,7 @@ class ALCadMatrix extends HTMLElement {
       else drawPipeline(ctx, w, h, t);
     };
 
-    const loop = attachCadLoop(this, canvas, draw);
+    const loop = attachCadLoop(this, wrapEl, canvas, draw);
     this._cleanup = () => loop.destroy();
   }
 
@@ -1218,7 +1227,166 @@ class ALCadRuler extends HTMLElement {
   }
 }
 
+/* ==========================================================================
+   5. <al-cad-ecosystem> — Monochrome CAD Enterprise Technology & Vendor Grid
+   16 production platforms operated by Axel with crisp inline SVGs & deep links
+   ========================================================================== */
+
+const ECOSYSTEM_VENDORS = [
+  {
+    name: 'Microsoft',
+    role: 'M365 · Entra ID · Intune',
+    href: '/microsoft365-migration.html',
+    hoverAccent: 'group-hover:text-teal',
+    svg: `<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="2" y="2" width="9.2" height="9.2"/><rect x="12.8" y="2" width="9.2" height="9.2"/><rect x="2" y="12.8" width="9.2" height="9.2"/><rect x="12.8" y="12.8" width="9.2" height="9.2"/></svg>`,
+  },
+  {
+    name: 'Jamf',
+    role: 'Jamf Pro · ~500 Macs',
+    href: '/new-wave-infrastructure.html',
+    hoverAccent: 'group-hover:text-teal',
+    svg: `<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5L15.4 5.9L12 9.3L8.6 5.9L12 2.5ZM18.1 8.6L21.5 12L18.1 15.4L14.7 12L18.1 8.6ZM5.9 8.6L9.3 12L5.9 15.4L2.5 12L5.9 8.6ZM12 14.7L15.4 18.1L12 21.5L8.6 18.1L12 14.7Z"/></svg>`,
+  },
+  {
+    name: 'Apple',
+    role: 'ABM · Zero-Touch MDM',
+    href: '/new-wave-infrastructure.html',
+    hoverAccent: 'group-hover:text-ink',
+    svg: `<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.36 12.76c-.02-2.08 1.7-3.09 1.78-3.14-.97-1.42-2.48-1.61-3.01-1.63-1.27-.13-2.5.76-3.15.76-.66 0-1.66-.74-2.73-.72-1.4.02-2.7.82-3.42 2.08-1.47 2.55-.38 6.32 1.04 8.39.7 1.01 1.53 2.14 2.63 2.1 1.06-.04 1.46-.68 2.74-.68 1.28 0 1.64.68 2.75.66 1.14-.02 1.86-1.03 2.55-2.04.81-1.17 1.14-2.31 1.16-2.37-.03-.01-2.22-.85-2.24-3.41zM14.3 6.62c.58-.71.97-1.69.86-2.67-.84.03-1.86.56-2.46 1.26-.53.62-1 1.62-.88 2.58.94.07 1.9-.47 2.48-1.17z"/></svg>`,
+  },
+  {
+    name: 'Proxmox',
+    role: 'Proxmox VE · LXC · ZFS',
+    href: '/sweet-infrastructure.html',
+    hoverAccent: 'group-hover:text-gold',
+    svg: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M4 5l6 7-6 7"/><path d="M20 5l-6 7 6 7"/><path d="M8 4l4 4.5L16 4"/><path d="M8 20l4-4.5L16 20"/></svg>`,
+  },
+  {
+    name: 'VMware',
+    role: 'vSphere · ESXi · SAN',
+    href: '/new-wave-infrastructure.html',
+    hoverAccent: 'group-hover:text-teal',
+    svg: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><rect x="3" y="3" width="11" height="11" rx="2"/><rect x="10" y="10" width="11" height="11" rx="2"/></svg>`,
+  },
+  {
+    name: 'Dell',
+    role: 'PowerEdge · Tape · SAN',
+    href: '/new-wave-infrastructure.html',
+    hoverAccent: 'group-hover:text-ink',
+    svg: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M7.5 14.5V9.5h2.3a2.5 2.5 0 0 1 0 5H7.5zM13.2 14.5l2.8-5M15.8 9.5l1.7 5"/></svg>`,
+  },
+  {
+    name: 'Palo Alto',
+    role: 'GlobalProtect · Cortex XDR',
+    href: '/new-wave-infrastructure.html',
+    hoverAccent: 'group-hover:text-red-brand',
+    svg: `<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 16.5L8.5 11l3 3L6 19.5 3 16.5zm4.5-9L13 2l3 3-5.5 5.5-3-3zm4 9L17 11l3 3-5.5 5.5-3-3z"/></svg>`,
+  },
+  {
+    name: 'Cisco Meraki',
+    role: 'Cloud Switching & Wi-Fi',
+    href: '/new-wave-infrastructure.html',
+    hoverAccent: 'group-hover:text-teal',
+    svg: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 13v3M8 9v7M12 5v11M16 9v7M20 13v3"/></svg>`,
+  },
+  {
+    name: 'Aruba',
+    role: 'Enterprise Core Switching',
+    href: '/new-wave-infrastructure.html',
+    hoverAccent: 'group-hover:text-gold',
+    svg: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><path d="M5 19L12 4l7 15"/><path d="M8.5 13.5h7"/><circle cx="12" cy="17.5" r="1.5" fill="currentColor" stroke="none"/></svg>`,
+  },
+  {
+    name: 'Google Workspace',
+    role: 'Identity & Cloud Ops',
+    href: '/sweet-infrastructure.html',
+    hoverAccent: 'group-hover:text-teal',
+    svg: `<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.2 10.2v3.8h5.4c-.24 1.38-1.6 4.04-5.4 4.04-3.25 0-5.9-2.69-5.9-6.04s2.65-6.04 5.9-6.04c1.85 0 3.09.79 3.8 1.47l2.6-2.51C16.93 3.36 14.78 2.4 12.2 2.4 6.9 2.4 2.6 6.7 2.6 12s4.3 9.6 9.6 9.6c5.54 0 9.22-3.9 9.22-9.38 0-.63-.07-1.11-.15-1.59h-9.07z"/></svg>`,
+  },
+  {
+    name: 'Ansible',
+    role: 'Semaphore · Playbooks',
+    href: '/sweet-infrastructure.html',
+    hoverAccent: 'group-hover:text-red-brand',
+    svg: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M8.3 16.2L12.1 7l3.8 9.2-5.4-4.2"/></svg>`,
+  },
+  {
+    name: 'Terraform',
+    role: 'IaC Provisioning',
+    href: '/sweet-infrastructure.html',
+    hoverAccent: 'group-hover:text-teal',
+    svg: `<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.4 3.5l5.2 3v6l-5.2-3v-6zm6 3.5l5.2 3v6l-5.2-3V7zM3.4 7l5.2 3v6l-5.2-3V7zm6 7.5l5.2 3v6l-5.2-3v-6z"/></svg>`,
+  },
+  {
+    name: 'Zabbix',
+    role: 'Host Agents & Alerting',
+    href: '/sweet-infrastructure.html',
+    hoverAccent: 'group-hover:text-red-brand',
+    svg: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18"/><path d="M8 8h8l-8 8h8"/></svg>`,
+  },
+  {
+    name: 'NetBox',
+    role: 'IPAM · Rack Port Maps',
+    href: '/physical-infrastructure.html',
+    hoverAccent: 'group-hover:text-teal',
+    svg: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3" y="4" width="6" height="6"/><rect x="15" y="4" width="6" height="6"/><rect x="9" y="14" width="6" height="6"/><path d="M9 7h6M6 10v3l3 3M18 10v3l-3 3"/></svg>`,
+  },
+  {
+    name: 'WireGuard',
+    role: 'Site-to-Site Encrypted VPN',
+    href: '/sweet-infrastructure.html',
+    hoverAccent: 'group-hover:text-gold',
+    svg: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l8 3.5v5.5c0 4.6-3.3 8.1-8 9.5-4.7-1.4-8-4.9-8-9.5V6.5L12 3z"/><path d="M8.5 12c1-2 2.5-2 3.5 0s2.5 2 3.5 0"/></svg>`,
+  },
+  {
+    name: 'Control4',
+    role: 'Tech 1 · Smart AV & Cabling',
+    href: '/physical-infrastructure.html',
+    hoverAccent: 'group-hover:text-red-brand',
+    svg: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="12,2.5 20.5,7.2 20.5,16.8 12,21.5 3.5,16.8 3.5,7.2"/><path d="M14.5 9.2a3.5 3.5 0 1 0 0 5.6"/></svg>`,
+  },
+];
+
+class ALCadEcosystem extends HTMLElement {
+  connectedCallback() {
+    this.innerHTML = `
+      <section class="cad-rule px-4 sm:px-10 lg:px-12 py-12 sm:py-16 space-y-8 bg-canvas">
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <div class="space-y-2.5 max-w-2xl">
+            <span class="eyebrow-box">Production Ecosystem</span>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-ink tracking-tight">
+              Platforms &amp; enterprise vendors operated in production.
+            </h2>
+          </div>
+          <a href="/infrastructure/" class="font-mono text-xs text-gold hover:underline">INSPECT FULL STACK SPECS →</a>
+        </div>
+
+        <div class="border border-line bg-(--line) grid grid-cols-2 sm:grid-cols-4 gap-px">
+          ${ECOSYSTEM_VENDORS.map(
+            (v, idx) => `
+            <a href="${v.href}" class="group bg-surface hover:bg-elevated p-4 sm:p-5 flex flex-col justify-between gap-4 transition">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-muted group-hover:text-ink transition">${v.svg}</span>
+                <span class="font-mono text-[10px] text-dim ${v.hoverAccent} transition">${String(idx + 1).padStart(2, '0')}</span>
+              </div>
+              <div class="space-y-0.5">
+                <div class="font-display font-bold text-sm sm:text-base text-ink group-hover:text-teal transition">${v.name}</div>
+                <div class="font-mono text-[10px] text-muted truncate">${v.role}</div>
+              </div>
+            </a>`
+          ).join('')}
+        </div>
+
+        <p class="font-mono text-[10px] text-dim leading-relaxed">
+          Platforms, hardware vendors, and open-source ecosystems engineered &amp; administered across enterprise deployments in Sweden, Benelux, and Thailand. All trademarks belong to their respective owners.
+        </p>
+      </section>
+    `;
+  }
+}
+
 if (!customElements.get('al-cad-blueprint')) customElements.define('al-cad-blueprint', ALCadBlueprint);
 if (!customElements.get('al-cad-scope')) customElements.define('al-cad-scope', ALCadScope);
 if (!customElements.get('al-cad-matrix')) customElements.define('al-cad-matrix', ALCadMatrix);
 if (!customElements.get('al-cad-ruler')) customElements.define('al-cad-ruler', ALCadRuler);
+if (!customElements.get('al-cad-ecosystem')) customElements.define('al-cad-ecosystem', ALCadEcosystem);

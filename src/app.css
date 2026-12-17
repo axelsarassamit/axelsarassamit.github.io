@@ -1,4 +1,11 @@
 @import "tailwindcss";
+@source "../*.html";
+@source "../infrastructure/*.html";
+@source "../engineering/*.html";
+@source "../lab/*.html";
+@source "../resume/*.html";
+@source "../studio/*.html";
+@source "../assets/js/*.js";
 
 @theme {
   --font-sans: "Inter", system-ui, -apple-system, sans-serif;
@@ -496,6 +503,50 @@ html.light {
 .pillar-item[data-active="true"] .pillar-bar-fill {
   width: 100%;
 }
+
+/* CAD Custom Element Layout & Locked Viewport Heights */
+al-cad-stage,
+al-cad-blueprint,
+al-cad-scope,
+al-cad-matrix,
+al-cad-ruler,
+al-cad-ecosystem,
+al-hero-canvas,
+al-ascii-watermark {
+  display: block;
+}
+
+.cad-viewport-stage {
+  height: 300px;
+}
+@media (min-width: 640px) { .cad-viewport-stage { height: 440px; } }
+@media (min-width: 1024px) { .cad-viewport-stage { height: 520px; } }
+
+.cad-viewport-blueprint {
+  height: 340px;
+}
+@media (min-width: 640px) { .cad-viewport-blueprint { height: 430px; } }
+@media (min-width: 1024px) { .cad-viewport-blueprint { height: 480px; } }
+
+.cad-viewport-scope-latency {
+  height: 112px;
+}
+@media (min-width: 640px) { .cad-viewport-scope-latency { height: 126px; } }
+
+.cad-viewport-scope-elevation {
+  height: 200px;
+}
+@media (min-width: 640px) { .cad-viewport-scope-elevation { height: 232px; } }
+
+.cad-viewport-scope-radar {
+  height: 220px;
+}
+@media (min-width: 640px) { .cad-viewport-scope-radar { height: 250px; } }
+
+.cad-viewport-matrix {
+  height: 220px;
+}
+@media (min-width: 640px) { .cad-viewport-matrix { height: 260px; } }
 
 /* Platform Marquee */
 .marquee-mask {
