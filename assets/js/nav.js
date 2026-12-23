@@ -176,10 +176,9 @@ class ALSiteHeader extends HTMLElement {
           </div>
           <div class="space-y-2">
             <div class="font-mono text-[10px] uppercase tracking-[0.16em] text-dim">On Home</div>
-            <div class="grid grid-cols-3 gap-2 text-[11px] font-mono uppercase tracking-wider">
+            <div class="grid grid-cols-2 gap-2 text-[11px] font-mono uppercase tracking-wider">
               <a href="/#topology" class="min-h-[44px] flex items-center justify-center px-2 border border-line bg-elevated text-ink">Topology</a>
               <a href="/#how-i-lead" class="min-h-[44px] flex items-center justify-center px-2 border border-line bg-elevated text-gold">How I Lead</a>
-              <a href="/#decisions" class="min-h-[44px] flex items-center justify-center px-2 border border-line bg-elevated text-ink">Decisions</a>
             </div>
           </div>
           <div class="space-y-2">
@@ -479,7 +478,6 @@ class ALSiteFooter extends HTMLElement {
                     <li><a href="/" class="${linkCls('/')}">Overview Hub</a></li>
                     <li><a href="/#topology" class="text-muted hover:text-ink transition">Interactive Topology</a></li>
                     <li><a href="/#how-i-lead" class="text-muted hover:text-ink transition">How I Lead</a></li>
-                    <li><a href="/#decisions" class="text-muted hover:text-ink transition">Engineering Decisions</a></li>
                     <li><a href="/resume/" class="${linkCls('/resume/')}">Interactive CV</a></li>
                     <li><a href="/resume/#certifications" class="text-muted hover:text-ink transition">17 Certifications</a></li>
                     <li><a href="/studio/" class="${linkCls('/studio/')}">Creative Studio</a></li>

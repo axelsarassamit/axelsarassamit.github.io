@@ -41,7 +41,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/app.css?v=20261223a" />
+  <link rel="stylesheet" href="/assets/app.css?v=20261223b" />
   <script type="module" src="/assets/app.js"></script>
 </head>
 <body>
@@ -213,6 +213,18 @@
             <h3>Purchasing and suppliers</h3>
             <p>I brought purchasing and supplier experience from my earlier work. At New Wave I found better prices and purchasing channels for IT parts, cables and materials. I needed the right equipment for the job and a supplier commitment the team could plan around.</p>
             <p>My approach was to communicate clearly, ask for written commitments and look for a practical solution when something was delayed. The same approach applied whether I was dealing with a local site, another team or a supplier.</p>
+          </section>
+
+          <section id="decisions" class="tech-section space-y-4">
+            <div class="tech-eyebrow">Engineering Decisions</div>
+            <h2>Why I built it this way.</h2>
+            <article class="surface-card p-5 space-y-2 border-t-2 border-t-(--gold)">
+              <div class="font-mono text-[10px] uppercase tracking-[0.12em] text-gold">Endpoint Provisioning</div>
+              <h3 class="font-display text-base font-bold text-ink">Jamf Pro, Apple Business Manager &amp; Repeatable Automation</h3>
+              <p class="text-xs text-muted leading-relaxed"><strong class="text-ink">Problem:</strong> Manual setup did not scale for ~500 Macs supporting creative teams on tight deadlines.</p>
+              <p class="text-xs text-muted leading-relaxed"><strong class="text-ink">Choice:</strong> Built zero-touch Jamf Pro and Apple Business Manager enrollment with a 2 to 3 person MacOps team.</p>
+              <p class="text-xs text-muted leading-relaxed"><strong class="text-ink">Trade-off:</strong> More upfront enrollment design and documentation, followed by repeatable rollouts that did not depend on one person.</p>
+            </article>
           </section>
 
           <p class="source-note">I cannot publish all of my work because of NDAs, client confidentiality and other restrictions.</p>

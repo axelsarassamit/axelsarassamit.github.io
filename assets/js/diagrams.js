@@ -237,7 +237,7 @@ const TOPO_NODES = [
     y: 120,
     role: 'Built and operated (Sweet Communication, Sep 2025 to Feb 2026)',
     problem: 'Replace ad-hoc servers and deliver segmented core services without commercial hypervisor fees.',
-    tradeoff: 'Repurposed hardware has no vendor SLA or SAN cluster. Offset by backups and runbooks.',
+    tradeoff: 'Repurposed hardware has no vendor SLA or SAN cluster. Offset by clear documentation and runbooks.',
     metric: '77 endpoints across BKK + HHQ',
     href: '/sweet-infrastructure.html',
     linkLabel: 'Open Sweet Case Study'

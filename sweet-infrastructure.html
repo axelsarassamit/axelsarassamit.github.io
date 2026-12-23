@@ -41,7 +41,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/app.css?v=20261223a" />
+  <link rel="stylesheet" href="/assets/app.css?v=20261223b" />
   <script type="module" src="/assets/app.js"></script>
 </head>
 <body>
@@ -224,6 +224,44 @@
             <p>This was a learning project, not a validated predictive system. It made me more interested in how the existing monitoring, scripts and infrastructure information could be used together. I wanted to get further than reacting to the problem after someone could no longer work.</p>
             <p>That interest continues in my software projects. I want to understand what an automated action actually does, what information it used and where a person still needs to make the decision.</p>
             <span id="evidence"></span>
+          </section>
+
+          <section id="decisions" class="tech-section space-y-4">
+            <div class="tech-eyebrow">Engineering Decisions</div>
+            <h2>Why I built it this way.</h2>
+            <div class="grid md:grid-cols-2 gap-4">
+              <article class="surface-card p-5 space-y-2 border-t-2 border-t-(--teal)">
+                <div class="font-mono text-[10px] uppercase tracking-[0.12em] text-teal">01 // Budget Virtualization</div>
+                <h3 class="font-display text-base font-bold text-ink">Proxmox VE on repurposed hardware</h3>
+                <p class="text-xs text-muted leading-relaxed"><strong class="text-ink">Problem:</strong> Core services needed without commercial hypervisor fees.</p>
+                <p class="text-xs text-muted leading-relaxed"><strong class="text-ink">Choice:</strong> Two repurposed hosts running segmented VMs and LXC containers.</p>
+                <p class="text-xs text-muted leading-relaxed"><strong class="text-ink">Trade-off:</strong> No vendor warranty or SAN clustering. Offset by clear documentation and runbooks.</p>
+              </article>
+
+              <article class="surface-card p-5 space-y-2 border-t-2 border-t-(--teal)">
+                <div class="font-mono text-[10px] uppercase tracking-[0.12em] text-teal">02 // Site Connectivity</div>
+                <h3 class="font-display text-base font-bold text-ink">WireGuard mesh &amp; Hua Hin failover</h3>
+                <p class="text-xs text-muted leading-relaxed"><strong class="text-ink">Problem:</strong> 16 staff in Hua Hin could lose access if the Bangkok ISP dropped.</p>
+                <p class="text-xs text-muted leading-relaxed"><strong class="text-ink">Choice:</strong> WireGuard site-to-site tunnel paired with a local identity replica.</p>
+                <p class="text-xs text-muted leading-relaxed"><strong class="text-ink">Trade-off:</strong> Extra replica maintenance, paid back whenever the main link drops.</p>
+              </article>
+
+              <article class="surface-card p-5 space-y-2 border-t-2 border-t-(--teal)">
+                <div class="font-mono text-[10px] uppercase tracking-[0.12em] text-teal">03 // Linux Identity</div>
+                <h3 class="font-display text-base font-bold text-ink">FreeIPA &amp; SSSD</h3>
+                <p class="text-xs text-muted leading-relaxed"><strong class="text-ink">Problem:</strong> Centralized Linux logins and NFS homes without Windows CAL cost.</p>
+                <p class="text-xs text-muted leading-relaxed"><strong class="text-ink">Choice:</strong> FreeIPA directory with SSSD caching synced with Google Workspace.</p>
+                <p class="text-xs text-muted leading-relaxed"><strong class="text-ink">Trade-off:</strong> Steeper admin curve than AD, offset with bilingual BookStack guides.</p>
+              </article>
+
+              <article class="surface-card p-5 space-y-2 border-t-2 border-t-(--gold)">
+                <div class="font-mono text-[10px] uppercase tracking-[0.12em] text-gold">04 // Operational Visibility</div>
+                <h3 class="font-display text-base font-bold text-ink">Zabbix, NetBox &amp; BookStack</h3>
+                <p class="text-xs text-muted leading-relaxed"><strong class="text-ink">Problem:</strong> Spreadsheets went stale and faults showed up only after user reports.</p>
+                <p class="text-xs text-muted leading-relaxed"><strong class="text-ink">Choice:</strong> Zabbix agents for alerting, NetBox IPAM truth, BookStack runbooks.</p>
+                <p class="text-xs text-muted leading-relaxed"><strong class="text-ink">Trade-off:</strong> Needs steady discipline after changes. Cut detection times by 50%.</p>
+              </article>
+            </div>
           </section>
 
           <p class="source-note">I cannot publish all of my work because of NDAs, client confidentiality and other restrictions.</p>

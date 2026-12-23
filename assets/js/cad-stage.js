@@ -55,7 +55,7 @@ class ALCadStage extends HTMLElement {
               <button type="button" data-stage-btn="2" class="min-w-[26px] min-h-[24px] px-1.5 py-0.5 text-[9px] text-[#9aa7b8] hover:text-white cursor-pointer">03</button>
             </div>
             <span class="hidden md:flex px-2.5 py-1 bg-black/75 border border-white/15 text-[#98a0ae] items-center gap-1.5 shrink-0 pointer-events-none">
-              <span class="status-dot"></span><span>TELEMETRY ACTIVE</span>
+              <span class="status-dot"></span><span>SIMULATION</span>
             </span>
           </div>
         </div>
@@ -241,7 +241,7 @@ class ALCadStage extends HTMLElement {
         ? '500 9px "JetBrains Mono", monospace'
         : '500 10px "JetBrains Mono", monospace';
       ctx.fillText(
-        compact ? 'NODES' : 'LIVE ENDPOINTS',
+        compact ? 'SIM NODES' : 'ENDPOINTS (SIMULATION)',
         gx + (compact ? 52 : 70),
         needleY + 6
       );

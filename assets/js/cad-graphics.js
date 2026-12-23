@@ -903,7 +903,7 @@ class ALCadScope extends HTMLElement {
           : 'cad-viewport-scope-latency';
 
     const labelMap = {
-      latency: 'ZABBIX + WIREGUARD LIVE SIGNAL // BKK ↔ HUA HIN',
+      latency: 'ZABBIX + WIREGUARD SIGNAL SIMULATION // BKK ↔ HUA HIN',
       elevation: 'CAD ELEVATION // STRUCTURED CABLING + 42U RACK TOPOLOGY',
       radar: 'TRYHACKME SOC + AZURE DEFENSE // 17 CREDENTIALS SWEEP',
     };
@@ -914,7 +914,7 @@ class ALCadScope extends HTMLElement {
         <div class="absolute top-2.5 left-3 right-3 flex items-center justify-between gap-2 pointer-events-none font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.14em]">
           <span class="px-2 py-0.5 bg-[#060a12]/85 border border-white/10 text-[#5faab5] truncate">${labelMap[variant] || labelMap.latency}</span>
           <span class="hidden sm:inline-flex items-center gap-1.5 px-2 py-0.5 bg-[#060a12]/85 border border-white/10 text-[#dfb044]">
-            <span class="status-dot"></span><span>60FPS CAD</span>
+            <span class="status-dot"></span><span>SIMULATION</span>
           </span>
         </div>
       </div>

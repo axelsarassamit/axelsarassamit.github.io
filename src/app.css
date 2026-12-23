@@ -1218,9 +1218,27 @@ html.light .portrait-seamless {
 @media print {
   @page {
     size: A4 portrait;
-    margin: 9mm 11mm;
+    margin: 8mm 10mm;
   }
 
+  :root,
+  html,
+  body {
+    color-scheme: light !important;
+    --ink: #0b1b32 !important;
+    --ink-muted: #334155 !important;
+    --ink-dim: #475569 !important;
+    --bg-canvas: #ffffff !important;
+    --bg-surface: #ffffff !important;
+    --bg-elevated: #ffffff !important;
+    --line: #cbd5e1 !important;
+    background: #ffffff !important;
+    color: #0b1b32 !important;
+    font-size: 10pt !important;
+    line-height: 1.28 !important;
+  }
+
+  .skip-link,
   al-site-header,
   .site-header,
   al-site-footer,
@@ -1232,24 +1250,17 @@ html.light .portrait-seamless {
     display: none !important;
   }
 
-  html,
-  body {
-    background: #ffffff !important;
-    color: #0b1b32 !important;
-    font-size: 10pt !important;
-    line-height: 1.32 !important;
-  }
-
   .cad-page,
   .cad-frame,
   .site-shell {
     max-width: 100% !important;
     padding: 0 !important;
     border: none !important;
+    background: #ffffff !important;
   }
 
   .cad-frame > * + * {
-    margin-top: 8pt !important;
+    margin-top: 6pt !important;
   }
 
   .surface-card,
@@ -1262,11 +1273,12 @@ html.light .portrait-seamless {
     color: #0b1b32 !important;
   }
 
-  .text-muted,
-  .text-dim {
-    color: #334155 !important;
-  }
-
+  h1,
+  h2,
+  h3,
+  h4,
+  strong,
+  .text-ink,
   .text-teal,
   .text-accent,
   .text-gold,
@@ -1274,42 +1286,61 @@ html.light .portrait-seamless {
     color: #0b1b32 !important;
   }
 
+  .text-muted,
+  .text-dim {
+    color: #334155 !important;
+  }
+
+  h2,
+  h3 {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
   .cv-print-header {
     display: block !important;
     background: #ffffff !important;
     border: none !important;
     border-bottom: 1.5pt solid #0b1b32 !important;
-    padding: 0 0 6pt 0 !important;
-    margin-bottom: 8pt !important;
+    padding: 0 0 5pt 0 !important;
+    margin-bottom: 6pt !important;
+  }
+
+  .cv-print-header h1 {
+    font-size: 18pt !important;
+    line-height: 1.1 !important;
   }
 
   .cv-print-header > * + * {
-    margin-top: 6pt !important;
-    padding-top: 6pt !important;
+    margin-top: 4pt !important;
+    padding-top: 4pt !important;
   }
 
   .portrait-seamless {
     -webkit-mask-image: none !important;
     mask-image: none !important;
     border-radius: 9999px !important;
-    width: 60pt !important;
-    height: 60pt !important;
+    width: 50pt !important;
+    height: 50pt !important;
   }
 
   #rolesContainer > * + * {
-    margin-top: 6pt !important;
+    margin-top: 4pt !important;
   }
 
   .cv-role-block,
   .cv-cert-card {
-    padding: 7pt 9pt !important;
+    padding: 5pt 7pt !important;
+  }
+
+  .cv-cert-card {
     break-inside: avoid;
     page-break-inside: avoid;
   }
 
   .cv-role-block > * + *,
   .cv-cert-card > * + * {
-    margin-top: 3pt !important;
+    margin-top: 2pt !important;
   }
 
   #experience,
@@ -1321,34 +1352,65 @@ html.light .portrait-seamless {
   #experience > * + *,
   #skills-matrix > * + *,
   #certifications > * + * {
-    margin-top: 5pt !important;
+    margin-top: 4pt !important;
   }
 
   #experience h2,
   #skills-matrix h2,
   #certifications h2 {
-    font-size: 13pt !important;
+    font-size: 12pt !important;
   }
 
   .cv-role-block h3 {
-    font-size: 11pt !important;
+    font-size: 10.5pt !important;
   }
 
   .cv-role-block ul {
-    margin-top: 3pt !important;
-    padding-left: 14pt !important;
+    margin-top: 2pt !important;
+    padding-left: 13pt !important;
   }
 
   .cv-role-block ul > li + li {
-    margin-top: 1.5pt !important;
+    margin-top: 1pt !important;
   }
 
   .cv-role-block .pt-3 {
-    padding-top: 3pt !important;
+    padding-top: 2pt !important;
   }
 
   .grid {
-    gap: 5pt !important;
+    gap: 4pt !important;
+  }
+
+  .cv-print-header .grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  }
+
+  .cv-print-header > .flex {
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+  }
+
+  #skills-matrix .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+
+  #certifications .grid.lg\:grid-cols-3 {
+    grid-template-columns: 1.55fr 1fr !important;
+  }
+
+  #certifications .grid.sm\:grid-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  #rolesContainer > .grid.md\:grid-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .cad-frame > section.grid.md\:grid-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
   }
 
   a {

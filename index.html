@@ -91,7 +91,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/app.css?v=20261223a" />
+  <link rel="stylesheet" href="/assets/app.css?v=20261223b" />
   <script type="module" src="/assets/js/nav.js"></script>
 </head>
 <body>
@@ -262,7 +262,7 @@
             <div class="font-mono text-[11px] uppercase tracking-[0.12em] text-gold">Direction 02 // AI &amp; Systems</div>
             <h3 class="font-display text-xl font-bold text-ink">Applied AI &amp; Systems Engineering</h3>
             <p class="text-sm text-muted leading-relaxed">
-              Practical work with local small language models, AIOps log triage, coding agents, and human-in-the-loop controls. Paired with hands-on rack, power, cooling, cabling, and supplier delivery skills relevant to data-center and GPU deployment work.
+              Practical work with local small language models, AIOps log triage, coding agents, and human-in-the-loop controls. Paired with hands-on rack, power, cooling, cabling, and supplier delivery skills for data-center and server-room rollouts.
             </p>
             <div class="font-mono text-xs text-dim pt-2 border-t border-line">
               Ollama · LM Studio · MCP · Firebase RBAC · SHA-256 Checks · Site Commissioning
@@ -483,71 +483,6 @@
         </div>
 
         <al-cad-blueprint></al-cad-blueprint>
-      </section>
-
-      <al-cad-ruler code="DEC-01" label="ENGINEERING DECISIONS // WHY I BUILT IT THIS WAY" coords="PROBLEM · CHOICE · TRADE-OFF"></al-cad-ruler>
-
-      <!-- ENGINEERING DECISIONS GALLERY -->
-      <section id="decisions" class="cad-rule px-4 sm:px-10 lg:px-12 py-12 sm:py-16 space-y-6">
-        <div class="space-y-2 max-w-3xl">
-          <span class="eyebrow-box text-red-brand">Engineering Decisions</span>
-          <h2 class="font-display text-2xl sm:text-4xl font-bold text-ink tracking-tight">
-            Why I built it this way.
-          </h2>
-          <p class="text-sm text-muted leading-relaxed">
-            Six real choices focused on constraints and trade-offs, not a list of buzzwords.
-          </p>
-        </div>
-
-        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
-          <article class="surface-card p-5 space-y-3 border-t-2 border-t-(--teal)">
-            <div class="font-mono text-[10px] uppercase tracking-[0.12em] text-teal">01 // Budget Virtualization</div>
-            <h3 class="font-display text-lg font-bold text-ink">Proxmox VE on repurposed hardware</h3>
-            <p class="text-xs text-muted leading-relaxed"><strong class="text-ink">Problem:</strong> Core services needed without commercial hypervisor fees.</p>
-            <p class="text-xs text-muted leading-relaxed"><strong class="text-ink">Choice:</strong> Two repurposed hosts running segmented VMs and LXC containers.</p>
-            <p class="text-xs text-muted leading-relaxed"><strong class="text-ink">Trade-off:</strong> No vendor warranty or SAN clustering. Offset by tested backups and runbooks.</p>
-          </article>
-
-          <article class="surface-card p-5 space-y-3 border-t-2 border-t-(--teal)">
-            <div class="font-mono text-[10px] uppercase tracking-[0.12em] text-teal">02 // Site Connectivity</div>
-            <h3 class="font-display text-lg font-bold text-ink">WireGuard mesh &amp; Hua Hin failover</h3>
-            <p class="text-xs text-muted leading-relaxed"><strong class="text-ink">Problem:</strong> 16 staff in Hua Hin could lose access if the Bangkok ISP dropped.</p>
-            <p class="text-xs text-muted leading-relaxed"><strong class="text-ink">Choice:</strong> WireGuard site-to-site tunnel paired with a local identity replica.</p>
-            <p class="text-xs text-muted leading-relaxed"><strong class="text-ink">Trade-off:</strong> Extra replica maintenance, paid back whenever the main link drops.</p>
-          </article>
-
-          <article class="surface-card p-5 space-y-3 border-t-2 border-t-(--gold)">
-            <div class="font-mono text-[10px] uppercase tracking-[0.12em] text-gold">03 // Endpoint Provisioning</div>
-            <h3 class="font-display text-lg font-bold text-ink">Jamf Pro, ABM &amp; Ansible</h3>
-            <p class="text-xs text-muted leading-relaxed"><strong class="text-ink">Problem:</strong> Manual setup did not scale for ~500 Macs or 57 Linux desktops.</p>
-            <p class="text-xs text-muted leading-relaxed"><strong class="text-ink">Choice:</strong> Zero-touch Jamf Pro + ABM for macOS, Ansible + Semaphore + Atomator for Linux.</p>
-            <p class="text-xs text-muted leading-relaxed"><strong class="text-ink">Trade-off:</strong> More upfront scripting, followed by 70% faster repeat deployments.</p>
-          </article>
-
-          <article class="surface-card p-5 space-y-3 border-t-2 border-t-(--teal)">
-            <div class="font-mono text-[10px] uppercase tracking-[0.12em] text-teal">04 // Linux Identity</div>
-            <h3 class="font-display text-lg font-bold text-ink">FreeIPA &amp; SSSD</h3>
-            <p class="text-xs text-muted leading-relaxed"><strong class="text-ink">Problem:</strong> Centralized Linux logins and NFS homes without Windows CAL cost.</p>
-            <p class="text-xs text-muted leading-relaxed"><strong class="text-ink">Choice:</strong> FreeIPA directory with SSSD caching synced with Google Workspace.</p>
-            <p class="text-xs text-muted leading-relaxed"><strong class="text-ink">Trade-off:</strong> Steeper admin curve than AD, offset with bilingual BookStack guides.</p>
-          </article>
-
-          <article class="surface-card p-5 space-y-3 border-t-2 border-t-(--gold)">
-            <div class="font-mono text-[10px] uppercase tracking-[0.12em] text-gold">05 // Operational Visibility</div>
-            <h3 class="font-display text-lg font-bold text-ink">Zabbix, NetBox &amp; BookStack</h3>
-            <p class="text-xs text-muted leading-relaxed"><strong class="text-ink">Problem:</strong> Spreadsheets went stale and faults showed up only after user reports.</p>
-            <p class="text-xs text-muted leading-relaxed"><strong class="text-ink">Choice:</strong> Zabbix agents for alerting, NetBox IPAM truth, BookStack runbooks.</p>
-            <p class="text-xs text-muted leading-relaxed"><strong class="text-ink">Trade-off:</strong> Needs steady discipline after changes. Cut detection times by 50%.</p>
-          </article>
-
-          <article class="surface-card p-5 space-y-3 border-t-2 border-t-(--red)">
-            <div class="font-mono text-[10px] uppercase tracking-[0.12em] text-red-brand">06 // Application Governance</div>
-            <h3 class="font-display text-lg font-bold text-ink">Explicit RBAC &amp; SHA-256 verification</h3>
-            <p class="text-xs text-muted leading-relaxed"><strong class="text-ink">Problem:</strong> Shared apps fail when drafts, approvals, and deletes share one role.</p>
-            <p class="text-xs text-muted leading-relaxed"><strong class="text-ink">Choice:</strong> Separated roles, server-resolved grants, and SHA-256 checks in PathOps.</p>
-            <p class="text-xs text-muted leading-relaxed"><strong class="text-ink">Trade-off:</strong> More clicks before release so a person stays responsible for final output.</p>
-          </article>
-        </div>
       </section>
 
       <div class="cad-hatch"></div>
