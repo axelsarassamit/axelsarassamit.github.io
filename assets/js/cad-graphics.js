@@ -178,6 +178,12 @@ const BLUEPRINTS = [
     tag: 'VIRTUALIZATION',
     spec: 'BKK 61 NODES ↔ WIREGUARD ↔ HHN 16 NODES · FREEIPA FAILOVER',
     scale: 'SCALE 1:12 // LIVE CLUSTER',
+    components: [
+      { name: '2x Proxmox VE Hosts', owner: 'Implemented', detail: 'Repurposed PCs running segmented VMs and LXC containers with zero hypervisor licensing cost.' },
+      { name: 'WireGuard BKK to HHQ', owner: 'Implemented', detail: 'Encrypted site-to-site VPN tunnel connecting 61 Bangkok and 16 Hua Hin endpoints.' },
+      { name: 'Hua Hin FreeIPA Replica', owner: 'Implemented', detail: 'Local branch identity replica keeping logins working when the Bangkok ISP link drops.' },
+      { name: 'Zabbix + NetBox', owner: 'Implemented', detail: 'Agent monitoring (~50% faster detection vs. user tickets) and IPAM port documentation.' },
+    ],
   },
   {
     id: 'jamf',
@@ -186,6 +192,12 @@ const BLUEPRINTS = [
     tag: 'APPLE MDM',
     spec: 'ABM DEP → JAMF PRO ENGINE → ~500 MACS · SWEDEN & BENELUX',
     scale: 'SCALE 1:500 // ZERO-TOUCH',
+    components: [
+      { name: 'Apple Business Manager', owner: 'Implemented', detail: 'Automated device assignment so new Macs enroll directly into Jamf Pro on first boot.' },
+      { name: 'Jamf Pro Server', owner: 'Implemented', detail: 'Built from scratch with profiles, FileVault rules, app packaging, and compliance baselines.' },
+      { name: 'MacOps Team (2 to 3)', owner: 'Led', detail: 'Formed and coordinated the team handling ongoing macOS requests and creative deadlines.' },
+      { name: '~500 Mac Fleet', owner: 'Led', detail: 'Corporate and creative Macs across Sweden, Belgium, Netherlands, and subsidiaries.' },
+    ],
   },
   {
     id: 'rack',
@@ -194,6 +206,12 @@ const BLUEPRINTS = [
     tag: 'PHYSICAL LAYER',
     spec: 'ARUBA / MERAKI CORE · FIBER PATCH · DELL POWEREDGE · SIGNALTEK',
     scale: 'SCALE 1:10 // 42U ELEVATION',
+    components: [
+      { name: 'Core Switching', owner: 'Implemented', detail: 'Aruba, Meraki, Araknis, and Pakedge VLAN segmentation for staff, guest, and AV traffic.' },
+      { name: 'Fiber & Copper Patch', owner: 'Implemented', detail: 'Structured Cat6A/fiber runs terminated, labeled, and documented to match rack port maps.' },
+      { name: 'Fluke / SignalTEK', owner: 'Implemented', detail: 'Link certification performed during installation rather than only after handover.' },
+      { name: '42U Rack Dressing', owner: 'Implemented', detail: 'Custom 3D-printed cable combs and clean power/data separation for fast troubleshooting.' },
+    ],
   },
   {
     id: 'atomator',
@@ -202,6 +220,12 @@ const BLUEPRINTS = [
     tag: 'AUTOMATION',
     spec: '60+ BASH MODULES · FLUTTER DIRECT SSH · LOCAL OLLAMA TRIAGE',
     scale: 'FAN-OUT 32x // PARALLEL',
+    components: [
+      { name: 'Parallel SSH Engine', owner: 'Implemented', detail: 'Runs updates, diagnostics, and maintenance commands across Debian and Ubuntu fleets.' },
+      { name: '60+ Fleet Modules', owner: 'Implemented', detail: 'Menu-driven Bash utilities replacing repetitive manual terminal work (~70% faster vs. manual).' },
+      { name: 'Flutter Android App', owner: 'Implemented', detail: 'Direct SSH and Wake-on-LAN mobile companion with zero cloud relay server.' },
+      { name: 'Local Ollama SLM', owner: 'Prototype', detail: 'Private log triage experiment keeping internal host logs off public clouds.' },
+    ],
   },
 ];
 
@@ -247,6 +271,12 @@ class ALCadBlueprint extends HTMLElement {
             <span data-bp-spec class="max-w-full min-w-0 px-2 py-0.5 bg-[#060a12]/85 border border-white/10 text-[#9aa7b8] truncate">${BLUEPRINTS[0].spec}</span>
             <span data-bp-scale class="px-2 py-0.5 bg-[#060a12]/85 border border-white/10 text-[#ff3b42] shrink-0">${BLUEPRINTS[0].scale}</span>
           </div>
+        </div>
+
+        <!-- Interactive Component Explorer Bar -->
+        <div class="border-t border-line bg-[#0b1220] p-3 sm:p-4 space-y-3">
+          <div data-bp-components class="grid grid-cols-2 lg:grid-cols-4 gap-2" role="group" aria-label="Blueprint components"></div>
+          <div data-bp-detail class="flex flex-wrap items-center justify-between gap-2 px-3 py-2 bg-[#060a12] border border-white/10 font-mono text-[11px]" aria-live="polite"></div>
         </div>
       </div>
     `;
@@ -509,8 +539,6 @@ class ALCadBlueprint extends HTMLElement {
           }
         }
 
-        const enrolledCount = Math.round(410 + sweep * 90);
-        drawBoxTag(ctx, (w - 160) / 2, gy0 + gridH + 10, 160, 34, `${enrolledCount} / 500 MACS`, 'ZERO-TOUCH ENROLLED', PALETTE.red);
         return;
       }
 
@@ -582,9 +610,9 @@ class ALCadBlueprint extends HTMLElement {
       const cols = compact ? 6 : 10;
       const rows = compact ? 6 : 8;
       const gridW = compact ? w * 0.24 : w * 0.24;
-      const gridH = compact ? 150 : 200;
+      const gridH = compact ? 100 : 200;
       const gx0 = w * 0.72;
-      const gy0 = cy - gridH / 2;
+      const gy0 = cy - gridH / 2 - (compact ? 26 : 0);
 
       // Fan-out lines from stage 3 to fleet matrix
       for (let r = 0; r < 4; r++) {
@@ -617,16 +645,18 @@ class ALCadBlueprint extends HTMLElement {
       }
 
       const enrolledCount = Math.round(410 + sweep * 90);
-      drawBoxTag(
-        ctx,
-        Math.min(w - 154, gx0),
-        gy0 + gridH + 14,
-        146,
-        36,
-        `${enrolledCount} / 500 MACS`,
-        'ZERO-TOUCH ENROLLED',
-        PALETTE.red
-      );
+      if (!compact) {
+        drawBoxTag(
+          ctx,
+          Math.min(w - 154, gx0),
+          gy0 + gridH + 14,
+          146,
+          36,
+          `${enrolledCount} / 500 MACS`,
+          'ZERO-TOUCH ENROLLED',
+          PALETTE.red
+        );
+      }
     };
 
     const drawRackElevation = (ctx, w, h, t, ptr) => {
@@ -845,8 +875,45 @@ class ALCadBlueprint extends HTMLElement {
 
     const loop = attachCadLoop(this, wrapEl, canvas, draw);
 
+    const compWrap = this.querySelector('[data-bp-components]');
+    const detailEl = this.querySelector('[data-bp-detail]');
+    this.compIdx = 0;
+
+    const renderComponents = () => {
+      const bp = BLUEPRINTS[this.activeIdx] || BLUEPRINTS[0];
+      const list = bp.components || [];
+      if (!list.length || !compWrap || !detailEl) return;
+      const activeComp = list[this.compIdx] || list[0];
+      compWrap.innerHTML = list
+        .map(
+          (c, i) => `
+          <button type="button" data-comp-idx="${i}" aria-pressed="${i === this.compIdx}" class="min-h-[38px] px-2.5 py-1.5 border text-left font-mono text-[10px] sm:text-[11px] transition cursor-pointer ${
+            i === this.compIdx
+              ? 'border-[#5faab5] bg-[#5faab5]/15 text-[#f5f2eb]'
+              : 'border-white/15 bg-[#060a12] text-[#9aa7b8] hover:border-[#dfb044] hover:text-[#f5f2eb]'
+          }">
+            <div class="truncate">${c.name}</div>
+            <div class="text-[9px] uppercase tracking-wider ${i === this.compIdx ? 'text-[#dfb044]' : 'text-[#67778c]'}">${c.owner}</div>
+          </button>`
+        )
+        .join('');
+
+      detailEl.innerHTML = `
+        <span class="text-[#cbd5e1]"><strong class="text-[#f5f2eb]">${activeComp.name}:</strong> ${activeComp.detail}</span>
+        <span class="px-2 py-0.5 border border-[#dfb044]/50 text-[#dfb044] text-[9.5px] uppercase tracking-wider shrink-0">${activeComp.owner}</span>
+      `;
+
+      compWrap.querySelectorAll('[data-comp-idx]').forEach((b) =>
+        b.addEventListener('click', () => {
+          this.compIdx = Number(b.dataset.compIdx || 0);
+          renderComponents();
+        })
+      );
+    };
+
     const selectTab = (idx) => {
       this.activeIdx = idx;
+      this.compIdx = 0;
       const bp = BLUEPRINTS[idx] || BLUEPRINTS[0];
       badgeEl.textContent = `${bp.code} // ${bp.title}`;
       specEl.textContent = bp.spec;
@@ -872,8 +939,11 @@ class ALCadBlueprint extends HTMLElement {
           titleDiv.classList.toggle('text-[#9aa7b8]', !active);
         }
       });
+      renderComponents();
       loop.redraw();
     };
+
+    renderComponents();
 
     tabs.forEach((btn) =>
       btn.addEventListener('click', () => selectTab(Number(btn.dataset.bpIdx || 0)))
@@ -1151,11 +1221,11 @@ class ALCadMatrix extends HTMLElement {
         <div class="absolute top-2.5 left-3 right-3 flex items-center justify-between gap-2 pointer-events-none font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.14em]">
           <span class="px-2 py-0.5 bg-[#060a12]/85 border border-white/10 text-[#dfb044] truncate">${
             variant === 'pipeline'
-              ? 'GOVERNANCE & CRYPTOGRAPHIC GATE // PATHONE + LOCAL SLM'
+              ? 'RELEASE GOVERNANCE CONTRACT // PATHOPS → SHA-256 → PATHMOVE'
               : 'GITHUB FLEET TELEMETRY // 11 PUBLIC REPOSITORIES'
           }</span>
           <span class="hidden sm:inline-flex items-center gap-1.5 px-2 py-0.5 bg-[#060a12]/85 border border-white/10 text-[#9aa7b8]">
-            <span class="status-dot"></span><span>LIVE WIREFRAME</span>
+            <span class="status-dot"></span><span>SIMULATION</span>
           </span>
         </div>
       </div>
@@ -1177,10 +1247,10 @@ class ALCadMatrix extends HTMLElement {
         const topY = h * 0.36;
         const botY = h * 0.74;
         const nodes = [
-          { x: leftX, y: topY, title: 'PATHMOVE', sub: 'OBJECTIVE INTAKE', color: PALETTE.teal },
+          { x: leftX, y: topY, title: 'PATHOPS RBAC', sub: 'SCOPED APPROVAL', color: PALETTE.redBright },
           { x: rightX, y: topY, title: 'SHA-256 GATE', sub: 'CONTENT DIGEST', color: PALETTE.gold },
-          { x: rightX, y: botY, title: 'PATHOPS RBAC', sub: 'SCOPED APPROVAL', color: PALETTE.redBright },
-          { x: leftX, y: botY, title: 'PATHASSURE', sub: 'AUDIT + SLM', color: PALETTE.green },
+          { x: rightX, y: botY, title: 'HUMAN SIGN-OFF', sub: 'RELEASE AUDIT', color: PALETTE.green },
+          { x: leftX, y: botY, title: 'PATHMOVE', sub: 'OBJECTIVE INTAKE', color: PALETTE.teal },
         ];
 
         for (let i = 0; i < nodes.length - 1; i++) {
@@ -1217,10 +1287,10 @@ class ALCadMatrix extends HTMLElement {
 
       const cy = h * 0.54;
       const nodes = [
-        { x: w * 0.14, title: 'PATHMOVE', sub: 'OBJECTIVE INTAKE', color: PALETTE.teal },
+        { x: w * 0.14, title: 'PATHOPS RBAC', sub: 'SCOPED APPROVAL', color: PALETTE.redBright },
         { x: w * 0.38, title: 'SHA-256 GATE', sub: 'CONTENT DIGEST', color: PALETTE.gold },
-        { x: w * 0.62, title: 'PATHOPS RBAC', sub: 'SCOPED APPROVAL', color: PALETTE.redBright },
-        { x: w * 0.86, title: 'PATHASSURE', sub: 'AUDIT + LOCAL SLM', color: PALETTE.green },
+        { x: w * 0.62, title: 'HUMAN SIGN-OFF', sub: 'RELEASE AUDIT', color: PALETTE.green },
+        { x: w * 0.86, title: 'PATHMOVE', sub: 'OBJECTIVE INTAKE', color: PALETTE.teal },
       ];
 
       // Data rails

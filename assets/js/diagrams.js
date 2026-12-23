@@ -230,12 +230,14 @@ const TOPO_NODES = [
     id: 'proxmox',
     label: 'Proxmox VE',
     sub: '2 Hosts · BKK',
-    domain: 'Multi-Site Linux',
+    domain: 'Sweet Communication',
+    zone: 'sweet',
     layer: 'sweet',
     color: '#5faab5',
-    x: 105,
+    x: 112,
     y: 120,
     role: 'Built and operated (Sweet Communication, Sep 2025 to Feb 2026)',
+    ownership: 'IMPLEMENTED',
     problem: 'Replace ad-hoc servers and deliver segmented core services without commercial hypervisor fees.',
     tradeoff: 'Repurposed hardware has no vendor SLA or SAN cluster. Offset by clear documentation and runbooks.',
     metric: '77 endpoints across BKK + HHQ',
@@ -246,12 +248,14 @@ const TOPO_NODES = [
     id: 'freeipa',
     label: 'FreeIPA + SSSD',
     sub: 'Identity · NFS',
-    domain: 'Multi-Site Linux',
+    domain: 'Sweet Communication',
+    zone: 'sweet',
     layer: 'sweet',
     color: '#5faab5',
-    x: 105,
+    x: 112,
     y: 265,
-    role: 'Centralized logins, policies, and Google Workspace lifecycle sync',
+    role: 'Centralized logins, policies, and Google Workspace lifecycle sync (Sweet)',
+    ownership: 'IMPLEMENTED',
     problem: '57 Xubuntu desktops needed central auth and home directories without Windows CAL cost.',
     tradeoff: 'Steeper Linux admin curve than AD, mitigated with bilingual BookStack triage guides.',
     metric: '57 Linux + 4 Windows endpoints',
@@ -262,12 +266,14 @@ const TOPO_NODES = [
     id: 'wireguard',
     label: 'WireGuard Mesh',
     sub: 'BKK to HHQ VPN',
-    domain: 'Network & Failover',
+    domain: 'Sweet Communication',
+    zone: 'sweet',
     layer: 'failover',
     color: '#5faab5',
-    x: 315,
+    x: 300,
     y: 185,
-    role: 'Encrypted site-to-site tunnel linking Bangkok and Hua Hin offices',
+    role: 'Encrypted site-to-site tunnel linking Bangkok and Hua Hin offices (Sweet)',
+    ownership: 'IMPLEMENTED',
     problem: 'Keep branch traffic fast and encrypted across consumer/business ISP lines.',
     tradeoff: 'ISP instability affects the tunnel directly. Paired with local Hua Hin replica failover.',
     metric: '2 offices connected continuously',
@@ -278,12 +284,14 @@ const TOPO_NODES = [
     id: 'huahin',
     label: 'Hua Hin Failover',
     sub: 'Local Replica',
-    domain: 'Network & Failover',
+    domain: 'Sweet Communication',
+    zone: 'sweet',
     layer: 'failover',
     color: '#22c55e',
-    x: 315,
+    x: 300,
     y: 350,
-    role: 'Branch continuity replica supporting 16 Hua Hin staff endpoints',
+    role: 'Branch continuity replica supporting 16 Hua Hin staff endpoints (Sweet)',
+    ownership: 'IMPLEMENTED',
     problem: 'Staff could not lose logins or core access if the Bangkok ISP or VPN dropped.',
     tradeoff: 'Extra replica patching and sync checks, paid back whenever the main link drops.',
     metric: '16 branch endpoints stay online',
@@ -291,31 +299,35 @@ const TOPO_NODES = [
     linkLabel: 'Open Sweet Case Study'
   },
   {
-    id: 'zabbix',
-    label: 'Zabbix + NetBox',
-    sub: 'BookStack Truth',
-    domain: 'Observability & Docs',
-    layer: 'sweet',
+    id: 'vmware',
+    label: 'VMware & NetBox',
+    sub: 'vSphere · Port Audits',
+    domain: 'New Wave Group',
+    zone: 'newwave',
+    layer: 'newwave',
     color: '#dfb044',
-    x: 525,
-    y: 115,
-    role: 'Monitoring, IPAM port audits, and living bilingual documentation',
-    problem: 'Spreadsheet notes went stale and faults showed up only after users reported them.',
-    tradeoff: 'Requires discipline to update after every change. Cut incident detection times by 50%.',
-    metric: '50% faster fault detection',
-    href: '/sweet-infrastructure.html',
-    linkLabel: 'Open Sweet Case Study'
+    x: 535,
+    y: 120,
+    role: 'VMware vSphere/ESXi, Dell PowerEdge/SAN/UPS, NetBox port audits, and SysAid (New Wave)',
+    ownership: 'SUPPORTED',
+    problem: 'Keep central data-center hosts, rack port maps, and change workflows traceable across sites.',
+    tradeoff: 'Ongoing documentation discipline required whenever hardware or ports change.',
+    metric: 'Sweden, Belgium & Netherlands IT',
+    href: '/new-wave-infrastructure.html',
+    linkLabel: 'Open New Wave Case Study'
   },
   {
     id: 'jamf',
     label: 'Jamf Pro + ABM',
     sub: '~500 Macs',
-    domain: 'Enterprise MacOps',
+    domain: 'New Wave Group',
+    zone: 'newwave',
     layer: 'newwave',
     color: '#dfb044',
-    x: 730,
+    x: 725,
     y: 120,
     role: 'Designed and launched platform + 2 to 3 person MacOps team (New Wave Group)',
+    ownership: 'LED',
     problem: 'Manual Mac setup could not keep up with creative teams on fixed catalog deadlines.',
     tradeoff: 'More upfront enrollment design, followed by repeatable zero-touch provisioning.',
     metric: '~500 Macs · Zero-Touch ABM',
@@ -326,12 +338,14 @@ const TOPO_NODES = [
     id: 'm365',
     label: 'M365 & Entra ID',
     sub: '~30 Subsidiaries',
-    domain: 'Enterprise Cloud',
+    domain: 'New Wave Group',
+    zone: 'newwave',
     layer: 'newwave',
     color: '#dfb044',
-    x: 730,
+    x: 725,
     y: 265,
-    role: 'Led 12-person M365 migration team and 10-person KACE-to-Intune team',
+    role: 'Led 12-person M365 migration team and 10-person KACE-to-Intune team (New Wave Group)',
+    ownership: 'LED',
     problem: 'Aging file servers and local AD across ~30 subsidiaries serving 5,000+ users.',
     tradeoff: 'Complex permission cleanup with local IT contacts before moving production files.',
     metric: '5,000+ users · 25+ countries',
@@ -342,12 +356,14 @@ const TOPO_NODES = [
     id: 'cooling',
     label: 'Cooling & DR',
     sub: 'Arcserve + Room',
-    domain: 'Incident & Recovery',
+    domain: 'New Wave Group',
+    zone: 'newwave',
     layer: 'failover',
     color: '#ff3b42',
-    x: 525,
+    x: 535,
     y: 350,
     role: '2-person backup team + New Wave emergency team for critical incidents',
+    ownership: 'SUPPORTED',
     problem: 'Air-conditioning failure hit a server room; recovery had to be documented and tested.',
     tradeoff: 'Responded on site, then revised emergency procedures and added room monitoring.',
     metric: 'Restore drills + room alerts',
@@ -357,16 +373,16 @@ const TOPO_NODES = [
 ];
 
 const TOPO_EDGES = [
+  // Zone A: Sweet Communication only (strictly intra-zone)
   { id: 'e1', from: 'proxmox', to: 'freeipa', label: 'LDAP / Kerberos', color: '#5faab5', layer: 'sweet' },
   { id: 'e2', from: 'proxmox', to: 'wireguard', label: 'Site Trunk', color: '#5faab5', layer: 'sweet' },
   { id: 'e3', from: 'freeipa', to: 'wireguard', label: 'Auth Sync', color: '#5faab5', layer: 'sweet' },
   { id: 'e4', from: 'wireguard', to: 'huahin', label: 'BKK to HHQ Tunnel', color: '#5faab5', layer: 'failover', droppable: true },
-  { id: 'e5', from: 'proxmox', to: 'zabbix', label: 'Agent Telemetry', color: '#dfb044', layer: 'sweet' },
-  { id: 'e6', from: 'zabbix', to: 'cooling', label: 'Alerts & Runbooks', color: '#ff3b42', layer: 'failover' },
-  { id: 'e7', from: 'zabbix', to: 'jamf', label: 'Fleet Visibility', color: '#dfb044', layer: 'newwave' },
-  { id: 'e8', from: 'jamf', to: 'm365', label: 'Entra SSO / MDM', color: '#dfb044', layer: 'newwave' },
-  { id: 'e9', from: 'm365', to: 'cooling', label: 'Backup & Restore', color: '#ff3b42', layer: 'newwave' },
-  { id: 'e10', from: 'freeipa', to: 'huahin', label: 'Replica Seed', color: '#22c55e', layer: 'failover', backupPath: true }
+  { id: 'e5', from: 'freeipa', to: 'huahin', label: 'Replica Seed', color: '#22c55e', layer: 'failover', backupPath: true },
+  // Zone B: New Wave Group only (strictly intra-zone)
+  { id: 'e6', from: 'vmware', to: 'cooling', label: 'Room Alerts & DR', color: '#ff3b42', layer: 'failover' },
+  { id: 'e7', from: 'vmware', to: 'm365', label: 'AD / File Migration', color: '#dfb044', layer: 'newwave' },
+  { id: 'e8', from: 'jamf', to: 'm365', label: 'Entra SSO / MDM', color: '#dfb044', layer: 'newwave' }
 ];
 
 function nodeById(id) {
@@ -385,14 +401,16 @@ class ALInfraTopology extends HTMLElement {
     this.filter = 'all';
     this.selectedId = 'wireguard';
     this.linkDropped = false;
+    this.coolingAlert = false;
     this.render();
   }
 
   matchesFilter(itemLayer, id) {
     if (this.filter === 'all') return true;
-    if (this.filter === 'sweet') return itemLayer === 'sweet' || id === 'wireguard' || id === 'huahin';
-    if (this.filter === 'newwave') return itemLayer === 'newwave' || id === 'jamf' || id === 'm365' || id === 'cooling' || id === 'zabbix';
-    if (this.filter === 'failover') return itemLayer === 'failover' || id === 'proxmox' || id === 'zabbix' || id === 'freeipa';
+    const node = nodeById(id);
+    if (this.filter === 'sweet') return node ? node.zone === 'sweet' : itemLayer === 'sweet';
+    if (this.filter === 'newwave') return node ? node.zone === 'newwave' : itemLayer === 'newwave';
+    if (this.filter === 'failover') return itemLayer === 'failover' || id === 'vmware' || id === 'freeipa';
     return true;
   }
 
@@ -409,11 +427,15 @@ class ALInfraTopology extends HTMLElement {
       });
 
     const zonesSvg = `
-      <rect x="28" y="48" width="368" height="360" rx="2" fill="rgba(95,170,181,0.035)" stroke="rgba(95,170,181,0.22)" stroke-dasharray="4 4" />
-      <text x="42" y="68" fill="#5faab5" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="1.4">ZONE A // SWEET MULTI-SITE (BKK + HHQ)</text>
+      <rect x="24" y="48" width="364" height="360" rx="2" fill="rgba(95,170,181,0.035)" stroke="rgba(95,170,181,0.28)" stroke-dasharray="4 4" />
+      <text x="38" y="68" fill="#5faab5" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="1.2">ZONE A // SWEET COMMUNICATION (SEPARATE)</text>
 
-      <rect x="422" y="48" width="390" height="360" rx="2" fill="rgba(223,176,68,0.03)" stroke="rgba(223,176,68,0.22)" stroke-dasharray="4 4" />
-      <text x="436" y="68" fill="#dfb044" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="1.4">ZONE B // NEW WAVE ENTERPRISE &amp; OBSERVABILITY</text>
+      <line x1="420" y1="48" x2="420" y2="408" stroke="rgba(245,242,235,0.16)" stroke-width="1" stroke-dasharray="3 5" />
+      <rect x="394" y="216" width="52" height="18" rx="2" fill="#060a12" stroke="rgba(245,242,235,0.22)" stroke-width="0.8" />
+      <text x="420" y="228" text-anchor="middle" fill="#67778c" font-family="JetBrains Mono, monospace" font-size="7.5" letter-spacing="0.8">ISOLATED</text>
+
+      <rect x="452" y="48" width="364" height="360" rx="2" fill="rgba(223,176,68,0.03)" stroke="rgba(223,176,68,0.28)" stroke-dasharray="4 4" />
+      <text x="466" y="68" fill="#dfb044" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="1.2">ZONE B // NEW WAVE GROUP (SEPARATE)</text>
     `;
 
     const edgesSvg = TOPO_EDGES.map((e, idx) => {
@@ -421,33 +443,34 @@ class ALInfraTopology extends HTMLElement {
       const b = nodeById(e.to);
       const curve = idx % 2 === 0 ? -18 : 22;
       const d = edgePath(a, b, e.backupPath ? 46 : curve);
-      const inFilter = this.filter === 'all' || this.matchesFilter(e.layer, e.from) && this.matchesFilter(e.layer, e.to);
+      const inFilter = this.filter === 'all' || (this.filter === 'sweet' ? a.zone === 'sweet' && b.zone === 'sweet' : this.filter === 'newwave' ? a.zone === 'newwave' && b.zone === 'newwave' : (this.matchesFilter(e.layer, e.from) && this.matchesFilter(e.layer, e.to)));
       const isConnected = connectedEdgeIds.has(e.id);
       const isDropped = this.linkDropped && e.droppable;
       const isFailoverActive = this.linkDropped && e.backupPath;
-      const stroke = isDropped ? '#ff3b42' : isFailoverActive ? '#22c55e' : e.color;
-      const opacity = !inFilter ? 0.14 : isConnected || isDropped || isFailoverActive ? 0.96 : 0.42;
-      const cls = isDropped ? 'al-trace-fault' : isFailoverActive ? 'al-trace-fast' : 'al-trace-flow';
-      const width = isConnected || isDropped || isFailoverActive ? 2.6 : 1.5;
+      const isCoolingProp = this.coolingAlert && (e.from === 'cooling' || e.to === 'cooling');
+      const stroke = (isDropped || isCoolingProp) ? '#ff3b42' : isFailoverActive ? '#22c55e' : e.color;
+      const opacity = !inFilter ? 0.14 : (isConnected || isDropped || isFailoverActive || isCoolingProp) ? 0.96 : 0.42;
+      const cls = (isDropped || isCoolingProp) ? 'al-trace-fault' : isFailoverActive ? 'al-trace-fast' : 'al-trace-flow';
+      const width = (isConnected || isDropped || isFailoverActive || isCoolingProp) ? 2.6 : 1.5;
 
       const packet = !REDUCED_MOTION && opacity > 0.35 && !isDropped
-        ? `<circle r="${isFailoverActive ? 4.2 : 3.2}" fill="${stroke}" filter="url(#alGlow)">
-            <animateMotion dur="${isFailoverActive ? '1.6s' : (2.8 + (idx % 3) * 0.7).toFixed(1) + 's'}" repeatCount="indefinite" path="${d}" />
+        ? `<circle r="${isFailoverActive || isCoolingProp ? 4.2 : 3.2}" fill="${stroke}" filter="url(#alGlow)">
+            <animateMotion dur="${isFailoverActive || isCoolingProp ? '1.6s' : (2.8 + (idx % 3) * 0.7).toFixed(1) + 's'}" repeatCount="indefinite" path="${d}" />
           </circle>`
         : '';
 
       const midX = (a.x + b.x) / 2;
       const midY = (a.y + b.y) / 2 + (e.backupPath ? 28 : curve * 0.55);
-      const tagText = isDropped ? 'LINK DROPPED' : isFailoverActive ? 'FAILOVER ACTIVE' : e.label;
+      const tagText = isDropped ? 'LINK DROPPED' : isFailoverActive ? 'FAILOVER ACTIVE' : isCoolingProp ? 'ALERT PROPAGATED' : e.label;
 
       return `
         <g opacity="${opacity}">
           <path d="${d}" fill="none" stroke="${stroke}" stroke-width="${width}" stroke-opacity="0.28" />
           <path d="${d}" fill="none" stroke="${stroke}" stroke-width="${width}" class="${cls}" />
           ${packet}
-          ${(isConnected || isDropped || isFailoverActive) ? `
-            <rect x="${midX - 54}" y="${midY - 9}" width="108" height="16" rx="2" fill="#060a12" stroke="${stroke}" stroke-opacity="0.55" stroke-width="0.9" />
-            <text x="${midX}" y="${midY + 2}" text-anchor="middle" fill="${isDropped ? '#ff8e92' : '#e2e8f0'}" font-family="JetBrains Mono, monospace" font-size="8.5">${tagText}</text>
+          ${(isConnected || isDropped || isFailoverActive || isCoolingProp) ? `
+            <rect x="${midX - 58}" y="${midY - 9}" width="116" height="16" rx="2" fill="#060a12" stroke="${stroke}" stroke-opacity="0.55" stroke-width="0.9" />
+            <text x="${midX}" y="${midY + 2}" text-anchor="middle" fill="${isDropped || isCoolingProp ? '#ff8e92' : '#e2e8f0'}" font-family="JetBrains Mono, monospace" font-size="8.5">${tagText}</text>
           ` : ''}
         </g>
       `;
@@ -457,24 +480,34 @@ class ALInfraTopology extends HTMLElement {
       const isSelected = n.id === selected.id;
       const activeLayer = this.matchesFilter(n.layer, n.id);
       const isFailoverHero = this.linkDropped && n.id === 'huahin';
-      const isAlertHero = this.linkDropped && n.id === 'wireguard';
-      const accent = isAlertHero ? '#ff3b42' : isFailoverHero ? '#22c55e' : n.color;
+      const isAlertHero = (this.linkDropped && n.id === 'wireguard') || (this.coolingAlert && n.id === 'cooling');
+      const isAlertSecondary = this.coolingAlert && n.id === 'vmware';
+      const accent = isAlertHero ? '#ff3b42' : isAlertSecondary ? '#dfb044' : isFailoverHero ? '#22c55e' : n.color;
       const opacity = activeLayer || isSelected ? 1 : 0.28;
       const w = 138;
       const h = 58;
       const rx = n.x - w / 2;
       const ry = n.y - h / 2;
+      const subText = isFailoverHero
+        ? 'REPLICA ONLINE'
+        : this.coolingAlert && n.id === 'cooling'
+        ? 'COOLING ALERT'
+        : isAlertHero
+        ? 'TUNNEL FAULT'
+        : isAlertSecondary
+        ? 'ALERT RECEIVED'
+        : n.sub;
 
       return `
         <g class="al-node-group" data-node="${n.id}" tabindex="0" role="button" aria-pressed="${isSelected}" aria-label="${n.label}: ${n.sub}" opacity="${opacity}">
           ${(isSelected || isFailoverHero || isAlertHero) ? `
             <rect x="${rx - 5}" y="${ry - 5}" width="${w + 10}" height="${h + 10}" rx="4" fill="none" stroke="${accent}" stroke-width="1.4" class="al-node-pulse" />
           ` : ''}
-          <rect class="al-node-box" x="${rx}" y="${ry}" width="${w}" height="${h}" rx="2" fill="#0b1220" stroke="${isSelected || isFailoverHero || isAlertHero ? accent : 'rgba(245,242,235,0.22)'}" stroke-width="${isSelected ? 1.9 : 1.1}" />
+          <rect class="al-node-box" x="${rx}" y="${ry}" width="${w}" height="${h}" rx="2" fill="#0b1220" stroke="${isSelected || isFailoverHero || isAlertHero || isAlertSecondary ? accent : 'rgba(245,242,235,0.22)'}" stroke-width="${isSelected ? 1.9 : 1.1}" />
           <rect x="${rx}" y="${ry}" width="4" height="${h}" fill="${accent}" />
-          <circle cx="${rx + w - 12}" cy="${ry + 13}" r="3.5" fill="${isAlertHero ? '#ff3b42' : isFailoverHero ? '#22c55e' : accent}" filter="url(#alGlow)" />
+          <circle cx="${rx + w - 12}" cy="${ry + 13}" r="3.5" fill="${accent}" filter="url(#alGlow)" />
           <text x="${rx + 14}" y="${ry + 24}" fill="#f5f2eb" font-family="Space Grotesk, sans-serif" font-size="12.5" font-weight="700">${n.label}</text>
-          <text x="${rx + 14}" y="${ry + 42}" fill="#9aa7b8" font-family="JetBrains Mono, monospace" font-size="9.5">${isFailoverHero ? 'REPLICA ONLINE' : isAlertHero ? 'TUNNEL FAULT' : n.sub}</text>
+          <text x="${rx + 14}" y="${ry + 42}" fill="${isAlertHero ? '#ff8e92' : isFailoverHero ? '#4ade80' : '#9aa7b8'}" font-family="JetBrains Mono, monospace" font-size="9.5">${subText}</text>
         </g>
       `;
     }).join('');
@@ -488,9 +521,14 @@ class ALInfraTopology extends HTMLElement {
             <button type="button" class="al-diag-btn" data-filter="newwave" aria-pressed="${this.filter === 'newwave'}">New Wave M365</button>
             <button type="button" class="al-diag-btn" data-filter="failover" aria-pressed="${this.filter === 'failover'}">Incident &amp; Failover</button>
           </div>
-          <button type="button" class="al-diag-btn al-diag-btn-danger" data-toggle-drop aria-pressed="${this.linkDropped}">
-            ${this.linkDropped ? 'Restore BKK to HHQ Link' : 'Simulate Link Drop'}
-          </button>
+          <div style="display:flex; flex-wrap:wrap; gap:0.4rem;">
+            <button type="button" class="al-diag-btn al-diag-btn-danger" data-toggle-drop aria-pressed="${this.linkDropped}">
+              ${this.linkDropped ? 'Restore BKK to HHQ Link' : 'Simulate Link Drop'}
+            </button>
+            <button type="button" class="al-diag-btn al-diag-btn-gold" data-toggle-cool aria-pressed="${this.coolingAlert}">
+              ${this.coolingAlert ? 'Clear Cooling Alert' : 'Simulate Cooling Alert'}
+            </button>
+          </div>
         </div>
 
         <div class="al-topo-layout">
@@ -517,10 +555,10 @@ class ALInfraTopology extends HTMLElement {
 
           <aside class="al-diag-inspector" aria-live="polite">
             <div style="display:flex; flex-direction:column; gap:0.65rem;">
-              <div style="display:flex; align-items:center; justify-content:space-between; gap:0.5rem;">
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:0.5rem; flex-wrap:wrap;">
                 <span class="al-diag-k" style="color:${selected.color};">${selected.domain}</span>
-                <span style="font-family:JetBrains Mono,monospace; font-size:10px; color:${this.linkDropped && selected.id === 'wireguard' ? '#ff8e92' : '#4ade80'};">
-                  ${this.linkDropped && selected.id === 'wireguard' ? 'FAULT SIMULATED' : 'INSPECTING'}
+                <span style="font-family:JetBrains Mono,monospace; font-size:9.5px; padding:2px 6px; border:1px solid rgba(223,176,68,0.5); color:#dfb044; background:rgba(223,176,68,0.1);">
+                  ${selected.ownership || 'IMPLEMENTED'}
                 </span>
               </div>
               <h3 style="font-family:Space Grotesk,sans-serif; font-size:1.35rem; font-weight:700; color:#f5f2eb; margin:0;">
@@ -528,6 +566,21 @@ class ALInfraTopology extends HTMLElement {
               </h3>
               <div style="font-family:JetBrains Mono,monospace; font-size:11px; color:#dfb044;">
                 ${selected.metric}
+              </div>
+
+              <div style="display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; padding-top:4px;">
+                <div style="padding:6px; background:#060a12; border:1px solid rgba(245,242,235,0.12); font-family:JetBrains Mono,monospace;">
+                  <div style="font-size:8.5px; color:#67778c;">BKK CORE</div>
+                  <div style="font-size:9.5px; color:#4ade80; font-weight:700;">ONLINE</div>
+                </div>
+                <div style="padding:6px; background:#060a12; border:1px solid rgba(245,242,235,0.12); font-family:JetBrains Mono,monospace;">
+                  <div style="font-size:8.5px; color:#67778c;">HUA HIN</div>
+                  <div style="font-size:9.5px; color:${this.linkDropped ? '#dfb044' : '#4ade80'}; font-weight:700;">${this.linkDropped ? 'FAILOVER' : 'ONLINE'}</div>
+                </div>
+                <div style="padding:6px; background:#060a12; border:1px solid rgba(245,242,235,0.12); font-family:JetBrains Mono,monospace;">
+                  <div style="font-size:8.5px; color:#67778c;">COOLING</div>
+                  <div style="font-size:9.5px; color:${this.coolingAlert ? '#ff8e92' : '#4ade80'}; font-weight:700;">${this.coolingAlert ? 'ALERT' : 'MONITORED'}</div>
+                </div>
               </div>
 
               <div class="al-diag-meta-grid">
@@ -559,9 +612,9 @@ class ALInfraTopology extends HTMLElement {
         </div>
 
         <div class="al-diag-statusline">
-          <span>Click or focus any node to trace its links.</span>
-          <span style="color:${this.linkDropped ? '#4ade80' : '#5faab5'};">
-            ${this.linkDropped ? 'SIMULATION: BKK to HHQ tunnel dropped. Hua Hin local replica stays online.' : 'STATUS: All 8 nodes active. 10 encrypted/monitored traces.'}
+          <span>Zone A &amp; Zone B are separate customer environments (0 shared links) · SIMULATION</span>
+          <span style="color:${this.coolingAlert ? '#ff8e92' : this.linkDropped ? '#4ade80' : '#5faab5'};">
+            ${this.coolingAlert ? 'SIMULATION (Zone B): Server room cooling alert active. Emergency response and room monitoring triggered.' : this.linkDropped ? 'SIMULATION (Zone A): BKK to HHQ tunnel dropped. Hua Hin local replica stays online.' : 'SIMULATION: 2 isolated environments, 8 nodes, 8 verified intra-zone links.'}
           </span>
         </div>
       </div>
@@ -576,7 +629,19 @@ class ALInfraTopology extends HTMLElement {
 
     this.querySelector('[data-toggle-drop]')?.addEventListener('click', () => {
       this.linkDropped = !this.linkDropped;
-      if (this.linkDropped) this.selectedId = 'huahin';
+      if (this.linkDropped) {
+        this.coolingAlert = false;
+        this.selectedId = 'huahin';
+      }
+      this.render();
+    });
+
+    this.querySelector('[data-toggle-cool]')?.addEventListener('click', () => {
+      this.coolingAlert = !this.coolingAlert;
+      if (this.coolingAlert) {
+        this.linkDropped = false;
+        this.selectedId = 'cooling';
+      }
       this.render();
     });
 
@@ -599,16 +664,16 @@ class ALInfraTopology extends HTMLElement {
 const AI_STAGES = [
   {
     id: 0,
-    short: 'Host Logs',
-    sub: 'Zabbix + Local',
+    short: 'Local Context',
+    sub: 'Private Input',
     zone: 'LOCAL PRIVATE OPS',
     color: '#5faab5',
     x: 82,
     y: 138,
-    runs: 'Server telemetry, Zabbix alerts, and workstation logs captured inside the internal network.',
+    runs: 'Local documents, logs, and scoped workspace context kept inside the operator environment.',
     boundary: 'Private internal data never leaves to public LLM APIs.',
-    link: '/sweet-infrastructure.html',
-    linkText: 'Sweet Monitoring Notes'
+    link: '/engineering/#ai',
+    linkText: 'Applied AI Notes'
   },
   {
     id: 1,
@@ -776,7 +841,7 @@ class ALAiFlow extends HTMLElement {
       <div class="al-diag-shell">
         <div class="al-diag-toolbar">
           <div style="font-family:JetBrains Mono,monospace; font-size:11px; color:#dfb044; letter-spacing:0.1em; text-transform:uppercase;">
-            Interactive AI Governance &amp; Control Pipeline
+            Human-in-the-Loop Engineering Workflow (Conceptual Pattern // SIMULATION)
           </div>
           <div style="display:flex; flex-wrap:wrap; gap:0.45rem;">
             ${this.simState === 'awaiting' ? `
@@ -875,5 +940,410 @@ class ALAiFlow extends HTMLElement {
   }
 }
 
+/* ==========================================================================
+   3. <al-case-sweet>: Sweet Two-City Deployment Sequence & Failover
+   ========================================================================== */
+
+const SWEET_STEPS = [
+  {
+    id: 0,
+    code: '01',
+    title: 'Repurposed Hosts',
+    sub: '2x Proxmox VE',
+    color: '#5faab5',
+    owner: 'IMPLEMENTED',
+    detail: 'Converted two existing computers into Proxmox VE hosts running segmented VMs and LXC containers with zero hypervisor licensing fees.',
+    outcome: 'Stable base for Bangkok (61) and Hua Hin (16) services.'
+  },
+  {
+    id: 1,
+    code: '02',
+    title: 'FreeIPA + SSSD',
+    sub: 'Identity & NFS',
+    color: '#5faab5',
+    owner: 'IMPLEMENTED',
+    detail: 'Deployed centralized Linux identity with SSSD caching, NFS home directories, and Google Workspace onboarding/offboarding workflows.',
+    outcome: '57 Xubuntu 24.04 LTS desktops + 4 Windows endpoints managed centrally.'
+  },
+  {
+    id: 2,
+    code: '03',
+    title: 'WireGuard + Replica',
+    sub: 'BKK to HHQ Failover',
+    color: '#22c55e',
+    owner: 'IMPLEMENTED',
+    detail: 'Connected Bangkok and Hua Hin over an encrypted WireGuard VPN with a local Hua Hin FreeIPA replica for branch continuity.',
+    outcome: '16 Hua Hin endpoints keep working if the Bangkok link drops.'
+  },
+  {
+    id: 3,
+    code: '04',
+    title: 'Ops & Automation',
+    sub: 'Zabbix + Ansible',
+    color: '#dfb044',
+    owner: 'IMPLEMENTED',
+    detail: 'Added Zabbix agents, NetBox IPAM, BookStack bilingual guides, Ansible/Semaphore, Terraform, Jenkins, and custom Atomator scripts.',
+    outcome: '~50% faster detection vs. user tickets; ~70% faster repeat setup vs. manual.'
+  }
+];
+
+class ALCaseSweet extends HTMLElement {
+  connectedCallback() {
+    injectDiagramStyles();
+    this.step = 2;
+    this.dropped = false;
+    this.render();
+  }
+
+  render() {
+    const active = SWEET_STEPS[this.step];
+    const nodes = SWEET_STEPS.map((s, idx) => {
+      const x = 108 + idx * 206;
+      const y = 104;
+      const isActive = idx === this.step;
+      const isFault = this.dropped && idx === 2;
+      const accent = isFault ? '#ff3b42' : s.color;
+      return `
+        ${idx < 3 ? `
+          <path d="M ${x + 76} ${y} L ${x + 130} ${y}" stroke="${this.dropped && idx === 1 ? '#ff3b42' : s.color}" stroke-width="2" stroke-opacity="0.32" fill="none" />
+          <path d="M ${x + 76} ${y} L ${x + 130} ${y}" stroke="${this.dropped && idx === 1 ? '#ff3b42' : s.color}" stroke-width="2" fill="none" class="${this.dropped && idx === 1 ? 'al-trace-fault' : 'al-trace-flow'}" />
+        ` : ''}
+        <g class="al-node-group" data-sw-step="${idx}" tabindex="0" role="button" aria-pressed="${isActive}" aria-label="${s.title}">
+          ${(isActive || isFault) ? `<rect x="${x - 80}" y="${y - 42}" width="160" height="84" rx="4" fill="none" stroke="${accent}" stroke-width="1.4" class="al-node-pulse" />` : ''}
+          <rect class="al-node-box" x="${x - 76}" y="${y - 38}" width="152" height="76" rx="2" fill="#0b1220" stroke="${isActive || isFault ? accent : 'rgba(245,242,235,0.22)'}" stroke-width="${isActive ? 2 : 1.1}" />
+          <rect x="${x - 76}" y="${y - 38}" width="152" height="3" fill="${accent}" />
+          <text x="${x - 64}" y="${y - 18}" fill="${accent}" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700">${isFault ? 'FAILOVER' : s.code}</text>
+          <text x="${x}" y="${y + 4}" text-anchor="middle" fill="#f5f2eb" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700">${s.title}</text>
+          <text x="${x}" y="${y + 22}" text-anchor="middle" fill="${isFault ? '#4ade80' : '#9aa7b8'}" font-family="JetBrains Mono, monospace" font-size="9">${isFault ? 'LOCAL REPLICA ON' : s.sub}</text>
+        </g>
+      `;
+    }).join('');
+
+    this.innerHTML = `
+      <div class="al-diag-shell">
+        <div class="al-diag-toolbar">
+          <div style="font-family:JetBrains Mono,monospace; font-size:11px; color:#5faab5; letter-spacing:0.1em; text-transform:uppercase;">
+            Sweet Two-City Deployment Sequence // 77 Endpoints
+          </div>
+          <button type="button" class="al-diag-btn al-diag-btn-danger" data-sw-drop aria-pressed="${this.dropped}">
+            ${this.dropped ? 'Restore BKK Link' : 'Simulate BKK Link Drop'}
+          </button>
+        </div>
+        <div class="al-diag-canvas-wrap">
+          <svg viewBox="0 0 834 195" class="al-diag-svg" role="img" aria-label="Sweet Communication deployment sequence diagram">
+            <rect width="834" height="195" fill="url(#alSwGrid)" />
+            <defs>
+              <pattern id="alSwGrid" width="22" height="22" patternUnits="userSpaceOnUse">
+                <path d="M 22 0 L 0 0 0 22" fill="none" stroke="rgba(95,170,181,0.08)" stroke-width="0.7" />
+              </pattern>
+            </defs>
+            ${nodes}
+          </svg>
+        </div>
+        <div class="al-stage-grid" aria-live="polite">
+          <div class="al-stage-pill">
+            <div class="al-diag-k" style="color:${active.color};">Stage ${active.code} // ${active.title}</div>
+            <div class="al-diag-v">${active.detail}</div>
+          </div>
+          <div class="al-stage-pill">
+            <div class="al-diag-k">Result</div>
+            <div class="al-diag-v">${active.outcome}</div>
+          </div>
+          <div class="al-stage-pill">
+            <div class="al-diag-k">Ownership</div>
+            <div class="al-diag-v" style="font-family:JetBrains Mono,monospace; color:#dfb044;">${active.owner}</div>
+          </div>
+        </div>
+        <div class="al-diag-statusline">
+          <span>Click any stage to inspect build details.</span>
+          <span style="color:${this.dropped ? '#4ade80' : '#5faab5'};">${this.dropped ? 'SIMULATION: BKK tunnel dropped. Hua Hin FreeIPA replica keeps 16 staff online.' : 'SIMULATION: Two-city link active.'}</span>
+        </div>
+      </div>
+    `;
+
+    this.querySelector('[data-sw-drop]')?.addEventListener('click', () => {
+      this.dropped = !this.dropped;
+      if (this.dropped) this.step = 2;
+      this.render();
+    });
+    this.querySelectorAll('[data-sw-step]').forEach((el) => {
+      const pick = () => { this.step = Number(el.dataset.swStep); this.render(); };
+      el.addEventListener('click', pick);
+      el.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); pick(); } });
+    });
+  }
+}
+
+/* ==========================================================================
+   4. <al-case-newwave>: New Wave Hub & Site Delivery Architecture
+   ========================================================================== */
+
+const NW_NODES = [
+  { id: 'hub', label: 'Central IT Hub', sub: 'SE / BE / NL', x: 420, y: 74, color: '#dfb044', owner: 'COORDINATED', detail: 'Group IT serving 5,000+ users across 25+ countries with central teams in Sweden, Belgium, and the Netherlands.' },
+  { id: 'jamf', label: 'Jamf Pro + ABM', sub: '~500 Macs', x: 138, y: 186, color: '#5faab5', owner: 'IMPLEMENTED & LED', detail: 'Built Jamf Pro + Apple Business Manager zero-touch enrollment from scratch and formed the 2 to 3 person MacOps team.' },
+  { id: 'dc', label: 'VMware & DR', sub: 'Arcserve + Tape', x: 420, y: 186, color: '#ff3b42', owner: 'LED & SUPPORTED', detail: 'VMware vSphere/ESXi, Dell PowerEdge/SAN/UPS, 2-person backup team, restore drills, and server-room cooling failure response.' },
+  { id: 'm365', label: 'M365 & Intune', sub: '12 & 10 Teams', x: 702, y: 186, color: '#dfb044', owner: 'LED', detail: 'Led the 12-person M365/Entra ID migration team (~30 subsidiaries) and the 10-person KACE-to-Intune Windows MDM team.' },
+  { id: 'hotel', label: 'Kosta Art Hotel', sub: 'PMS / Wi-Fi / AV', x: 180, y: 292, color: '#5faab5', owner: 'SUPPORTED', detail: 'Reopening IT: Hotsoft PMS, POS, segmented guest/staff Wi-Fi, key-cards, restaurant displays, spa, and conference AV.' },
+  { id: 'arena', label: 'CRAFT Arena', sub: 'Venue Build', x: 420, y: 292, color: '#5faab5', owner: 'SUPPORTED', detail: 'New venue build network, Wi-Fi infrastructure, and visitor-facing POS operations.' },
+  { id: 'factory', label: 'Factory & Logistics', sub: 'Zebra / Print', x: 660, y: 292, color: '#22c55e', owner: 'SUPPORTED', detail: 'Glassworks manufacturing, outlet/shops, Zebra mobile computers, label printers, and 3-person print team.' }
+];
+
+const NW_LINKS = [
+  ['hub', 'jamf'], ['hub', 'dc'], ['hub', 'm365'],
+  ['dc', 'hotel'], ['dc', 'arena'], ['dc', 'factory']
+];
+
+class ALCaseNewWave extends HTMLElement {
+  connectedCallback() {
+    injectDiagramStyles();
+    this.selected = 'jamf';
+    this.render();
+  }
+
+  render() {
+    const sel = NW_NODES.find((n) => n.id === this.selected) || NW_NODES[0];
+    const linksSvg = NW_LINKS.map(([aId, bId]) => {
+      const a = NW_NODES.find((n) => n.id === aId);
+      const b = NW_NODES.find((n) => n.id === bId);
+      const hi = aId === sel.id || bId === sel.id;
+      const d = `M ${a.x} ${a.y} L ${b.x} ${b.y}`;
+      return `<path d="${d}" stroke="${hi ? sel.color : '#5faab5'}" stroke-width="${hi ? 2.4 : 1.3}" stroke-opacity="${hi ? 0.92 : 0.25}" fill="none" class="${hi ? 'al-trace-fast' : 'al-trace-flow'}" />`;
+    }).join('');
+
+    const nodesSvg = NW_NODES.map((n) => {
+      const active = n.id === sel.id;
+      return `
+        <g class="al-node-group" data-nw="${n.id}" tabindex="0" role="button" aria-pressed="${active}" aria-label="${n.label}">
+          ${active ? `<rect x="${n.x - 76}" y="${n.y - 31}" width="152" height="62" rx="4" fill="none" stroke="${n.color}" stroke-width="1.4" class="al-node-pulse" />` : ''}
+          <rect class="al-node-box" x="${n.x - 72}" y="${n.y - 27}" width="144" height="54" rx="2" fill="#0b1220" stroke="${active ? n.color : 'rgba(245,242,235,0.22)'}" stroke-width="${active ? 2 : 1.1}" />
+          <rect x="${n.x - 72}" y="${n.y - 27}" width="4" height="54" fill="${n.color}" />
+          <text x="${n.x - 58}" y="${n.y - 4}" fill="#f5f2eb" font-family="Space Grotesk, sans-serif" font-size="11.5" font-weight="700">${n.label}</text>
+          <text x="${n.x - 58}" y="${n.y + 14}" fill="#9aa7b8" font-family="JetBrains Mono, monospace" font-size="9">${n.sub}</text>
+        </g>
+      `;
+    }).join('');
+
+    this.innerHTML = `
+      <div class="al-diag-shell">
+        <div class="al-diag-toolbar">
+          <div style="font-family:JetBrains Mono,monospace; font-size:11px; color:#dfb044; letter-spacing:0.1em; text-transform:uppercase;">
+            New Wave Group &amp; Kosta Site Delivery Map // SIMULATION
+          </div>
+          <span style="font-family:JetBrains Mono,monospace; font-size:10px; color:#9aa7b8;">Click any workstream</span>
+        </div>
+        <div class="al-diag-canvas-wrap">
+          <svg viewBox="0 0 840 348" class="al-diag-svg" role="img" aria-label="New Wave Group enterprise and site delivery architecture">
+            <rect width="840" height="348" fill="url(#alNwGrid)" />
+            <defs>
+              <pattern id="alNwGrid" width="22" height="22" patternUnits="userSpaceOnUse">
+                <path d="M 22 0 L 0 0 0 22" fill="none" stroke="rgba(223,176,68,0.07)" stroke-width="0.7" />
+              </pattern>
+            </defs>
+            ${linksSvg}
+            ${nodesSvg}
+          </svg>
+        </div>
+        <div class="al-stage-grid" aria-live="polite">
+          <div class="al-stage-pill" style="grid-column: span 2;">
+            <div class="al-diag-k" style="color:${sel.color};">${sel.label} // ${sel.sub}</div>
+            <div class="al-diag-v">${sel.detail}</div>
+          </div>
+          <div class="al-stage-pill">
+            <div class="al-diag-k">Role Scope</div>
+            <div class="al-diag-v" style="font-family:JetBrains Mono,monospace; color:#dfb044;">${sel.owner}</div>
+          </div>
+        </div>
+      </div>
+    `;
+
+    this.querySelectorAll('[data-nw]').forEach((el) => {
+      const pick = () => { this.selected = el.dataset.nw; this.render(); };
+      el.addEventListener('click', pick);
+      el.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); pick(); } });
+    });
+  }
+}
+
+/* ==========================================================================
+   5. <al-case-m365>: Staged Microsoft 365 & Entra ID Migration Sequence
+   ========================================================================== */
+
+const M365_STAGES = [
+  { code: '01', title: 'Discovery & Health', sub: 'AD & File Servers', owner: 'LED', color: '#5faab5', detail: 'Audited aging file servers, data volume, active users, and business deadlines with PMO and local IT contacts.' },
+  { code: '02', title: 'Structure & Cleanup', sub: 'SharePoint Design', owner: 'LED & COORDINATED', color: '#dfb044', detail: 'Standardized SharePoint/OneDrive folder structures, migration tooling, and access permissions before copying live data.' },
+  { code: '03', title: 'Pilot & Cutover', sub: 'AD to Entra ID', owner: 'LED', color: '#22c55e', detail: 'Ran pilot subsidiary moves, verified user access, handled troubleshooting, and guided staff through the new workflow.' },
+  { code: '04', title: '~30 Subsidiaries', sub: '5,000+ Users', owner: 'LED (12-PERSON TEAM)', color: '#ff3b42', detail: 'Scaled the repeatable playbook across ~30 subsidiaries while coordinating parallel KACE-to-Intune Windows MDM migration work.' }
+];
+
+class ALCaseM365 extends HTMLElement {
+  connectedCallback() {
+    injectDiagramStyles();
+    this.idx = 0;
+    this.render();
+  }
+
+  render() {
+    const cur = M365_STAGES[this.idx];
+    const svgNodes = M365_STAGES.map((s, i) => {
+      const x = 108 + i * 206;
+      const y = 96;
+      const active = i === this.idx;
+      return `
+        ${i < 3 ? `<path d="M ${x + 76} ${y} L ${x + 130} ${y}" stroke="${i < this.idx ? '#22c55e' : s.color}" stroke-width="2" fill="none" class="al-trace-flow" />` : ''}
+        <g class="al-node-group" data-m365="${i}" tabindex="0" role="button" aria-pressed="${active}" aria-label="${s.title}">
+          ${active ? `<rect x="${x - 80}" y="${y - 40}" width="160" height="80" rx="4" fill="none" stroke="${s.color}" stroke-width="1.4" class="al-node-pulse" />` : ''}
+          <rect class="al-node-box" x="${x - 76}" y="${y - 36}" width="152" height="72" rx="2" fill="#0b1220" stroke="${active ? s.color : 'rgba(245,242,235,0.22)'}" stroke-width="${active ? 2 : 1.1}" />
+          <rect x="${x - 76}" y="${y - 36}" width="152" height="3" fill="${s.color}" />
+          <text x="${x - 64}" y="${y - 16}" fill="${s.color}" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700">${s.code}</text>
+          <text x="${x}" y="${y + 4}" text-anchor="middle" fill="#f5f2eb" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700">${s.title}</text>
+          <text x="${x}" y="${y + 22}" text-anchor="middle" fill="#9aa7b8" font-family="JetBrains Mono, monospace" font-size="9">${s.sub}</text>
+        </g>
+      `;
+    }).join('');
+
+    this.innerHTML = `
+      <div class="al-diag-shell">
+        <div class="al-diag-toolbar">
+          <div style="font-family:JetBrains Mono,monospace; font-size:11px; color:#5faab5; letter-spacing:0.1em; text-transform:uppercase;">
+            M365 &amp; Entra ID Migration Playbook // 12-Person Team
+          </div>
+          <span style="font-family:JetBrains Mono,monospace; font-size:10px; color:#dfb044;">~30 Subsidiaries · 5,000+ Users</span>
+        </div>
+        <div class="al-diag-canvas-wrap">
+          <svg viewBox="0 0 834 182" class="al-diag-svg" role="img" aria-label="Microsoft 365 migration sequence">
+            <rect width="834" height="182" fill="url(#alM365Grid)" />
+            <defs>
+              <pattern id="alM365Grid" width="22" height="22" patternUnits="userSpaceOnUse">
+                <path d="M 22 0 L 0 0 0 22" fill="none" stroke="rgba(95,170,181,0.08)" stroke-width="0.7" />
+              </pattern>
+            </defs>
+            ${svgNodes}
+          </svg>
+        </div>
+        <div class="al-stage-grid" aria-live="polite">
+          <div class="al-stage-pill" style="grid-column: span 2;">
+            <div class="al-diag-k" style="color:${cur.color};">Phase ${cur.code} // ${cur.title}</div>
+            <div class="al-diag-v">${cur.detail}</div>
+          </div>
+          <div class="al-stage-pill">
+            <div class="al-diag-k">Ownership</div>
+            <div class="al-diag-v" style="font-family:JetBrains Mono,monospace; color:#dfb044;">${cur.owner}</div>
+          </div>
+        </div>
+      </div>
+    `;
+
+    this.querySelectorAll('[data-m365]').forEach((el) => {
+      const pick = () => { this.idx = Number(el.dataset.m365); this.render(); };
+      el.addEventListener('click', pick);
+      el.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); pick(); } });
+    });
+  }
+}
+
+/* ==========================================================================
+   6. <al-pathone-arch>: Unified PathOne Applied AI & Trust Boundary Map
+   ========================================================================== */
+
+const PO_NODES = [
+  { id: 'ops', label: 'PathOps RBAC', sub: 'Staff Console', status: 'LIVE CONSOLE', x: 112, y: 114, color: '#ff3b42', boundary: 'Server-resolved App Check identity; author cannot approve own release.', audit: 'Firestore transactions record immutable approval receipts.', href: '/pathops/', cta: 'Open PathOps' },
+  { id: 'contract', label: 'Typed Contract', sub: 'Schema & Digest', status: 'GATE', x: 296, y: 114, color: '#dfb044', boundary: 'Closed schema with 7 explicit failure states; no blind rendering.', audit: 'Rejects missing, stale, or mismatched SHA-256 digests.', href: '/product-engineering.html', cta: 'Read Tech Notes' },
+  { id: 'move', label: 'PathMove', sub: 'Objective Intake', status: 'LIVE DEMO', x: 480, y: 114, color: '#5faab5', boundary: 'Public-safe read projections only; device-local fictional demo records.', audit: 'Typed adapter validates contract version and content digest before rendering.', href: '/pathmove/', cta: 'Open PathMove' },
+  { id: 'assure', label: 'PathAssure', sub: '7-Site Readiness', status: 'STANDALONE APP', x: 694, y: 74, color: '#22c55e', boundary: 'Independent assurance platform with control definitions, evidence, expiry dates, and blocker gates.', audit: 'Append-only audit trail across 7 seeded demo sites. Not wired to PathOps.', href: '/pathassure/', cta: 'Open PathAssure' },
+  { id: 'slm', label: 'Local SLM Triage', sub: 'Ollama / LM Studio', status: 'STANDALONE LAB', x: 694, y: 162, color: '#dfb044', boundary: 'Independent local log-summarization prototype on private hardware.', audit: 'Human reviews every suggestion before any config change. Not wired to PathOps.', href: '/engineering/#ai', cta: 'Applied AI Notes' }
+];
+
+const PO_LINKS = [
+  ['ops', 'contract'], ['contract', 'move']
+];
+
+class ALPathOneArch extends HTMLElement {
+  connectedCallback() {
+    injectDiagramStyles();
+    this.sel = 'ops';
+    this.render();
+  }
+
+  render() {
+    const cur = PO_NODES.find((n) => n.id === this.sel) || PO_NODES[0];
+    const edges = PO_LINKS.map(([aId, bId]) => {
+      const a = PO_NODES.find((n) => n.id === aId);
+      const b = PO_NODES.find((n) => n.id === bId);
+      const hi = aId === cur.id || bId === cur.id;
+      const d = `M ${a.x + 68} ${a.y} L ${b.x - 68} ${b.y}`;
+      return `<path d="${d}" stroke="${hi ? cur.color : '#5faab5'}" stroke-width="${hi ? 2.4 : 1.5}" stroke-opacity="${hi ? 0.95 : 0.35}" fill="none" class="${hi ? 'al-trace-fast' : 'al-trace-flow'}" />`;
+    }).join('');
+
+    const nodes = PO_NODES.map((n) => {
+      const active = n.id === cur.id;
+      return `
+        <g class="al-node-group" data-po="${n.id}" tabindex="0" role="button" aria-pressed="${active}" aria-label="${n.label}: ${n.status}">
+          ${active ? `<rect x="${n.x - 72}" y="${n.y - 34}" width="144" height="68" rx="4" fill="none" stroke="${n.color}" stroke-width="1.4" class="al-node-pulse" />` : ''}
+          <rect class="al-node-box" x="${n.x - 68}" y="${n.y - 30}" width="136" height="60" rx="2" fill="#0b1220" stroke="${active ? n.color : 'rgba(245,242,235,0.22)'}" stroke-width="${active ? 2 : 1.1}" />
+          <rect x="${n.x - 68}" y="${n.y - 30}" width="136" height="3" fill="${n.color}" />
+          <text x="${n.x - 58}" y="${n.y - 12}" fill="${n.color}" font-family="JetBrains Mono, monospace" font-size="8.2" font-weight="700">${n.status}</text>
+          <text x="${n.x}" y="${n.y + 6}" text-anchor="middle" fill="#f5f2eb" font-family="Space Grotesk, sans-serif" font-size="11.5" font-weight="700">${n.label}</text>
+          <text x="${n.x}" y="${n.y + 22}" text-anchor="middle" fill="#9aa7b8" font-family="JetBrains Mono, monospace" font-size="8.8">${n.sub}</text>
+        </g>
+      `;
+    }).join('');
+
+    this.innerHTML = `
+      <div class="al-diag-shell">
+        <div class="al-diag-toolbar">
+          <div style="font-family:JetBrains Mono,monospace; font-size:11px; color:#5faab5; letter-spacing:0.1em; text-transform:uppercase;">
+            Unified PathOne Suite Architecture &amp; Trust Boundaries
+          </div>
+          <span style="font-family:JetBrains Mono,monospace; font-size:10px; color:#dfb044;">Live Demo · Live App · Prototype</span>
+        </div>
+        <div class="al-diag-canvas-wrap">
+          <svg viewBox="0 0 792 228" class="al-diag-svg" role="img" aria-label="Unified PathOne architecture diagram">
+            <rect width="792" height="228" fill="url(#alPoGrid)" />
+            <defs>
+              <pattern id="alPoGrid" width="22" height="22" patternUnits="userSpaceOnUse">
+                <path d="M 22 0 L 0 0 0 22" fill="none" stroke="rgba(95,170,181,0.08)" stroke-width="0.7" />
+              </pattern>
+            </defs>
+            <rect x="26" y="34" width="536" height="162" rx="2" fill="rgba(95,170,181,0.035)" stroke="rgba(95,170,181,0.28)" stroke-dasharray="4 4" />
+            <text x="38" y="52" fill="#5faab5" font-family="JetBrains Mono, monospace" font-size="8.8" letter-spacing="1">RELEASE PIPELINE (CONNECTED): PATHOPS TO PATHMOVE</text>
+            <line x1="590" y1="34" x2="590" y2="196" stroke="rgba(245,242,235,0.16)" stroke-width="1" stroke-dasharray="3 5" />
+            <rect x="562" y="106" width="56" height="16" rx="2" fill="#060a12" stroke="rgba(245,242,235,0.22)" stroke-width="0.8" />
+            <text x="590" y="117" text-anchor="middle" fill="#67778c" font-family="JetBrains Mono, monospace" font-size="7" letter-spacing="0.6">SEPARATE</text>
+            <rect x="616" y="34" width="156" height="162" rx="2" fill="rgba(223,176,68,0.03)" stroke="rgba(223,176,68,0.26)" stroke-dasharray="4 4" />
+            <text x="694" y="28" text-anchor="middle" fill="#dfb044" font-family="JetBrains Mono, monospace" font-size="8.2" letter-spacing="0.9">INDEPENDENT PROJECTS</text>
+            ${edges}
+            ${nodes}
+          </svg>
+        </div>
+        <div class="al-stage-grid" aria-live="polite">
+          <div class="al-stage-pill">
+            <div class="al-diag-k" style="color:${cur.color};">${cur.label} // ${cur.status}</div>
+            <div class="al-diag-v">${cur.boundary}</div>
+          </div>
+          <div class="al-stage-pill">
+            <div class="al-diag-k">Validation &amp; Audit</div>
+            <div class="al-diag-v">${cur.audit}</div>
+          </div>
+          <div class="al-stage-pill" style="display:flex; flex-direction:column; justify-content:space-between; gap:0.5rem;">
+            <div class="al-diag-k">Status Distinction</div>
+            <div class="al-diag-v" style="font-family:JetBrains Mono,monospace; font-size:11px; color:#f5f2eb;">${cur.status}</div>
+            <a href="${cur.href}" style="font-family:JetBrains Mono,monospace; font-size:11px; color:#dfb044; text-decoration:none;">${cur.cta} →</a>
+          </div>
+        </div>
+      </div>
+    `;
+
+    this.querySelectorAll('[data-po]').forEach((el) => {
+      const pick = () => { this.sel = el.dataset.po; this.render(); };
+      el.addEventListener('click', pick);
+      el.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); pick(); } });
+    });
+  }
+}
+
 if (!customElements.get('al-infra-topology')) customElements.define('al-infra-topology', ALInfraTopology);
 if (!customElements.get('al-ai-flow')) customElements.define('al-ai-flow', ALAiFlow);
+if (!customElements.get('al-case-sweet')) customElements.define('al-case-sweet', ALCaseSweet);
+if (!customElements.get('al-case-newwave')) customElements.define('al-case-newwave', ALCaseNewWave);
+if (!customElements.get('al-case-m365')) customElements.define('al-case-m365', ALCaseM365);
+if (!customElements.get('al-pathone-arch')) customElements.define('al-pathone-arch', ALPathOneArch);

@@ -15,14 +15,14 @@ const STAGE_META = [
   {
     label: '01 // VIRTUALIZATION & COMPUTE',
     left: '2x PROXMOX VE · VMWARE vSPHERE · FREEIPA',
-    right: 'SCALE: 77 → 5,000+ USERS',
+    right: 'SWEET (77) · NEW WAVE (5,000+)',
     gaugeVal: 77,
     gaugeUnit: 'NODES',
   },
   {
     label: '02 // MULTI-SITE NETWORKS & CABLING',
-    left: 'WIREGUARD VPN · PALO ALTO · ARUBA / MERAKI · NETBOX',
-    right: 'BKK ↔ HUA HIN ↔ SWEDEN',
+    left: 'WIREGUARD VPN · FREEIPA FAILOVER · ZABBIX · NETBOX',
+    right: 'BKK ↔ HUA HIN (SWEET)',
     gaugeVal: 99.9,
     gaugeUnit: 'LINK',
   },
@@ -272,24 +272,22 @@ class ALCadStage extends HTMLElement {
       const nodes = compact
         ? [
             { x: w * 0.26, y: h * 0.30, label: 'BANGKOK CORE', sub: '61 CLIENTS · PROXMOX', accent: '#e11d24' },
-            { x: w * 0.74, y: h * 0.30, label: 'WIREGUARD VPN', sub: 'TUNNEL · VLANS', accent: '#dfb044' },
+            { x: w * 0.74, y: h * 0.30, label: 'WIREGUARD VPN', sub: 'BKK TO HHQ TUNNEL', accent: '#dfb044' },
             { x: w * 0.26, y: h * 0.64, label: 'HUA HIN EDGE', sub: '16 CLIENTS · FAILOVER', accent: '#22c55e' },
-            { x: w * 0.74, y: h * 0.64, label: 'SWEDEN / EU IT', sub: '5,000+ USERS', accent: '#f6f5f0' },
+            { x: w * 0.74, y: h * 0.64, label: 'FREEIPA + ZABBIX', sub: 'IDENTITY · MONITORING', accent: '#5faab5' },
           ]
         : [
             { x: w * 0.22 + pxShift, y: h * 0.54 + pyShift, label: 'BANGKOK CORE', sub: '61 CLIENTS · 2x PROXMOX', accent: '#e11d24' },
-            { x: w * 0.50 + pxShift, y: h * 0.34 + pyShift, label: 'WIREGUARD VPN', sub: 'ENCRYPTED TUNNEL · VLANS', accent: '#dfb044' },
+            { x: w * 0.50 + pxShift, y: h * 0.34 + pyShift, label: 'WIREGUARD VPN', sub: 'BKK TO HHQ TUNNEL', accent: '#dfb044' },
             { x: w * 0.77 + pxShift, y: h * 0.56 + pyShift, label: 'HUA HIN EDGE', sub: '16 CLIENTS · IPA FAILOVER', accent: '#22c55e' },
-            { x: w * 0.50 + pxShift, y: h * 0.72 + pyShift, label: 'SWEDEN / EU IT', sub: '5,000+ USERS · PALO ALTO', accent: '#f6f5f0' },
+            { x: w * 0.50 + pxShift, y: h * 0.72 + pyShift, label: 'FREEIPA + ZABBIX', sub: 'IDENTITY · MONITORING', accent: '#5faab5' },
           ];
 
       const edges = [
         [0, 1],
         [1, 2],
-        [0, 2],
         [0, 3],
-        [1, 3],
-        [2, 3],
+        [3, 2],
       ];
 
       edges.forEach(([a, b], idx) => {
@@ -390,14 +388,14 @@ class ALCadStage extends HTMLElement {
       const hubW = compact ? 116 : 132;
       const hubs = compact
         ? [
-            { x: 12, y: 46, name: 'SWEDEN // KOSTA', val: '~500 MACS' },
-            { x: w - hubW - 12, y: 46, name: 'BENELUX // EU', val: '30 MIGRATIONS' },
-            { x: (w - hubW) / 2, y: h - 72, name: 'BANGKOK // GMT+7', val: 'ATOMATOR SLM' },
+            { x: 12, y: 46, name: 'NEW WAVE // KOSTA', val: '~500 MACS' },
+            { x: w - hubW - 12, y: 46, name: 'NEW WAVE // EU', val: '~30 M365' },
+            { x: (w - hubW) / 2, y: h - 72, name: 'OPEN SOURCE // LAB', val: 'ATOMATOR' },
           ]
         : [
-            { x: cx - R * 1.15, y: cy - R * 0.45, name: 'SWEDEN // KOSTA', val: '~500 MACS' },
-            { x: cx + R * 0.55, y: cy + R * 0.32, name: 'BANGKOK // GMT+7', val: 'ATOMATOR SLM' },
-            { x: cx + R * 0.45, y: cy - R * 0.62, name: 'BENELUX // EU', val: '30 MIGRATIONS' },
+            { x: cx - R * 1.15, y: cy - R * 0.45, name: 'NEW WAVE // KOSTA', val: '~500 MACS' },
+            { x: cx + R * 0.55, y: cy + R * 0.32, name: 'OPEN SOURCE // LAB', val: 'ATOMATOR' },
+            { x: cx + R * 0.45, y: cy - R * 0.62, name: 'NEW WAVE // EU', val: '~30 M365' },
           ];
 
       hubs.forEach((hub) => {
