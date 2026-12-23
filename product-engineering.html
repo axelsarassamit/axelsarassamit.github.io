@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>PathMove, PathOps &amp; PathAssure Architecture | Axel Loosme</title>
-  <meta name="description" content="Architecture notes on the three PathOne products I built: PathMove customer intake, PathOps RBAC release console, and PathAssure continuous operational assurance." />
+  <meta name="description" content="Public-safe architecture overview of PathMove & PathOps (PathOne Technologies) in React 19, TypeScript, Vite, Tailwind CSS, Express, and Firebase, plus PathAssure operational assurance." />
   <meta name="author" content="Rikard Axel Loosme" />
   <meta name="robots" content="index, follow" />
   <meta name="theme-color" content="#060a12" />
@@ -12,22 +12,22 @@
   <meta property="og:site_name" content="Axel Loosme" />
   <meta property="og:locale" content="en_US" />
   <meta property="og:title" content="PathMove, PathOps &amp; PathAssure Architecture | Axel Loosme" />
-  <meta property="og:description" content="React/TypeScript customer intake, RBAC staff console with Firestore release transactions, and continuous IT readiness assurance." />
+  <meta property="og:description" content="Dual-surface PathMove & PathOps platform (14 departments, 18 roles, dual approvals, 13 audit domains, governed Gemini) plus PathAssure readiness." />
   <meta property="og:image" content="https://axelsarassamit.github.io/assets/engineering/pathops-approvals.webp" />
   <meta property="og:url" content="https://axelsarassamit.github.io/product-engineering.html" />
   <meta property="og:type" content="article" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="PathMove, PathOps &amp; PathAssure Architecture | Axel Loosme" />
-  <meta name="twitter:description" content="React/TypeScript customer intake, RBAC staff console with Firestore release transactions, and continuous IT readiness assurance." />
+  <meta name="twitter:description" content="Dual-surface PathMove & PathOps platform (14 departments, 18 roles, dual approvals, 13 audit domains, governed Gemini) plus PathAssure readiness." />
   <meta name="twitter:image" content="https://axelsarassamit.github.io/assets/engineering/pathops-approvals.webp" />
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "TechArticle",
-    "headline": "PathMove, PathOps & PathAssure: Suite Architecture & Release Controls",
+    "headline": "PathMove, PathOps & PathAssure: Platform Architecture Overview",
     "url": "https://axelsarassamit.github.io/product-engineering.html",
-    "description": "Technical architecture notes on PathMove, PathOps, and PathAssure built by Rikard Axel Loosme.",
+    "description": "Public-safe architecture overview of PathMove & PathOps (PathOne Technologies) and PathAssure built by Rikard Axel Loosme.",
     "author": {
       "@type": "Person",
       "name": "Rikard Axel Loosme",
@@ -41,9 +41,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/app.css?v=20261223c" />
+  <link rel="stylesheet" href="/assets/app.css?v=20261223f" />
   <script type="module" src="/assets/app.js"></script>
-  <script type="module" src="/assets/js/diagrams.js?v=20261223d"></script>
+  <script type="module" src="/assets/js/diagrams.js?v=20261223f"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -58,7 +58,7 @@
           <span aria-hidden="true">/</span>
           <span>PathOne Architecture</span>
         </div>
-        <span>PathOne Suite · Technical Notes</span>
+        <span>PathOne Technologies · Technical Overview</span>
       </div>
 
       <div class="max-w-4xl space-y-4">
@@ -66,18 +66,16 @@
           PathMove, PathOps &amp; PathAssure.
         </h1>
         <p class="text-base sm:text-lg text-muted leading-relaxed">
-          How I split the PathOne suite into three separate tools (customer intake, staff release approval, and operational assurance) so permissions, evidence, and version digests never blur together.
+          PathMove &amp; PathOps (parent brand: PathOne Technologies) is a dual-surface mobility and enterprise operations platform built in a unified React 19, TypeScript, Vite, Tailwind CSS, Express, and Firebase codebase, alongside my standalone PathAssure operational readiness app.
         </p>
         <div class="status-callout">
           <strong>Current Development Scope</strong>
-          PathMove is a working demo with fictional, device-local records. PathOps combines a synthetic staff console with implemented release-preparation and public-content functions. PathAssure is now a live Firebase-backed workspace (<a href="https://pathassure.ai.studio" target="_blank" rel="noopener noreferrer" class="text-accent hover:underline">pathassure.ai.studio</a>) with a 7-site seeded Thailand demo portfolio, 12 telemetry collector templates, and append-only Firestore audit rules.
+          PathMove &amp; PathOps are verified locally in zero-cost emulator development across 32 active regression test suites (244 passing tests, 0 failures, 0 skipped): 10 unit suites (102 tests), 10 Firestore Security Rules emulator suites, 10 authenticated API emulator suites, and 2 recovery suites, plus 0-error TypeScript, security-rules lint, and production bundle checks. No production deployment is live yet. PathAssure is a separate live Firebase-backed workspace (<a href="https://pathassure.ai.studio" target="_blank" rel="noopener noreferrer" class="text-accent hover:underline">pathassure.ai.studio</a>) with a 7-site seeded Thailand demo portfolio, 12 telemetry collector templates, and append-only audit controls.
         </div>
         <div class="flex flex-wrap items-center gap-3 pt-1">
-          <a href="/pathmove/" class="btn-primary text-xs font-mono uppercase tracking-wider">PathMove Showcase →</a>
-          <a href="/pathops/" class="btn-primary text-xs font-mono uppercase tracking-wider">PathOps Showcase →</a>
-          <a href="/pathassure/" class="btn-primary text-xs font-mono uppercase tracking-wider">PathAssure Showcase →</a>
-          <a href="https://visa-guide-dd231.web.app/" target="_blank" rel="noopener noreferrer" class="btn-ghost text-xs font-mono uppercase tracking-wider">Live PathMove ↗</a>
-          <a href="https://visa-guide-dd231.web.app/pathops/" target="_blank" rel="noopener noreferrer" class="btn-ghost text-xs font-mono uppercase tracking-wider">Live PathOps ↗</a>
+          <a href="/pathmove/" class="btn-primary text-xs font-mono uppercase tracking-wider">PathMove Overview →</a>
+          <a href="/pathops/" class="btn-primary text-xs font-mono uppercase tracking-wider">PathOps Overview →</a>
+          <a href="/pathassure/" class="btn-primary text-xs font-mono uppercase tracking-wider">PathAssure Overview →</a>
           <a href="https://pathassure.ai.studio" target="_blank" rel="noopener noreferrer" class="btn-ghost text-xs font-mono uppercase tracking-wider">Live PathAssure ↗</a>
         </div>
       </div>
@@ -85,23 +83,23 @@
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 pt-4 border-t border-line">
         <div class="space-y-1">
           <div class="font-mono text-xs text-accent">PathMove</div>
-          <div class="font-display text-lg font-bold text-ink">React + TypeScript</div>
-          <div class="text-xs text-muted">Typed content contract &amp; guided intake demo</div>
+          <div class="font-display text-lg font-bold text-ink">4 External Portals</div>
+          <div class="text-xs text-muted">PathFinder, library, Google Maps directory &amp; partner portals</div>
         </div>
         <div class="space-y-1">
           <div class="font-mono text-xs text-accent">PathOps</div>
-          <div class="font-display text-lg font-bold text-ink">RBAC &amp; Audit</div>
-          <div class="text-xs text-muted">Exact-version SHA-256 release preparation</div>
+          <div class="font-display text-lg font-bold text-ink">31 Workspaces · 14 Depts</div>
+          <div class="text-xs text-muted">18 canonical roles, fail-closed SoD &amp; 13 audit domains</div>
         </div>
         <div class="space-y-1">
-          <div class="font-mono text-xs text-accent">Backend</div>
-          <div class="font-display text-lg font-bold text-ink">Atomic Transactions</div>
-          <div class="text-xs text-muted">App Check, deny-all rules &amp; idempotency</div>
+          <div class="font-mono text-xs text-accent">Applied AI</div>
+          <div class="font-display text-lg font-bold text-ink">Governed Gemini</div>
+          <div class="text-xs text-muted">6-level authority, kill switches &amp; zero autonomous prod execution</div>
         </div>
         <div class="space-y-1">
-          <div class="font-mono text-xs text-accent">PathAssure</div>
-          <div class="font-display text-lg font-bold text-ink">Live Assurance App</div>
-          <div class="text-xs text-muted">7 sites, 12 collectors &amp; append-only audit</div>
+          <div class="font-mono text-xs text-accent">Verification</div>
+          <div class="font-display text-lg font-bold text-ink">32 Suites / 244 Tests</div>
+          <div class="text-xs text-muted">Zero-cost local/emulator dev · No prod deployment yet</div>
         </div>
       </div>
     </section>
@@ -113,172 +111,158 @@
         <div class="surface-card p-4 space-y-3">
           <div class="font-mono text-xs text-accent">On This Page</div>
           <nav aria-label="Page sections" class="flex flex-col gap-0.5">
-            <a class="toc-link" href="#separation">01. Responsibilities</a>
+            <a class="toc-link" href="#separation">01. Dual-Surface Design</a>
             <a class="toc-link" href="#pathmove-engineering">02. PathMove</a>
-            <a class="toc-link" href="#content-contract">03. Content Contract</a>
-            <a class="toc-link" href="#pathops-engineering">04. PathOps</a>
-            <a class="toc-link" href="#release-controls">05. Release Controls</a>
-            <a class="toc-link" href="#pathassure-engineering">06. PathAssure</a>
-            <a class="toc-link" href="#assurance-model">07. Evidence &amp; Scoring</a>
-            <a class="toc-link" href="#verification">08. Testing &amp; Next Work</a>
+            <a class="toc-link" href="#pathops-engineering">03. PathOps</a>
+            <a class="toc-link" href="#release-controls">04. Security &amp; AI Controls</a>
+            <a class="toc-link" href="#pathassure-engineering">05. PathAssure</a>
+            <a class="toc-link" href="#assurance-model">06. Evidence &amp; Scoring</a>
+            <a class="toc-link" href="#verification">07. Verification &amp; Status</a>
           </nav>
         </div>
         <div class="surface-card p-4 space-y-2.5 text-xs">
           <div class="font-mono text-accent">Stack &amp; Controls</div>
           <p class="font-mono text-muted leading-relaxed">
-            React · Vite · TypeScript · Firestore Transactions · SHA-256 Digest · App Check · Emulator Tests
+            React 19 · TypeScript · Vite · Tailwind CSS 4 · Node.js &amp; Express · Firebase Auth &amp; Firestore · Google Maps · Server-Side Gemini · Vitest &amp; Supertest Emulators
           </p>
         </div>
       </aside>
 
       <div class="lg:col-span-9 space-y-6 tech-prose">
           <section id="separation" class="tech-section">
-            <div class="tech-eyebrow">01. Separating the Jobs</div>
-            <h2>The customer and the reviewer need different things.</h2>
-            <p>A customer needs to understand the next step in their own journey. A member of staff needs to understand the work assigned to them, the information behind it and which actions they are allowed to take. A release needs to identify exactly which version was approved.</p>
-            <p>I am keeping those responsibilities separate. PathMove presents the customer journey and customer-safe content. PathOps holds the staff workflows and release controls. The content contract defines what can cross between them.</p>
-            <p>This matters because an attractive interface does not decide who has authority. A button can show an action, but the backend still needs to establish who is making the request, which product and environment it applies to, and whether the action is permitted.</p>
-            <p>PathAssure looks at a different point in the work: whether an operation is ready to launch and whether the evidence still supports confidence in it afterwards. I have developed that product structure and the proposed lifecycle, while keeping it clear that the platform remains to be built.</p>
+            <div class="tech-eyebrow">01. Dual-Surface Platform</div>
+            <h2>One unified codebase, five strictly scoped application surfaces.</h2>
+            <p>PathMove &amp; PathOps (parent brand: PathOne Technologies) is a dual-surface Thailand mobility portal and internal business operations platform built in a unified React 19, TypeScript, Vite, Tailwind CSS, Express, and Firebase codebase.</p>
+            <p>Users enter through one of five strictly separated surfaces: public PathMove guidance, the authenticated Applicant Portal, the Verified Agency Partner Portal, the External Creator/Influencer Portal, or the internal PathOps Console. Privileged Finance, Procurement, HR, Sales, Marketing, Referral, DSAR, Webhook, and AI actions run exclusively through server-authoritative APIs and database security rules.</p>
+            <p>PathAssure is a separate operational readiness and assurance tool built independently to link controls, evidence, expiry dates, and go-live blockers.</p>
           </section>
 
           <section id="pathmove-engineering" class="tech-section">
-            <div class="tech-eyebrow">02. PathMove</div>
+            <div class="tech-eyebrow">02. PathMove (External Portals)</div>
             <div class="product-logo-frame">
               <img width="320" height="107" src="/assets/brands/pathmove-official.png" referrerPolicy="no-referrer" alt="PathMove by PathOne Technologies" />
             </div>
-            <h2>Ask what the person wants to do first.</h2>
-            <p>I built the frontend in React and TypeScript with Vite. The journey starts with the person’s objective rather than expecting them to know a visa name or understand the professional terminology before they can begin.</p>
-            <p>That first decision leads to the relevant questions and preparation work. The idea is to make the intake follow the task, rather than put every possible question in front of every person.</p>
-            <h3>Different workspaces for different users</h3>
-            <p>The frontend includes journeys for individuals, recruiters, employers and agencies. These roles do not all approach the work in the same way. An individual is following their own preparation, while a professional workspace needs to organize information and handover around a different responsibility.</p>
-            <p>I have modelled preparation state, next actions, pathway guidance and checklists in the demo. Fictional records let me work through those interactions without collecting real customer documents or creating a payment.</p>
+            <h2>Structured Thailand visa guidance and isolated external portals.</h2>
+            <p>PathMove combines Thailand visa pathway comparison, a multi-step PathFinder eligibility assessment with journey draft handoff on sign-in, a published visa library and policy intelligence feed, and a verified agency directory integrated with Google Maps.</p>
+            <h3>Four isolated external user domains</h3>
+            <p>Alongside public guest discovery, PathMove provides dedicated portals for verified applicants (personal profile, isolated private contacts, mobility cases, document checklists, support threads, and document gap checks), verified agency partners (onboarding gate, partner directory profile, inquiry inbox, case collaboration, and agency AI copilot), and external creators/influencers (self-service onboarding, referral codes, aggregate conversion summaries, and payout status with zero access to staff workspaces or customer PII).</p>
             <figure class="tech-figure">
-              <img src="/assets/engineering/pathmove-intake.webp" width="1440" height="1000" loading="lazy" referrerPolicy="no-referrer" alt="Local PathMove objective-selection screen" />
-              <figcaption>PathMove objective selection, local demo. Click to inspect full size.</figcaption>
+              <img src="/assets/engineering/pathmove-intake.webp" width="1440" height="1000" loading="lazy" referrerPolicy="no-referrer" alt="Local PathMove PathFinder eligibility capture" />
+              <figcaption>PathMove PathFinder eligibility workflow capture from local emulator development. Click to inspect full size.</figcaption>
             </figure>
-            <h3>Preparation and handover</h3>
-            <p>The customer experience includes more than the initial questions. I have worked on the preparation steps and how the information is organized for review and professional handover. The interface needs to show what has been done, what remains and what someone should do next.</p>
-            <p>I also separate the summaries for entry, stay and work in the content contract. Those are different subjects, and combining them into one vague permission statement would make the guidance harder to interpret. The portfolio shows how the interface handles the information; it does not make an immigration decision.</p>
-            <h3>Developing without live customer activity</h3>
-            <p>The current demo uses fictional, device-local records and a same-origin sample-content fixture. Payments are disabled and document handling is visual-only. This gives me a way to develop the user journey while keeping live service activation separate from the interface work.</p>
-            <p>The homepage and intake screenshots are actual captures from that local demo. They show the state of the frontend and the sample journey I was testing.</p>
             <figure class="tech-figure">
-              <img src="/assets/engineering/pathmove-home.webp" width="1425" height="990" loading="lazy" referrerPolicy="no-referrer" alt="Local PathMove homepage with demonstration notice" />
-              <figcaption>PathMove homepage, local demo.</figcaption>
+              <img src="/assets/engineering/pathmove-home.webp" width="1425" height="990" loading="lazy" referrerPolicy="no-referrer" alt="Local PathMove homepage capture" />
+              <figcaption>PathMove public surface homepage capture from local emulator development.</figcaption>
             </figure>
-          </section>
-
-          <section id="content-contract" class="tech-section">
-            <div class="tech-eyebrow">03. The Content Contract</div>
-            <h2>The frontend checks what it receives.</h2>
-            <p>I built a typed adapter between the customer interface and the content it reads. The adapter carries the product, environment and contract version, then parses the response before the interface uses it.</p>
-            <p>The public page shape includes a title, summary, body and page type. It also carries a canonical path and indexability state, review information, source information and separate entry, stay and work summaries.</p>
-            <h3>Content needs its review context.</h3>
-            <p>The review fields include status, review time, an effective date where applicable and the reviewer role. The source records distinguish official and supporting sources and can carry an observation time and limitations.</p>
-            <p>The release information identifies the release and content version, the version digest, activation time, freshness and the last check. That lets the customer layer receive more than an unlabelled block of text.</p>
-            <h3>Reject an unexpected response.</h3>
-            <p>The parser checks the contract and context, field shapes, identifiers, digest format and release state. It also checks the source and path information. Unknown fields and incompatible context are not silently accepted as if they were part of the agreed response.</p>
-            <p>I have separate failure states for offline, unavailable, unsupported version, forbidden, conflict, retryable failure and invalid response. Freshness can also be current or stale. Those distinctions let the interface show the relevant condition instead of treating every problem as the same generic error.</p>
-            <p>The current demo transport reads a synthetic fixture. The typed contract and parser are implemented, while a live service connection remains a separate step.</p>
           </section>
 
           <section id="pathops-engineering" class="tech-section">
-            <div class="tech-eyebrow">04. PathOps</div>
+            <div class="tech-eyebrow">03. PathOps (Internal Operations Console)</div>
             <div class="product-logo-frame">
               <img width="320" height="110" src="/assets/brands/pathops-official.png" referrerPolicy="no-referrer" alt="PathOps by PathOne Technologies" />
             </div>
-            <h2>The staff tools need to show the work and its limits.</h2>
-            <p>I built the React staff console around role-specific workspaces, queues, reviews, approvals and audit views. The demonstration uses fictional records so I can examine the workflow and the information staff would need at each step.</p>
-            <p>The shared shell uses a narrow staff-area rail with a contextual operations menu. A selected module expands the links for that area. I wanted one navigation system that stayed understandable as the workspace changed, rather than another menu being added inside every page.</p>
-            <h3>Role-specific work</h3>
-            <p>The demonstration covers staff functions such as platform administration, content preparation, qualified review, release operation, customer service, finance, privacy and marketing/growth. The current role picker also includes more specific departmental and manager views.</p>
-            <p>Switching a fictional role changes the navigation and available demo actions. That helps me work through the interface. It does not establish an authenticated identity or replace server-side authorization.</p>
+            <h2>31 internal workspaces across 14 departments.</h2>
+            <p>PathOps centralizes 14 internal departments across 31 workspaces: Executive, Organization, Governance, Projects, Policies, Service Desk, IT Assets, Risks, KPIs, Access Audit, CRM, Case Pipeline, Customer Service, Knowledge &amp; Authority, Sales &amp; AI Lead Discovery, Marketing &amp; Referrals, double-entry Finance &amp; Procurement, People &amp; HR, Legal, Privacy (DSAR), and Platform Settings.</p>
+            <h3>18 canonical staff roles &amp; fail-closed Separation of Duties</h3>
+            <p>Internal access maps 18 canonical staff roles across 14 departments, 4 authority domains, and 5 data classification levels. Ordinary technical Platform Administrators are strictly isolated from Finance ledgers, Procurement financial controls, HR PII and compensation records, and Privacy DSAR exports. Any inactive, expired, session-revoked, or Separation-of-Duties-conflicted identity fails closed with zero privileges across both database rules and backend APIs.</p>
+            <h3>Server-authoritative Finance, HR &amp; transactional referrals</h3>
+            <p>Finance and Procurement run double-entry journal entries, accounting period open/close controls, AR/AP invoices with configured VAT &amp; WHT calculations, duplicate invoice key normalization, maker-checker approval tiers, bank reconciliation, idempotent mutation leases, and non-destructive voiding. Referral conversions are verified transactionally against authoritative Finance AR invoices with order-level duplicate locks and Finance-only payout approval.</p>
             <figure class="tech-figure">
-              <img src="/assets/engineering/pathops-review.webp" width="1425" height="1025" loading="lazy" referrerPolicy="no-referrer" alt="Synthetic PathOps content review showing source evidence and shadow comparison" />
-              <figcaption>PathOps review workspace with sample records.</figcaption>
+              <img src="/assets/engineering/pathops-review.webp" width="1425" height="1025" loading="lazy" referrerPolicy="no-referrer" alt="Local PathOps departmental review workspace capture" />
+              <figcaption>PathOps departmental review workspace from local emulator development.</figcaption>
             </figure>
-            <h3>Keep review, approval and release separate.</h3>
-            <p>A person preparing content is not automatically the person qualified to approve it, and approval is not automatically publication. The console separates those stages so the assigned work and the decision can be examined.</p>
-            <p>The review workspace includes source evidence and baseline-versus-shadow comparison. The approval workspace shows the selected version and the actions available to the demo role. Disabled actions are part of showing the intended limit rather than letting every role do everything.</p>
             <figure class="tech-figure">
-              <img src="/assets/engineering/pathops-approvals.webp" width="1425" height="990" loading="lazy" referrerPolicy="no-referrer" alt="Synthetic PathOps approvals page with some actions disabled for the selected role" />
-              <figcaption>PathOps approval workspace. Disabled actions follow the selected demo role.</figcaption>
+              <img src="/assets/engineering/pathops-approvals.webp" width="1425" height="990" loading="lazy" referrerPolicy="no-referrer" alt="Local PathOps dual-approval workspace capture" />
+              <figcaption>PathOps approval workspace showing role-scoped boundaries and maker-checker controls.</figcaption>
             </figure>
-            <h3>Marketing and growth is also an operations workspace.</h3>
-            <p>I developed a command centre with a priority queue, an in-place detail drawer and an objectives register. The wider workspace includes planning, campaign records, opportunities, page work, search and AI-visibility observations, social assets, partnerships, lifecycle/CRM views, performance and experiments.</p>
-            <p>Those areas use synthetic records. The interface can show the proposed work, its evidence and governance, but it does not launch campaigns, send social posts, synchronize audiences, make payments or contact customers.</p>
-            <p>The point of that work is to make the operational responsibility visible: which record is being reviewed, what information supports it and which action still needs a person with the right authority.</p>
           </section>
 
           <section id="release-controls" class="tech-section">
-            <div class="tech-eyebrow">05. The Implemented Backend Work</div>
-            <h2>Prepare the approved version, with the right authority.</h2>
-            <p>I implemented backend functions for content-release preparation and reading public-safe content. The release-preparation operation requires an already-approved version whose SHA-256 digest matches the content being prepared.</p>
-            <p>That function prepares a release record. Publishing or cutting over a production service is a separate action. I have kept the first backend operation small enough to examine the permission checks, approval relationship, audit and retry behaviour together.</p>
-            <h3>Identity comes from the request context.</h3>
-            <p>The callable entry point requires App Check. The actor comes from the authenticated request context, and active grants are resolved on the server. A role written into the request body is not treated as authority.</p>
-            <p>The permission checks bind the action to the product and environment. A grant for one product or environment should not become permission to perform the same action somewhere else.</p>
-            <h3>Validate the request before changing records.</h3>
-            <p>The request validation is closed. It checks the permitted fields, identifiers, environment, digest, reason and exact-version relationships, and rejects unknown fields. That makes the request shape part of the operation rather than allowing extra values to be passed through without a decision.</p>
-            <p>The approval names a particular content digest. If the content changes, the earlier approval cannot simply be reused for a different version.</p>
-            <h3>The release, audit and retry receipt belong together.</h3>
-            <p>I used a Firestore transaction to create the prepared release, audit record and idempotency receipt together. The operation should not leave a release recorded without the related audit intent.</p>
-            <p>If an identical request is retried with the same identity, it can return the stored result. If someone reuses the same key with changed input, the operation returns a conflict. This is the difference between safely repeating the original operation and accidentally preparing another release.</p>
-            <h3>Keep protected records out of direct client access.</h3>
-            <p>The protected backend data has deny-all client rules. Customer content is returned as a versioned public-safe projection, rather than giving the frontend access to staff collections.</p>
-            <p>Failures use stable error codes and a correlation identifier. That supports diagnosis without returning an internal exception to the client.</p>
-            <details class="tech-details" open>
-              <summary>The release-preparation sequence</summary>
-              <pre class="code-shape">01. Authenticated request and App Check
-02. Check product, environment, action and exact version
-03. Resolve active grants on the server
-04. Check the approval and content digest
-05. Transaction: prepared release, audit record and retry receipt
-06. Return the prepared result or a stable error</pre>
-            </details>
+            <div class="tech-eyebrow">04. Security, Edge Hardening &amp; Governed AI</div>
+            <h2>Maker-checker dual approvals, SSRF protection, and human-in-the-loop Gemini.</h2>
+            <p>High-risk operational mutations enforce maker-checker dual control (distinct creator and approver) and write server-authored immutable audit records across 13 audit domains. Outbound webhooks disallow client-supplied URLs and enforce strict HTTPS allowlisting with DNS resolution pinning against SSRF, while guest AI endpoints enforce distributed rate limiting.</p>
+            <h3>Server-side human-in-the-loop Gemini integration</h3>
+            <p>Server-side Gemini integration powers grounded public and applicant assistants, document gap checks, agency and support copilots, case triage, CRM relationship summaries, knowledge audits, proposed-only sales lead discovery (with Do-Not-Contact suppression and PII-scrubbed outreach drafting), and campaign drafting. All AI capabilities are governed by 6-level authority classification, global and per-surface kill switches, configurable spend caps, and zero autonomous production execution.</p>
           </section>
 
           <section id="pathassure-engineering" class="tech-section">
-            <div class="tech-eyebrow">06. PathAssure</div>
+            <div class="tech-eyebrow">05. PathAssure</div>
             <h2>Are we ready, are we under control, and what may go wrong next?</h2>
-            <p>PathAssure is my concept for operational readiness and assurance. I developed it around the gap between having separate checklists, monitoring screens, project plans and documents, and being able to make a supported decision about the operation.</p>
-            <p>The proposed lifecycle is prepare, validate, go live, operate, monitor, predict and improve. The same record should remain useful after launch, rather than losing the readiness work when the project is handed over.</p>
+            <p>PathAssure is my operational readiness and assurance platform built around the gap between separate checklists, monitoring screens, project plans, and being able to make a supported go-live decision.</p>
+            <p>The lifecycle covers prepare, validate, go live, operate, monitor, predict, and improve so the same operational record remains useful after launch rather than losing readiness history at handover.</p>
             <h3>Before go-live</h3>
-            <p>In readiness mode, I want to bring together the infrastructure, applications, integrations, vendors, people, training, documentation, testing and dependencies. Each item needs an owner and supporting information, not only a green status.</p>
-            <p>The proposed decision states include go, go with conditions, blocked, insufficient evidence and management review required. A missing critical condition should remain visible even when other parts of the project are complete.</p>
+            <p>In readiness mode, PathAssure brings together infrastructure, applications, integrations, vendors, people, training, documentation, testing, and dependencies. Each item has an owner and supporting evidence, not just a green status.</p>
+            <p>Decision states include go, go with conditions, blocked, insufficient evidence, and management review required so a missing critical condition stays visible even when other areas look complete.</p>
             <h3>After go-live</h3>
-            <p>In assurance mode, the same operational record would retain the readiness history and add controls, telemetry, incidents, maintenance, evidence renewal and vendor performance. The question changes from whether we can launch to whether we can show that the operation remains under control.</p>
-            <p>This could be useful for a hotel opening, a new production line, an IT go-live, a site expansion or a management handover. These are proposed use cases, not completed PathAssure customer deployments.</p>
+            <p>In assurance mode, the same operational record retains readiness history and adds controls, telemetry, incidents, maintenance, evidence renewal, and vendor performance across a 7-site seeded Thailand demo portfolio.</p>
             <figure class="tech-figure">
-              <img src="/assets/engineering/pathassure-concept.webp" width="1280" height="908" loading="lazy" referrerPolicy="no-referrer" alt="PathAssure concept dashboard, labelled fictional and not implemented" />
-              <figcaption>Concept mockup under the earlier AssuranceOS name. All values, sites, forecasts and certification indicators are examples. Identifying labels are masked.</figcaption>
+              <img src="/assets/engineering/pathassure-concept.webp" width="1280" height="908" loading="lazy" referrerPolicy="no-referrer" alt="PathAssure operational readiness dashboard" />
+              <figcaption>PathAssure readiness and assurance dashboard illustration with sample values.</figcaption>
             </figure>
           </section>
 
           <section id="assurance-model" class="tech-section">
-            <div class="tech-eyebrow">07. The Proposed Assurance Model</div>
+            <div class="tech-eyebrow">06. The Assurance Model</div>
             <h2>Keep the evidence behind the status.</h2>
-            <p>The concept separates the control, the evidence and the risk. A control describes what needs to work and how it should be checked. Evidence records what was actually checked, when it was collected, who owns it and when it needs renewal. A risk can follow from a failed control, missing evidence, an incident or an unresolved dependency.</p>
-            <h3>A backup example</h3>
-            <p>A backup being configured is one question. Whether the latest job worked is another. Whether a restore has been tested, who owns recovery and whether the recovery objectives are defined are further questions. I want those to remain connected rather than collapse into one unchecked “backup complete” field.</p>
-            <p>The proposed evidence record retains its source, owner, collection time, expiry, classification, related control, verification result and history. That would make it possible to see both the result and how it was reached.</p>
-            <h3>Readiness, assurance and confidence are different questions.</h3>
-            <p>The proposed readiness measure asks whether the operation can proceed or launch. Assurance asks whether the live operation can show its controls are working. Operational confidence asks what the information and trends suggest about future stability.</p>
-            <p>I have not approved a scoring formula or trained a forecasting model. A percentage in the mockup is an illustration. A useful confidence measure would need a forecast horizon, contributing factors, data-quality information, an explanation and a clear distinction between observed facts, rules and statistical inference.</p>
+            <p>PathAssure separates the control, the evidence, and the risk. A control describes what needs to work and how it should be checked. Evidence records what was checked, when it was collected, who owns it, and when it needs renewal. A risk follows from a failed control, missing evidence, an incident, or an unresolved dependency.</p>
             <h3>A high score must not hide a blocker.</h3>
-            <p>The design calls for critical conditions to remain visible. A high total should not override a security, recovery, safety or other go-live-critical issue. Manual overrides would need a reason and history.</p>
-            <p>AI should help explain and prioritize information. The accountable decision still needs to remain with a person. I would start with explainable controls and rules before trying to use predictive models for operational decisions.</p>
-            <h3>Start with a defined part of the problem.</h3>
-            <p>The proposed first version centres on readiness records, owners, evidence, actions, review and the transition into ongoing assurance. Integrations, multi-site views and forecasting would need to be developed and tested around that foundation. The product remains a concept with a dossier and interface direction.</p>
+            <p>Critical conditions remain visible. A high total never overrides a security, recovery, safety, or go-live-critical blocker, and manual overrides require an explicit reason and audit history.</p>
           </section>
 
-          <section id="verification" class="tech-section">
-            <div class="tech-eyebrow">08. Testing and Next Work</div>
-            <h2>I want to know what the implementation actually does.</h2>
-            <p>The PathOps local tests cover successful release preparation, missing or inactive identity, product/environment denial, invalid requests, approval mismatch, repeated requests and changed input using the same retry key. Emulator records also cover direct-access denial and the transaction that creates the release, audit and receipt.</p>
-            <p>The PathMove adapter has contract and parsing checks around the permitted public response. I also captured the local interfaces to check that the demo states and navigation were understandable in the browser.</p>
-            <p>Those are local implementation and demo checks. Live authentication, production acceptance and any future service activation need their own verification. I keep that separate from what can already be seen in the code and screenshots.</p>
-            <p>For PathAssure, the next work is different: validate the problem and the first use case, define the controls and evidence model, and build a small working implementation. A detailed concept is useful preparation, but it is not a released platform.</p>
+          <section id="verification" class="tech-section space-y-5">
+            <div class="tech-eyebrow">07. Verification &amp; Transparent Development Status</div>
+            <h2>32 active regression suites (244 passing tests) in zero-cost local development.</h2>
+            <p>PathMove &amp; PathOps are validated locally using Node.js, Vitest, Supertest, and the Firebase Auth + Firestore Emulator Suite without activating paid production hosting: 10 unit suites (102 passing tests), 10 Firestore Security Rules emulator suites, 10 authenticated API emulator suites, and 2 recovery emulator suites, totaling 32 active suites and 244 passing tests (0 failures, 0 skipped), alongside 0-error TypeScript checking, security-rules linting, and Vite production bundling.</p>
+            <div class="overflow-x-auto border border-line bg-surface">
+              <table class="w-full text-left text-xs font-mono border-collapse">
+                <thead>
+                  <tr class="border-b border-line bg-canvas text-teal uppercase tracking-wider">
+                    <th class="px-3.5 py-2.5">Functional Area</th>
+                    <th class="px-3.5 py-2.5">Implemented &amp; Emulator Verified</th>
+                    <th class="px-3.5 py-2.5">Planned</th>
+                    <th class="px-3.5 py-2.5">Production Deployed</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-(--line) text-muted">
+                  <tr>
+                    <td class="px-3.5 py-2.5 text-ink">PathMove Public, Applicant, Agency &amp; Creator Portals</td>
+                    <td class="px-3.5 py-2.5 text-teal">Yes (Local &amp; Emulator)</td>
+                    <td class="px-3.5 py-2.5">SEO domain launch, OCR &amp; payout rails</td>
+                    <td class="px-3.5 py-2.5">None yet</td>
+                  </tr>
+                  <tr>
+                    <td class="px-3.5 py-2.5 text-ink">18 Roles, Separation of Duties &amp; Security Rules</td>
+                    <td class="px-3.5 py-2.5 text-teal">Yes (10 Rules Suites + Lint)</td>
+                    <td class="px-3.5 py-2.5">Production identity bootstrap &amp; deployment</td>
+                    <td class="px-3.5 py-2.5">None yet</td>
+                  </tr>
+                  <tr>
+                    <td class="px-3.5 py-2.5 text-ink">Double-Entry Finance, Procurement &amp; People/HR APIs</td>
+                    <td class="px-3.5 py-2.5 text-teal">Yes (Unit + API Emulators)</td>
+                    <td class="px-3.5 py-2.5">Bank feeds, statutory tax &amp; payroll bank files</td>
+                    <td class="px-3.5 py-2.5">None yet</td>
+                  </tr>
+                  <tr>
+                    <td class="px-3.5 py-2.5 text-ink">CRM, Sales, Marketing, Referrals, DSAR &amp; Webhooks</td>
+                    <td class="px-3.5 py-2.5 text-teal">Yes (Unit + API Emulators)</td>
+                    <td class="px-3.5 py-2.5">Ad-network APIs, social webhooks &amp; SIEM export</td>
+                    <td class="px-3.5 py-2.5">None yet</td>
+                  </tr>
+                  <tr>
+                    <td class="px-3.5 py-2.5 text-ink">Governed Human-in-the-Loop Gemini Assistants</td>
+                    <td class="px-3.5 py-2.5 text-teal">Yes (Guarded / Emulated)</td>
+                    <td class="px-3.5 py-2.5">Cloud scheduler for approved pauseable tasks</td>
+                    <td class="px-3.5 py-2.5">None yet</td>
+                  </tr>
+                  <tr>
+                    <td class="px-3.5 py-2.5 text-ink">Production Cloud Hosting &amp; Live Cutover</td>
+                    <td class="px-3.5 py-2.5 text-gold">Held in zero-cost dev mode</td>
+                    <td class="px-3.5 py-2.5">Owner-authorized production activation</td>
+                    <td class="px-3.5 py-2.5">None yet</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
           </section>
 
           <section id="decisions" class="tech-section space-y-4">
@@ -286,14 +270,14 @@
             <h2>Why I built it this way.</h2>
             <article class="surface-card p-5 space-y-2 border-t-2 border-t-(--red)">
               <div class="font-mono text-[10px] uppercase tracking-[0.12em] text-red-brand">Application Governance</div>
-              <h3 class="font-display text-base font-bold text-ink">Explicit RBAC &amp; SHA-256 verification</h3>
-              <p class="text-xs text-muted leading-relaxed"><strong class="text-ink">Problem:</strong> Shared apps fail when drafts, approvals, and deletes share one role.</p>
-              <p class="text-xs text-muted leading-relaxed"><strong class="text-ink">Choice:</strong> Separated roles, server-resolved grants, and SHA-256 checks in PathOps.</p>
-              <p class="text-xs text-muted leading-relaxed"><strong class="text-ink">Trade-off:</strong> More clicks before release so a person stays responsible for final output.</p>
+              <h3 class="font-display text-base font-bold text-ink">Multi-domain isolation &amp; fail-closed Separation of Duties</h3>
+              <p class="text-xs text-muted leading-relaxed"><strong class="text-ink">Problem:</strong> All-in-one admin roles blur external portals, ordinary platform administration, double-entry finance ledgers, HR PII, and privacy DSAR exports together.</p>
+              <p class="text-xs text-muted leading-relaxed"><strong class="text-ink">Choice:</strong> Five isolated application surfaces, 31 workspaces across 14 departments, 18 canonical staff roles, fail-closed SoD enforcement across both database rules and APIs, maker-checker dual approvals, and immutable logging across 13 audit domains.</p>
+              <p class="text-xs text-muted leading-relaxed"><strong class="text-ink">Trade-off:</strong> Stricter review gates and zero autonomous AI execution so sensitive domains stay protected and a human remains accountable for every production action.</p>
             </article>
           </section>
 
-          <p class="source-note">I cannot publish all source material because of confidentiality and other restrictions. These screenshots use fictional data.</p>
+          <p class="source-note">Screenshots show synthetic local emulator data. Internal source filenames, API route paths, database schemas, preview URLs, and project identifiers are intentionally omitted from this public portfolio.</p>
 
           <!-- Related Navigation -->
           <div class="grid sm:grid-cols-2 gap-4 pt-2 no-print">

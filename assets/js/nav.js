@@ -182,7 +182,7 @@ class ALSiteHeader extends HTMLElement {
             </div>
           </div>
           <div class="space-y-2">
-            <div class="font-mono text-[10px] uppercase tracking-[0.16em] text-dim">Live Products</div>
+            <div class="font-mono text-[10px] uppercase tracking-[0.16em] text-dim">PathOne Suite</div>
             <div class="grid grid-cols-3 gap-2 text-[11px] font-mono uppercase tracking-wider">
               <a href="/pathmove/" class="min-h-[44px] flex items-center justify-center px-2 border border-line bg-elevated text-teal">PathMove</a>
               <a href="/pathops/" class="min-h-[44px] flex items-center justify-center px-2 border border-line bg-elevated text-teal">PathOps</a>

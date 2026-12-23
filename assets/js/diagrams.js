@@ -1265,9 +1265,9 @@ class ALCaseM365 extends HTMLElement {
    ========================================================================== */
 
 const PO_NODES = [
-  { id: 'ops', label: 'PathOps RBAC', sub: 'Staff Console', status: 'LIVE CONSOLE', x: 112, y: 114, color: '#ff3b42', boundary: 'Server-resolved App Check identity; author cannot approve own release.', audit: 'Firestore transactions record immutable approval receipts.', href: '/pathops/', cta: 'Open PathOps' },
-  { id: 'contract', label: 'Typed Contract', sub: 'Schema & Digest', status: 'GATE', x: 296, y: 114, color: '#dfb044', boundary: 'Closed schema with 7 explicit failure states; no blind rendering.', audit: 'Rejects missing, stale, or mismatched SHA-256 digests.', href: '/product-engineering.html', cta: 'Read Tech Notes' },
-  { id: 'move', label: 'PathMove', sub: 'Objective Intake', status: 'LIVE DEMO', x: 480, y: 114, color: '#5faab5', boundary: 'Public-safe read projections only; device-local fictional demo records.', audit: 'Typed adapter validates contract version and content digest before rendering.', href: '/pathmove/', cta: 'Open PathMove' },
+  { id: 'ops', label: 'PathOps Console', sub: '31 Views · 14 Depts', status: 'LOCAL / EMULATOR', x: 112, y: 114, color: '#ff3b42', boundary: 'Centralizes 31 workspaces across 14 departments & 18 canonical staff roles; fail-closed Separation of Duties isolates ordinary admin from Finance ledgers, HR PII/compensation, and Privacy DSAR exports.', audit: 'Maker-checker dual approvals, SSRF-safe webhooks & immutable audit logging across 13 domains.', href: '/pathops/', cta: 'Open PathOps' },
+  { id: 'contract', label: 'Isolation & AI Gate', sub: '5 Surfaces · Gemini', status: 'SHARED CORE', x: 296, y: 114, color: '#dfb044', boundary: 'Unified React 19, TypeScript, Vite, Tailwind CSS, Express & Firebase codebase enforcing server-authoritative APIs and security rules.', audit: 'Server-side human-in-the-loop Gemini with 6-level authority, kill switches, spend caps & zero autonomous prod execution.', href: '/product-engineering.html', cta: 'Read Overview' },
+  { id: 'move', label: 'PathMove Surface', sub: '4 External Portals', status: 'LOCAL / EMULATOR', x: 480, y: 114, color: '#5faab5', boundary: 'Public PathFinder wizard, visa library, Google Maps partner directory & isolated applicant, verified agency, and creator portals.', audit: 'Verified locally across 32 active regression suites (244 passing tests, 0 failures, 0 skipped) with no production deployment yet.', href: '/pathmove/', cta: 'Open PathMove' },
   { id: 'assure', label: 'PathAssure', sub: '7-Site Readiness', status: 'STANDALONE APP', x: 694, y: 74, color: '#22c55e', boundary: 'Independent assurance platform with control definitions, evidence, expiry dates, and blocker gates.', audit: 'Append-only audit trail across 7 seeded demo sites. Not wired to PathOps.', href: '/pathassure/', cta: 'Open PathAssure' },
   { id: 'slm', label: 'Local SLM Triage', sub: 'Ollama / LM Studio', status: 'STANDALONE LAB', x: 694, y: 162, color: '#dfb044', boundary: 'Independent local log-summarization prototype on private hardware.', audit: 'Human reviews every suggestion before any config change. Not wired to PathOps.', href: '/engineering/#ai', cta: 'Applied AI Notes' }
 ];
@@ -1313,7 +1313,7 @@ class ALPathOneArch extends HTMLElement {
           <div style="font-family:JetBrains Mono,monospace; font-size:11px; color:#5faab5; letter-spacing:0.1em; text-transform:uppercase;">
             Unified PathOne Suite Architecture &amp; Trust Boundaries
           </div>
-          <span style="font-family:JetBrains Mono,monospace; font-size:10px; color:#dfb044;">Live Demo · Live App · Prototype</span>
+          <span style="font-family:JetBrains Mono,monospace; font-size:10px; color:#dfb044;">Local/Emulator Dev · Live App · Lab</span>
         </div>
         <div class="al-diag-canvas-wrap">
           <svg viewBox="0 0 792 228" class="al-diag-svg" role="img" aria-label="Unified PathOne architecture diagram">
@@ -1324,7 +1324,7 @@ class ALPathOneArch extends HTMLElement {
               </pattern>
             </defs>
             <rect x="26" y="34" width="536" height="162" rx="2" fill="rgba(95,170,181,0.035)" stroke="rgba(95,170,181,0.28)" stroke-dasharray="4 4" />
-            <text x="38" y="52" fill="#5faab5" font-family="JetBrains Mono, monospace" font-size="8.8" letter-spacing="1">RELEASE PIPELINE (CONNECTED): PATHOPS TO PATHMOVE</text>
+            <text x="38" y="52" fill="#5faab5" font-family="JetBrains Mono, monospace" font-size="8.8" letter-spacing="1">DUAL-SURFACE PLATFORM (UNIFIED CODEBASE): PATHOPS + PATHMOVE</text>
             <line x1="590" y1="34" x2="590" y2="196" stroke="rgba(245,242,235,0.16)" stroke-width="1" stroke-dasharray="3 5" />
             <rect x="562" y="106" width="56" height="16" rx="2" fill="#060a12" stroke="rgba(245,242,235,0.22)" stroke-width="0.8" />
             <text x="590" y="117" text-anchor="middle" fill="#67778c" font-family="JetBrains Mono, monospace" font-size="7" letter-spacing="0.6">SEPARATE</text>
