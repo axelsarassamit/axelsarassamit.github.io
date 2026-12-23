@@ -398,69 +398,81 @@ function edgePath(a, b, curveOffset = 0) {
 class ALInfraTopology extends HTMLElement {
   connectedCallback() {
     injectDiagramStyles();
-    this.filter = 'all';
+    this.env = 'sweet';
     this.selectedId = 'wireguard';
     this.linkDropped = false;
     this.coolingAlert = false;
     this.render();
   }
 
-  matchesFilter(itemLayer, id) {
-    if (this.filter === 'all') return true;
-    const node = nodeById(id);
-    if (this.filter === 'sweet') return node ? node.zone === 'sweet' : itemLayer === 'sweet';
-    if (this.filter === 'newwave') return node ? node.zone === 'newwave' : itemLayer === 'newwave';
-    if (this.filter === 'failover') return itemLayer === 'failover' || id === 'vmware' || id === 'freeipa';
-    return true;
-  }
-
   render() {
-    const selected = nodeById(this.selectedId) || TOPO_NODES[0];
+    const isSweet = this.env === 'sweet';
+    const layoutMap = isSweet
+      ? {
+          proxmox: { x: 180, y: 112 },
+          freeipa: { x: 180, y: 256 },
+          wireguard: { x: 520, y: 112 },
+          huahin: { x: 520, y: 256 }
+        }
+      : {
+          vmware: { x: 200, y: 112 },
+          jamf: { x: 600, y: 112 },
+          cooling: { x: 200, y: 256 },
+          m365: { x: 600, y: 256 }
+        };
+
+    const envNodes = TOPO_NODES
+      .filter((n) => n.zone === this.env)
+      .map((n) => ({ ...n, ...layoutMap[n.id] }));
+
+    const envNodeIds = new Set(envNodes.map((n) => n.id));
+    const envEdges = TOPO_EDGES.filter((e) => envNodeIds.has(e.from) && envNodeIds.has(e.to));
+
+    const envNodeById = (id) => envNodes.find((n) => n.id === id);
+    const selected = envNodeById(this.selectedId) || envNodes[0];
+
     const connectedEdgeIds = new Set(
-      TOPO_EDGES.filter((e) => e.from === selected.id || e.to === selected.id).map((e) => e.id)
+      envEdges.filter((e) => e.from === selected.id || e.to === selected.id).map((e) => e.id)
     );
-    const connectedNames = TOPO_EDGES
+    const connectedNames = envEdges
       .filter((e) => connectedEdgeIds.has(e.id))
       .map((e) => {
-        const other = e.from === selected.id ? nodeById(e.to) : nodeById(e.from);
+        const other = e.from === selected.id ? envNodeById(e.to) : envNodeById(e.from);
         return `${other.label} (${e.label})`;
       });
 
-    const zonesSvg = `
-      <rect x="24" y="48" width="364" height="360" rx="2" fill="rgba(95,170,181,0.035)" stroke="rgba(95,170,181,0.28)" stroke-dasharray="4 4" />
-      <text x="38" y="68" fill="#5faab5" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="1.2">ZONE A // SWEET COMMUNICATION (SEPARATE)</text>
+    const accentEnv = isSweet ? '#5faab5' : '#dfb044';
+    const envBanner = isSweet
+      ? 'SWEET COMMUNICATION // BANGKOK (61) & HUA HIN (16) // INDEPENDENT ENVIRONMENT'
+      : 'NEW WAVE GROUP // SWEDEN, BELGIUM & NETHERLANDS // INDEPENDENT ENVIRONMENT';
 
-      <line x1="420" y1="48" x2="420" y2="408" stroke="rgba(245,242,235,0.16)" stroke-width="1" stroke-dasharray="3 5" />
-      <rect x="394" y="216" width="52" height="18" rx="2" fill="#060a12" stroke="rgba(245,242,235,0.22)" stroke-width="0.8" />
-      <text x="420" y="228" text-anchor="middle" fill="#67778c" font-family="JetBrains Mono, monospace" font-size="7.5" letter-spacing="0.8">ISOLATED</text>
-
-      <rect x="452" y="48" width="364" height="360" rx="2" fill="rgba(223,176,68,0.03)" stroke="rgba(223,176,68,0.28)" stroke-dasharray="4 4" />
-      <text x="466" y="68" fill="#dfb044" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="1.2">ZONE B // NEW WAVE GROUP (SEPARATE)</text>
+    const frameSvg = `
+      <rect x="28" y="34" width="784" height="296" rx="2" fill="${isSweet ? 'rgba(95,170,181,0.035)' : 'rgba(223,176,68,0.035)'}" stroke="${isSweet ? 'rgba(95,170,181,0.28)' : 'rgba(223,176,68,0.28)'}" stroke-dasharray="4 4" />
+      <text x="44" y="54" fill="${accentEnv}" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="1.2">${envBanner}</text>
     `;
 
-    const edgesSvg = TOPO_EDGES.map((e, idx) => {
-      const a = nodeById(e.from);
-      const b = nodeById(e.to);
-      const curve = idx % 2 === 0 ? -18 : 22;
-      const d = edgePath(a, b, e.backupPath ? 46 : curve);
-      const inFilter = this.filter === 'all' || (this.filter === 'sweet' ? a.zone === 'sweet' && b.zone === 'sweet' : this.filter === 'newwave' ? a.zone === 'newwave' && b.zone === 'newwave' : (this.matchesFilter(e.layer, e.from) && this.matchesFilter(e.layer, e.to)));
+    const edgesSvg = envEdges.map((e, idx) => {
+      const a = envNodeById(e.from);
+      const b = envNodeById(e.to);
+      const curve = e.backupPath ? -44 : idx % 2 === 0 ? -16 : 18;
+      const d = edgePath(a, b, curve);
       const isConnected = connectedEdgeIds.has(e.id);
-      const isDropped = this.linkDropped && e.droppable;
-      const isFailoverActive = this.linkDropped && e.backupPath;
-      const isCoolingProp = this.coolingAlert && (e.from === 'cooling' || e.to === 'cooling');
+      const isDropped = isSweet && this.linkDropped && e.droppable;
+      const isFailoverActive = isSweet && this.linkDropped && e.backupPath;
+      const isCoolingProp = !isSweet && this.coolingAlert && (e.from === 'cooling' || e.to === 'cooling');
       const stroke = (isDropped || isCoolingProp) ? '#ff3b42' : isFailoverActive ? '#22c55e' : e.color;
-      const opacity = !inFilter ? 0.14 : (isConnected || isDropped || isFailoverActive || isCoolingProp) ? 0.96 : 0.42;
+      const opacity = (isConnected || isDropped || isFailoverActive || isCoolingProp) ? 0.96 : 0.45;
       const cls = (isDropped || isCoolingProp) ? 'al-trace-fault' : isFailoverActive ? 'al-trace-fast' : 'al-trace-flow';
-      const width = (isConnected || isDropped || isFailoverActive || isCoolingProp) ? 2.6 : 1.5;
+      const width = (isConnected || isDropped || isFailoverActive || isCoolingProp) ? 2.6 : 1.6;
 
-      const packet = !REDUCED_MOTION && opacity > 0.35 && !isDropped
+      const packet = !REDUCED_MOTION && !isDropped
         ? `<circle r="${isFailoverActive || isCoolingProp ? 4.2 : 3.2}" fill="${stroke}" filter="url(#alGlow)">
             <animateMotion dur="${isFailoverActive || isCoolingProp ? '1.6s' : (2.8 + (idx % 3) * 0.7).toFixed(1) + 's'}" repeatCount="indefinite" path="${d}" />
           </circle>`
         : '';
 
       const midX = (a.x + b.x) / 2;
-      const midY = (a.y + b.y) / 2 + (e.backupPath ? 28 : curve * 0.55);
+      const midY = (a.y + b.y) / 2 + curve * 0.52;
       const tagText = isDropped ? 'LINK DROPPED' : isFailoverActive ? 'FAILOVER ACTIVE' : isCoolingProp ? 'ALERT PROPAGATED' : e.label;
 
       return `
@@ -469,28 +481,26 @@ class ALInfraTopology extends HTMLElement {
           <path d="${d}" fill="none" stroke="${stroke}" stroke-width="${width}" class="${cls}" />
           ${packet}
           ${(isConnected || isDropped || isFailoverActive || isCoolingProp) ? `
-            <rect x="${midX - 58}" y="${midY - 9}" width="116" height="16" rx="2" fill="#060a12" stroke="${stroke}" stroke-opacity="0.55" stroke-width="0.9" />
-            <text x="${midX}" y="${midY + 2}" text-anchor="middle" fill="${isDropped || isCoolingProp ? '#ff8e92' : '#e2e8f0'}" font-family="JetBrains Mono, monospace" font-size="8.5">${tagText}</text>
+            <rect x="${midX - 62}" y="${midY - 9}" width="124" height="17" rx="2" fill="#060a12" stroke="${stroke}" stroke-opacity="0.6" stroke-width="0.9" />
+            <text x="${midX}" y="${midY + 2.5}" text-anchor="middle" fill="${isDropped || isCoolingProp ? '#ff8e92' : '#e2e8f0'}" font-family="JetBrains Mono, monospace" font-size="8.6">${tagText}</text>
           ` : ''}
         </g>
       `;
     }).join('');
 
-    const nodesSvg = TOPO_NODES.map((n) => {
+    const nodesSvg = envNodes.map((n) => {
       const isSelected = n.id === selected.id;
-      const activeLayer = this.matchesFilter(n.layer, n.id);
-      const isFailoverHero = this.linkDropped && n.id === 'huahin';
-      const isAlertHero = (this.linkDropped && n.id === 'wireguard') || (this.coolingAlert && n.id === 'cooling');
-      const isAlertSecondary = this.coolingAlert && n.id === 'vmware';
+      const isFailoverHero = isSweet && this.linkDropped && n.id === 'huahin';
+      const isAlertHero = (isSweet && this.linkDropped && n.id === 'wireguard') || (!isSweet && this.coolingAlert && n.id === 'cooling');
+      const isAlertSecondary = !isSweet && this.coolingAlert && n.id === 'vmware';
       const accent = isAlertHero ? '#ff3b42' : isAlertSecondary ? '#dfb044' : isFailoverHero ? '#22c55e' : n.color;
-      const opacity = activeLayer || isSelected ? 1 : 0.28;
-      const w = 138;
-      const h = 58;
+      const w = 176;
+      const h = 66;
       const rx = n.x - w / 2;
       const ry = n.y - h / 2;
       const subText = isFailoverHero
         ? 'REPLICA ONLINE'
-        : this.coolingAlert && n.id === 'cooling'
+        : !isSweet && this.coolingAlert && n.id === 'cooling'
         ? 'COOLING ALERT'
         : isAlertHero
         ? 'TUNNEL FAULT'
@@ -499,41 +509,62 @@ class ALInfraTopology extends HTMLElement {
         : n.sub;
 
       return `
-        <g class="al-node-group" data-node="${n.id}" tabindex="0" role="button" aria-pressed="${isSelected}" aria-label="${n.label}: ${n.sub}" opacity="${opacity}">
+        <g class="al-node-group" data-node="${n.id}" tabindex="0" role="button" aria-pressed="${isSelected}" aria-label="${n.label}: ${n.sub}">
           ${(isSelected || isFailoverHero || isAlertHero) ? `
             <rect x="${rx - 5}" y="${ry - 5}" width="${w + 10}" height="${h + 10}" rx="4" fill="none" stroke="${accent}" stroke-width="1.4" class="al-node-pulse" />
           ` : ''}
-          <rect class="al-node-box" x="${rx}" y="${ry}" width="${w}" height="${h}" rx="2" fill="#0b1220" stroke="${isSelected || isFailoverHero || isAlertHero || isAlertSecondary ? accent : 'rgba(245,242,235,0.22)'}" stroke-width="${isSelected ? 1.9 : 1.1}" />
+          <rect class="al-node-box" x="${rx}" y="${ry}" width="${w}" height="${h}" rx="2" fill="#0b1220" stroke="${isSelected || isFailoverHero || isAlertHero || isAlertSecondary ? accent : 'rgba(245,242,235,0.22)'}" stroke-width="${isSelected ? 2 : 1.1}" />
           <rect x="${rx}" y="${ry}" width="4" height="${h}" fill="${accent}" />
-          <circle cx="${rx + w - 12}" cy="${ry + 13}" r="3.5" fill="${accent}" filter="url(#alGlow)" />
-          <text x="${rx + 14}" y="${ry + 24}" fill="#f5f2eb" font-family="Space Grotesk, sans-serif" font-size="12.5" font-weight="700">${n.label}</text>
-          <text x="${rx + 14}" y="${ry + 42}" fill="${isAlertHero ? '#ff8e92' : isFailoverHero ? '#4ade80' : '#9aa7b8'}" font-family="JetBrains Mono, monospace" font-size="9.5">${subText}</text>
+          <circle cx="${rx + w - 14}" cy="${ry + 15}" r="3.8" fill="${accent}" filter="url(#alGlow)" />
+          <text x="${rx + 16}" y="${ry + 27}" fill="#f5f2eb" font-family="Space Grotesk, sans-serif" font-size="13.5" font-weight="700">${n.label}</text>
+          <text x="${rx + 16}" y="${ry + 47}" fill="${isAlertHero ? '#ff8e92' : isFailoverHero ? '#4ade80' : '#9aa7b8'}" font-family="JetBrains Mono, monospace" font-size="10">${subText}</text>
         </g>
       `;
     }).join('');
 
+    const availHtml = isSweet
+      ? `
+        <div style="padding:7px; background:#060a12; border:1px solid rgba(245,242,235,0.12); font-family:JetBrains Mono,monospace;">
+          <div style="font-size:8.5px; color:#67778c;">BKK CORE</div>
+          <div style="font-size:10px; color:#4ade80; font-weight:700;">ONLINE</div>
+        </div>
+        <div style="padding:7px; background:#060a12; border:1px solid rgba(245,242,235,0.12); font-family:JetBrains Mono,monospace;">
+          <div style="font-size:8.5px; color:#67778c;">HUA HIN BRANCH</div>
+          <div style="font-size:10px; color:${this.linkDropped ? '#dfb044' : '#4ade80'}; font-weight:700;">${this.linkDropped ? 'FAILOVER' : 'ONLINE'}</div>
+        </div>
+      `
+      : `
+        <div style="padding:7px; background:#060a12; border:1px solid rgba(245,242,235,0.12); font-family:JetBrains Mono,monospace;">
+          <div style="font-size:8.5px; color:#67778c;">DATA CENTER</div>
+          <div style="font-size:10px; color:${this.coolingAlert ? '#dfb044' : '#4ade80'}; font-weight:700;">${this.coolingAlert ? 'ALERTED' : 'ONLINE'}</div>
+        </div>
+        <div style="padding:7px; background:#060a12; border:1px solid rgba(245,242,235,0.12); font-family:JetBrains Mono,monospace;">
+          <div style="font-size:8.5px; color:#67778c;">ROOM COOLING</div>
+          <div style="font-size:10px; color:${this.coolingAlert ? '#ff8e92' : '#4ade80'}; font-weight:700;">${this.coolingAlert ? 'ALERT' : 'MONITORED'}</div>
+        </div>
+      `;
+
     this.innerHTML = `
       <div class="al-diag-shell">
         <div class="al-diag-toolbar">
-          <div class="al-diag-tabs" role="group" aria-label="Topology layer filters">
-            <button type="button" class="al-diag-btn" data-filter="all" aria-pressed="${this.filter === 'all'}">All Systems</button>
-            <button type="button" class="al-diag-btn" data-filter="sweet" aria-pressed="${this.filter === 'sweet'}">Sweet Linux</button>
-            <button type="button" class="al-diag-btn" data-filter="newwave" aria-pressed="${this.filter === 'newwave'}">New Wave M365</button>
-            <button type="button" class="al-diag-btn" data-filter="failover" aria-pressed="${this.filter === 'failover'}">Incident &amp; Failover</button>
+          <div class="al-diag-tabs" role="group" aria-label="Independent customer environments">
+            <button type="button" class="al-diag-btn" data-env="sweet" aria-pressed="${isSweet}">Sweet Communication</button>
+            <button type="button" class="al-diag-btn" data-env="newwave" aria-pressed="${!isSweet}">New Wave Group</button>
           </div>
-          <div style="display:flex; flex-wrap:wrap; gap:0.4rem;">
+          ${isSweet ? `
             <button type="button" class="al-diag-btn al-diag-btn-danger" data-toggle-drop aria-pressed="${this.linkDropped}">
               ${this.linkDropped ? 'Restore BKK to HHQ Link' : 'Simulate Link Drop'}
             </button>
+          ` : `
             <button type="button" class="al-diag-btn al-diag-btn-gold" data-toggle-cool aria-pressed="${this.coolingAlert}">
               ${this.coolingAlert ? 'Clear Cooling Alert' : 'Simulate Cooling Alert'}
             </button>
-          </div>
+          `}
         </div>
 
         <div class="al-topo-layout">
           <div class="al-diag-canvas-wrap">
-            <svg viewBox="0 0 840 440" class="al-diag-svg" role="img" aria-label="Interactive infrastructure topology diagram">
+            <svg viewBox="0 0 840 360" class="al-diag-svg" role="img" aria-label="${isSweet ? 'Sweet Communication isolated infrastructure diagram' : 'New Wave Group isolated infrastructure diagram'}">
               <defs>
                 <pattern id="alCadGrid" width="24" height="24" patternUnits="userSpaceOnUse">
                   <path d="M 24 0 L 0 0 0 24" fill="none" stroke="rgba(95,170,181,0.08)" stroke-width="0.7" />
@@ -546,8 +577,8 @@ class ALInfraTopology extends HTMLElement {
                   </feMerge>
                 </filter>
               </defs>
-              <rect width="840" height="440" fill="url(#alCadGrid)" />
-              ${zonesSvg}
+              <rect width="840" height="360" fill="url(#alCadGrid)" />
+              ${frameSvg}
               ${edgesSvg}
               ${nodesSvg}
             </svg>
@@ -568,19 +599,8 @@ class ALInfraTopology extends HTMLElement {
                 ${selected.metric}
               </div>
 
-              <div style="display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; padding-top:4px;">
-                <div style="padding:6px; background:#060a12; border:1px solid rgba(245,242,235,0.12); font-family:JetBrains Mono,monospace;">
-                  <div style="font-size:8.5px; color:#67778c;">BKK CORE</div>
-                  <div style="font-size:9.5px; color:#4ade80; font-weight:700;">ONLINE</div>
-                </div>
-                <div style="padding:6px; background:#060a12; border:1px solid rgba(245,242,235,0.12); font-family:JetBrains Mono,monospace;">
-                  <div style="font-size:8.5px; color:#67778c;">HUA HIN</div>
-                  <div style="font-size:9.5px; color:${this.linkDropped ? '#dfb044' : '#4ade80'}; font-weight:700;">${this.linkDropped ? 'FAILOVER' : 'ONLINE'}</div>
-                </div>
-                <div style="padding:6px; background:#060a12; border:1px solid rgba(245,242,235,0.12); font-family:JetBrains Mono,monospace;">
-                  <div style="font-size:8.5px; color:#67778c;">COOLING</div>
-                  <div style="font-size:9.5px; color:${this.coolingAlert ? '#ff8e92' : '#4ade80'}; font-weight:700;">${this.coolingAlert ? 'ALERT' : 'MONITORED'}</div>
-                </div>
+              <div style="display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; padding-top:4px;">
+                ${availHtml}
               </div>
 
               <div class="al-diag-meta-grid">
@@ -612,36 +632,35 @@ class ALInfraTopology extends HTMLElement {
         </div>
 
         <div class="al-diag-statusline">
-          <span>Zone A &amp; Zone B are separate customer environments (0 shared links) · SIMULATION</span>
-          <span style="color:${this.coolingAlert ? '#ff8e92' : this.linkDropped ? '#4ade80' : '#5faab5'};">
-            ${this.coolingAlert ? 'SIMULATION (Zone B): Server room cooling alert active. Emergency response and room monitoring triggered.' : this.linkDropped ? 'SIMULATION (Zone A): BKK to HHQ tunnel dropped. Hua Hin local replica stays online.' : 'SIMULATION: 2 isolated environments, 8 nodes, 8 verified intra-zone links.'}
+          <span>Separate customer environment. Never shares infrastructure with other engagements.</span>
+          <span style="color:${(!isSweet && this.coolingAlert) ? '#ff8e92' : (isSweet && this.linkDropped) ? '#4ade80' : accentEnv};">
+            ${isSweet
+              ? (this.linkDropped ? 'SIMULATION: BKK to HHQ tunnel dropped. Hua Hin local replica stays online.' : 'SIMULATION: Sweet Communication only (4 nodes, 5 links).')
+              : (this.coolingAlert ? 'SIMULATION: Server room cooling alert active. Emergency response triggered.' : 'SIMULATION: New Wave Group only (4 nodes, 3 links).')}
           </span>
         </div>
       </div>
     `;
 
-    this.querySelectorAll('[data-filter]').forEach((btn) => {
+    this.querySelectorAll('[data-env]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        this.filter = btn.dataset.filter;
+        this.env = btn.dataset.env;
+        this.linkDropped = false;
+        this.coolingAlert = false;
+        this.selectedId = this.env === 'sweet' ? 'wireguard' : 'jamf';
         this.render();
       });
     });
 
     this.querySelector('[data-toggle-drop]')?.addEventListener('click', () => {
       this.linkDropped = !this.linkDropped;
-      if (this.linkDropped) {
-        this.coolingAlert = false;
-        this.selectedId = 'huahin';
-      }
+      if (this.linkDropped) this.selectedId = 'huahin';
       this.render();
     });
 
     this.querySelector('[data-toggle-cool]')?.addEventListener('click', () => {
       this.coolingAlert = !this.coolingAlert;
-      if (this.coolingAlert) {
-        this.linkDropped = false;
-        this.selectedId = 'cooling';
-      }
+      if (this.coolingAlert) this.selectedId = 'cooling';
       this.render();
     });
 
