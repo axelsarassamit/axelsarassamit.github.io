@@ -90,12 +90,52 @@ const DIAGRAM_STYLES = `
   }
   .al-diag-canvas-wrap {
     position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
     background:
-      radial-gradient(circle at 20% 25%, rgba(95, 170, 181, 0.11), transparent 45%),
-      radial-gradient(circle at 80% 70%, rgba(223, 176, 68, 0.08), transparent 45%),
+      radial-gradient(circle at 18% 22%, rgba(95, 170, 181, 0.12), transparent 46%),
+      radial-gradient(circle at 82% 76%, rgba(223, 176, 68, 0.08), transparent 46%),
       #060a12;
     min-width: 0;
     overflow: hidden;
+  }
+  .al-diag-svg-stage {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.5rem 0.25rem;
+  }
+  .al-diag-legend {
+    border-top: 1px solid rgba(245, 242, 235, 0.1);
+    background: rgba(8, 14, 26, 0.85);
+    padding: 0.5rem 0.9rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 10px;
+    color: #9aa7b8;
+  }
+  .al-diag-legend-group {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.85rem;
+  }
+  .al-diag-legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    letter-spacing: 0.06em;
+  }
+  .al-diag-swatch {
+    width: 14px;
+    height: 2px;
+    display: inline-block;
   }
   .al-diag-svg {
     display: block;
@@ -407,18 +447,21 @@ class ALInfraTopology extends HTMLElement {
 
   render() {
     const isSweet = this.env === 'sweet';
+    const nodeW = isSweet ? 196 : 224;
+    const nodeH = 76;
+
     const layoutMap = isSweet
       ? {
-          proxmox: { x: 180, y: 112 },
-          freeipa: { x: 180, y: 256 },
-          wireguard: { x: 520, y: 112 },
-          huahin: { x: 520, y: 256 }
+          proxmox: { x: 152, y: 138 },
+          freeipa: { x: 152, y: 326 },
+          wireguard: { x: 420, y: 138 },
+          huahin: { x: 688, y: 326 }
         }
       : {
-          vmware: { x: 200, y: 112 },
-          jamf: { x: 600, y: 112 },
-          cooling: { x: 200, y: 256 },
-          m365: { x: 600, y: 256 }
+          vmware: { x: 199, y: 142 },
+          cooling: { x: 199, y: 322 },
+          m365: { x: 641, y: 142 },
+          jamf: { x: 641, y: 322 }
         };
 
     const envNodes = TOPO_NODES
@@ -442,48 +485,142 @@ class ALInfraTopology extends HTMLElement {
       });
 
     const accentEnv = isSweet ? '#5faab5' : '#dfb044';
-    const envBanner = isSweet
-      ? 'SWEET COMMUNICATION // BANGKOK (61) & HUA HIN (16) // INDEPENDENT ENVIRONMENT'
-      : 'NEW WAVE GROUP // SWEDEN, BELGIUM & NETHERLANDS // INDEPENDENT ENVIRONMENT';
+    const dwgId = isSweet
+      ? 'DWG-TOPO-A // SWEET COMMUNICATION'
+      : 'DWG-TOPO-B // NEW WAVE GROUP';
 
-    const frameSvg = `
-      <rect x="28" y="34" width="784" height="296" rx="2" fill="${isSweet ? 'rgba(95,170,181,0.035)' : 'rgba(223,176,68,0.035)'}" stroke="${isSweet ? 'rgba(95,170,181,0.28)' : 'rgba(223,176,68,0.28)'}" stroke-dasharray="4 4" />
-      <text x="44" y="54" fill="${accentEnv}" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="1.2">${envBanner}</text>
-    `;
+    const routeMap = isSweet
+      ? {
+          e1: {
+            d: 'M 152 176 L 152 288',
+            p1: [152, 176],
+            p2: [152, 288],
+            lx: 152,
+            ly: 232
+          },
+          e2: {
+            d: 'M 250 138 L 322 138',
+            p1: [250, 138],
+            p2: [322, 138],
+            lx: 286,
+            ly: 82
+          },
+          e3: {
+            d: 'M 250 308 L 404 308 Q 420 308 420 292 L 420 176',
+            p1: [250, 308],
+            p2: [420, 176],
+            lx: 420,
+            ly: 240
+          },
+          e4: {
+            d: 'M 518 154 L 672 154 Q 688 154 688 170 L 688 288',
+            p1: [518, 154],
+            p2: [688, 288],
+            lx: 688,
+            ly: 224
+          },
+          e5: {
+            d: 'M 250 342 L 590 342',
+            p1: [250, 342],
+            p2: [590, 342],
+            lx: 420,
+            ly: 342
+          }
+        }
+      : {
+          e6: {
+            d: 'M 199 180 L 199 284',
+            p1: [199, 180],
+            p2: [199, 284],
+            lx: 199,
+            ly: 232
+          },
+          e7: {
+            d: 'M 311 142 L 529 142',
+            p1: [311, 142],
+            p2: [529, 142],
+            lx: 420,
+            ly: 142
+          },
+          e8: {
+            d: 'M 641 180 L 641 284',
+            p1: [641, 180],
+            p2: [641, 284],
+            lx: 641,
+            ly: 232
+          }
+        };
+
+    const frameSvg = isSweet
+      ? `
+        <rect x="20" y="16" width="800" height="404" rx="2" fill="rgba(95,170,181,0.02)" stroke="rgba(95,170,181,0.28)" stroke-dasharray="4 4" />
+        <text x="36" y="37" fill="#5faab5" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="1.2">SWEET COMMUNICATION // INDEPENDENT ENVIRONMENT</text>
+
+        <rect x="36" y="50" width="232" height="352" rx="2" fill="rgba(95,170,181,0.035)" stroke="rgba(95,170,181,0.34)" stroke-dasharray="3 3" />
+        <text x="48" y="69" fill="#5faab5" font-family="JetBrains Mono, monospace" font-size="9" letter-spacing="0.9">BANGKOK HQ // 61 ENDPOINTS</text>
+
+        <rect x="304" y="50" width="232" height="156" rx="2" fill="rgba(95,170,181,0.025)" stroke="rgba(95,170,181,0.28)" />
+        <text x="316" y="69" fill="#5faab5" font-family="JetBrains Mono, monospace" font-size="9" letter-spacing="0.9">ENCRYPTED WAN</text>
+
+        <rect x="572" y="50" width="232" height="352" rx="2" fill="rgba(34,197,94,0.03)" stroke="${this.linkDropped ? 'rgba(223,176,68,0.48)' : 'rgba(34,197,94,0.34)'}" stroke-dasharray="3 3" />
+        <text x="584" y="69" fill="${this.linkDropped ? '#dfb044' : '#4ade80'}" font-family="JetBrains Mono, monospace" font-size="9" letter-spacing="0.9">HUA HIN BRANCH // 16 ENDPOINTS</text>
+
+        <rect x="590" y="82" width="196" height="38" rx="2" fill="#0b1220" stroke="${this.linkDropped ? 'rgba(223,176,68,0.55)' : 'rgba(34,197,94,0.38)'}" stroke-width="1" />
+        <text x="602" y="97" fill="#67778c" font-family="JetBrains Mono, monospace" font-size="8" letter-spacing="0.9">BRANCH CONTINUITY</text>
+        <text x="602" y="111" fill="${this.linkDropped ? '#dfb044' : '#4ade80'}" font-family="JetBrains Mono, monospace" font-size="8.8" font-weight="600">${this.linkDropped ? 'FAILOVER ACTIVE · LOCAL REPLICA' : '16 ENDPOINTS · LOCAL REPLICA'}</text>
+      `
+      : `
+        <rect x="20" y="16" width="800" height="404" rx="2" fill="rgba(223,176,68,0.02)" stroke="rgba(223,176,68,0.28)" stroke-dasharray="4 4" />
+        <text x="36" y="37" fill="#dfb044" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="1.2">NEW WAVE GROUP // INDEPENDENT ENVIRONMENT</text>
+
+        <rect x="36" y="50" width="326" height="352" rx="2" fill="rgba(223,176,68,0.032)" stroke="rgba(223,176,68,0.34)" stroke-dasharray="3 3" />
+        <text x="50" y="69" fill="#dfb044" font-family="JetBrains Mono, monospace" font-size="9" letter-spacing="0.9">DATA CENTER &amp; FACILITY // SE, BE, NL</text>
+
+        <rect x="478" y="50" width="326" height="352" rx="2" fill="rgba(223,176,68,0.032)" stroke="rgba(223,176,68,0.34)" stroke-dasharray="3 3" />
+        <text x="492" y="69" fill="#dfb044" font-family="JetBrains Mono, monospace" font-size="9" letter-spacing="0.9">CLOUD IDENTITY &amp; FLEET // ~30 SUBSIDIARIES</text>
+      `;
 
     const edgesSvg = envEdges.map((e, idx) => {
-      const a = envNodeById(e.from);
-      const b = envNodeById(e.to);
-      const curve = e.backupPath ? -44 : idx % 2 === 0 ? -16 : 18;
-      const d = edgePath(a, b, curve);
+      const route = routeMap[e.id];
+      const { d, p1, p2, lx, ly } = route;
       const isConnected = connectedEdgeIds.has(e.id);
       const isDropped = isSweet && this.linkDropped && e.droppable;
       const isFailoverActive = isSweet && this.linkDropped && e.backupPath;
       const isCoolingProp = !isSweet && this.coolingAlert && (e.from === 'cooling' || e.to === 'cooling');
+      const isActive = isConnected || isDropped || isFailoverActive || isCoolingProp;
       const stroke = (isDropped || isCoolingProp) ? '#ff3b42' : isFailoverActive ? '#22c55e' : e.color;
-      const opacity = (isConnected || isDropped || isFailoverActive || isCoolingProp) ? 0.96 : 0.45;
+      const lineOpacity = isActive ? 0.96 : 0.42;
+      const labelOpacity = isActive ? 1 : 0.62;
       const cls = (isDropped || isCoolingProp) ? 'al-trace-fault' : isFailoverActive ? 'al-trace-fast' : 'al-trace-flow';
-      const width = (isConnected || isDropped || isFailoverActive || isCoolingProp) ? 2.6 : 1.6;
+      const width = isActive ? 2.5 : 1.5;
 
       const packet = !REDUCED_MOTION && !isDropped
-        ? `<circle r="${isFailoverActive || isCoolingProp ? 4.2 : 3.2}" fill="${stroke}" filter="url(#alGlow)">
+        ? `<circle r="${isFailoverActive || isCoolingProp ? 4 : 3}" fill="${stroke}" filter="url(#alGlow)">
             <animateMotion dur="${isFailoverActive || isCoolingProp ? '1.6s' : (2.8 + (idx % 3) * 0.7).toFixed(1) + 's'}" repeatCount="indefinite" path="${d}" />
           </circle>`
         : '';
 
-      const midX = (a.x + b.x) / 2;
-      const midY = (a.y + b.y) / 2 + curve * 0.52;
       const tagText = isDropped ? 'LINK DROPPED' : isFailoverActive ? 'FAILOVER ACTIVE' : isCoolingProp ? 'ALERT PROPAGATED' : e.label;
+      const pillW = Math.max(84, Math.round(tagText.length * 6.4 + 18));
+      const pillH = 18;
+      const leaderLine = e.id === 'e2'
+        ? `<line x1="286" y1="91" x2="286" y2="138" stroke="${stroke}" stroke-opacity="${isActive ? 0.5 : 0.25}" stroke-width="1" stroke-dasharray="2 2" />`
+        : '';
 
       return `
-        <g opacity="${opacity}">
-          <path d="${d}" fill="none" stroke="${stroke}" stroke-width="${width}" stroke-opacity="0.28" />
-          <path d="${d}" fill="none" stroke="${stroke}" stroke-width="${width}" class="${cls}" />
-          ${packet}
-          ${(isConnected || isDropped || isFailoverActive || isCoolingProp) ? `
-            <rect x="${midX - 62}" y="${midY - 9}" width="124" height="17" rx="2" fill="#060a12" stroke="${stroke}" stroke-opacity="0.6" stroke-width="0.9" />
-            <text x="${midX}" y="${midY + 2.5}" text-anchor="middle" fill="${isDropped || isCoolingProp ? '#ff8e92' : '#e2e8f0'}" font-family="JetBrains Mono, monospace" font-size="8.6">${tagText}</text>
-          ` : ''}
+        <g>
+          <g opacity="${lineOpacity}">
+            <path d="${d}" fill="none" stroke="${stroke}" stroke-width="${width}" stroke-opacity="0.24" stroke-linejoin="round" stroke-linecap="round" />
+            <path d="${d}" fill="none" stroke="${stroke}" stroke-width="${width}" stroke-linejoin="round" stroke-linecap="round" class="${cls}" />
+            ${leaderLine}
+            ${packet}
+            <circle cx="${p1[0]}" cy="${p1[1]}" r="3" fill="${stroke}" stroke="#060a12" stroke-width="1" />
+            <circle cx="${p2[0]}" cy="${p2[1]}" r="3" fill="${stroke}" stroke="#060a12" stroke-width="1" />
+          </g>
+          <g opacity="${labelOpacity}">
+            <rect x="${lx - pillW / 2}" y="${ly - pillH / 2}" width="${pillW}" height="${pillH}" rx="2" fill="#060a12" stroke="${stroke}" stroke-opacity="${isActive ? 0.78 : 0.36}" stroke-width="${isActive ? 1.1 : 0.8}" />
+            <text x="${lx}" y="${ly + 3}" text-anchor="middle" fill="${isDropped || isCoolingProp ? '#ff8e92' : isActive ? '#f5f2eb' : '#9aa7b8'}" font-family="JetBrains Mono, monospace" font-size="8.6">${tagText}</text>
+          </g>
         </g>
       `;
     }).join('');
@@ -494,10 +631,8 @@ class ALInfraTopology extends HTMLElement {
       const isAlertHero = (isSweet && this.linkDropped && n.id === 'wireguard') || (!isSweet && this.coolingAlert && n.id === 'cooling');
       const isAlertSecondary = !isSweet && this.coolingAlert && n.id === 'vmware';
       const accent = isAlertHero ? '#ff3b42' : isAlertSecondary ? '#dfb044' : isFailoverHero ? '#22c55e' : n.color;
-      const w = 176;
-      const h = 66;
-      const rx = n.x - w / 2;
-      const ry = n.y - h / 2;
+      const rx = n.x - nodeW / 2;
+      const ry = n.y - nodeH / 2;
       const subText = isFailoverHero
         ? 'REPLICA ONLINE'
         : !isSweet && this.coolingAlert && n.id === 'cooling'
@@ -507,17 +642,22 @@ class ALInfraTopology extends HTMLElement {
         : isAlertSecondary
         ? 'ALERT RECEIVED'
         : n.sub;
+      const ownerTag = n.ownership || 'IMPLEMENTED';
+      const tagW = Math.round(ownerTag.length * 5.2 + 12);
 
       return `
         <g class="al-node-group" data-node="${n.id}" tabindex="0" role="button" aria-pressed="${isSelected}" aria-label="${n.label}: ${n.sub}">
           ${(isSelected || isFailoverHero || isAlertHero) ? `
-            <rect x="${rx - 5}" y="${ry - 5}" width="${w + 10}" height="${h + 10}" rx="4" fill="none" stroke="${accent}" stroke-width="1.4" class="al-node-pulse" />
+            <rect x="${rx - 5}" y="${ry - 5}" width="${nodeW + 10}" height="${nodeH + 10}" rx="4" fill="none" stroke="${accent}" stroke-width="1.4" class="al-node-pulse" />
           ` : ''}
-          <rect class="al-node-box" x="${rx}" y="${ry}" width="${w}" height="${h}" rx="2" fill="#0b1220" stroke="${isSelected || isFailoverHero || isAlertHero || isAlertSecondary ? accent : 'rgba(245,242,235,0.22)'}" stroke-width="${isSelected ? 2 : 1.1}" />
-          <rect x="${rx}" y="${ry}" width="4" height="${h}" fill="${accent}" />
-          <circle cx="${rx + w - 14}" cy="${ry + 15}" r="3.8" fill="${accent}" filter="url(#alGlow)" />
-          <text x="${rx + 16}" y="${ry + 27}" fill="#f5f2eb" font-family="Space Grotesk, sans-serif" font-size="13.5" font-weight="700">${n.label}</text>
-          <text x="${rx + 16}" y="${ry + 47}" fill="${isAlertHero ? '#ff8e92' : isFailoverHero ? '#4ade80' : '#9aa7b8'}" font-family="JetBrains Mono, monospace" font-size="10">${subText}</text>
+          <rect class="al-node-box" x="${rx}" y="${ry}" width="${nodeW}" height="${nodeH}" rx="2" fill="#0b1220" stroke="${isSelected || isFailoverHero || isAlertHero || isAlertSecondary ? accent : 'rgba(245,242,235,0.22)'}" stroke-width="${isSelected ? 1.9 : 1.1}" />
+          <line x1="${rx + 4}" y1="${ry + 1}" x2="${rx + nodeW - 1}" y2="${ry + 1}" stroke="${accent}" stroke-opacity="${isSelected ? 0.5 : 0.2}" stroke-width="1" />
+          <rect x="${rx}" y="${ry}" width="4" height="${nodeH}" fill="${accent}" />
+          <rect x="${rx + nodeW - tagW - 10}" y="${ry + 9}" width="${tagW}" height="15" rx="1.5" fill="rgba(6,10,18,0.85)" stroke="${accent}" stroke-opacity="0.45" stroke-width="0.7" />
+          <text x="${rx + nodeW - tagW / 2 - 10}" y="${ry + 19.5}" text-anchor="middle" fill="${accent}" font-family="JetBrains Mono, monospace" font-size="7.4" letter-spacing="0.4">${ownerTag}</text>
+          <circle cx="${rx + 18}" cy="${ry + 17}" r="3.2" fill="${accent}" filter="url(#alGlow)" />
+          <text x="${rx + 15}" y="${ry + 41}" fill="#f5f2eb" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="700">${n.label}</text>
+          <text x="${rx + 15}" y="${ry + 60}" fill="${isAlertHero ? '#ff8e92' : isFailoverHero ? '#4ade80' : '#9aa7b8'}" font-family="JetBrains Mono, monospace" font-size="9.8">${subText}</text>
         </g>
       `;
     }).join('');
@@ -564,24 +704,34 @@ class ALInfraTopology extends HTMLElement {
 
         <div class="al-topo-layout">
           <div class="al-diag-canvas-wrap">
-            <svg viewBox="0 0 840 360" class="al-diag-svg" role="img" aria-label="${isSweet ? 'Sweet Communication isolated infrastructure diagram' : 'New Wave Group isolated infrastructure diagram'}">
-              <defs>
-                <pattern id="alCadGrid" width="24" height="24" patternUnits="userSpaceOnUse">
-                  <path d="M 24 0 L 0 0 0 24" fill="none" stroke="rgba(95,170,181,0.08)" stroke-width="0.7" />
-                </pattern>
-                <filter id="alGlow" x="-60%" y="-60%" width="220%" height="220%">
-                  <feGaussianBlur stdDeviation="2.6" result="blur" />
-                  <feMerge>
-                    <feMergeNode in="blur" />
-                    <feMergeNode in="SourceGraphic" />
-                  </feMerge>
-                </filter>
-              </defs>
-              <rect width="840" height="360" fill="url(#alCadGrid)" />
-              ${frameSvg}
-              ${edgesSvg}
-              ${nodesSvg}
-            </svg>
+            <div class="al-diag-svg-stage">
+              <svg viewBox="0 0 840 436" class="al-diag-svg" role="img" aria-label="${isSweet ? 'Sweet Communication isolated infrastructure diagram' : 'New Wave Group isolated infrastructure diagram'}">
+                <defs>
+                  <pattern id="alCadGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+                    <path d="M 24 0 L 0 0 0 24" fill="none" stroke="rgba(95,170,181,0.08)" stroke-width="0.7" />
+                  </pattern>
+                  <filter id="alGlow" x="-60%" y="-60%" width="220%" height="220%">
+                    <feGaussianBlur stdDeviation="2.6" result="blur" />
+                    <feMerge>
+                      <feMergeNode in="blur" />
+                      <feMergeNode in="SourceGraphic" />
+                    </feMerge>
+                  </filter>
+                </defs>
+                <rect width="840" height="436" fill="url(#alCadGrid)" />
+                ${frameSvg}
+                ${edgesSvg}
+                ${nodesSvg}
+              </svg>
+            </div>
+            <div class="al-diag-legend">
+              <div class="al-diag-legend-group">
+                <span class="al-diag-legend-item"><span class="al-diag-swatch" style="background:${accentEnv};"></span>PRIMARY</span>
+                <span class="al-diag-legend-item"><span class="al-diag-swatch" style="background:#22c55e;"></span>FAILOVER</span>
+                <span class="al-diag-legend-item"><span class="al-diag-swatch" style="background:#ff3b42;"></span>ALERT</span>
+              </div>
+              <span style="color:${accentEnv}; letter-spacing:0.08em;">${dwgId}</span>
+            </div>
           </div>
 
           <aside class="al-diag-inspector" aria-live="polite">
@@ -1267,7 +1417,7 @@ class ALCaseM365 extends HTMLElement {
 const PO_NODES = [
   { id: 'ops', label: 'PathOps Console', sub: '31 Views · 14 Depts', status: 'LOCAL / EMULATOR', x: 112, y: 114, color: '#ff3b42', boundary: 'Centralizes 31 workspaces across 14 departments & 18 canonical staff roles; fail-closed Separation of Duties isolates ordinary admin from Finance ledgers, HR PII/compensation, and Privacy DSAR exports.', audit: 'Maker-checker dual approvals, SSRF-safe webhooks & immutable audit logging across 13 domains.', href: '/pathops/', cta: 'Open PathOps' },
   { id: 'contract', label: 'Isolation & AI Gate', sub: '5 Surfaces · Gemini', status: 'SHARED CORE', x: 296, y: 114, color: '#dfb044', boundary: 'Unified React 19, TypeScript, Vite, Tailwind CSS, Express & Firebase codebase enforcing server-authoritative APIs and security rules.', audit: 'Server-side human-in-the-loop Gemini with 6-level authority, kill switches, spend caps & zero autonomous prod execution.', href: '/product-engineering.html', cta: 'Read Overview' },
-  { id: 'move', label: 'PathMove Surface', sub: '4 External Portals', status: 'LOCAL / EMULATOR', x: 480, y: 114, color: '#5faab5', boundary: 'Public PathFinder wizard, visa library, Google Maps partner directory & isolated applicant, verified agency, and creator portals.', audit: 'Verified locally across 32 active regression suites (244 passing tests, 0 failures, 0 skipped) with no production deployment yet.', href: '/pathmove/', cta: 'Open PathMove' },
+  { id: 'move', label: 'PathMove Surface', sub: '4 External Portals', status: 'LOCAL / EMULATOR', x: 480, y: 114, color: '#5faab5', boundary: 'Public PathFinder wizard, visa library, Google Maps partner directory & isolated applicant, verified agency, and creator portals.', audit: 'Verified locally across 29 automated unit, Firestore Rules emulator, and authenticated API emulator test suites (232 passing tests) with no production deployment yet.', href: '/pathmove/', cta: 'Open PathMove' },
   { id: 'assure', label: 'PathAssure', sub: '7-Site Readiness', status: 'STANDALONE APP', x: 694, y: 74, color: '#22c55e', boundary: 'Independent assurance platform with control definitions, evidence, expiry dates, and blocker gates.', audit: 'Append-only audit trail across 7 seeded demo sites. Not wired to PathOps.', href: '/pathassure/', cta: 'Open PathAssure' },
   { id: 'slm', label: 'Local SLM Triage', sub: 'Ollama / LM Studio', status: 'STANDALONE LAB', x: 694, y: 162, color: '#dfb044', boundary: 'Independent local log-summarization prototype on private hardware.', audit: 'Human reviews every suggestion before any config change. Not wired to PathOps.', href: '/engineering/#ai', cta: 'Applied AI Notes' }
 ];

@@ -91,8 +91,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/app.css?v=20261223c" />
-  <script type="module" src="/assets/js/nav.js"></script>
+  <link rel="stylesheet" href="/assets/app.css?v=20261223j" />
+  <script type="module" src="/assets/js/nav.js?v=20261223j"></script>
 </head>
 <body>
   <a class="skip-link" href="#top">Skip to content</a>
@@ -656,11 +656,11 @@
   <al-site-footer></al-site-footer>
 
   <script type="module">
-    import { openContact } from '/assets/js/nav.js';
+    import { openContact } from '/assets/js/nav.js?v=20261223j';
     import { EMAIL, copyText } from '/assets/js/theme.js';
     import { initCadPillars } from '/assets/js/cad-stage.js?v=20261223d';
     import '/assets/js/cad-graphics.js?v=20261223d';
-    import '/assets/js/diagrams.js?v=20261223d';
+    import '/assets/js/diagrams.js?v=20261223j';
 
     document.getElementById('contactHeroBtn')?.addEventListener('click', openContact);
     document.getElementById('copyEmailHero')?.addEventListener('click', () => copyText(EMAIL, 'Email copied'));

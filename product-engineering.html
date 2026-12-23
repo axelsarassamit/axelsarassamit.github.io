@@ -41,9 +41,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/app.css?v=20261223f" />
-  <script type="module" src="/assets/app.js"></script>
-  <script type="module" src="/assets/js/diagrams.js?v=20261223f"></script>
+  <link rel="stylesheet" href="/assets/app.css?v=20261223j" />
+  <script type="module" src="/assets/app.js?v=20261223j"></script>
+  <script type="module" src="/assets/js/diagrams.js?v=20261223j"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -70,7 +70,7 @@
         </p>
         <div class="status-callout">
           <strong>Current Development Scope</strong>
-          PathMove &amp; PathOps are verified locally in zero-cost emulator development across 32 active regression test suites (244 passing tests, 0 failures, 0 skipped): 10 unit suites (102 tests), 10 Firestore Security Rules emulator suites, 10 authenticated API emulator suites, and 2 recovery suites, plus 0-error TypeScript, security-rules lint, and production bundle checks. No production deployment is live yet. PathAssure is a separate live Firebase-backed workspace (<a href="https://pathassure.ai.studio" target="_blank" rel="noopener noreferrer" class="text-accent hover:underline">pathassure.ai.studio</a>) with a 7-site seeded Thailand demo portfolio, 12 telemetry collector templates, and append-only audit controls.
+          PathMove &amp; PathOps are verified locally with 29 automated unit, Firestore Rules emulator, and authenticated API emulator test suites (232 passing tests), plus strict TypeScript and security-rules linting. In local/emulator development with no production deployment yet. PathAssure is a separate live Firebase-backed workspace (<a href="https://pathassure.ai.studio" target="_blank" rel="noopener noreferrer" class="text-accent hover:underline">pathassure.ai.studio</a>) with a 7-site seeded Thailand demo portfolio, 12 telemetry collector templates, and append-only audit controls.
         </div>
         <div class="flex flex-wrap items-center gap-3 pt-1">
           <a href="/pathmove/" class="btn-primary text-xs font-mono uppercase tracking-wider">PathMove Overview →</a>
@@ -98,7 +98,7 @@
         </div>
         <div class="space-y-1">
           <div class="font-mono text-xs text-accent">Verification</div>
-          <div class="font-display text-lg font-bold text-ink">32 Suites / 244 Tests</div>
+          <div class="font-display text-lg font-bold text-ink">29 Suites / 232 Tests</div>
           <div class="text-xs text-muted">Zero-cost local/emulator dev · No prod deployment yet</div>
         </div>
       </div>
@@ -211,8 +211,8 @@
 
           <section id="verification" class="tech-section space-y-5">
             <div class="tech-eyebrow">07. Verification &amp; Transparent Development Status</div>
-            <h2>32 active regression suites (244 passing tests) in zero-cost local development.</h2>
-            <p>PathMove &amp; PathOps are validated locally using Node.js, Vitest, Supertest, and the Firebase Auth + Firestore Emulator Suite without activating paid production hosting: 10 unit suites (102 passing tests), 10 Firestore Security Rules emulator suites, 10 authenticated API emulator suites, and 2 recovery emulator suites, totaling 32 active suites and 244 passing tests (0 failures, 0 skipped), alongside 0-error TypeScript checking, security-rules linting, and Vite production bundling.</p>
+            <h2>29 automated test suites (232 passing tests) in local/emulator development.</h2>
+            <p>PathMove &amp; PathOps are verified locally with 29 automated unit, Firestore Rules emulator, and authenticated API emulator test suites (232 passing tests), plus strict TypeScript and security-rules linting. In local/emulator development with no production deployment yet.</p>
             <div class="overflow-x-auto border border-line bg-surface">
               <table class="w-full text-left text-xs font-mono border-collapse">
                 <thead>

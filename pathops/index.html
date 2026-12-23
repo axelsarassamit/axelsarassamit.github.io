@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>PathOps: Internal Operations Console | Axel Loosme</title>
-  <meta name="description" content="PathOps (PathOne Technologies) centralizes 31 internal workspaces across 14 departments and 18 canonical staff roles with strict Separation of Duties, double-entry Finance & Procurement, isolated HR & Privacy DSAR controls, maker-checker dual approvals, immutable audit logging across 13 domains, and server-side governed Gemini AI." />
+  <meta name="description" content="PathOps (PathOne Technologies) is the internal operations console of the unified PathMove & PathOps platform: 14 departments, 18 canonical staff roles, separation of duties, maker-checker dual approvals, 13 audit domains, and governed Gemini AI." />
   <meta name="author" content="Rikard Axel Loosme" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <link rel="canonical" href="https://axelsarassamit.github.io/pathops/" />
@@ -12,11 +12,11 @@
   <meta property="og:site_name" content="Axel Loosme" />
   <meta property="og:url" content="https://axelsarassamit.github.io/pathops/" />
   <meta property="og:title" content="PathOps: Internal Operations Console | Axel Loosme" />
-  <meta property="og:description" content="31 workspaces across 14 departments and 18 canonical staff roles: double-entry Finance, Procurement, HR, Privacy DSAR, CRM, Sales, Marketing, maker-checker approvals, and 244 passing regression tests." />
+  <meta property="og:description" content="14 departments, 18 canonical staff roles, separation of duties, maker-checker dual approvals, 13 audit domains, and 29 automated test suites (232 passing tests)." />
   <meta property="og:image" content="https://axelsarassamit.github.io/assets/engineering/pathops-approvals.webp" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="PathOps: Internal Operations Console | Axel Loosme" />
-  <meta name="twitter:description" content="31 workspaces across 14 departments, 18 canonical roles, Separation of Duties, maker-checker dual approvals, 13 audit domains, and 32 verified test suites (244 passing tests)." />
+  <meta name="twitter:description" content="14 departments, 18 canonical staff roles, separation of duties, maker-checker dual approvals, and 232 passing local/emulator tests." />
   <meta name="twitter:image" content="https://axelsarassamit.github.io/assets/engineering/pathops-approvals.webp" />
   <script type="application/ld+json">
   {
@@ -26,7 +26,7 @@
     "url": "https://axelsarassamit.github.io/pathops/",
     "applicationCategory": "BusinessApplication",
     "operatingSystem": "Web",
-    "description": "Internal operations console of the unified PathMove & PathOps platform built in React 19, TypeScript, Vite, Tailwind CSS, Express, and Firebase. Centralizes 31 workspaces across 14 departments and 18 canonical staff roles with Separation of Duties, double-entry Finance and Procurement, isolated HR and Privacy DSAR controls, maker-checker dual approvals, SSRF-hardened webhooks, immutable audit logging across 13 domains, and governed human-in-the-loop Gemini AI. Verified locally across 32 regression suites (244 passing tests) with no production deployment yet.",
+    "description": "Internal operations console of the unified PathMove & PathOps platform built in React 19, TypeScript, Vite, Tailwind CSS, Express, and Firebase. Centralizes 14 departments behind 18 canonical staff roles, separation of duties, maker-checker dual approvals, immutable audit logging across 13 audit domains, and server-side human-in-the-loop Gemini AI.",
     "author": {
       "@type": "Person",
       "name": "Rikard Axel Loosme",
@@ -42,8 +42,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/app.css?v=20261223f" />
-  <script type="module" src="/assets/js/nav.js?v=20261223e"></script>
+  <link rel="stylesheet" href="/assets/app.css?v=20261223j" />
+  <script type="module" src="/assets/js/nav.js?v=20261223j"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -63,25 +63,25 @@
               <span aria-hidden="true">/</span>
               <span class="text-[#f5f2eb]">PathOps</span>
             </div>
-            <span class="inline-flex items-center gap-2 px-2.5 py-1 bg-[#0b1220] border border-[#e11d24]/45 text-[10px] uppercase tracking-[0.14em] text-[#ff3b42]">
+            <span class="inline-flex items-center gap-2 px-2.5 py-1 bg-[#0b1220] border border-[#dfb044]/45 text-[10px] uppercase tracking-[0.14em] text-[#dfb044]">
               <span class="status-dot"></span>
-              <span>LOCAL / EMULATOR DEV // 31 WORKSPACES · 14 DEPTS</span>
+              <span>PATHONE TECHNOLOGIES // LOCAL &amp; EMULATOR DEV</span>
             </span>
           </div>
 
           <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-start">
             <div class="lg:col-span-7 space-y-6">
-              <div class="product-logo-frame !my-0">
+              <div class="product-logo-frame !mt-0 !mb-5">
                 <img src="/assets/brands/pathops-official.png" alt="PathOps by PathOne Technologies" width="240" height="82" class="!h-9 w-auto" />
               </div>
 
-              <h1 class="font-display text-3xl sm:text-5xl lg:text-[54px] font-bold leading-[1.04] tracking-[-0.03em] text-[#f5f2eb]">
-                31 workspaces across 14 departments.<br />
-                <span class="text-[#dfb044]">Fail-closed RBAC &amp; Separation of Duties.</span>
+              <h1 class="font-display text-3xl sm:text-5xl lg:text-[52px] font-bold leading-[1.05] tracking-[-0.03em] text-[#f5f2eb]">
+                PathOps.<br />
+                <span class="text-[#dfb044]">14 departments behind strict role-based isolation.</span>
               </h1>
 
               <p class="text-sm sm:text-base text-[#9aa7b8] leading-relaxed max-w-2xl">
-                PathOps is the role-scoped internal business operations console of <strong class="text-[#f5f2eb]">PathMove &amp; PathOps</strong> (PathOne Technologies), built in a unified React 19, TypeScript, Vite, Tailwind CSS, Express, and Firebase codebase. It unites CRM, Sales, Marketing, double-entry Finance, Procurement, HR, Legal, Privacy, Governance, and IT Operations behind 18 canonical staff roles, maker-checker dual approvals, and 13 immutable audit domains.
+                PathMove &amp; PathOps (parent brand: PathOne Technologies) is a dual-surface mobility and enterprise operations platform built in a unified React 19, TypeScript, Vite, Tailwind CSS, Express, and Firebase codebase. PathOps centralizes CRM, Sales, Marketing, HR, Finance, Procurement, Legal, Privacy, Governance, and IT Operations behind 18 canonical staff roles, maker-checker dual approvals, and 13 immutable audit domains.
               </p>
 
               <div class="flex flex-wrap items-center gap-3 pt-1">
@@ -89,177 +89,243 @@
                   <span>Inspect PathMove Surface</span>
                   <span aria-hidden="true">→</span>
                 </a>
-                <a href="/product-engineering.html#pathops-engineering" class="px-4 py-3 border border-white/20 bg-[#0b1220] hover:border-[#5faab5] text-[#f5f2eb] font-mono text-xs uppercase tracking-wider transition">
-                  <span>Architecture Overview</span>
+                <a href="#architecture" class="px-4 py-3 border border-white/20 bg-[#0b1220] hover:border-[#5faab5] text-[#f5f2eb] font-mono text-xs uppercase tracking-wider transition">
+                  <span>Architecture Overview ↓</span>
                 </a>
-                <a href="/engineering/" class="px-4 py-3 border border-white/15 bg-transparent hover:border-[#dfb044] text-[#9aa7b8] hover:text-[#f5f2eb] font-mono text-xs uppercase tracking-wider transition">
-                  <span>All Products</span>
+                <a href="/product-engineering.html" class="px-4 py-3 border border-white/15 bg-transparent hover:border-[#dfb044] text-[#9aa7b8] hover:text-[#f5f2eb] font-mono text-xs uppercase tracking-wider transition">
+                  <span>Suite Overview</span>
                 </a>
               </div>
 
               <div class="border border-white/12 bg-[#0b1220]/85 px-4 py-3 font-mono text-[11px] text-[#9aa7b8] leading-relaxed">
-                <span class="text-[#dfb044]">CURRENT STATUS:</span> Verified locally in zero-cost emulator development across 32 active regression test suites (244 passing tests, 0 failures, 0 skipped): 10 unit suites (102 tests), 10 Firestore Rules emulator suites, 10 authenticated API emulator suites, and 2 recovery suites, plus TypeScript and security-rules linting. No production deployment yet.
+                <span class="text-[#dfb044]">CURRENT STATUS:</span> In local and emulator development with no production deployment yet. Verified locally with 29 automated unit, Firestore Rules emulator, and authenticated API emulator test suites (232 passing tests), plus strict TypeScript and security-rules linting.
               </div>
+
+              <nav aria-label="PathOps sections" class="flex flex-wrap gap-2 pt-1 font-mono text-[10.5px]">
+                <a href="#architecture" class="px-2.5 py-1 border border-white/15 bg-[#0b1220] text-[#5faab5] hover:border-[#5faab5]">01 Architecture</a>
+                <a href="#modules" class="px-2.5 py-1 border border-white/15 bg-[#0b1220] text-[#5faab5] hover:border-[#5faab5]">02 Capabilities</a>
+                <a href="#security" class="px-2.5 py-1 border border-white/15 bg-[#0b1220] text-[#5faab5] hover:border-[#5faab5]">03 Security &amp; SoD</a>
+                <a href="#ai" class="px-2.5 py-1 border border-white/15 bg-[#0b1220] text-[#5faab5] hover:border-[#5faab5]">04 Governed AI</a>
+                <a href="#dataflow" class="px-2.5 py-1 border border-white/15 bg-[#0b1220] text-[#5faab5] hover:border-[#5faab5]">05 Data &amp; Audit</a>
+                <a href="#milestones" class="px-2.5 py-1 border border-white/15 bg-[#0b1220] text-[#5faab5] hover:border-[#5faab5]">06 Milestones</a>
+                <a href="#status-matrix" class="px-2.5 py-1 border border-white/15 bg-[#0b1220] text-[#5faab5] hover:border-[#5faab5]">07 Status &amp; UI</a>
+              </nav>
             </div>
 
-            <!-- Interactive Local Capture Switcher -->
+            <!-- Synthetic Capture Switcher -->
             <div class="lg:col-span-5 space-y-3">
               <div class="border border-[#5faab5]/35 bg-[#070d17] overflow-hidden">
                 <div class="px-3.5 py-2.5 border-b border-white/10 bg-[#0b1220] flex flex-wrap items-center justify-between gap-2">
-                  <span id="poShotBadge" class="font-mono text-[10px] uppercase tracking-[0.14em] text-[#dfb044]">CAPTURE 01 // DUAL APPROVALS &amp; ROLE LIMITS</span>
+                  <span id="poShotBadge" class="font-mono text-[10px] uppercase tracking-[0.14em] text-[#dfb044]">CAPTURE 01 // APPROVALS &amp; ROLE LIMITS</span>
                   <div class="inline-flex border border-white/15 bg-[#060a12]" role="group" aria-label="Switch PathOps capture">
                     <button type="button" data-po-shot="approvals" aria-pressed="true" class="px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider bg-[#e11d24] text-white cursor-pointer transition">Approvals</button>
                     <button type="button" data-po-shot="review" aria-pressed="false" class="px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-[#9aa7b8] hover:text-white cursor-pointer transition">Review</button>
                   </div>
                 </div>
-                <button type="button" id="poShotZoom" data-zoom-src="/assets/engineering/pathops-approvals.webp" data-zoom-title="PathOps: Dual Approval Workspace & Role-Scoped Limits" data-zoom-caption="Local emulator capture of PathOps showing role-scoped controls and maker-checker approval boundaries." class="w-full aspect-[16/11] bg-[#04070d] p-2.5 flex items-center justify-center cursor-zoom-in">
-                  <img id="poShotImg" src="/assets/engineering/pathops-approvals.webp" alt="PathOps approval workspace showing role-scoped boundaries" class="max-w-full max-h-full w-auto h-auto object-contain rounded-[2px]" />
+                <button type="button" id="poShotZoom" data-zoom-src="/assets/engineering/pathops-approvals.webp" data-zoom-title="PathOps: Approval Workspace & Role-Scoped Limits" data-zoom-caption="Synthetic local dev capture showing role-scoped disabled actions and review limits." class="w-full aspect-[16/11] bg-[#04070d] p-2.5 flex items-center justify-center cursor-zoom-in">
+                  <img id="poShotImg" src="/assets/engineering/pathops-approvals.webp" alt="PathOps approval workspace showing role-scoped disabled actions" class="max-w-full max-h-full w-auto h-auto object-contain rounded-[2px]" />
                 </button>
                 <div class="px-3.5 py-2.5 border-t border-white/10 bg-[#0b1220] flex items-center justify-between gap-3">
-                  <span id="poShotCaption" class="font-mono text-[10px] text-[#9aa7b8] truncate">Local emulator capture · Click image to inspect full size</span>
+                  <span id="poShotCaption" class="font-mono text-[10px] text-[#9aa7b8] truncate">Synthetic local dev capture · Click image to inspect full size</span>
                   <span class="font-mono text-[10px] text-[#dfb044] shrink-0">ZOOM +</span>
                 </div>
               </div>
               <p class="font-mono text-[10px] text-[#67778c] leading-relaxed">
-                Synthetic local emulator screenshots. Deliberately held in zero-cost development mode with no production deployment yet.
+                Public-safe portfolio summary. Synthetic records only; internal code, identifiers, and security rule details are omitted.
               </p>
             </div>
           </div>
         </div>
 
-        <!-- 4-Column Control Telemetry Strip -->
+        <!-- 4-Column Public-Safe Scope Strip -->
         <div class="relative z-10 border-t border-white/12 bg-white/12 grid grid-cols-2 lg:grid-cols-4 gap-px">
           <div class="bg-[#0b1220] px-4 sm:px-6 py-4 space-y-1">
-            <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-[#5faab5]">Console Footprint</div>
-            <div class="font-display font-bold text-base sm:text-lg text-[#f5f2eb]">31 Workspaces · 14 Depts</div>
-            <div class="text-xs text-[#9aa7b8]">Executive, CRM, Finance, HR, Legal &amp; IT</div>
+            <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-[#5faab5]">Departments</div>
+            <div class="font-display font-bold text-base sm:text-lg text-[#f5f2eb]">14 Scoped Units</div>
+            <div class="text-xs text-[#9aa7b8]">CRM, HR, Finance, Legal &amp; IT Ops</div>
           </div>
           <div class="bg-[#0b1220] px-4 sm:px-6 py-4 space-y-1">
-            <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-[#dfb044]">Layered RBAC</div>
-            <div class="font-display font-bold text-base sm:text-lg text-[#f5f2eb]">18 Canonical Roles</div>
-            <div class="text-xs text-[#9aa7b8]">4 authority domains · 5 data tiers</div>
+            <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-[#dfb044]">Identity Model</div>
+            <div class="font-display font-bold text-base sm:text-lg text-[#f5f2eb]">18 Staff Roles</div>
+            <div class="text-xs text-[#9aa7b8]">Multi-domain isolation</div>
           </div>
           <div class="bg-[#0b1220] px-4 sm:px-6 py-4 space-y-1">
-            <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-[#ff3b42]">Governance</div>
-            <div class="font-display font-bold text-base sm:text-lg text-[#f5f2eb]">Maker-Checker + 13 Audits</div>
-            <div class="text-xs text-[#9aa7b8]">Fail-closed SoD &amp; SSRF-safe webhooks</div>
+            <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-[#ff3b42]">Auditability</div>
+            <div class="font-display font-bold text-base sm:text-lg text-[#f5f2eb]">13 Audit Domains</div>
+            <div class="text-xs text-[#9aa7b8]">Immutable logging &amp; dual approval</div>
           </div>
           <div class="bg-[#0b1220] px-4 sm:px-6 py-4 space-y-1">
-            <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-[#5faab5]">Regression Suites</div>
-            <div class="font-display font-bold text-base sm:text-lg text-[#f5f2eb]">32 Suites / 244 Tests</div>
-            <div class="text-xs text-[#9aa7b8]">Unit, Rules &amp; API emulators passing</div>
+            <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-[#5faab5]">Local Verification</div>
+            <div class="font-display font-bold text-base sm:text-lg text-[#f5f2eb]">29 Suites / 232 Tests</div>
+            <div class="text-xs text-[#9aa7b8]">No production deployment yet</div>
           </div>
         </div>
       </section>
 
-      <al-cad-ruler code="PO-01" label="PATHOPS // 31 WORKSPACES, 14 DEPARTMENTS &amp; SEPARATION OF DUTIES" coords="18 CANONICAL ROLES // FAIL-CLOSED SOD"></al-cad-ruler>
+      <al-cad-ruler code="PO-01" label="PATHOPS // HIGH-LEVEL ARCHITECTURE OVERVIEW" coords="UNIFIED REACT 19 · TYPESCRIPT · VITE · EXPRESS · FIREBASE"></al-cad-ruler>
 
-      <!-- 01 // INTERACTIVE DEPARTMENT & SEPARATION-OF-DUTIES EXPLORER -->
-      <section class="cad-rule px-4 sm:px-10 lg:px-12 py-12 sm:py-16 space-y-8 bg-canvas">
+      <!-- 01 // HIGH-LEVEL ARCHITECTURE -->
+      <section id="architecture" class="cad-rule px-4 sm:px-10 lg:px-12 py-12 sm:py-16 space-y-8 bg-canvas">
         <div class="space-y-2.5 max-w-3xl">
-          <span class="eyebrow-box">01 // Separation of Duties &amp; Departmental Domains</span>
+          <span class="eyebrow-box">01 // Architecture Overview</span>
           <h2 class="font-display text-2xl sm:text-4xl font-bold text-ink tracking-tight">
-            Ordinary platform admin stays isolated from Finance, HR, and Privacy.
+            One unified codebase, clear trust boundaries.
           </h2>
           <p class="text-sm sm:text-base text-muted leading-relaxed">
-            PathOps maps 18 canonical staff roles across 14 departments, 4 authority domains, and 5 data classification levels. Any inactive, unverified, expired, session-revoked, or Separation-of-Duties-conflicted identity (such as combining ordinary Platform Administration with Finance or HR, or combining Finance with HR) fails closed with zero privileges across both database security rules and backend APIs.
+            PathMove and PathOps share a React 19, TypeScript, Vite, Tailwind CSS, Express, and Firebase architecture. Click any layer below to inspect its public-safe responsibility and isolation principle.
           </p>
         </div>
 
-        <div class="border border-line bg-surface">
-          <div class="px-4 sm:px-6 py-4 border-b border-line flex flex-wrap items-center justify-between gap-3">
-            <div class="font-mono text-[11px] uppercase tracking-[0.14em] text-teal">Select a Departmental Domain to Inspect Isolation &amp; Controls</div>
-            <div class="segmented-bar" id="poRoleTabs" role="group" aria-label="PathOps departmental domains">
-              <button type="button" class="seg-btn" data-po-role="admin" aria-pressed="true">Platform &amp; IT Ops</button>
-              <button type="button" class="seg-btn" data-po-role="finance" aria-pressed="false">Finance &amp; Procurement</button>
-              <button type="button" class="seg-btn" data-po-role="hr" aria-pressed="false">People &amp; HR</button>
-              <button type="button" class="seg-btn" data-po-role="privacy" aria-pressed="false">Legal &amp; Privacy</button>
-              <button type="button" class="seg-btn" data-po-role="sales" aria-pressed="false">CRM &amp; Sales</button>
-              <button type="button" class="seg-btn" data-po-role="marketing" aria-pressed="false">Marketing &amp; Referrals</button>
-            </div>
-          </div>
-
-          <div class="grid lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-(--line)">
-            <div class="lg:col-span-5 p-5 sm:p-6 space-y-4">
-              <div class="space-y-1">
-                <div id="poRoleScope" class="font-mono text-[10px] uppercase tracking-[0.14em] text-gold">DOMAIN // PLATFORM, ORGANIZATION, GOVERNANCE &amp; IT OPS</div>
-                <h3 id="poRoleTitle" class="font-display font-bold text-2xl text-ink">Platform &amp; IT Operations</h3>
-              </div>
-              <p id="poRoleSummary" class="text-sm text-muted leading-relaxed">
-                Covers department-scoped teams, time-limited delegations, access request workflows, service desk, IT asset registry, risk/KPI tracking, live audit viewing, self-identity diagnostics, AI kill switches, and SSRF-hardened outbound webhook dispatch.
-              </p>
-              <div class="border border-line bg-canvas p-3.5 font-mono text-[11px] text-muted">
-                <span class="text-teal">GOVERNANCE MODEL:</span> <span id="poRoleGrant" class="text-ink">Fail-closed lifecycle · Department-scoped RBAC · 13 audit domains</span>
-              </div>
-            </div>
-
-            <div class="lg:col-span-7 grid sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-(--line)">
-              <div class="p-5 sm:p-6 space-y-3">
-                <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-teal flex items-center gap-2">
-                  <span class="status-dot"></span><span>Implemented Scope</span>
-                </div>
-                <ul id="poRoleAllowed" class="space-y-2 text-sm text-ink">
-                  <li class="flex items-start gap-2"><span class="font-mono text-teal">+</span><span>Teams, time-limited delegations, policies, IT assets &amp; service desk</span></li>
-                  <li class="flex items-start gap-2"><span class="font-mono text-teal">+</span><span>Global &amp; per-surface AI kill switches, spend caps &amp; access audits</span></li>
-                  <li class="flex items-start gap-2"><span class="font-mono text-teal">+</span><span>SSRF-hardened webhooks with HTTPS allowlisting &amp; DNS pinning</span></li>
-                </ul>
-              </div>
-              <div class="p-5 sm:p-6 space-y-3 bg-canvas/50">
-                <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-red-brand">Separation-of-Duties Boundary</div>
-                <ul id="poRoleDenied" class="space-y-2 text-sm text-muted">
-                  <li class="flex items-start gap-2"><span class="font-mono text-red-brand">×</span><span>Ordinary platform admin isolated from Finance ledgers &amp; Procurement approvals</span></li>
-                  <li class="flex items-start gap-2"><span class="font-mono text-red-brand">×</span><span>Isolated from sensitive HR PII &amp; compensation records</span></li>
-                  <li class="flex items-start gap-2"><span class="font-mono text-red-brand">×</span><span>Isolated from Privacy DSAR exports (conflicting roles fail closed)</span></li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
+        <al-pathops-arch></al-pathops-arch>
       </section>
 
       <div class="cad-hatch"></div>
 
-      <!-- 02 // GOVERNED AI & REGRESSION VERIFICATION -->
-      <section class="cad-rule px-4 sm:px-10 lg:px-12 py-12 sm:py-16 space-y-8 bg-surface/50">
+      <!-- 02 // 12-AREA CAPABILITY MAP -->
+      <section id="modules" class="cad-rule px-4 sm:px-10 lg:px-12 py-12 sm:py-16 space-y-8 bg-surface/50">
         <div class="space-y-2.5 max-w-3xl">
-          <span class="eyebrow-box">02 // Governed Human-in-the-Loop AI &amp; Edge Hardening</span>
+          <span class="eyebrow-box">02 // Functional Scope</span>
           <h2 class="font-display text-2xl sm:text-4xl font-bold text-ink tracking-tight">
-            Server-side Gemini assistance with zero autonomous production execution.
+            14 departments across 12 capability areas.
           </h2>
           <p class="text-sm sm:text-base text-muted leading-relaxed">
-            Every AI capability in PathMove &amp; PathOps executes strictly on the backend server under 6-level AI authority classification, global and per-surface kill switches, configurable spend caps, and fail-closed degradation. Automated outbound email sending, contract execution, and unattended financial or HR mutations are intentionally excluded.
+            Explore how PathOps organizes CRM, Sales, Marketing, HR, Finance, Procurement, Legal, Privacy, Governance, IT Operations, and partner surfaces under role-based access control.
           </p>
         </div>
 
-        <div class="grid md:grid-cols-2 gap-6">
-          <article class="surface-card p-6 sm:p-7 space-y-4">
-            <span class="eyebrow-box">AI Capabilities &amp; Guardrails</span>
-            <h3 class="font-display font-bold text-xl text-ink">Human-in-the-loop server-side workflows</h3>
-            <ul class="space-y-2 text-sm text-muted">
-              <li class="flex items-start gap-2"><span class="font-mono text-teal">+</span><span><strong class="text-ink">Operations &amp; Support:</strong> support copilot, case triage, CRM relationship summaries, growth copilot, and knowledge content audits</span></li>
-              <li class="flex items-start gap-2"><span class="font-mono text-teal">+</span><span><strong class="text-ink">Sales &amp; Campaigns:</strong> proposed-only prospect discovery, citation-backed buying signals, Do-Not-Contact checks, PII-scrubbed outreach drafting, and campaign drafts</span></li>
-              <li class="flex items-start gap-2"><span class="font-mono text-teal">+</span><span><strong class="text-ink">Operational controls:</strong> 6-level authority tiers, global/per-surface kill switches, configurable spend caps, and manually triggered pauseable task runs</span></li>
-              <li class="flex items-start gap-2"><span class="font-mono text-red-brand">×</span><span><strong class="text-ink">Zero autonomous prod execution:</strong> every proposal and draft requires explicit human review and approval</span></li>
-            </ul>
-          </article>
+        <al-pathops-modules></al-pathops-modules>
+      </section>
 
-          <article class="surface-card p-6 sm:p-7 space-y-4">
-            <span class="eyebrow-box">Verified Regression Suites</span>
-            <h3 class="font-display font-bold text-xl text-ink">32 active suites · 244 passing tests</h3>
-            <p class="text-sm text-muted leading-relaxed">
-              Validated locally against the real Firebase Auth and Firestore Emulators with 0 failures and 0 skipped tests:
-            </p>
-            <ul class="space-y-2 text-xs font-mono text-muted">
-              <li class="flex items-start gap-2"><span class="text-teal">✓</span><span>10 unit suites (102 tests): Finance math/idempotency, HR, AI PII scrubbing, SoD &amp; RBAC policies</span></li>
-              <li class="flex items-start gap-2"><span class="text-teal">✓</span><span>10 Firestore Security Rules emulator suites: cross-domain isolation, Finance/HR/Privacy SoD</span></li>
-              <li class="flex items-start gap-2"><span class="text-teal">✓</span><span>10 authenticated API emulator suites: identity lifecycle, SSRF/rate limits, DSAR, referrals, Finance, HR &amp; AI hardening</span></li>
-              <li class="flex items-start gap-2"><span class="text-teal">✓</span><span>2 recovery emulator suites + 0-error TypeScript, security-rules lint &amp; production build checks</span></li>
-              <li class="flex items-start gap-2"><span class="text-gold">•</span><span>Status: Zero-cost local/emulator development mode (no production deployment yet)</span></li>
-            </ul>
-          </article>
+      <al-cad-ruler code="PO-02" label="SECURITY &amp; SEPARATION OF DUTIES" coords="MULTI-DOMAIN ISOLATION · 18 ROLES · 13 AUDIT DOMAINS"></al-cad-ruler>
+
+      <!-- 03 // SECURITY & SEPARATION OF DUTIES -->
+      <section id="security" class="cad-rule px-4 sm:px-10 lg:px-12 py-12 sm:py-16 space-y-8 bg-canvas">
+        <div class="space-y-2.5 max-w-3xl">
+          <span class="eyebrow-box">03 // Security &amp; Separation of Duties</span>
+          <h2 class="font-display text-2xl sm:text-4xl font-bold text-ink tracking-tight">
+            Platform admin stays separated from sensitive business data.
+          </h2>
+          <p class="text-sm sm:text-base text-muted leading-relaxed">
+            Multi-domain isolation keeps public guests, applicants, agencies, external collaborators, and 18 canonical staff roles separated. Ordinary platform administration is isolated from Finance ledgers, HR PII/compensation, and Privacy DSAR exports, backed by maker-checker dual approvals and immutable audit logging across 13 audit domains.
+          </p>
         </div>
 
-        <!-- Cross-Navigation -->
+        <al-pathops-security></al-pathops-security>
+      </section>
+
+      <div class="cad-hatch"></div>
+
+      <!-- 04 // GOVERNED AI -->
+      <section id="ai" class="cad-rule px-4 sm:px-10 lg:px-12 py-12 sm:py-16 space-y-8 bg-surface/50">
+        <div class="space-y-2.5 max-w-3xl">
+          <span class="eyebrow-box">04 // Governed AI Capabilities</span>
+          <h2 class="font-display text-2xl sm:text-4xl font-bold text-ink tracking-tight">
+            Human-in-the-loop Gemini with spend caps and kill switches.
+          </h2>
+          <p class="text-sm sm:text-base text-muted leading-relaxed">
+            Server-side Gemini integration supports sales research, case triage, document gap checks, and campaign drafting. Every workflow stays governed by configurable spend caps, kill switches, and zero autonomous production execution.
+          </p>
+        </div>
+
+        <al-pathops-ai></al-pathops-ai>
+      </section>
+
+      <al-cad-ruler code="PO-03" label="AUTHORIZATION &amp; AUDIT FLOW" coords="SCOPED WORKSPACES · MAKER-CHECKER DUAL APPROVALS"></al-cad-ruler>
+
+      <!-- 05 // AUTHORIZATION & AUDIT FLOW -->
+      <section id="dataflow" class="cad-rule px-4 sm:px-10 lg:px-12 py-12 sm:py-16 space-y-8 bg-canvas">
+        <div class="space-y-2.5 max-w-3xl">
+          <span class="eyebrow-box">05 // Authorization &amp; Audit Flow</span>
+          <h2 class="font-display text-2xl sm:text-4xl font-bold text-ink tracking-tight">
+            Dual approvals and immutable audit trails by design.
+          </h2>
+          <p class="text-sm sm:text-base text-muted leading-relaxed">
+            Compare standard department-scoped operations against privileged workflows requiring server-side authority verification, maker-checker dual approvals, and immutable logging across 13 audit domains.
+          </p>
+        </div>
+
+        <al-pathops-dataflow></al-pathops-dataflow>
+      </section>
+
+      <div class="cad-hatch"></div>
+
+      <!-- 06 // MILESTONES & VERIFICATION -->
+      <section id="milestones" class="cad-rule px-4 sm:px-10 lg:px-12 py-12 sm:py-16 space-y-8 bg-surface/50">
+        <div class="space-y-2.5 max-w-3xl">
+          <span class="eyebrow-box">06 // Build Milestones &amp; Local Testing</span>
+          <h2 class="font-display text-2xl sm:text-4xl font-bold text-ink tracking-tight">
+            29 automated test suites, 232 passing tests.
+          </h2>
+          <p class="text-sm sm:text-base text-muted leading-relaxed">
+            Verified locally using unit tests, Firestore Rules emulator suites, and authenticated API emulator suites, alongside strict TypeScript and security-rules linting.
+          </p>
+        </div>
+
+        <al-pathops-timeline></al-pathops-timeline>
+      </section>
+
+      <al-cad-ruler code="PO-04" label="DEVELOPMENT STATUS &amp; SYNTHETIC CAPTURES" coords="LOCAL / EMULATOR DEV · NO PRODUCTION DEPLOYMENT YET"></al-cad-ruler>
+
+      <!-- 07 // DEVELOPMENT STATUS & CAPTURES -->
+      <section id="status-matrix" class="cad-rule px-4 sm:px-10 lg:px-12 py-12 sm:py-16 space-y-8 bg-canvas">
+        <div class="overflow-x-auto border border-line bg-surface">
+          <table class="w-full text-left border-collapse min-w-[600px]">
+            <thead>
+              <tr class="border-b border-line bg-[#0b1220] text-[#f5f2eb] font-mono text-[10px] uppercase tracking-[0.12em]">
+                <th class="px-4 py-3">Category</th>
+                <th class="px-4 py-3">Public Summary</th>
+                <th class="px-4 py-3">Current State</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-(--line) text-xs sm:text-sm">
+              <tr>
+                <td class="px-4 py-3.5 font-mono text-[11px] text-teal whitespace-nowrap">Core Stack</td>
+                <td class="px-4 py-3.5 text-ink">Unified React 19, TypeScript, Vite, Tailwind CSS, Express, and Firebase codebase.</td>
+                <td class="px-4 py-3.5 text-muted">Local &amp; emulator dev</td>
+              </tr>
+              <tr>
+                <td class="px-4 py-3.5 font-mono text-[11px] text-teal whitespace-nowrap">Identity &amp; RBAC</td>
+                <td class="px-4 py-3.5 text-ink">Multi-domain isolation, 18 canonical staff roles, 14 departments, maker-checker dual approvals, and 13 audit domains.</td>
+                <td class="px-4 py-3.5 text-muted">Emulator verified</td>
+              </tr>
+              <tr>
+                <td class="px-4 py-3.5 font-mono text-[11px] text-gold whitespace-nowrap">Governed AI</td>
+                <td class="px-4 py-3.5 text-ink">Server-side human-in-the-loop Gemini with spend caps, kill switches, and zero autonomous production execution.</td>
+                <td class="px-4 py-3.5 text-muted">Local &amp; emulator dev</td>
+              </tr>
+              <tr>
+                <td class="px-4 py-3.5 font-mono text-[11px] text-teal whitespace-nowrap">Verification</td>
+                <td class="px-4 py-3.5 text-ink">29 automated unit, Firestore Rules emulator, and authenticated API emulator test suites (232 passing tests), plus strict TypeScript and security-rules linting.</td>
+                <td class="px-4 py-3.5 text-teal">232 passing</td>
+              </tr>
+              <tr>
+                <td class="px-4 py-3.5 font-mono text-[11px] text-dim whitespace-nowrap">Production</td>
+                <td class="px-4 py-3.5 text-muted">No production deployment yet.</td>
+                <td class="px-4 py-3.5 text-dim">Not deployed</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6">
+          <figure class="surface-card overflow-hidden">
+            <button type="button" data-zoom-src="/assets/engineering/pathops-approvals.webp" data-zoom-title="PathOps: Approval Workspace & Role Limits" data-zoom-caption="Synthetic local dev capture showing role-scoped disabled actions and review boundaries." class="w-full aspect-[16/10] bg-[#04070d] p-3 flex items-center justify-center cursor-zoom-in">
+              <img src="/assets/engineering/pathops-approvals.webp" alt="PathOps approval workspace showing role limits" loading="lazy" class="max-w-full max-h-full w-auto h-auto object-contain rounded-[2px]" />
+            </button>
+            <figcaption class="px-4 py-3 border-t border-line font-mono text-[11px] text-muted">
+              Capture 01: Approval workspace with role-scoped disabled controls (synthetic records).
+            </figcaption>
+          </figure>
+          <figure class="surface-card overflow-hidden">
+            <button type="button" data-zoom-src="/assets/engineering/pathops-review.webp" data-zoom-title="PathOps: Content Review Workspace" data-zoom-caption="Synthetic local dev capture displaying source evidence and review comparison." class="w-full aspect-[16/10] bg-[#04070d] p-3 flex items-center justify-center cursor-zoom-in">
+              <img src="/assets/engineering/pathops-review.webp" alt="PathOps content review workspace" loading="lazy" class="max-w-full max-h-full w-auto h-auto object-contain rounded-[2px]" />
+            </button>
+            <figcaption class="px-4 py-3 border-t border-line font-mono text-[11px] text-muted">
+              Capture 02: Content review workspace showing structured evidence (synthetic records).
+            </figcaption>
+          </figure>
+        </div>
+
         <div class="grid sm:grid-cols-3 gap-4 pt-2">
           <a href="/pathmove/" class="surface-card surface-card-interactive p-5 sm:p-6 flex flex-col justify-between gap-2">
             <span class="font-mono text-[11px] uppercase tracking-[0.14em] text-teal">Public &amp; Partner Surface</span>
@@ -269,16 +335,16 @@
             </span>
           </a>
           <a href="/pathassure/" class="surface-card surface-card-interactive p-5 sm:p-6 flex flex-col justify-between gap-2">
-            <span class="font-mono text-[11px] uppercase tracking-[0.14em] text-red-brand">Operational Assurance</span>
+            <span class="font-mono text-[11px] uppercase tracking-[0.14em] text-red-brand">Separate Platform</span>
             <span class="font-display font-bold text-lg text-ink flex items-center justify-between gap-2">
               <span>Explore PathAssure</span>
               <span class="font-mono text-teal">→</span>
             </span>
           </a>
           <a href="/product-engineering.html" class="surface-card surface-card-interactive p-5 sm:p-6 flex flex-col justify-between gap-2">
-            <span class="font-mono text-[11px] uppercase tracking-[0.14em] text-gold">Combined Architecture</span>
+            <span class="font-mono text-[11px] uppercase tracking-[0.14em] text-gold">Combined Overview</span>
             <span class="font-display font-bold text-lg text-ink flex items-center justify-between gap-2">
-              <span>PathOne Overview</span>
+              <span>PathOne Architecture</span>
               <span class="font-mono text-teal">→</span>
             </span>
           </a>
@@ -292,23 +358,24 @@
   <script type="module">
     import { bindZoomTriggers } from '/assets/js/lightbox.js';
     import '/assets/js/cad-graphics.js?v=20261223d';
+    import '/assets/js/pathops-diagrams.js?v=20261223j';
 
     bindZoomTriggers();
 
     const SHOTS = {
       approvals: {
-        badge: 'CAPTURE 01 // DUAL APPROVALS & ROLE LIMITS',
+        badge: 'CAPTURE 01 // APPROVALS & ROLE LIMITS',
         src: '/assets/engineering/pathops-approvals.webp',
-        title: 'PathOps: Dual Approval Workspace & Role-Scoped Limits',
-        caption: 'Local emulator capture of PathOps showing role-scoped controls and maker-checker approval boundaries.',
-        alt: 'PathOps approval workspace showing role-scoped boundaries',
+        title: 'PathOps: Approval Workspace & Role-Scoped Limits',
+        caption: 'Synthetic local dev capture showing role-scoped disabled actions and review limits.',
+        alt: 'PathOps approval workspace showing role-scoped disabled actions',
       },
       review: {
-        badge: 'CAPTURE 02 // OPERATIONS REVIEW WORKSPACE',
+        badge: 'CAPTURE 02 // CONTENT REVIEW WORKSPACE',
         src: '/assets/engineering/pathops-review.webp',
-        title: 'PathOps: Department Review Workspace',
-        caption: 'Local emulator capture of PathOps departmental review workflow with synthetic records.',
-        alt: 'PathOps departmental review workspace capture',
+        title: 'PathOps: Content Review Workspace',
+        caption: 'Synthetic local dev capture displaying source evidence and review comparison.',
+        alt: 'PathOps content review workspace',
       },
     };
 
@@ -341,136 +408,6 @@
         }
         if (shotBadge) shotBadge.textContent = item.badge;
         if (shotCaption) shotCaption.textContent = item.caption;
-      });
-    });
-
-    const ROLES = {
-      admin: {
-        scope: 'DOMAIN // PLATFORM, ORGANIZATION, GOVERNANCE & IT OPS',
-        title: 'Platform & IT Operations',
-        summary: 'Covers department-scoped teams, time-limited delegations, access request workflows, service desk, IT asset registry, risk/KPI tracking, live audit viewing, self-identity diagnostics, AI kill switches, and SSRF-hardened outbound webhook dispatch.',
-        grant: 'Fail-closed lifecycle · Department-scoped RBAC · 13 audit domains',
-        allowed: [
-          'Teams, time-limited delegations, policies, IT assets & service desk',
-          'Global & per-surface AI kill switches, spend caps & access audits',
-          'SSRF-hardened webhooks with HTTPS allowlisting & DNS pinning',
-        ],
-        denied: [
-          'Ordinary platform admin isolated from Finance ledgers & Procurement approvals',
-          'Isolated from sensitive HR PII & compensation records',
-          'Isolated from Privacy DSAR exports (conflicting roles fail closed)',
-        ],
-      },
-      finance: {
-        scope: 'DOMAIN // DOUBLE-ENTRY FINANCE & PROCUREMENT',
-        title: 'Finance & Procurement',
-        summary: 'Server-authoritative chart of accounts, balanced double-entry journals, accounting period locks, AR/AP invoices with configured VAT & WHT calculations, duplicate invoice normalization, vendor/PO workflows, bank reconciliation, commission payouts, idempotent leases, and non-destructive voiding.',
-        grant: 'Server-authoritative APIs · Maker-checker tiers · Non-destructive voiding',
-        allowed: [
-          'Double-entry journal entries, period open/close & bank reconciliation',
-          'AR/AP invoices (VAT/WHT), vendor & purchase order approval tiers',
-          'Authoritative referral commission approval, payout marking & clawbacks',
-        ],
-        denied: [
-          'Ordinary platform admins cannot access Finance ledgers or approvals',
-          'Maker-checker enforces distinct creator and approver on journals & invoices',
-          'Combining Finance with HR or ordinary Platform Admin fails closed',
-        ],
-      },
-      hr: {
-        scope: 'DOMAIN // PEOPLE & HUMAN RESOURCES',
-        title: 'People & HR',
-        summary: 'Server-authoritative legal entities, positions, employee directory with strict isolation of sensitive personal records, compensation proposals with pending approvals, payroll summaries, leave/attendance, recruitment, performance reviews, disciplinary cases, and governed HR report exports.',
-        grant: 'Strict HR PII & compensation boundary · Server-authoritative HR APIs',
-        allowed: [
-          'Employee directory with segregated sensitive personal & compliance records',
-          'Compensation proposals with pending approvals & payroll summary reporting',
-          'Leave balances, attendance, recruitment, training & governed HR exports',
-        ],
-        denied: [
-          'Ordinary platform administration strictly isolated from HR PII/compensation',
-          'Combining HR with Finance or ordinary Platform Admin triggers fail-closed conflict',
-          'Zero unattended or autonomous HR mutations permitted',
-        ],
-      },
-      privacy: {
-        scope: 'DOMAIN // LEGAL, PRIVACY (DSAR) & GOVERNANCE',
-        title: 'Legal & Privacy Governance',
-        summary: 'Owns legal review governance, controlled policy documents, and governed Data Subject Access Request (DSAR) bounded PII exports restricted strictly to Privacy, Legal leadership, and executive oversight with full immutable audit coverage.',
-        grant: 'Dedicated DSAR export scope · Maker-checker approvals · Immutable logs',
-        allowed: [
-          'Bounded DSAR PII export workflows restricted to authorized oversight',
-          'Legal review governance, policy control & compliance tracking',
-          'Audit inspection across all 13 structured audit domains',
-        ],
-        denied: [
-          'Ordinary platform admins are strictly isolated from Privacy DSAR exports',
-          'Cannot alter or delete server-authored immutable audit records',
-          'No single-actor bypass on maker-checker controlled releases',
-        ],
-      },
-      sales: {
-        scope: 'DOMAIN // CRM HUB, CASE PIPELINE & AI LEAD DISCOVERY',
-        title: 'CRM, Support & Sales Pipeline',
-        summary: 'Unifies CRM companies, contacts, opportunities, visibility-scoped timelines, applicant case pipelines, internal-only support notes, and human-in-the-loop AI prospect discovery (proposed-only) with citation validation, Do-Not-Contact checks, duplicate detection, quote approvals, and PII-scrubbed outreach drafts.',
-        grant: 'Proposed-only AI discovery · Quote maker-checker · Zero auto-send',
-        allowed: [
-          'Unified CRM pipeline, applicant case queues & internal-only support notes',
-          'Proposed-only AI lead discovery, buying signals & duplicate detection',
-          'Quote creation with maker-checker approval & PII-scrubbed outreach drafts',
-        ],
-        denied: [
-          'Automated outbound email sending is intentionally disabled in code',
-          'AI opportunity detection uses aggregate signals with zero applicant PII',
-          'Isolated from Finance ledgers, HR PII, and Privacy DSAR exports',
-        ],
-      },
-      marketing: {
-        scope: 'DOMAIN // MARKETING, GROWTH & REFERRAL PROGRAM',
-        title: 'Marketing, Growth & Referrals',
-        summary: 'Manages campaign proposals with manager approval gates, multilingual content drafts, social scheduling, measured vs. estimated telemetry separation, creator onboarding, and versioned referral rules (fixed, percentage, tiered) verified transactionally against Finance AR invoices.',
-        grant: 'Manager approval gates · Finance-authoritative commission payouts',
-        allowed: [
-          'Campaign proposals, multilingual drafts & measured vs. estimated telemetry',
-          'Creator onboarding decisions & versioned referral commission rules',
-          'Order-level duplicate locks on Finance-verified referral conversions',
-        ],
-        denied: [
-          'Marketing cannot approve, pay, or claw back its own referral commissions',
-          'Finance remains strictly authoritative for commission payout settlement',
-          'Zero autonomous ad spend or unreviewed public publishing',
-        ],
-      },
-    };
-
-    const roleBtns = document.querySelectorAll('[data-po-role]');
-    const rScope = document.getElementById('poRoleScope');
-    const rTitle = document.getElementById('poRoleTitle');
-    const rSummary = document.getElementById('poRoleSummary');
-    const rGrant = document.getElementById('poRoleGrant');
-    const rAllowed = document.getElementById('poRoleAllowed');
-    const rDenied = document.getElementById('poRoleDenied');
-
-    roleBtns.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const key = btn.dataset.poRole;
-        const role = ROLES[key];
-        if (!role) return;
-        roleBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.poRole === key)));
-        if (rScope) rScope.textContent = role.scope;
-        if (rTitle) rTitle.textContent = role.title;
-        if (rSummary) rSummary.textContent = role.summary;
-        if (rGrant) rGrant.textContent = role.grant;
-        if (rAllowed) {
-          rAllowed.innerHTML = role.allowed
-            .map((a) => `<li class="flex items-start gap-2"><span class="font-mono text-teal">+</span><span>${a}</span></li>`)
-            .join('');
-        }
-        if (rDenied) {
-          rDenied.innerHTML = role.denied
-            .map((d) => `<li class="flex items-start gap-2"><span class="font-mono text-red-brand">×</span><span>${d}</span></li>`)
-            .join('');
-        }
       });
     });
   </script>

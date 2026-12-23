@@ -1,5 +1,5 @@
 import { EMAIL, copyText, initTheme, isLightMode, toggleTheme } from './theme.js';
-import { initCommandPalette, openCommandPalette } from './command-palette.js';
+import { initCommandPalette, openCommandPalette } from './command-palette.js?v=20261223j';
 
 const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
