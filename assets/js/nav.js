@@ -1,5 +1,6 @@
 import { EMAIL, copyText, initTheme, isLightMode, toggleTheme } from './theme.js';
-import { initCommandPalette, openCommandPalette } from './command-palette.js?v=20261223j';
+import { initCommandPalette, openCommandPalette } from './command-palette.js?v=20261223m';
+import { initPortfolioAssistant } from './portfolio-assistant.js?v=20261223m';
 
 const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -101,6 +102,7 @@ class ALSiteHeader extends HTMLElement {
   connectedCallback() {
     initTheme();
     initCommandPalette();
+    initPortfolioAssistant();
 
     const active = getActiveSection();
     const navItems = [
@@ -172,6 +174,7 @@ class ALSiteHeader extends HTMLElement {
               <a href="/lab/" class="min-h-[44px] flex items-center px-3 border border-line bg-elevated text-ink">GitHub Lab</a>
               <a href="/resume/" class="min-h-[44px] flex items-center px-3 border border-line bg-elevated text-ink">Resume &amp; Certs</a>
               <a href="/studio/" class="min-h-[44px] flex items-center px-3 border border-line bg-elevated text-muted">Creative Studio</a>
+              <a href="/about/" class="min-h-[44px] flex items-center px-3 border border-line bg-elevated text-muted col-span-2">Get to Know Axel</a>
             </div>
           </div>
           <div class="space-y-2">
@@ -481,6 +484,7 @@ class ALSiteFooter extends HTMLElement {
                     <li><a href="/resume/" class="${linkCls('/resume/')}">Interactive CV</a></li>
                     <li><a href="/resume/#certifications" class="text-muted hover:text-ink transition">17 Certifications</a></li>
                     <li><a href="/studio/" class="${linkCls('/studio/')}">Creative Studio</a></li>
+                    <li><a href="/about/" class="${linkCls('/about/')}">Get to Know Axel</a></li>
                   </ul>
                 </div>
               </div>
