@@ -41,7 +41,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/app.css?v=20261217h" />
+  <link rel="stylesheet" href="/assets/app.css?v=20261223a" />
   <script type="module" src="/assets/js/nav.js"></script>
 </head>
 <body>
@@ -61,7 +61,7 @@
           Real apps, real interfaces.
         </h1>
         <p class="text-base text-muted leading-relaxed">
-          Every public repository from <span class="font-mono text-ink">github.com/axelsarassamit</span> shown with its actual, unaltered UI captures and official visual assets—paired with live GitHub telemetry cached locally for one hour. Click any screenshot to inspect full size.
+          Every public repository from <span class="font-mono text-ink">github.com/axelsarassamit</span> shown with its actual, unaltered UI captures and official visual assets, paired with live GitHub telemetry cached locally for one hour. Click any screenshot to inspect full size.
         </p>
       </div>
       <div class="flex flex-wrap gap-2.5">
@@ -89,12 +89,12 @@
         <!-- 1. Atomator CLI -->
         <article data-cat="infra" class="surface-card surface-card-interactive overflow-hidden flex flex-col">
           <div class="relative aspect-[16/10] bg-black border-b border-line flex items-center justify-center p-2">
-            <button type="button" id="atomatorCliZoom" data-zoom-src="/assets/apps/atomator-menu-main.webp" data-zoom-title="Atomator CLI — Main Menu" data-zoom-caption="Actual terminal screenshot from axelsarassamit/atomator showing the interactive parallel-SSH menu." data-zoom-cat="atomator" class="w-full h-full flex items-center justify-center cursor-zoom-in">
+            <button type="button" id="atomatorCliZoom" data-zoom-src="/assets/apps/atomator-menu-main.webp" data-zoom-title="Atomator CLI: Main Menu" data-zoom-caption="Actual terminal screenshot from axelsarassamit/atomator showing the interactive parallel-SSH menu." data-zoom-cat="atomator" class="w-full h-full flex items-center justify-center cursor-zoom-in">
               <img id="atomatorCliImg" src="/assets/apps/atomator-menu-main.webp" alt="Atomator CLI main interactive terminal menu" loading="lazy" referrerPolicy="no-referrer" class="max-w-full max-h-full w-auto h-auto object-contain" />
             </button>
             <div class="absolute bottom-2 right-2 flex gap-1 bg-slate-900/90 border border-white/15 rounded-md p-0.5 text-[11px] font-mono">
-              <button type="button" data-cli-screen="/assets/apps/atomator-menu-main.webp" data-cli-label="Atomator CLI — Main Menu" class="px-2 py-0.5 rounded bg-white text-slate-900 font-semibold cursor-pointer">Main</button>
-              <button type="button" data-cli-screen="/assets/lab-atomator-cli.webp" data-cli-label="Atomator CLI — Updates &amp; Maintenance" class="px-2 py-0.5 rounded text-slate-300 hover:text-white cursor-pointer">Updates</button>
+              <button type="button" data-cli-screen="/assets/apps/atomator-menu-main.webp" data-cli-label="Atomator CLI: Main Menu" class="px-2 py-0.5 rounded bg-white text-slate-900 font-semibold cursor-pointer">Main</button>
+              <button type="button" data-cli-screen="/assets/lab-atomator-cli.webp" data-cli-label="Atomator CLI: Updates &amp; Maintenance" class="px-2 py-0.5 rounded text-slate-300 hover:text-white cursor-pointer">Updates</button>
             </div>
           </div>
           <div class="p-5 flex-1 flex flex-col justify-between gap-4">
@@ -115,10 +115,10 @@
         <!-- 2. Atomator Android App (Uncropped Portrait Dual-Phone Stage) -->
         <article data-cat="infra" class="surface-card surface-card-interactive overflow-hidden flex flex-col">
           <div class="aspect-[16/10] bg-slate-950 border-b border-line p-3 flex items-center justify-center gap-3 overflow-hidden">
-            <button type="button" data-zoom-src="/assets/apps/atomator-fleet-overview.webp" data-zoom-title="Atomator Mobile — Fleet Overview" data-zoom-caption="Actual Android screenshot from axelsarassamit/atomator-android-app showing live host status and fleet health." data-zoom-cat="atomator-android-app" class="h-full flex items-center justify-center cursor-zoom-in group">
+            <button type="button" data-zoom-src="/assets/apps/atomator-fleet-overview.webp" data-zoom-title="Atomator Mobile: Fleet Overview" data-zoom-caption="Actual Android screenshot from axelsarassamit/atomator-android-app showing live host status and fleet health." data-zoom-cat="atomator-android-app" class="h-full flex items-center justify-center cursor-zoom-in group">
               <img src="/assets/apps/atomator-fleet-overview.webp" alt="Atomator Mobile Android fleet overview screen" loading="lazy" referrerPolicy="no-referrer" class="h-full w-auto object-contain rounded-lg border border-white/15 shadow-lg group-hover:scale-[1.03] transition" />
             </button>
-            <button type="button" data-zoom-src="/assets/atomator-tools.jpg" data-zoom-title="Atomator Mobile — Tools &amp; Wake-on-LAN" data-zoom-caption="Actual Android screenshot of Atomator Mobile Tools view (Wake-on-LAN, SSH key cleanup, sudo fixes)." data-zoom-cat="atomator-android-app" class="h-full flex items-center justify-center cursor-zoom-in group">
+            <button type="button" data-zoom-src="/assets/atomator-tools.jpg" data-zoom-title="Atomator Mobile: Tools &amp; Wake-on-LAN" data-zoom-caption="Actual Android screenshot of Atomator Mobile Tools view (Wake-on-LAN, SSH key cleanup, sudo fixes)." data-zoom-cat="atomator-android-app" class="h-full flex items-center justify-center cursor-zoom-in group">
               <img src="/assets/atomator-tools.jpg" alt="Atomator Mobile Android tools screen" loading="lazy" referrerPolicy="no-referrer" class="h-full w-auto object-contain rounded-lg border border-white/15 shadow-lg group-hover:scale-[1.03] transition" />
             </button>
           </div>
@@ -127,7 +127,7 @@
               <div class="font-mono text-xs text-muted">Dart · Flutter · Direct SSH · Wake-on-LAN</div>
               <h2 class="text-lg font-bold text-ink">atomator-android-app</h2>
               <p class="text-sm text-muted leading-relaxed">
-                Free Android companion connecting directly to Linux machines over SSH—55+ commands, built-in terminal, fleet dashboard, and Wake-on-LAN with zero cloud relay or subscription.
+                Free Android companion connecting directly to Linux machines over SSH: 55+ commands, built-in terminal, fleet dashboard, and Wake-on-LAN with zero cloud relay or subscription.
               </p>
             </div>
             <div class="pt-3 border-t border-line flex items-center justify-between gap-2 text-xs">
@@ -142,7 +142,7 @@
 
         <!-- 3. Calculus Pro -->
         <article data-cat="tools" class="surface-card surface-card-interactive overflow-hidden flex flex-col">
-          <button type="button" data-zoom-src="/assets/lab-calculus.webp" data-zoom-title="Calculus Pro — AMA/MER 26 Project Workspace" data-zoom-caption="Actual Calculus Pro interface covering EL, FV, FB, TR, VA trench calculations and Excel AMA/MER 26 auditing." data-zoom-cat="calculus" class="aspect-[16/10] bg-slate-950 border-b border-line p-2 flex items-center justify-center overflow-hidden cursor-zoom-in">
+          <button type="button" data-zoom-src="/assets/lab-calculus.webp" data-zoom-title="Calculus Pro: AMA/MER 26 Project Workspace" data-zoom-caption="Actual Calculus Pro interface covering EL, FV, FB, TR, VA trench calculations and Excel AMA/MER 26 auditing." data-zoom-cat="calculus" class="aspect-[16/10] bg-slate-950 border-b border-line p-2 flex items-center justify-center overflow-hidden cursor-zoom-in">
             <img src="/assets/lab-calculus.webp" alt="Calculus Pro AMA/MER 26 excavation and trench calculation engine" loading="lazy" referrerPolicy="no-referrer" class="max-w-full max-h-full w-auto h-auto object-contain rounded" />
           </button>
           <div class="p-5 flex-1 flex flex-col justify-between gap-4">
@@ -166,7 +166,7 @@
         <!-- 4. TZClock Widget (Real Showcase + Live Official 5-Theme SVG Switcher) -->
         <article data-cat="tools" class="surface-card surface-card-interactive overflow-hidden flex flex-col">
           <div class="relative aspect-[16/10] bg-slate-950 border-b border-line flex items-center justify-center p-2">
-            <button type="button" id="tzZoomBtn" data-zoom-src="/assets/lab-tzclock.webp" data-zoom-title="TZClock Widget — Midnight Glass Theme" data-zoom-caption="Official design asset from axelsarassamit/tzclock-widget. Switch between all 5 repo themes below." data-zoom-cat="tzclock-widget" class="w-full h-full flex items-center justify-center cursor-zoom-in">
+            <button type="button" id="tzZoomBtn" data-zoom-src="/assets/lab-tzclock.webp" data-zoom-title="TZClock Widget: Midnight Glass Theme" data-zoom-caption="Official design asset from axelsarassamit/tzclock-widget. Switch between all 5 repo themes below." data-zoom-cat="tzclock-widget" class="w-full h-full flex items-center justify-center cursor-zoom-in">
               <img id="tzPreviewImg" src="/assets/lab-tzclock.webp" alt="TZClock Android world clock widget Midnight Glass design" loading="lazy" referrerPolicy="no-referrer" class="max-w-full max-h-full w-auto h-auto object-contain rounded" />
             </button>
             <div id="tzThemeBar" class="absolute bottom-2 inset-x-2 flex justify-center gap-1 flex-wrap bg-slate-900/90 border border-white/15 rounded-md p-1 text-[10px] font-mono">
@@ -195,7 +195,7 @@
 
         <!-- 5. RideDeck for Yamaha -->
         <article data-cat="ridedeck" class="surface-card surface-card-interactive overflow-hidden flex flex-col">
-          <button type="button" data-zoom-src="/assets/ridedeck/yamaha-dark-landscape.webp" data-zoom-title="RideDeck for Yamaha — Dark Landscape" data-zoom-caption="Actual RideDeck for Yamaha MapLibre navigation and Yamaha BLE dashboard interface." data-zoom-cat="RideDeck-for-Yamaha" class="aspect-[16/10] bg-slate-950 border-b border-line p-2 flex items-center justify-center overflow-hidden cursor-zoom-in">
+          <button type="button" data-zoom-src="/assets/ridedeck/yamaha-dark-landscape.webp" data-zoom-title="RideDeck for Yamaha: Dark Landscape" data-zoom-caption="Actual RideDeck for Yamaha MapLibre navigation and Yamaha BLE dashboard interface." data-zoom-cat="RideDeck-for-Yamaha" class="aspect-[16/10] bg-slate-950 border-b border-line p-2 flex items-center justify-center overflow-hidden cursor-zoom-in">
             <img src="/assets/ridedeck/yamaha-dark-landscape.webp" alt="RideDeck for Yamaha dark landscape navigation dashboard" loading="lazy" referrerPolicy="no-referrer" class="max-w-full max-h-full w-auto h-auto object-contain rounded" />
           </button>
           <div class="p-5 flex-1 flex flex-col justify-between gap-4">
@@ -218,7 +218,7 @@
 
         <!-- 6. RideDeck (Standard) -->
         <article data-cat="ridedeck" class="surface-card surface-card-interactive overflow-hidden flex flex-col">
-          <button type="button" data-zoom-src="/assets/ridedeck/standard-dark-landscape.webp" data-zoom-title="RideDeck — Phone Riding Controls" data-zoom-caption="Actual RideDeck Standard landscape riding screen with selectable map providers and split screen." data-zoom-cat="RideDeck" class="aspect-[16/10] bg-slate-950 border-b border-line p-2 flex items-center justify-center overflow-hidden cursor-zoom-in">
+          <button type="button" data-zoom-src="/assets/ridedeck/standard-dark-landscape.webp" data-zoom-title="RideDeck: Phone Riding Controls" data-zoom-caption="Actual RideDeck Standard landscape riding screen with selectable map providers and split screen." data-zoom-cat="RideDeck" class="aspect-[16/10] bg-slate-950 border-b border-line p-2 flex items-center justify-center overflow-hidden cursor-zoom-in">
             <img src="/assets/ridedeck/standard-dark-landscape.webp" alt="RideDeck Standard dark landscape phone riding dashboard" loading="lazy" referrerPolicy="no-referrer" class="max-w-full max-h-full w-auto h-auto object-contain rounded" />
           </button>
           <div class="p-5 flex-1 flex flex-col justify-between gap-4">
@@ -241,7 +241,7 @@
 
         <!-- 7. RideDeck Dash -->
         <article data-cat="ridedeck" class="surface-card surface-card-interactive overflow-hidden flex flex-col">
-          <button type="button" data-zoom-src="/assets/ridedeck/dash-editor-dark-landscape.webp" data-zoom-title="RideDeck Dash — Camera &amp; Video Editor" data-zoom-caption="Actual RideDeck Dash video editor and recording companion screen." data-zoom-cat="RideDeck-Dash" class="aspect-[16/10] bg-slate-950 border-b border-line p-2 flex items-center justify-center overflow-hidden cursor-zoom-in">
+          <button type="button" data-zoom-src="/assets/ridedeck/dash-editor-dark-landscape.webp" data-zoom-title="RideDeck Dash: Camera &amp; Video Editor" data-zoom-caption="Actual RideDeck Dash video editor and recording companion screen." data-zoom-cat="RideDeck-Dash" class="aspect-[16/10] bg-slate-950 border-b border-line p-2 flex items-center justify-center overflow-hidden cursor-zoom-in">
             <img src="/assets/ridedeck/dash-editor-dark-landscape.webp" alt="RideDeck Dash video editor landscape screen" loading="lazy" referrerPolicy="no-referrer" class="max-w-full max-h-full w-auto h-auto object-contain rounded" />
           </button>
           <div class="p-5 flex-1 flex flex-col justify-between gap-4">
@@ -264,7 +264,7 @@
 
         <!-- 8. Axel AI Writer (Android v2.0.0) -->
         <article data-cat="ai" class="surface-card surface-card-interactive overflow-hidden flex flex-col">
-          <button type="button" data-zoom-src="/assets/apps/axel-ai-hero.webp" data-zoom-title="Axel AI Writer v2.0.0 — Obsidian Editorial Studio" data-zoom-caption="Official hero &amp; Voice Studio visual artwork from axelsarassamit/axel-ai-writer." data-zoom-cat="axel-ai-writer" class="relative aspect-[16/10] bg-[#0b1018] border-b border-line overflow-hidden flex items-center justify-center cursor-zoom-in">
+          <button type="button" data-zoom-src="/assets/apps/axel-ai-hero.webp" data-zoom-title="Axel AI Writer v2.0.0: Obsidian Editorial Studio" data-zoom-caption="Official hero &amp; Voice Studio visual artwork from axelsarassamit/axel-ai-writer." data-zoom-cat="axel-ai-writer" class="relative aspect-[16/10] bg-[#0b1018] border-b border-line overflow-hidden flex items-center justify-center cursor-zoom-in">
             <img src="/assets/apps/axel-ai-hero.webp" alt="Axel AI Writer Obsidian Editorial Studio banner" loading="lazy" referrerPolicy="no-referrer" class="w-full h-full object-cover" />
             <div class="absolute inset-0 bg-gradient-to-r from-[#0b1018]/90 via-[#0b1018]/45 to-transparent flex items-center p-4 gap-3.5 text-left">
               <img src="/assets/apps/axel-ai-voice-studio.webp" alt="Voice Studio emblem" loading="lazy" referrerPolicy="no-referrer" class="w-16 h-16 rounded-xl border border-white/15 shrink-0" />
@@ -290,9 +290,9 @@
           </div>
         </article>
 
-        <!-- 9. Axel AI Voice — Windows Edition -->
+        <!-- 9. Axel AI Voice: Windows Edition -->
         <article data-cat="ai" class="surface-card surface-card-interactive overflow-hidden flex flex-col">
-          <button type="button" data-zoom-src="/assets/apps/axel-ai-voice-studio.webp" data-zoom-title="Axel AI Voice — Windows Edition" data-zoom-caption="Official Voice Studio emblem and Obsidian Editorial Studio aesthetic from axelsarassamit/Axel-Ai-Voice-Windows-edition." data-zoom-cat="Axel-Ai-Voice-Windows-edition" class="relative aspect-[16/10] bg-[#0b1018] border-b border-line overflow-hidden flex items-center justify-center cursor-zoom-in">
+          <button type="button" data-zoom-src="/assets/apps/axel-ai-voice-studio.webp" data-zoom-title="Axel AI Voice: Windows Edition" data-zoom-caption="Official Voice Studio emblem and Obsidian Editorial Studio aesthetic from axelsarassamit/Axel-Ai-Voice-Windows-edition." data-zoom-cat="Axel-Ai-Voice-Windows-edition" class="relative aspect-[16/10] bg-[#0b1018] border-b border-line overflow-hidden flex items-center justify-center cursor-zoom-in">
             <img src="/assets/apps/axel-ai-hero.webp" alt="Axel AI Voice Windows edition artwork" loading="lazy" referrerPolicy="no-referrer" class="w-full h-full object-cover opacity-75" />
             <div class="absolute inset-0 bg-gradient-to-t from-[#0b1018]/95 via-[#0b1018]/50 to-transparent flex items-end p-4 gap-3.5 text-left">
               <img src="/assets/apps/axel-ai-voice-studio.webp" alt="Voice Studio icon" loading="lazy" referrerPolicy="no-referrer" class="w-14 h-14 rounded-xl border border-white/15 shrink-0" />
@@ -308,7 +308,7 @@
               <div class="font-mono text-xs text-muted">TypeScript · Electron · Express · Gemini Proxy</div>
               <h2 class="text-lg font-bold text-ink">Axel-Ai-Voice-Windows-edition</h2>
               <p class="text-sm text-muted leading-relaxed">
-                Desktop &amp; web edition of Axel AI Writer + Voice Studio running on React, Vite, Express, and Electron—supporting screenshot paste replies, Google Drive sync, and portable Voice Pack exports.
+                Desktop &amp; web edition of Axel AI Writer + Voice Studio running on React, Vite, Express, and Electron, supporting screenshot paste replies, Google Drive sync, and portable Voice Pack exports.
               </p>
             </div>
             <div class="pt-3 border-t border-line flex items-center justify-between gap-2 text-xs">
@@ -400,7 +400,7 @@
         const name = btn.dataset.tzName;
         tzImg.src = src;
         tzZoom.dataset.zoomSrc = src;
-        tzZoom.dataset.zoomTitle = `TZClock Widget — ${name} Theme`;
+        tzZoom.dataset.zoomTitle = `TZClock Widget: ${name} Theme`;
         tzBtns.forEach((b) => {
           const active = b === btn;
           b.classList.toggle('bg-white', active);

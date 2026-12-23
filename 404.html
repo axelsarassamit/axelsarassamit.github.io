@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>404 Page Not Found | Axel Loosme</title>
+  <meta name="description" content="The requested page could not be found on axelsarassamit.github.io." />
+  <meta name="robots" content="noindex, follow" />
+  <meta name="theme-color" content="#060a12" />
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+  <script>
+    try { if (localStorage.getItem('axel_chassis_theme') === 'light') document.documentElement.classList.add('light'); } catch (e) {}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/app.css?v=20261223a" />
+  <script type="module" src="/assets/js/nav.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <al-site-header></al-site-header>
+
+  <main id="main" class="cad-page">
+    <div class="cad-frame px-4 sm:px-10 lg:px-14 py-16 sm:py-24">
+      <section class="surface-card p-6 sm:p-12 max-w-3xl mx-auto space-y-6">
+        <div class="font-mono text-xs uppercase tracking-[0.16em] text-red-brand">Error 404 // Route Not Found</div>
+        <h1 class="font-display text-3xl sm:text-5xl font-bold text-ink tracking-tight">
+          This page is not here.
+        </h1>
+        <p class="text-sm sm:text-base text-muted leading-relaxed">
+          The URL may have moved or been typed wrong. Use one of the links below to get back to the main sections.
+        </p>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 pt-2 font-mono text-xs">
+          <a href="/" class="btn-primary justify-center">Overview →</a>
+          <a href="/infrastructure/" class="btn-secondary justify-center">Infrastructure</a>
+          <a href="/engineering/" class="btn-secondary justify-center">Engineering &amp; AI</a>
+          <a href="/lab/" class="btn-secondary justify-center">GitHub Lab</a>
+          <a href="/resume/" class="btn-secondary justify-center">Resume &amp; CV</a>
+          <a href="/studio/" class="btn-secondary justify-center">Creative Studio</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <al-site-footer></al-site-footer>
+</body>
+</html>

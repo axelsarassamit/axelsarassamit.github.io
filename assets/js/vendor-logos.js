@@ -1,5 +1,5 @@
 /**
- * Official Enterprise Vendor & Platform Brand Marks (Pure Symbols — Zero Text)
+ * Official Enterprise Vendor & Platform Brand Marks (Pure Symbols, Zero Text)
  * All SVGs sourced verbatim from official brand icon repositories (dashboard-icons & simple-icons).
  * Stored locally as static assets for GitHub Pages with zero external CDN dependencies.
  */

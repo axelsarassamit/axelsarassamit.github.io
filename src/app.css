@@ -44,7 +44,7 @@
 }
 
 /* ==========================================================================
-   Axel Loosme — Original Obsidian Navy CAD Chassis × Warm Paper Cream System
+   Axel Loosme: Original Obsidian Navy CAD Chassis × Warm Paper Cream System
    Dark default (:root) + Balanced Light Mode (html.light)
    ========================================================================== */
 
@@ -1218,10 +1218,12 @@ html.light .portrait-seamless {
 @media print {
   @page {
     size: A4 portrait;
-    margin: 13mm 14mm;
+    margin: 9mm 11mm;
   }
 
-  header,
+  al-site-header,
+  .site-header,
+  al-site-footer,
   footer,
   .no-print,
   dialog,
@@ -1235,7 +1237,7 @@ html.light .portrait-seamless {
     background: #ffffff !important;
     color: #0b1b32 !important;
     font-size: 10pt !important;
-    line-height: 1.45 !important;
+    line-height: 1.32 !important;
   }
 
   .cad-page,
@@ -1244,6 +1246,10 @@ html.light .portrait-seamless {
     max-width: 100% !important;
     padding: 0 !important;
     border: none !important;
+  }
+
+  .cad-frame > * + * {
+    margin-top: 8pt !important;
   }
 
   .surface-card,
@@ -1269,25 +1275,80 @@ html.light .portrait-seamless {
   }
 
   .cv-print-header {
+    display: block !important;
     background: #ffffff !important;
     border: none !important;
     border-bottom: 1.5pt solid #0b1b32 !important;
-    padding: 0 0 10pt 0 !important;
-    margin-bottom: 12pt !important;
+    padding: 0 0 6pt 0 !important;
+    margin-bottom: 8pt !important;
+  }
+
+  .cv-print-header > * + * {
+    margin-top: 6pt !important;
+    padding-top: 6pt !important;
   }
 
   .portrait-seamless {
     -webkit-mask-image: none !important;
     mask-image: none !important;
     border-radius: 9999px !important;
-    width: 74pt !important;
-    height: 74pt !important;
+    width: 60pt !important;
+    height: 60pt !important;
+  }
+
+  #rolesContainer > * + * {
+    margin-top: 6pt !important;
   }
 
   .cv-role-block,
   .cv-cert-card {
+    padding: 7pt 9pt !important;
     break-inside: avoid;
     page-break-inside: avoid;
+  }
+
+  .cv-role-block > * + *,
+  .cv-cert-card > * + * {
+    margin-top: 3pt !important;
+  }
+
+  #experience,
+  #skills-matrix,
+  #certifications {
+    break-inside: auto;
+  }
+
+  #experience > * + *,
+  #skills-matrix > * + *,
+  #certifications > * + * {
+    margin-top: 5pt !important;
+  }
+
+  #experience h2,
+  #skills-matrix h2,
+  #certifications h2 {
+    font-size: 13pt !important;
+  }
+
+  .cv-role-block h3 {
+    font-size: 11pt !important;
+  }
+
+  .cv-role-block ul {
+    margin-top: 3pt !important;
+    padding-left: 14pt !important;
+  }
+
+  .cv-role-block ul > li + li {
+    margin-top: 1.5pt !important;
+  }
+
+  .cv-role-block .pt-3 {
+    padding-top: 3pt !important;
+  }
+
+  .grid {
+    gap: 5pt !important;
   }
 
   a {

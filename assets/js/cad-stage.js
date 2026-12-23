@@ -1,5 +1,5 @@
 /* ==========================================================================
-   <al-cad-stage> — Interactive 60fps 3-Mode Wireframe & Telemetry Canvas
+   <al-cad-stage>: Interactive 60fps 3-Mode Wireframe & Telemetry Canvas
    Inspired by OneQode's live CAD craft:
    - Mode 0: Virtualization & Compute (3D Perspective Rack Aisle + Live Gauge)
    - Mode 1: Multi-Site Networks & Cabling (Live WireGuard / Site Packet Flow)
@@ -496,7 +496,7 @@ if (!customElements.get('al-cad-stage')) {
 
 /**
  * Wires clickable (and keyboard-accessible) #cadPillars rows to an <al-cad-stage>
- * canvas — synced bidirectionally with the stage's corner mode buttons.
+ * canvas, synced bidirectionally with the stage's corner mode buttons.
  */
 export function initCadPillars(pillarsSelector = '#cadPillars', stageId = 'cadStage') {
   const container = document.querySelector(pillarsSelector);

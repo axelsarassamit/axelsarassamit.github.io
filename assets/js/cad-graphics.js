@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Axel Loosme — OneQode-Inspired 60fps Interactive CAD Graphics Suite
+   Axel Loosme: OneQode-Inspired 60fps Interactive CAD Graphics Suite
    Lightweight 2D Canvas Blueprints & Telemetry Engines
    - <al-cad-blueprint>: 4-mode interactive full-width CAD drafting board
    - <al-cad-scope>:     Live oscilloscope, packet matrix, SOC radar & elevation
@@ -167,7 +167,7 @@ function drawBoxTag(ctx, x, y, w, h, title, sub, accent = PALETTE.teal) {
 }
 
 /* ==========================================================================
-   1. <al-cad-blueprint> — 4-Mode Interactive Engineering Drafting Board
+   1. <al-cad-blueprint>: 4-Mode Interactive Engineering Drafting Board
    ========================================================================== */
 
 const BLUEPRINTS = [
@@ -888,7 +888,7 @@ class ALCadBlueprint extends HTMLElement {
 }
 
 /* ==========================================================================
-   2. <al-cad-scope> — Live Oscilloscope, Elevation & Security Radar Canvas
+   2. <al-cad-scope>: Live Oscilloscope, Elevation & Security Radar Canvas
    Variants: "latency" | "elevation" | "radar"
    ========================================================================== */
 
@@ -1137,7 +1137,7 @@ class ALCadScope extends HTMLElement {
 }
 
 /* ==========================================================================
-   3. <al-cad-matrix> — Governance SHA-256 Pipeline & Parallel Fleet Mesh
+   3. <al-cad-matrix>: Governance SHA-256 Pipeline & Parallel Fleet Mesh
    Variants: "pipeline" | "fleet"
    ========================================================================== */
 
@@ -1352,7 +1352,7 @@ class ALCadMatrix extends HTMLElement {
 }
 
 /* ==========================================================================
-   4. <al-cad-ruler> — Precision Architectural Coordinate & Scale Divider
+   4. <al-cad-ruler>: Precision Architectural Coordinate & Scale Divider
    ========================================================================== */
 
 class ALCadRuler extends HTMLElement {
@@ -1382,7 +1382,7 @@ class ALCadRuler extends HTMLElement {
 }
 
 /* ==========================================================================
-   5. <al-cad-ecosystem> — Official Enterprise Brand Marks (Pure Logos, Zero Text)
+   5. <al-cad-ecosystem>: Official Enterprise Brand Marks (Pure Logos, Zero Text)
    16 verified official brand SVGs arranged in a 4x4 (mobile) / 8x2 (desktop) CAD grid
    ========================================================================== */
 

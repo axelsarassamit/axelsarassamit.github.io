@@ -9,10 +9,10 @@ const RIDEDECK_CATALOG = {
         id: 'main',
         label: 'Main Console',
         variants: {
-          'dark-portrait': { src: '/assets/ridedeck/standard-dark-portrait.webp', cap: 'Standard main screen — Dark portrait. Music controls and readable message box.' },
-          'dark-landscape': { src: '/assets/ridedeck/standard-dark-landscape.webp', cap: 'Standard main screen — Dark landscape. Wide handlebar layout with readable message box.' },
-          'light-portrait': { src: '/assets/ridedeck/standard-light-portrait.webp', cap: 'Standard main screen — Light portrait for direct daylight visibility.' },
-          'light-landscape': { src: '/assets/ridedeck/standard-light-landscape.webp', cap: 'Standard main screen — Light landscape for mounted daylight riding.' }
+          'dark-portrait': { src: '/assets/ridedeck/standard-dark-portrait.webp', cap: 'Standard main screen: Dark portrait. Music controls and readable message box.' },
+          'dark-landscape': { src: '/assets/ridedeck/standard-dark-landscape.webp', cap: 'Standard main screen: Dark landscape. Wide handlebar layout with readable message box.' },
+          'light-portrait': { src: '/assets/ridedeck/standard-light-portrait.webp', cap: 'Standard main screen: Light portrait for direct daylight visibility.' },
+          'light-landscape': { src: '/assets/ridedeck/standard-light-landscape.webp', cap: 'Standard main screen: Light landscape for mounted daylight riding.' }
         }
       },
       {
@@ -41,17 +41,17 @@ const RIDEDECK_CATALOG = {
         id: 'main',
         label: 'Main Console',
         variants: {
-          'dark-portrait': { src: '/assets/ridedeck/yamaha-dark-portrait.webp', cap: 'Yamaha main screen — Dark portrait.' },
-          'dark-landscape': { src: '/assets/ridedeck/yamaha-dark-landscape.webp', cap: 'Yamaha main screen — Dark landscape.' },
-          'light-portrait': { src: '/assets/ridedeck/yamaha-light-portrait.webp', cap: 'Yamaha main screen — Light portrait.' },
-          'light-landscape': { src: '/assets/ridedeck/yamaha-light-landscape.webp', cap: 'Yamaha main screen — Light landscape.' }
+          'dark-portrait': { src: '/assets/ridedeck/yamaha-dark-portrait.webp', cap: 'Yamaha main screen: Dark portrait.' },
+          'dark-landscape': { src: '/assets/ridedeck/yamaha-dark-landscape.webp', cap: 'Yamaha main screen: Dark landscape.' },
+          'light-portrait': { src: '/assets/ridedeck/yamaha-light-portrait.webp', cap: 'Yamaha main screen: Light portrait.' },
+          'light-landscape': { src: '/assets/ridedeck/yamaha-light-landscape.webp', cap: 'Yamaha main screen: Light landscape.' }
         }
       },
       {
         id: 'guidance',
         label: 'Turn Guidance',
         variants: {
-          'dark-portrait': { src: '/assets/ridedeck/yamaha-fixed-guidance-dark-portrait.webp', cap: 'Fixed-size turn guidance with long sample instruction — auto-shrinking text (Dark portrait).' },
+          'dark-portrait': { src: '/assets/ridedeck/yamaha-fixed-guidance-dark-portrait.webp', cap: 'Fixed-size turn guidance with long sample instruction, auto-shrinking text (Dark portrait).' },
           'dark-landscape': { src: '/assets/ridedeck/yamaha-fixed-guidance-dark-landscape-detail.webp', cap: 'Fixed-size turn guidance detail in Dark landscape.' }
         }
       },
@@ -96,20 +96,20 @@ const RIDEDECK_CATALOG = {
         id: 'main',
         label: 'Camera & Telemetry',
         variants: {
-          'dark-portrait': { src: '/assets/ridedeck/dash-dark-portrait.webp', cap: 'Dash camera view — Dark portrait. Sample road frame and telemetry overlay.' },
-          'dark-landscape': { src: '/assets/ridedeck/dash-dark-landscape.webp', cap: 'Dash camera view — Dark landscape. Wide recording HUD.' },
-          'light-portrait': { src: '/assets/ridedeck/dash-light-portrait.webp', cap: 'Dash camera view — Light portrait.' },
-          'light-landscape': { src: '/assets/ridedeck/dash-light-landscape.webp', cap: 'Dash camera view — Light landscape.' }
+          'dark-portrait': { src: '/assets/ridedeck/dash-dark-portrait.webp', cap: 'Dash camera view: Dark portrait. Sample road frame and telemetry overlay.' },
+          'dark-landscape': { src: '/assets/ridedeck/dash-dark-landscape.webp', cap: 'Dash camera view: Dark landscape. Wide recording HUD.' },
+          'light-portrait': { src: '/assets/ridedeck/dash-light-portrait.webp', cap: 'Dash camera view: Light portrait.' },
+          'light-landscape': { src: '/assets/ridedeck/dash-light-landscape.webp', cap: 'Dash camera view: Light landscape.' }
         }
       },
       {
         id: 'editor',
         label: 'Video Editor',
         variants: {
-          'dark-portrait': { src: '/assets/ridedeck/dash-editor-dark-portrait.webp', cap: 'Dash video editor — Dark portrait. Trim, frame, and telemetry options.' },
-          'dark-landscape': { src: '/assets/ridedeck/dash-editor-dark-landscape.webp', cap: 'Dash video editor — Dark landscape.' },
-          'light-portrait': { src: '/assets/ridedeck/dash-editor-light-portrait.webp', cap: 'Dash video editor — Light portrait.' },
-          'light-landscape': { src: '/assets/ridedeck/dash-editor-light-landscape.webp', cap: 'Dash video editor — Light landscape.' }
+          'dark-portrait': { src: '/assets/ridedeck/dash-editor-dark-portrait.webp', cap: 'Dash video editor: Dark portrait. Trim, frame, and telemetry options.' },
+          'dark-landscape': { src: '/assets/ridedeck/dash-editor-dark-landscape.webp', cap: 'Dash video editor: Dark landscape.' },
+          'light-portrait': { src: '/assets/ridedeck/dash-editor-light-portrait.webp', cap: 'Dash video editor: Light portrait.' },
+          'light-landscape': { src: '/assets/ridedeck/dash-editor-light-landscape.webp', cap: 'Dash video editor: Light landscape.' }
         }
       },
       {

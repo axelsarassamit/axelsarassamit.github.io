@@ -72,7 +72,7 @@ const STACK_SPECS = {
     specs: [
       ['Fleet Scale', '~500 Mac users & devices across Sweden, Belgium, Netherlands & global subsidiaries'],
       ['Enrollment', 'Zero-touch Apple Business Manager (ABM) provisioning for creative & corporate users'],
-      ['Team Leadership', 'Built and mentored the 2–3 person MacOps team + 10-person KACE-to-Intune Windows team']
+      ['Team Leadership', 'Built and mentored the 2 to 3 person MacOps team + 10-person KACE-to-Intune Windows team']
     ],
     caseStudy: { label: 'Read New Wave MacOps Case Study', url: '/new-wave-infrastructure.html#macops' }
   },

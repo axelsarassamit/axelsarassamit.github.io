@@ -3,31 +3,31 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Creative Studio — ECHOCLOUD &amp; Press | Axel Loosme</title>
-  <meta name="description" content="Opt-in creative corner by Axel Loosme: ECHOCLOUD synthpop/darkwave tracks (lazy-loaded audio) and historical Swedish press clippings." />
+  <title>Creative Studio: SoundCloud &amp; Press | Axel Loosme</title>
+  <meta name="description" content="Opt-in creative corner by Axel Loosme: original music on SoundCloud (axeloosme) and historical Swedish press clippings." />
   <meta name="author" content="Rikard Axel Loosme" />
   <meta name="robots" content="index, follow" />
   <meta name="theme-color" content="#060a12" />
   <link rel="canonical" href="https://axelsarassamit.github.io/studio/" />
   <meta property="og:site_name" content="Axel Loosme" />
   <meta property="og:locale" content="en_US" />
-  <meta property="og:title" content="Creative Studio — ECHOCLOUD &amp; Press | Axel Loosme" />
-  <meta property="og:description" content="ECHOCLOUD original synthpop/darkwave tracks and Swedish press clippings from Axel Loosme." />
+  <meta property="og:title" content="Creative Studio: SoundCloud &amp; Press | Axel Loosme" />
+  <meta property="og:description" content="Original music on SoundCloud (axeloosme) and Swedish press clippings from Axel Loosme." />
   <meta property="og:image" content="https://axelsarassamit.github.io/assets/og-banner.png" />
   <meta property="og:url" content="https://axelsarassamit.github.io/studio/" />
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Creative Studio — ECHOCLOUD &amp; Press | Axel Loosme" />
-  <meta name="twitter:description" content="ECHOCLOUD original synthpop/darkwave tracks and Swedish press clippings from Axel Loosme." />
+  <meta name="twitter:title" content="Creative Studio: SoundCloud &amp; Press | Axel Loosme" />
+  <meta name="twitter:description" content="Original music on SoundCloud (axeloosme) and Swedish press clippings from Axel Loosme." />
   <meta name="twitter:image" content="https://axelsarassamit.github.io/assets/og-banner.png" />
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Creative Studio — ECHOCLOUD & Press | Axel Loosme",
+    "name": "Creative Studio: SoundCloud & Press | Axel Loosme",
     "url": "https://axelsarassamit.github.io/studio/",
-    "description": "Opt-in creative corner featuring ECHOCLOUD tracks and Swedish press archive by Rikard Axel Loosme.",
+    "description": "Opt-in creative corner featuring SoundCloud music (axeloosme) and Swedish press archive by Rikard Axel Loosme.",
     "author": {
       "@type": "Person",
       "name": "Rikard Axel Loosme",
@@ -41,7 +41,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/app.css?v=20261217h" />
+  <link rel="stylesheet" href="/assets/app.css?v=20261223a" />
   <script type="module" src="/assets/js/nav.js"></script>
 </head>
 <body>
@@ -57,41 +57,36 @@
         <span>Creative Studio (Opt-In)</span>
       </div>
       <h1 class="text-3xl sm:text-5xl font-bold text-ink leading-[1.08]">
-        ECHOCLOUD &amp; Press Archive
+        SoundCloud &amp; Press Archive
       </h1>
       <p class="text-base text-muted leading-relaxed">
-        An isolated, opt-in creative corner separated from the primary enterprise infrastructure flow. Original synthpop &amp; darkwave recordings stream strictly on demand (<span class="font-mono text-xs text-ink">preload="none"</span>) so zero audio bytes load until you press play.
+        An isolated, opt-in creative corner separated from the primary enterprise infrastructure flow. Stream original releases directly from the integrated SoundCloud player below, with autoplay disabled.
       </p>
     </header>
 
-    <!-- ECHOCLOUD Audio Player -->
+    <!-- Embedded SoundCloud Player -->
     <section id="music" class="surface-card p-6 sm:p-8 space-y-6">
       <div class="flex flex-wrap items-end justify-between gap-4 pb-4 border-b border-line">
         <div class="space-y-1">
-          <p class="font-mono text-xs text-accent">01. Original Audio · Synthpop / Darkwave</p>
-          <h2 class="text-2xl font-bold text-ink">ECHOCLOUD</h2>
-          <p class="text-sm text-muted">Seven independent tracks written and produced outside working hours. Track 07 contains explicit lyrics.</p>
+          <p class="font-mono text-xs text-accent">01. Original Audio · SoundCloud</p>
+          <h2 class="text-2xl font-bold text-ink">Axel Loosme on SoundCloud</h2>
+          <p class="text-sm text-muted">Full profile stream via SoundCloud (<span class="font-mono text-xs text-ink">soundcloud.com/axeloosme</span>). Press play to listen on demand.</p>
         </div>
-        <a href="https://www.flowmusic.app/playlist/901c68b5-c76a-4b64-8886-1dfcbb9333a3" target="_blank" rel="noopener noreferrer" class="btn-secondary text-xs">Open Full Playlist on Flow ↗</a>
+        <a href="https://soundcloud.com/axeloosme" target="_blank" rel="noopener noreferrer" class="btn-secondary text-xs">Open on SoundCloud ↗</a>
       </div>
 
-      <!-- Active Player Bar -->
-      <div class="p-4 sm:p-5 rounded-xl border border-line bg-elevated space-y-3">
-        <div class="flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <div id="nowPlayingMeta" class="font-mono text-xs text-accent">Select a track to stream on demand</div>
-            <div id="nowPlayingTitle" class="font-display font-bold text-lg text-ink">Ready</div>
-          </div>
-          <div class="flex items-center gap-2">
-            <button type="button" id="prevTrackBtn" class="btn-secondary text-xs !py-1.5 !px-3 cursor-pointer" aria-label="Previous track">← Prev</button>
-            <button type="button" id="nextTrackBtn" class="btn-secondary text-xs !py-1.5 !px-3 cursor-pointer" aria-label="Next track">Next →</button>
-          </div>
-        </div>
-        <audio id="studioAudio" controls preload="none" class="w-full"></audio>
+      <div class="border border-line bg-[#060a12] overflow-hidden">
+        <iframe
+          title="Axel Loosme on SoundCloud"
+          width="100%"
+          height="450"
+          scrolling="no"
+          frameborder="no"
+          allow="autoplay"
+          loading="lazy"
+          src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/axeloosme&color=%235faab5&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false"
+        ></iframe>
       </div>
-
-      <!-- Tracklist -->
-      <div id="trackList" class="divide-y divide-(--line) border border-line rounded-xl overflow-hidden bg-surface"></div>
     </section>
 
     <!-- Regional Press Archive -->
@@ -103,7 +98,7 @@
       </div>
 
       <div class="grid md:grid-cols-3 gap-6">
-        <button type="button" data-zoom-src="/assets/press-lantkassen-2015.webp" data-zoom-title="Lantkassen — Regional Press Feature (2015)" data-zoom-caption="Swedish newspaper coverage of the local producer food-box venture Lantkassen (2015)." data-zoom-cat="Press Archive" class="surface-card surface-card-interactive overflow-hidden text-left flex flex-col cursor-zoom-in">
+        <button type="button" data-zoom-src="/assets/press-lantkassen-2015.webp" data-zoom-title="Lantkassen: Regional Press Feature (2015)" data-zoom-caption="Swedish newspaper coverage of the local producer food-box venture Lantkassen (2015)." data-zoom-cat="Press Archive" class="surface-card surface-card-interactive overflow-hidden text-left flex flex-col cursor-zoom-in">
           <div class="aspect-[4/3] bg-slate-950 border-b border-line p-2 flex items-center justify-center">
             <img src="/assets/press-lantkassen-2015.webp" alt="2015 Swedish newspaper feature about Lantkassen" loading="lazy" referrerPolicy="no-referrer" class="max-w-full max-h-full w-auto h-auto object-contain rounded" />
           </div>
@@ -114,7 +109,7 @@
           </div>
         </button>
 
-        <button type="button" data-zoom-src="/assets/press-menus-2013.webp" data-zoom-title="Digital Restaurant Menus — Press Feature (2013)" data-zoom-caption="2013 press coverage of Loosme Management's early digital menu and restaurant web platform." data-zoom-cat="Press Archive" class="surface-card surface-card-interactive overflow-hidden text-left flex flex-col cursor-zoom-in">
+        <button type="button" data-zoom-src="/assets/press-menus-2013.webp" data-zoom-title="Digital Restaurant Menus: Press Feature (2013)" data-zoom-caption="2013 press coverage of Loosme Management's early digital menu and restaurant web platform." data-zoom-cat="Press Archive" class="surface-card surface-card-interactive overflow-hidden text-left flex flex-col cursor-zoom-in">
           <div class="aspect-[4/3] bg-slate-950 border-b border-line p-2 flex items-center justify-center">
             <img src="/assets/press-menus-2013.webp" alt="2013 press feature about digital restaurant menus" loading="lazy" referrerPolicy="no-referrer" class="max-w-full max-h-full w-auto h-auto object-contain rounded" />
           </div>
@@ -145,62 +140,6 @@
   <script type="module">
     import { bindZoomTriggers } from '/assets/js/lightbox.js';
     bindZoomTriggers();
-
-    // Single base URL constant: swap to a Cloudflare R2 bucket or GitHub Release URL
-    // whenever offloading the 26.4 MB MP3 set out of the Git repository.
-    const AUDIO_BASE_URL = '/assets/audio/';
-
-    const TRACKS = [
-      { num: '01', title: 'Thunder beating in my heart', duration: '3:00', file: '01-thunder-beating-in-my-heart.mp3', explicit: false },
-      { num: '02', title: 'The Man Within', duration: '2:58', file: '02-the-man-within.mp3', explicit: false },
-      { num: '03', title: 'Among the furthest stars', duration: '2:53', file: '03-among-the-furthest-stars.mp3', explicit: false },
-      { num: '04', title: "I don't know how to say this", duration: '2:53', file: '04-i-dont-know-how-to-say-this.mp3', explicit: false },
-      { num: '05', title: "I don't know how to say this (Electronic Only)", duration: '2:51', file: '05-i-dont-know-how-to-say-this-electronic.mp3', explicit: false },
-      { num: '06', title: 'Northern Rain', duration: '3:01', file: '06-northern-rain.mp3', explicit: false },
-      { num: '07', title: 'Not a Fucking saint', duration: '3:01', file: '07-not-a-fucking-saint.mp3', explicit: true }
-    ];
-
-    const audio = document.getElementById('studioAudio');
-    const titleEl = document.getElementById('nowPlayingTitle');
-    const metaEl = document.getElementById('nowPlayingMeta');
-    const listEl = document.getElementById('trackList');
-    let activeIdx = -1;
-
-    function renderTracks() {
-      listEl.innerHTML = TRACKS.map((t, idx) => {
-        const active = idx === activeIdx;
-        return `
-          <button type="button" data-tidx="${idx}" class="w-full px-4 sm:px-5 py-3.5 flex items-center justify-between gap-4 text-left transition cursor-pointer ${active ? 'bg-accent-soft' : 'hover:bg-elevated'}">
-            <div class="flex items-center gap-3.5 min-w-0">
-              <span class="font-mono text-xs tabular-nums ${active ? 'text-accent font-semibold' : 'text-dim'}">${active ? '▶' : t.num}</span>
-              <span class="font-medium text-sm text-ink truncate">${t.title}</span>
-              ${t.explicit ? '<span class="font-mono text-[10px] uppercase tracking-wider px-1.5 py-0.5 rounded border border-(--crimson) text-crimson shrink-0">Explicit</span>' : ''}
-            </div>
-            <span class="font-mono text-xs text-muted tabular-nums shrink-0">${t.duration}</span>
-          </button>
-        `;
-      }).join('');
-
-      listEl.querySelectorAll('[data-tidx]').forEach((btn) => {
-        btn.addEventListener('click', () => playTrack(Number(btn.dataset.tidx)));
-      });
-    }
-
-    function playTrack(idx) {
-      activeIdx = (idx + TRACKS.length) % TRACKS.length;
-      const t = TRACKS[activeIdx];
-      audio.src = AUDIO_BASE_URL + t.file;
-      titleEl.textContent = `${t.num}. ${t.title}`;
-      metaEl.textContent = `ECHOCLOUD · ${t.duration}${t.explicit ? ' · Explicit Lyrics' : ''}`;
-      renderTracks();
-      audio.play().catch(() => {});
-    }
-
-    document.getElementById('prevTrackBtn')?.addEventListener('click', () => playTrack(activeIdx <= 0 ? TRACKS.length - 1 : activeIdx - 1));
-    document.getElementById('nextTrackBtn')?.addEventListener('click', () => playTrack(activeIdx + 1));
-    audio.addEventListener('ended', () => playTrack(activeIdx + 1));
-
-    renderTracks();
   </script>
 </body>
 </html>
