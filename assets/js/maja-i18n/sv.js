@@ -259,7 +259,7 @@ export default {
     },
     roles_permit: {
       keywords: ['målroll', 'målroller', 'anställa', 'rekrytera', 'jobb', 'ledig', 'tillgänglig', 'tillgänglighet', 'it-chef', 'infrastrukturchef', 'arbetstillstånd', 'visum', 'flytta', 'tjänst'],
-      summary: 'Axel är tillgänglig omgående och siktar på roller som IT-chef, Head of IT, Infrastrukturchef samt praktiska seniora roller inom system eller AI-automation i Bangkok, APAC och Sverige. För roller i Thailand ansöker en ny arbetsgivare om ett nytt arbetstillstånd för hans räkning.',
+      summary: 'Axel är tillgänglig omgående och söker roller som IT-chef, Head of IT och infrastrukturchef samt seniora, praktiskt inriktade roller inom system och AI-automation i Bangkok, övriga APAC och Sverige. För roller i Thailand ansöker en ny arbetsgivare om ett nytt arbetstillstånd för hans räkning.',
       deeper: 'Han passar bäst i roller som kombinerar tydligt ledarskap för team, leverantörer, inköp och incidentrutiner med praktisk kompetens inom Linux, virtualisering, Apple- och Windows-miljöer, nätverk och kabeldragning.',
       actions: [
         { label: 'Öppna CV →', href: '/resume/' },
@@ -372,7 +372,7 @@ export default {
     },
     certs: {
       keywords: ['cert', 'certifiering', 'certifieringar', 'tryhackme', 'sal1', 'sal2', 'soc', 'defending azure', 'ai security', 'toeic', 'control4'],
-      summary: 'Axel har 17 listade certifieringar inom nätverk, AV/Control4, engelska (TOEIC 880, BCC C1) och cybersäkerhet, inklusive TryHackMe-spår och SAL1/SAL2.',
+      summary: 'Axel har 17 listade certifieringar inom nätverk, AV och Control4, engelska (TOEIC 880, BCC C1) samt cybersäkerhet, däribland TryHackMe-utbildningar och SAL1/SAL2.',
       deeper: 'På TryHackMe-sidan ingår bland annat AI Security, Defending Azure, Security Engineer, SOC Level 1 & 2, Pre Security, Cyber Security 101 och Advanced Endpoint Investigations. Plus EnGenius, Pakedge, Araknis PCNA Level 1 och 2 samt Control4 Tech 1.',
       actions: [
         { label: 'Visa certifieringar →', href: '/resume/#certifications' }
