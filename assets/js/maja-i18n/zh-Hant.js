@@ -300,7 +300,7 @@ export default {
     },
     m365: {
       keywords: ['m365', '微軟', '遷移', '子公司', 'sharepoint', 'onedrive', 'entra', 'intune', 'kace'],
-      summary: 'Axel 帶領 12 人 Microsoft 365 與 SharePoint 遷移團隊，協助橫跨 25+ 國家約 30 家子公司、超過 5,000 位使用者完成移轉，並另行帶領 10 人 KACE 轉 Intune 端點遷移團隊。',
+      summary: 'Axel 帶領 12 人 Microsoft 365 與 SharePoint 遷移團隊，協助橫跨 25+ 國家約 30 家子公司、5,000+ 位使用者完成移轉，並另行帶領 10 人 KACE 轉 Intune 端點遷移團隊。',
       deeper: '面對如此多的子公司與時區，難點從來不只是按下遷移按鈕，而是安排波次順序、與各地辦公室保持清晰溝通、在 Entra ID 驗證身分，並確保混合機隊能穩定導入 Intune。',
       actions: [
         { label: 'M365 案例研究 →', href: '/microsoft365-migration.html' }
