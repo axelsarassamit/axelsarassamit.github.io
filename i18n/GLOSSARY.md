@@ -30,9 +30,9 @@ Tech, Protocols & Certifications:
 | A new employer applies for a fresh work permit on my behalf. | En ny arbetsgivare ansöker om ett nytt arbetstillstånd för min räkning. | นายจ้างใหม่เป็นผู้ยื่นขอใบอนุญาตทำงานฉบับใหม่ให้ผม | 新雇主将为我申请新的工作许可。 | 新雇主將代為申請新的工作許可。 |
 | Available Immediately | Tillgänglig omgående | พร้อมเริ่มงานทันที | 可立即到岗 | 可立即到職 |
 | Download A4 PDF (EN) | Ladda ner A4 PDF (EN) | ดาวน์โหลด A4 PDF (EN) | 下载 A4 PDF (EN) | 下載 A4 PDF (EN) |
-| Separation of duties | Separation av behörigheter | การแบ่งแยกหน้าที่ความรับผิดชอบ | 职责分离 | 職責分離 |
-| Maker-checker dual approvals | Tvåmansgodkännande | การอนุมัติแบบสองขั้นตอน | 双人复核审批 | 雙重審核機制 |
-| Audit trail / audit domains | Revisionsspår / granskningsdomäner | บันทึกประวัติการตรวจสอบ / ขอบเขตการตรวจสอบ | 审计追踪 / 审计域 | 稽核軌跡 / 稽核網域 |
+| Separation of duties | Separation av arbetsuppgifter | การแบ่งแยกหน้าที่ความรับผิดชอบ | 职责分离 | 職責分離 |
+| Maker-checker dual approvals | Dubbel attest med två oberoende godkännanden | การอนุมัติแบบสองขั้นตอน | 双人复核审批 | 雙重審核機制 |
+| Audit trail / audit domains | Revisionsspår / revisionsområden | บันทึกประวัติการตรวจสอบ / ขอบเขตการตรวจสอบ | 审计追踪 / 审计域 | 稽核軌跡 / 稽核網域 |
 | Zero-touch deployment | Zero-touch-driftsättning | การติดตั้งแบบไร้การสัมผัส | 零接触部署 | 零接觸部署 |
 | Structured cabling | Strukturerad kabeldragning | การเดินสายสัญญาณแบบมีโครงสร้าง | 综合布线 | 結構化佈線 |
 | Human-in-the-loop | Människa i loopen | โดยมีมนุษย์ควบคุมในกระบวนการ | 人机协同审批 | 人機協同審核 |
@@ -41,7 +41,7 @@ Tech, Protocols & Certifications:
 
 ## 4. Country Register & Taiwan/HK Quality Rules
 
-- **Swedish (`sv`):** Natural Swedish IT-chef / Infrastrukturchef tone. Direct, concise, zero buzzwords. Use `å, ä, ö` properly and `jag`/`min` for Axel's first-person copy.
+- **Swedish (`sv`):** Natural, idiomatic Swedish for an experienced IT-chef / infrastrukturchef. Direct, concise, factual and free of buzzwords or literal English calques. Prefer established Swedish IT terminology where it is clear; retain product names, protocols and standard technical terms in English. Use `å, ä, ö` correctly and `jag`/`min` in Axel's first-person copy. Prefer `i stället` to `istället`, `driftsättning` for deployment, `grundorsak` or `rotorsak` consistently, `separation av arbetsuppgifter` for separation of duties, `dubbel attest med två oberoende godkännanden` for maker-checker approval, and `revisionsområden` for audit domains. Avoid awkward compounds and literal constructions such as `tvåsidsplattform`, `klientsidespersona`, `loggtriagering`, and `produktionsexekvering`.
 - **Thai (`th`):** Natural Bangkok enterprise IT leadership Thai. Polite masculine first-person (`ผม`) in Axel's copy. Clean spaces around English technical terms (`Proxmox VE`, `Jamf Pro`). Idiomatic phrasing, never word-for-word translation.
 - **Simplified Chinese (`zh-Hans`):** Standard Mainland China / Singapore enterprise IT engineering Chinese. Terms like `服务器`, `网络`, `基础设施与运维`, `软件`, `默认`, `通过`, `内存`, `硬盘` are standard here.
 - **Traditional Chinese (`zh-Hant`):** Authentic Taiwan / Hong Kong IT engineering Chinese. **STRICTLY FORBIDDEN** Mainland calques/Simplified-only characters:
