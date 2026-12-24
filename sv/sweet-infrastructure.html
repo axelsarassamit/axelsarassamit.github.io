@@ -89,7 +89,7 @@
           <div class="text-xs text-muted">Lokal failover-replik i Hua Hin</div>
         </div>
         <div class="space-y-1">
-          <div class="font-mono text-xs text-accent">Automation</div>
+          <div class="font-mono text-xs text-accent">Automatisering</div>
           <div class="font-display text-lg font-bold text-ink">Ansible och Atomator</div>
           <div class="text-xs text-muted">Semaphore, Terraform, Jenkins, Zabbix</div>
         </div>
@@ -105,7 +105,7 @@
           <nav aria-label="Sidsektioner" class="flex flex-col gap-0.5"><a class="toc-link" href="#architecture">01. Servrar och tjänster</a> <a class="toc-link" href="#identity">02. Identitet och orter</a> <a class="toc-link" href="#workstations">03. Arbetsstationer</a> <a class="toc-link" href="#operations">04. Automation och utv.</a> <a class="toc-link" href="#monitoring">05. Övervakning</a> <a class="toc-link" href="#access">06. Onboarding och åtkomst</a> <a class="toc-link" href="#documentation">07. Dokumentation</a> <a class="toc-link" href="#experiments">08. AI-experiment</a></nav>
         </div>
         <div class="surface-card p-4 space-y-2.5 text-xs">
-          <div class="font-mono text-accent">Kärnstack</div>
+          <div class="font-mono text-accent">Teknikstack</div>
           <p class="font-mono text-muted leading-relaxed">Proxmox VE · FreeIPA · WireGuard · Ansible · Terraform · Zabbix · NetBox · BookStack</p>
         </div>
       </aside>
@@ -115,7 +115,7 @@
             <div class="tech-eyebrow">01. Att bygga miljön</div>
             <h2>Två Proxmox-servrar och tjänsterna runt dem</h2>
             <p>Alla centrala tjänster kördes i VM:ar över de två Proxmox-servrarna. Jag delade upp tjänsterna efter funktion: identitet, konfigurationshantering, övervakning, fjärråtkomst, inventarium, dokumentation och automation.</p>
-            <p>Den uppdelningen gjorde miljön enklare att förstå. Om felet gällde ett användarkonto, en klientinstallation eller en nätverksanslutning kunde jag gå direkt till rätt tjänst och dess dokumentation istället för att behandla allt som en enda svart låda.</p>
+            <p>Den uppdelningen gjorde miljön enklare att förstå. Om felet gällde ett användarkonto, en klientinstallation eller en nätverksanslutning kunde jag gå direkt till rätt tjänst och dess dokumentation i stället för att behandla allt som en enda svart låda.</p>
 
             <div class="architecture-stack">
               <h3>Huvudtjänsterna jag använde</h3>
@@ -130,16 +130,16 @@
             </div>
 
             <p>Jag förde ett tjänsteregister och en infrastrukturkarta parallellt med installationen. Anteckningarna knöt ihop varje tjänst med dess syfte och resten av miljön, både för den dagliga driften och för att någon annan skulle kunna ta över.</p>
-            <p>Tvåserverlösningen var ett sätt att utnyttja den utrustning som fanns och bygga den infrastruktur verksamheten behövde i vardagen. Jag utformade miljön för att hålla kostnaderna så låga som möjligt med starkast möjliga säkerhet utifrån resurserna, genom open source-baserade Linux-system integrerade med Google Workspace.</p>
+            <p>Tvåserverlösningen tog vara på den utrustning som redan fanns och gav verksamheten den infrastruktur den behövde i det dagliga arbetet. Jag utformade miljön för att hålla kostnaderna nere och samtidigt uppnå så hög säkerhet som resurserna medgav. Lösningen byggde på Linux med öppen källkod och integration med Google Workspace.</p>
           </section>
 
           <section id="identity" class="tech-section">
             <div class="tech-eyebrow">02. Identitet och användarmiljöer</div>
-            <h2>Jag ville ha central administration istället för fristående datorer.</h2>
+            <h2>Jag ville ha central administration i stället för fristående datorer.</h2>
             <p>Jag använde FreeIPA för central identitet och SSSD för att ansluta Linux-klienterna till katalogen. Miljön hade också en katalogreplik. Det gav ett enhetligt sätt att hantera identitet och åtkomst över alla datorer.</p>
             <p>Inventeringen i Bangkok i december 2025 omfattade 57 Xubuntu 24.04 LTS-datorer och fyra Windows-klienter. Mitt infrastrukturarbete var främst Linux-fokuserat. Jag administrerade även företagets Google Workspace.</p>
             <h3>Centrala hemkataloger</h3>
-            <p>Jag arbetade med NFS-baserade hemkataloger integrerade med FreeIPA. Målet var att koppla användarmiljön till den centrala identiteten istället för att binda varje persons arbetsyta till en enskild dator.</p>
+            <p>Jag arbetade med NFS-baserade hemkataloger integrerade med FreeIPA. Målet var att koppla användarmiljön till den centrala identiteten i stället för att binda varje persons arbetsyta till en enskild dator.</p>
             <p>Den utrullningen pågick fortfarande. Den hängde ihop med samma mål som klientdriftsättningen: göra datoruppsättningen enklare att upprepa, administrera och ge support på när folk började, flyttade eller slutade.</p>
             <h3>Två orter och en reserv i Hua Hin</h3>
             <p>Jag kopplade ihop Bangkok och Hua Hin via en WireGuard-VPN-tunnel. Hua Hin hade 16 klientdatorer utöver de 61 i Bangkok. Jag satte upp en lokal reserv i Hua Hin för att hålla identitet och andra tjänster igång om VPN-länken gick ner.</p>
@@ -164,12 +164,12 @@
             <h2>Jag kunde inte springa runt och laga datorer hela dagarna.</h2>
             <p>Skälet till att automatisera var rent praktiskt. Om hela dagen gick åt till att upprepa samma installations- eller underhållssteg blev det ingen tid över till infrastrukturen, dokumentationen eller att hitta rotorsaken till nästa problem.</p>
             <p>Jag skrev Bash- och Perl-skript för klientdriftsättning och administration. Jag använde Ansible och Semaphore för konfigurationshantering, Terraform för infrastrukturautomation och Jenkins för jobb och CI/CD.</p>
-            <h3>Gör arbetet upprepbart.</h3>
+            <h3>Gör arbetet repeterbart.</h3>
             <p>Skripten och konfigurationen samlade vanliga uppgifter i en metod jag kunde köra om och om igen. En datorinstallation ska inte hänga på att man minns varje ändring som gjordes på förra maskinen. Samma sak gällde löpande underhåll över flera datorer.</p>
-            <p>Semaphore gav ett gränssnitt för automationsuppgifterna. Jenkins hade sin plats för jobb och utvecklingsflöden. Jag kombinerade verktygen med egna skript istället för att förvänta mig att ett enda verktyg skulle lösa allt.</p>
+            <p>Semaphore gav ett gränssnitt för automationsuppgifterna. Jenkins hade sin plats för jobb och utvecklingsflöden. Jag kombinerade verktygen med egna skript i stället för att förvänta mig att ett enda verktyg skulle lösa allt.</p>
             <h3>Hur Atomator började</h3>
             <p>Atomator startade som interna Bash-skript för just den här klientmiljön. Senare blev det ett publikt Linux-projekt med tillhörande Android-app som gav värd- och gruppstyrning, SSH och underhållskommandon direkt i mobilen.</p>
-            <p>Jag utvecklade också PHP-applikationer i Laravel på Sweet. Utveckling, automation och infrastruktursupport hängde ihop i samma roll istället för att bollas mellan olika team.</p>
+            <p>Jag utvecklade också PHP-applikationer i Laravel på Sweet. Utveckling, automation och infrastruktursupport hängde ihop i samma roll i stället för att bollas mellan olika team.</p>
           </section>
 
           <section id="monitoring" class="tech-section">
@@ -187,9 +187,9 @@
             <div class="tech-eyebrow">06. Onboarding och offboarding</div>
             <h2>Kontot har en början och ett slut.</h2>
             <p>Jag dokumenterade stegen vid onboarding utifrån startdatum, nödvändiga systemkonton, rätt grupp eller roll och vilken arbetsstation personen skulle använda. Google Workspace ingick i processen när företagsmejl behövdes.</p>
-            <p>Processen band ihop IT med dem som samordnade teamet och kontoret. En nyanställd behövde rätt behörigheter och en färdig arbetsplats, inte bara ett namn inlagt i ett system.</p>
+            <p>Processen knöt ihop IT med dem som samordnade teamet och kontoret. En ny medarbetare behövde rätt behörigheter och en färdig arbetsplats, inte bara ett nytt konto i ett system.</p>
             <h3>Att sluta krävde också en checklista.</h3>
-            <p>Rutinerna för offboarding täckte att ta bort eller inaktivera åtkomst i relevanta system, granska särskilda behörigheter och uppdatera register. När kontodata behövde sparas eller lämnas över ingick det i flödet.</p>
+            <p>Rutinerna för avslut omfattade att ta bort eller inaktivera åtkomst i berörda system, kontrollera särskilda behörigheter och uppdatera dokumentationen. Om kontodata behövde sparas eller överföras ingick även det i processen.</p>
             <p>Checklistan avslutades med verifiering och återkoppling: behörigheterna var stängda, dokumentationen uppdaterad och ansvariga informerade. Slutet på processen skulle vara tydligt, inte ett antagande om att allt var klart efter ett ändrat konto.</p>
           </section>
 
@@ -207,7 +207,7 @@
             <h2>Går det att upptäcka ett uppkopplingsproblem tidigare?</h2>
             <p>Jag hade haft en idé om ett självläkande nätverk långt före det här projektet. På Sweet började jag utforska hur AI kunde hjälpa mig förstå uppkopplingsproblem och förbereda datorerna på dem.</p>
             <p>Jag kunde inte byta ut all utrustning uppströms, men jag kunde arbeta med klienterna och hur de nådde tjänster. Jag experimenterade med AI-stödd felsökning och ändringar av klienternas DNS-inställningar vid nätverksstörningar.</p>
-            <p>Det var ett lärprojekt, inte ett färdigvaliderat prediktivt system. Det gjorde mig mer nyfiken på hur befintlig övervakning, skript och infrastrukturdata kan samverka för att komma längre än att bara reagera när någon redan står still.</p>
+            <p>Det här var ett lärprojekt, inte ett validerat system för prediktiv analys. Projektet väckte mitt intresse för hur befintlig övervakning, skript och infrastrukturinformation kan användas tillsammans. Målet var att upptäcka problem tidigare än när någon redan hade förlorat möjligheten att arbeta.</p>
             <p>Det intresset lever vidare i mina mjukvaruprojekt. Jag vill förstå vad en automatiserad åtgärd faktiskt gör, vilken information den lutade sig mot och var en människa fortfarande ska fatta beslutet.</p>
             <span id="evidence"></span>
           </section>

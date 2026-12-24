@@ -70,7 +70,7 @@
             <div class="font-mono text-xs text-accent">Curriculum Vitae · Bangkok, Thailand och Sverige</div>
             <h1 class="text-3xl sm:text-5xl font-bold text-ink leading-[1.06]">Rikard Axel Loosme</h1>
             <p class="text-base sm:text-lg font-medium text-muted">IT-chef · Head of IT · Infrastrukturchef</p>
-            <p class="text-sm text-muted leading-relaxed pt-1">Svensk infrastruktur- och driftingenjör med 15+ års erfarenhet av strukturerad kabeldragning och hårdvarubyggen, VMware/Proxmox-virtualisering, Jamf Pro och Intune MDM, Microsoft 365-migreringar för 5,000+ användare samt Linux-automation med open source.</p>
+            <p class="text-sm text-muted leading-relaxed pt-1">Svensk IT-infrastruktur- och drifttekniker med 15+ års erfarenhet av strukturerad kabeldragning och hårdvaruinstallationer, VMware- och Proxmox-virtualisering i företagsmiljö, Jamf Pro och Intune MDM, Microsoft 365-migreringar för 5,000+ användare samt Linux-automatisering med öppen källkod.</p>
             <p class="text-xs font-mono text-ink pt-1">En ny arbetsgivare ansöker om ett nytt arbetstillstånd för min räkning.</p>
           </div>
         </div>
@@ -81,7 +81,7 @@
           <a href="https://github.com/axelsarassamit" target="_blank" rel="noopener noreferrer" class="hover:text-accent">github.com/axelsarassamit</a>
           <div class="flex flex-wrap gap-2 pt-2 no-print">
             <a href="/assets/Rikard_Axel_Loosme_CV.pdf" download="Rikard_Axel_Loosme_CV.pdf" class="btn-primary text-xs">Ladda ner A4 PDF (EN)</a>
-            <button type="button" id="printCvBtn" class="btn-secondary text-xs cursor-pointer">Skriv ut A4 CV</button>
+            <button type="button" id="printCvBtn" class="btn-secondary text-xs cursor-pointer">Skriv ut A4-CV</button>
             <a href="/sv/infrastructure/" class="btn-secondary text-xs">Fallstudier</a>
           </div>
         </div>
@@ -99,7 +99,7 @@
         </div>
         <div class="space-y-0.5">
           <div class="font-display text-2xl font-bold tabular-nums text-ink">~70%</div>
-          <div class="text-xs text-muted">Minskad driftsättningstid jämfört med manuellt</div>
+          <div class="text-xs text-muted">Kortare driftsättningstid jämfört med manuell hantering</div>
         </div>
         <div class="space-y-0.5">
           <div class="font-display text-2xl font-bold tabular-nums text-ink">~50%</div>
@@ -141,17 +141,17 @@
               <div class="font-mono text-xs text-accent">Sweet Communication Co., Ltd. · Bangkok och Hua Hin, Thailand</div>
               <h3 class="text-xl font-bold text-ink">IT-infrastruktur- och systemadministratör</h3>
             </div>
-            <div class="flex items-center gap-3"><span class="font-mono text-xs text-muted">Sep 2025 till Feb 2026</span> <a href="/sv/sweet-infrastructure.html" class="font-mono text-xs font-semibold text-accent hover:underline no-print">Fallstudie →</a></div>
+            <div class="flex items-center gap-3"><span class="font-mono text-xs text-muted">Sep 2025 till feb 2026</span> <a href="/sv/sweet-infrastructure.html" class="font-mono text-xs font-semibold text-accent hover:underline no-print">Fallstudie →</a></div>
           </div>
 
-          <p class="text-sm text-muted leading-relaxed">Byggde och drev en kostnadseffektiv, säkerhetshärdad open source-baserad Linux-infrastruktur för 77 klientdatorer (61 Bangkok, 16 Hua Hin) på två återanvända Proxmox VE-värdar integrerade med Google Workspace.</p>
+          <p class="text-sm text-muted leading-relaxed">Byggde och drev en kostnadseffektiv och säkerhetshärdad Linux-miljö med öppen källkod för 77 klientdatorer (61 Bangkok, 16 Hua Hin), baserad på två återanvända Proxmox VE-värdar integrerade med Google Workspace.</p>
 
           <ul class="list-disc pl-5 space-y-2 text-sm text-muted leading-relaxed">
             <li>Byggde två Proxmox VE-servrar med segmenterade VM:ar och LXC:er för identitet (FreeIPA + SSSD + katalogreplik), WireGuard-VPN mellan kontoren, Zabbix-övervakning, NetBox IPAM och kunskapsbas i BookStack.</li>
-            <li>Satte upp lokal failover-replik för identitet och tjänster i Hua Hin så att personalen där kunde fortsätta arbeta även om VPN-länken till Bangkok gick ner.</li>
-            <li>Minskade arbetet med klientdriftsättning och underhåll med ~70% jämfört med manuell hantering via Ansible, Semaphore, Terraform, Jenkins och egna Bash/Perl-verktyg, vilket lade grunden till open source-projektet <span class="font-mono text-xs text-ink">Atomator</span> (CLI och Android-app).</li>
+            <li>Satte upp lokal reservdrift för identitets- och bastjänster i Hua Hin, så att personalen kunde fortsätta arbeta även om VPN-förbindelsen till Bangkok bröts.</li>
+            <li>Minskade arbetet med driftsättning och underhåll av klientdatorer med ~70% jämfört med manuell hantering. Lösningen använde Ansible, Semaphore, Terraform, Jenkins och egna Bash- och Perl-verktyg och blev grunden till <span class="font-mono text-xs text-ink">Atomator</span>, ett CLI-verktyg och en Android-app med öppen källkod.</li>
             <li data-tech-only="">Administrerade 57 Xubuntu 24.04 LTS-datorer, 4 Windows-klienter, onboarding och offboarding i Google Workspace samt NFS-baserade FreeIPA-hemkataloger.</li>
-            <li data-tech-only="">Kortade upptäcktiden för incidenter med ~50% jämfört med användarrapporterade ärenden med Zabbix-agenter, tvåspråkiga snabbguider (svenska/engelska) och interna Laravel/PHP-verktyg; prototyptestade AI-stödd DNS-failover vid instabil internetlina.</li>
+            <li data-tech-only="">Kortade tiden för incidentupptäckt med ~50% jämfört med användarrapporterade ärenden genom Zabbix-agentövervakning, tvåspråkiga snabbguider på svenska och engelska samt interna verktyg i Laravel/PHP. Tog även fram en prototyp för AI-stödd DNS-failover vid instabil internetanslutning.</li>
           </ul>
 
           <div data-tech-only="" class="pt-3 border-t border-line font-mono text-xs text-dim">Stack: Proxmox VE · FreeIPA · SSSD · WireGuard · Ansible · Semaphore · Terraform · Jenkins · Zabbix · NetBox · BookStack · Xubuntu 24.04 · Google Workspace · PHP/Laravel · Bash/Perl</div>
@@ -164,16 +164,16 @@
               <div class="font-mono text-xs text-accent">Orrefors Kosta Boda AB / New Wave Group Central IT · Sverige, Belgien och Nederländerna</div>
               <h3 class="text-xl font-bold text-ink">IT-infrastrukturtekniker, systemadministratör och Jamf-teamledare</h3>
             </div>
-            <div class="flex items-center gap-3"><span class="font-mono text-xs text-muted">Jan 2023 till Feb 2025</span> <a href="/sv/new-wave-infrastructure.html" class="font-mono text-xs font-semibold text-accent hover:underline no-print">Fallstudie →</a></div>
+            <div class="flex items-center gap-3"><span class="font-mono text-xs text-muted">Jan 2023 till feb 2025</span> <a href="/sv/new-wave-infrastructure.html" class="font-mono text-xs font-semibold text-accent hover:underline no-print">Fallstudie →</a></div>
           </div>
 
           <p class="text-sm text-muted leading-relaxed">Central IT-tekniker och teamledare över dotterbolag med 5,000+ användare i 25+ länder, där jag knöt ihop koncern-IT i Sverige, Belgien och Nederländerna med datacenter, produktion, hotell och nya anläggningar.</p>
 
           <ul class="list-disc pl-5 space-y-2 text-sm text-muted leading-relaxed">
-            <li><strong class="text-ink">Jamf Pro MacOps-ansvarig:</strong> Utformade och lanserade koncernens Jamf Pro- och Apple Business Manager zero-touch-plattform från grunden och byggde MacOps-teamet på 2 till 3 personer för ~500 Mac-datorer inom kreativa och administrativa enheter.</li>
-            <li><strong class="text-ink">M365- och Intune-migreringar:</strong> Ledde migreringsteamet på 12 personer från lokalt Active Directory och filservrar till Microsoft 365 (SharePoint, OneDrive, Entra ID) i ~30 dotterbolag samt det separata 10-personersteamet för migrering från KACE till Intune Windows MDM.</li>
+            <li><strong class="text-ink">Jamf Pro MacOps-ansvarig:</strong> Utformade och lanserade koncernens zero-touch-plattform med Jamf Pro och Apple Business Manager från grunden och byggde MacOps-teamet på 2 till 3 personer för ~500 Mac-datorer inom kreativa och administrativa enheter.</li>
+            <li><strong class="text-ink">M365- och Intune-migreringar:</strong> Ledde migreringsteamet på 12 personer från lokalt Active Directory och filservrar till Microsoft 365 (SharePoint, OneDrive, Entra ID) i ~30 dotterbolag samt det separata teamet på 10 personer för migrering från KACE till Intune Windows MDM.</li>
             <li><strong class="text-ink">Hotell, arena och fabrik:</strong> Levererade komplett plats-IT inför återöppningen av Kosta Boda Art Hotel (Hotsoft PMS, kassa, separerat gäst- och personal-Wi-Fi, nyckelkort, konferens-AV), nybygget av CRAFT Arena samt Zebra-logistiksystem för glasbruk och lager.</li>
-            <li data-tech-only=""><strong class="text-ink">Datacenter, backup och säkerhet:</strong> Arbetade med VMware vSphere/ESXi, Dell PowerEdge/SAN/UPS, Aruba/Meraki-switchar, Palo Alto GlobalProtect/Cortex XDR, återställningsövningar med Arcserve och Dell-band (backupteam på 2 personer), print (3 personer), Exchange (4 personer), NetBox-portgranskningar och akututryckning vid kylfel i serverrum.</li>
+            <li data-tech-only=""><strong class="text-ink">Datacenter, backup och säkerhet:</strong> Hanterade VMware vSphere/ESXi, Dell PowerEdge/SAN/UPS, Aruba/Meraki-switchar, Palo Alto GlobalProtect/Cortex XDR, återställningsövningar med Arcserve och Dell-band (backupteam på 2 personer), print (3 personer), Exchange (4 personer), NetBox-portgranskningar och akututryckning vid kylfel i serverrum.</li>
             <li data-tech-only=""><strong class="text-ink">Leverantörer och PMO:</strong> Förhandlade fram bättre inköpsvillkor för hårdvara och kablage, drev SLA- och ändringsflöden i SysAid och reste till Belgien och Nederländerna för gränsöverskridande IT-standardisering.</li>
           </ul>
 
@@ -185,16 +185,16 @@
           <div class="flex flex-wrap items-start justify-between gap-3">
             <div class="space-y-1">
               <div class="font-mono text-xs text-accent">LOBIC Solutions AB / Elon Ljud &amp; Bild · Sverige</div>
-              <h3 class="text-xl font-bold text-ink">Nätverks- och AV-systemintegratör / Projektledare</h3>
+              <h3 class="text-xl font-bold text-ink">Nätverks- och AV-systemintegratör / projektledare</h3>
             </div>
-            <div class="flex items-center gap-3"><span class="font-mono text-xs text-muted">Apr 2018 till Jan 2023</span> <a href="/sv/physical-infrastructure.html" class="font-mono text-xs font-semibold text-accent hover:underline no-print">Fallstudie →</a></div>
+            <div class="flex items-center gap-3"><span class="font-mono text-xs text-muted">Apr 2018 till jan 2023</span> <a href="/sv/physical-infrastructure.html" class="font-mono text-xs font-semibold text-accent hover:underline no-print">Fallstudie →</a></div>
           </div>
 
-          <p class="text-sm text-muted leading-relaxed">Helhetsansvar från platsbesök och planritning/CAD via koppar- och fiberkablage, specialbyggda rack, smart fastighetsautomation med Control4 till driftsättning, personalansvar och kalkylering.</p>
+          <p class="text-sm text-muted leading-relaxed">Helhetsansvar för leveransen från platsbesök och CAD-ritningar till koppar- och fiberkablage, specialbyggda rack, fastighetsautomation med Control4, driftsättning, personalledning och kostnadsberäkning.</p>
 
           <ul class="list-disc pl-5 space-y-2 text-sm text-muted leading-relaxed">
-            <li>Byggde och driftsatte strukturerade koppar- och fibernät, segmenterade VLAN/Wi-Fi-lösningar (Araknis, Pakedge, EnGenius, Ubiquiti) samt flerrums-AV-rack med Control4 och Triad/Marantz verifierade med Fluke och SignalTEK.</li>
-            <li>Ansvarade för projektledning, inköp, stycklistekalkyl, samordning av underentreprenörer och formellt personalansvar för tekniker i kommersiella projekt och exklusiva privatfastigheter.</li>
+            <li>Byggde och driftsatte strukturerade koppar- och fibernät, segmenterade VLAN/Wi-Fi-lösningar (Araknis, Pakedge, EnGenius, Ubiquiti) samt AV-rack för flera rum med Control4 och Triad/Marantz verifierade med Fluke och SignalTEK.</li>
+            <li>Ansvarade för projektledning, inköp, materialkalkyl, samordning av underentreprenörer och formellt personalansvar för tekniker i kommersiella projekt och exklusiva privatfastigheter.</li>
             <li data-tech-only="">Konfigurerade fjärrövervakning i molnet och AWS EC2-hanteringsvärdar, ritade egna 3D-printade kabelkammar för enhetlig rackdragning och tog fram tydlig relationsdokumentation vid överlämning.</li>
           </ul>
 
@@ -209,7 +209,7 @@
                 <div class="font-mono text-xs text-accent">Loosme Management · Sverige</div>
                 <h3 class="text-base font-bold text-ink">Grundare, IT-konsult och webbutvecklare</h3>
               </div>
-              <span class="font-mono text-xs text-muted shrink-0">Mar 2013 till Jan 2023</span>
+              <span class="font-mono text-xs text-muted shrink-0">Mar 2013 till jan 2023</span>
             </div>
             <p class="text-sm text-muted leading-relaxed">Egen konsultverksamhet med nätverk för små och medelstora företag, WordPress/PHP-plattformar, digitala restaurangmenyer, e-handelslogistik (Lantkassen) och affärsrådgivning.</p>
           </article>
@@ -220,7 +220,7 @@
                 <div class="font-mono text-xs text-accent">Pata Invest · Sverige</div>
                 <h3 class="text-base font-bold text-ink">Webbutvecklare och IT-ansvarig</h3>
               </div>
-              <span class="font-mono text-xs text-muted shrink-0">Jun 2015 till Jan 2017</span>
+              <span class="font-mono text-xs text-muted shrink-0">Jun 2015 till jan 2017</span>
             </div>
             <p class="text-sm text-muted leading-relaxed">Skötte webbhotell och e-handelsdrift för tre butiker (retrotapeter.se, mopeddelar.se, 50cc.eu) samt slog ihop två mopedbutiker till en gemensam plattform.</p>
           </article>
@@ -231,9 +231,9 @@
                 <div class="font-mono text-xs text-accent">jem &amp; fix · Sverige</div>
                 <h3 class="text-base font-bold text-ink">Butiksdrift och kommersiellt ansvar</h3>
               </div>
-              <span class="font-mono text-xs text-muted shrink-0">Jun 2007 till Mar 2017</span>
+              <span class="font-mono text-xs text-muted shrink-0">Jun 2007 till mar 2017</span>
             </div>
-            <p class="text-sm text-muted leading-relaxed">Högvolymsdetaljhandel, lagerlogistik, felsökning av kassasystem, schemaläggning och kundservice under nästan tio år.</p>
+            <p class="text-sm text-muted leading-relaxed">Detaljhandel med hög volym, lagerlogistik, felsökning av kassasystem, schemaläggning och kundservice under nästan tio år.</p>
           </article>
 
           <article data-role-cat="ops consulting" class="surface-card cv-role-block p-6 space-y-2.5">
@@ -260,7 +260,7 @@
       <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
         <div class="surface-card cv-cert-card p-5 space-y-2">
           <h3 class="font-mono text-xs font-semibold text-accent">Virtualisering och servrar</h3>
-          <p class="text-sm text-muted leading-relaxed">Proxmox VE (VMs, LXC, ZFS), VMware vSphere / ESXi, Dell PowerEdge, Windows Server, Ubuntu / Debian / Xubuntu LTS, SAN/NAS, Arcserve och Dell Tape Backup.</p>
+          <p class="text-sm text-muted leading-relaxed">Proxmox VE (VM:ar, LXC, ZFS), VMware vSphere / ESXi, Dell PowerEdge, Windows Server, Ubuntu / Debian / Xubuntu LTS, SAN/NAS, Arcserve och Dell Tape Backup.</p>
         </div>
         <div class="surface-card cv-cert-card p-5 space-y-2">
           <h3 class="font-mono text-xs font-semibold text-accent">Identitet och klienthantering (MDM)</h3>
@@ -272,11 +272,11 @@
         </div>
         <div class="surface-card cv-cert-card p-5 space-y-2">
           <h3 class="font-mono text-xs font-semibold text-accent">Automation och övervakning</h3>
-          <p class="text-sm text-muted leading-relaxed">Ansible, Semaphore, Terraform, Jenkins, Zabbix, NetBox IPAM, BookStack, SysAid, Bash, Perl, Python och parallella SSH-verktyg.</p>
+          <p class="text-sm text-muted leading-relaxed">Ansible, Semaphore, Terraform, Jenkins, Zabbix, NetBox IPAM, BookStack, SysAid, Bash, Perl, Python och parallella SSH-verktyg för enhetsflottor.</p>
         </div>
         <div class="surface-card cv-cert-card p-5 space-y-2">
           <h3 class="font-mono text-xs font-semibold text-accent">Fysisk infrastruktur och AV</h3>
-          <p class="text-sm text-muted leading-relaxed">Strukturerad kabeldragning i koppar och fiber, Fluke- och SignalTEK-certifiering, specialbyggda rack, UPS- och kylhantering samt Control4-automation.</p>
+          <p class="text-sm text-muted leading-relaxed">Strukturerad kabeldragning i koppar och fiber, certifiering med Fluke och SignalTEK, specialbyggda rack, hantering av UPS och kylning samt Control4-automation.</p>
         </div>
         <div class="surface-card cv-cert-card p-5 space-y-2">
           <h3 class="font-mono text-xs font-semibold text-accent">Mjukvara och tillämpad AI</h3>
@@ -292,7 +292,7 @@
           <p class="font-mono text-xs text-accent">03. Verifierade meriter</p>
           <h2 class="text-2xl sm:text-3xl font-bold text-ink">17 certifieringar och säkerhetsutbildningar</h2>
         </div>
-        <span class="font-mono text-xs text-muted">10 TryHackMe · 5 Nätverk och AV · 2 Engelska</span>
+        <span class="font-mono text-xs text-muted">10 TryHackMe · 5 nätverk och AV · 2 engelska</span>
       </div>
 
       <al-cad-scope variant="radar" class="block no-print"></al-cad-scope>
@@ -330,7 +330,7 @@
               <div class="flex justify-between gap-2"><span>Control4 Automation Tech 1</span><span class="font-mono text-xs">Feb 2019</span></div>
               <div class="flex justify-between gap-2"><span>Pakedge Network Certification</span><span class="font-mono text-xs">Jan 2019</span></div>
               <div class="flex justify-between gap-2"><span>EnGenius Network Certification</span><span class="font-mono text-xs">Jan 2018</span></div>
-              <div class="flex justify-between gap-2"><span>Cisco CCNA (1998) &amp; CCNP (2006)</span><span class="font-mono text-xs">Historisk</span></div>
+              <div class="flex justify-between gap-2"><span>Cisco CCNA (1998) &amp; CCNP (2006)</span><span class="font-mono text-xs">Historiska</span></div>
             </div>
           </div>
 
@@ -352,7 +352,7 @@
         <div class="space-y-2.5 text-sm text-muted">
           <div>
             <div class="font-semibold text-ink">Kvalificerad yrkeshögskoleexamen (SeQF / EQF nivå 6)</div>
-            <div>Key Account Manager / Kvalificerad B2B-försäljning · Hermods Yrkeshögskola (2013)</div>
+            <div>Key Account Manager / kvalificerad B2B-försäljning · Hermods Yrkeshögskola (2013)</div>
           </div>
           <div>
             <div class="font-semibold text-ink">Linnéuniversitetet</div>
@@ -375,7 +375,7 @@
           <div class="flex justify-between gap-3"><span class="font-semibold text-ink">Svenska</span><span>Modersmål</span></div>
           <div class="flex justify-between gap-3"><span class="font-semibold text-ink">Engelska</span><span>Flytande (BEC C1 · TOEIC 880)</span></div>
           <div class="flex justify-between gap-3"><span class="font-semibold text-ink">Danska</span><span>God yrkesmässig förståelse</span></div>
-          <div class="flex justify-between gap-3"><span class="font-semibold text-ink">Thailändska och vietnamesiska</span><span>Grundläggande talad</span></div>
+          <div class="flex justify-between gap-3"><span class="font-semibold text-ink">Thailändska och vietnamesiska</span><span>Grundläggande i tal</span></div>
         </div>
         <div class="pt-3 border-t border-line text-xs text-muted">Baserad i Bangkok i Thailand. Tillgänglig för seniora roller inom IT-infrastruktur, driftledning, MDM och systemteknik i APAC, Europa eller i internationella distansteam.</div>
       </div>

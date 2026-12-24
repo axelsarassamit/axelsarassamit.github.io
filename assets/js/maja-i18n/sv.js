@@ -62,7 +62,7 @@ export default {
     },
     pathops: {
       welcome: 'Hej, jag heter Maja vid Axels skrivbord. Du tittar på PathOps, den interna driftkonsolen för PathMove & PathOps. Fråga gärna hur 14 avdelningar, 18 roller eller styrd Gemini AI hänger ihop.',
-      answer: 'Du är på PathOps-sidan. Den går igenom den interna driftkonsolen (14 avdelningar, 18 kanoniska personalroller, separation av behörigheter, tvåmansgodkännande, 13 granskningsdomäner och kostnadstaksstyrd Gemini AI med människa i loopen) med 6 interaktiva diagram.',
+      answer: 'Du är på PathOps-sidan. Här visas den interna driftkonsolen med 14 avdelningar, 18 fastställda personalroller, separation av arbetsuppgifter, dubbel attest, 13 revisionsområden och Gemini AI med kostnadstak och mänsklig kontroll. Sidan innehåller 6 interaktiva diagram.',
       actions: [
         { label: 'Utforska PathMove →', href: '/pathmove/' },
         { label: 'PathOne-översikt →', href: '/product-engineering.html' }
@@ -128,7 +128,7 @@ export default {
     },
     ridedeckStory: {
       keywords: ['varför ridedeck', 'varför byggde han ridedeck', 'storyn bakom ridedeck', 'ridedeck idé'],
-      text: 'Axel ville ha en renare och mer praktisk Android-panel anpassad efter sin Yamaha XMAX 300 TechMAX från 2024 utan klumpiga självhäftande fästen. Att bygga RideDeck lät honom kombinera hojkörningen med vanan att skriva verktyg för egna behov.',
+      text: 'Axel ville ha en tydligare och mer lättläst Android-panel för sin Yamaha XMAX 300 TechMAX från 2024, utan klumpiga självhäftande fästen. Med RideDeck kunde han kombinera motorcykelintresset med vanan att bygga verktyg som löser egna behov.',
       actions: [
         { label: 'RideDeck-väljare →', href: '/ridedeck-gallery.html#yamaha' },
         { label: 'Lär känna Axel →', href: '/about/#outside' }
@@ -136,7 +136,7 @@ export default {
     },
     workStyle: {
       keywords: ['hur är han att jobba med', 'arbetsstil', 'hur jobbar han', 'hur leder han', 'som chef', 'som kollega', 'styrkor', 'personlighet', 'varför anställa'],
-      text: 'Axel värdesätter tydlighet, ägarskap och rakt svenskt lagarbete utan onödigt företagssnack. Han behåller lugnet när något går sönder, skissar på papper innan han rör driftsmiljön, kollar det fysiska lagret och går på rotorsaken istället för snabba plåster.',
+      text: 'Axel värdesätter tydlighet, ansvar och ett rakt samarbete utan onödigt företagsspråk. Han behåller lugnet när något går sönder, planerar på papper innan han ändrar i driftsmiljön, kontrollerar den fysiska infrastrukturen och söker rotorsaken i stället för att nöja sig med en snabb lösning.',
       actions: [
         { label: 'Lär känna Axel →', href: '/about/#approach' },
         { label: 'Hur jag leder →', href: '/#how-i-lead' },
@@ -145,7 +145,7 @@ export default {
     },
     enjoyProjects: {
       keywords: ['favoritprojekt', 'vilka projekt gillar', 'gillar att bygga', 'typer av projekt', 'roligast'],
-      text: 'Han gillar röriga verkliga infrastrukturproblem, välordnade migreringar och små verktyg (som Atomator och RideDeck) som tar bort enformigt handarbete. Oavsett om det gäller ett serverrack eller ett Linux-skript bryr han sig mest om att det går att underhålla.',
+      text: 'Han gillar komplexa infrastrukturproblem, välplanerade migreringar och små verktyg som Atomator och RideDeck, som minskar repetitivt manuellt arbete. Oavsett om det gäller ett serverrack eller ett Linux-skript är det viktigaste att lösningen går att underhålla.',
       actions: [
         { label: 'Infra-fallstudier →', href: '/infrastructure/' },
         { label: 'Öppna GitHub Lab →', href: '/lab/' },
@@ -154,7 +154,7 @@ export default {
     },
     outsideIt: {
       keywords: ['utanför it', 'på fritiden', 'hobby', 'hobbys', 'fritid', 'utanför jobbet', 'kopplar av', 'intressen'],
-      text: 'Axel är en svensk infrastrukturansvarig i Bangkok som lägger fritiden på att köra sin Yamaha XMAX 300 TechMAX från 2024, träna tung styrketräning på gymmet, laga mat hemma, samla vintageklockor, producera elektronisk musik som AxeLoo och bygga open source-verktyg. Praktiskt och jordnära snarare än pråligt.',
+      text: 'Axel arbetar med IT-infrastruktur och drift i Bangkok. På fritiden kör han sin Yamaha XMAX 300 TechMAX från 2024, tränar styrketräning, lagar mat, samlar på vintageklockor, producerar elektronisk musik som AxeLoo och bygger verktyg med öppen källkod. Han föredrar det praktiska och jordnära framför det pråliga.',
       actions: [
         { label: 'Lär känna Axel →', href: '/about/' },
         { label: 'Kreativ studio →', href: '/studio/' },
@@ -164,8 +164,8 @@ export default {
     thanks: {
       keywords: ['tack', 'tackar', 'kanon', 'grymt', 'bra svar', 'jättebra', 'toppen', 'schysst', 'fint', 'perfekt'],
       replies: [
-        'Bara kul att hjälpa till. Säg till om du vill titta närmare på ett annat projekt eller vill ha Axels mejl för att ta en direktkontakt.',
-        'Skönt att det var till hjälp. Jag finns kvar här om något annat dyker upp medan du bläddrar runt.'
+        'Bara kul att hjälpa till. Säg till om du vill veta mer om något annat projekt eller vill kontakta Axel direkt via e-post.',
+        'Bra att det hjälpte. Jag finns här om du undrar över något mer när du tittar runt på webbplatsen.'
       ]
     },
     bye: {
@@ -182,7 +182,7 @@ export default {
     },
     botIdentity: {
       keywords: ['är du verklig', 'är du en bot', 'är du en ai', 'är du riktig', 'vem gjorde dig', 'riktig person', 'är du människa'],
-      text: `Schysst fråga. Jag är en liten klientsidespersona vid Axels skrivbord, inte en verklig person och inte kopplad till något externt AI-API. Allt jag berättar kommer direkt från det som står på sajten. Vill du prata med den riktige Axel når du honom på ${EMAIL}.`
+      text: `Bra fråga. Jag är en enkel assistent som körs direkt i webbläsaren. Jag är inte en människa och använder inget externt AI-API. Allt jag berättar bygger på informationen på webbplatsen. Vill du prata med Axel når du honom på ${EMAIL}.`
     }
   },
   followUpKeywords: [
@@ -213,8 +213,8 @@ export default {
     },
     location_tz: {
       keywords: ['var bor axel', 'var bor han', 'var är axel', 'var finns han', 'tidszon', 'mellan sverige och bangkok', 'baserad i'],
-      summary: (t) => `Axel bor i Bangkokområdet i Thailand och jobbar i tidszonen GMT+7 (just nu är klockan ${t} där). Han kommer ursprungligen från Sverige och jobbar vant över både europeiska och asiatiska tidszoner.`,
-      deeper: 'På jobbet i Bangkok tar han med sig svenska vanor: tydliga förväntningar, rak kommunikation, platt samarbete och att ta ansvar för det man bygger istället för kontorspolitik.',
+      summary: (t) => `Axel bor i Bangkokområdet i Thailand och följer tidszonen GMT+7 (klockan är ${t} där just nu). Han kommer ursprungligen från Sverige och är van vid att samarbeta över både europeiska och asiatiska tidszoner.`,
+      deeper: 'I arbetet tar han med sig sådant han uppskattar i svenskt arbetsliv: tydliga förväntningar, rak kommunikation, samarbete utan onödiga hierarkier och ansvar för det man bygger i stället för kontorspolitik.',
       actions: [
         { label: 'Lär känna Axel →', href: '/about/#sweden-bangkok' },
         { label: 'Öppna CV →', href: '/resume/' }
@@ -222,7 +222,7 @@ export default {
     },
     languages: {
       keywords: ['språk', 'talar', 'flytande', 'svenska', 'engelska', 'thailändska', 'danska', 'vietnamesiska'],
-      summary: 'Axel är flytande i engelska och svenska och talar vardaglig thailändska i Bangkok. Han har dessutom god yrkesmässig förståelse i danska och grundläggande talad vietnamesiska.',
+      summary: 'Axel talar svenska och engelska flytande. Han talar även vardaglig thailändska och har god yrkesmässig förståelse för danska samt grundläggande muntliga kunskaper i vietnamesiska.',
       deeper: 'På engelsksidan har han TOEIC 880 och Cambridge Business English Certificate (BCC) C1, vilket underlättar samarbete över nordiska, europeiska och asiatiska team.',
       actions: [
         { label: 'Lär känna Axel →', href: '/about/#snapshot' },
@@ -249,8 +249,8 @@ export default {
     },
     contact: {
       keywords: ['kontakt', 'kontakta', 'e-post', 'mejl', 'maila', 'skriva', 'nå axel', 'nå honom'],
-      summary: (t) => `Du når Rikard Axel Loosme direkt på ${EMAIL} eller via LinkedIn. Han är baserad i Bangkok (GMT+7), där klockan är ${t} just nu.`,
-      deeper: 'Om du hör av dig om en roll eller ett projekt gör plats, tidplan och teamstorlek det enkelt för honom att ge ett rakt svar direkt.',
+      summary: (t) => `Du når Rikard Axel Loosme direkt via ${EMAIL} eller LinkedIn. Han är baserad i Bangkok (GMT+7), där klockan är ${t} just nu.`,
+      deeper: 'Om du kontaktar honom om en roll eller ett projekt hjälper det att ange plats, tidplan och teamstorlek. Då kan han ge ett tydligt svar direkt.',
       actions: [
         { label: `Kopiera ${EMAIL}`, copy: EMAIL },
         { label: 'Mejla Axel ↗', href: `mailto:${EMAIL}` },
@@ -259,8 +259,8 @@ export default {
     },
     roles_permit: {
       keywords: ['målroll', 'målroller', 'anställa', 'rekrytera', 'jobb', 'ledig', 'tillgänglig', 'tillgänglighet', 'it-chef', 'infrastrukturchef', 'arbetstillstånd', 'visum', 'flytta', 'tjänst'],
-      summary: 'Axel är tillgänglig omgående och siktar på roller som IT-chef, Head of IT, Infrastrukturchef samt praktiska seniora roller inom system eller AI-automation i Bangkok, APAC och Sverige. För roller i Thailand ansöker en ny arbetsgivare om ett nytt arbetstillstånd för hans räkning.',
-      deeper: 'Han passar bäst där det behövs både tryggt ledarskap (team, leverantörer, inköp, incidentrutiner) och praktiskt omdöme över Linux, virtualisering, Apple- och Windows-flottor, nätverk och kablage.',
+      summary: 'Axel är tillgänglig omgående och söker roller som IT-chef, Head of IT och infrastrukturchef samt seniora, praktiskt inriktade roller inom system och AI-automation i Bangkok, övriga APAC och Sverige. För roller i Thailand ansöker en ny arbetsgivare om ett nytt arbetstillstånd för hans räkning.',
+      deeper: 'Han passar bäst i roller som kombinerar tydligt ledarskap för team, leverantörer, inköp och incidentrutiner med praktisk kompetens inom Linux, virtualisering, Apple- och Windows-miljöer, nätverk och kabeldragning.',
       actions: [
         { label: 'Öppna CV →', href: '/resume/' },
         { label: `Kopiera ${EMAIL}`, copy: EMAIL },
@@ -269,7 +269,7 @@ export default {
     },
     about: {
       keywords: ['vem är axel', 'om axel', 'om honom', 'bakgrund', 'erfarenhet', 'karriär', 'svensk', 'moped'],
-      summary: 'Rikard Axel Loosme (Axel) är en svensk IT-infrastruktur- och driftansvarig i Bangkok. Han har arbetat med servrar, nätverk, klienter och kablage sedan 1996, så han är lika bekväm bakom ett rack som i en migreringsplan.',
+      summary: 'Rikard Axel Loosme (Axel) arbetar med IT-infrastruktur och drift i Bangkok. Han har arbetat med servrar, nätverk, klientdatorer och kabeldragning sedan 1996. Han är lika bekväm i serverhallen som med att planera en större migrering.',
       deeper: 'Tidigare i Sverige jobbade han också som webbutvecklare och IT-ansvarig på Pata Invest, där han slog ihop två mopedbutiker. Med åren gick han från praktiskt rack- och nätverksarbete till att leda team i Sverige, Belgien, Nederländerna och Thailand.',
       actions: [
         { label: 'Öppna CV →', href: '/resume/' },
@@ -278,8 +278,8 @@ export default {
     },
     leadership: {
       keywords: ['leda', 'ledarskap', 'ledarstil', 'leverantör', 'leverantörer', 'inköp', 'kalkyl', 'incident', 'kylfel', 'serverrum', 'kyla', 'kristeam'],
-      summary: 'Axel leder team, leverantörer, inköp, kalkylering och incidenthantering. På New Wave Group ryckte han ut vid ett kylfel i serverrummet och reviderade därefter nödrutinerna och lade till rumsövervakning.',
-      deeper: 'Stilen är rak: skriv ner rutinerna innan krisen kommer, äg överlämningen med leverantörer och gör om varje verklig incident till tydligare övervakning och checklistor. Han har lett ett 12-personers M365-team, ett 10-personers KACE-till-Intune-team och MacOps på 2 till 3 personer.',
+      summary: 'Axel leder team, samordnar leverantörer och ansvarar för inköp, kostnadsberäkningar och incidenthantering. På New Wave Group ryckte han ut vid ett kylfel i serverrummet. Efteråt uppdaterades beredskapsrutinerna och rumsövervakning infördes.',
+      deeper: 'Arbetssättet är rakt: dokumentera rutinerna innan något händer, ta ansvar för överlämningen med leverantörer och använd varje incident för att förbättra övervakning och checklistor. Han har lett ett M365-team på 12 personer, ett KACE-till-Intune-team på 10 personer och ett MacOps-team på 2 till 3 personer.',
       actions: [
         { label: 'Hur jag leder →', href: '/#how-i-lead' },
         { label: 'New Wave-fallstudie →', href: '/new-wave-infrastructure.html' }
@@ -295,8 +295,8 @@ export default {
     },
     sweet: {
       keywords: ['sweet', 'sweet communication', 'proxmox', 'freeipa', 'sssd', 'wireguard', 'hua hin', 'xubuntu', 'failover'],
-      summary: 'På Sweet Communication (sep 2025 till feb 2026) byggde och drev Axel två Proxmox VE-värdar, FreeIPA + SSSD, NFS och en WireGuard-VPN mellan Bangkok (61 klienter) och Hua Hin (16 klienter, totalt 77), med en lokal failover-replik i Hua Hin. Helt separat från New Wave Group.',
-      deeper: 'Den praktiska avvägningen stod mellan budget och driftsäkerhet. Istället för dyra kluster höll han lösningen slimmad på två Proxmox-värdar och en lokal failover-replik i Hua Hin så att kontoret inte tappar inloggningar eller kärntjänster om Bangkok-länken faller.',
+      summary: 'På Sweet Communication (sep 2025 till feb 2026) byggde och drev Axel två Proxmox VE-värdar, FreeIPA + SSSD, NFS och en WireGuard-VPN mellan Bangkok (61 klientdatorer) och Hua Hin (16 klientdatorer, totalt 77). I Hua Hin fanns en lokal reservinstans för failover. Uppdraget var helt separat från New Wave Group.',
+      deeper: 'Avvägningen handlade om budget och driftsäkerhet. I stället för ett dyrt kluster byggde han en enklare lösning med två Proxmox-värdar och en lokal reservinstans i Hua Hin. Kontoret kunde då fortsätta använda inloggning och grundläggande tjänster även om förbindelsen till Bangkok bröts.',
       actions: [
         { label: 'Sweet-fallstudie →', href: '/sweet-infrastructure.html' },
         { label: 'Topologi →', href: '/#topology' }
@@ -305,7 +305,7 @@ export default {
     newwave: {
       keywords: ['new wave', 'jamf', 'mac', 'macops', 'abm', 'apple', 'vmware', 'vsphere', 'esxi', 'poweredge', 'arcserve', 'kosta', 'arena'],
       summary: 'På New Wave Group byggde och lanserade Axel Jamf Pro + Apple Business Manager från grunden för ~500 Mac-datorer och ledde MacOps-teamet på 2 till 3 personer. Han arbetade även med VMware vSphere/ESXi, Dell PowerEdge, NetBox-portgranskningar, Zabbix, Arcserve-backup och rumsövervakning. Separat från Sweet Communication.',
-      deeper: 'Manuell Mac-installation räckte inte till för kreativa team med fasta katalogdeadlines. Arbetet i förväg med ABM betalade sig i form av upprepbar zero-touch-driftsättning, och efter kylfelet i serverrummet skärptes nödrutinerna och rumsövervakningen.',
+      deeper: 'Manuell installation av Mac-datorer räckte inte för kreativa team med fasta katalogdeadlines. Förarbetet med ABM gjorde det möjligt att driftsätta datorerna repeterbart utan manuell handpåläggning. Efter kylfelet i serverrummet skärptes även beredskapsrutinerna och rumsövervakningen.',
       actions: [
         { label: 'New Wave-fallstudie →', href: '/new-wave-infrastructure.html' }
       ]
@@ -313,7 +313,7 @@ export default {
     m365: {
       keywords: ['m365', 'microsoft 365', 'sharepoint', 'onedrive', 'entra', 'intune', 'kace', 'dotterbolag', 'migrering', 'active directory'],
       summary: 'Axel ledde ett migreringsteam på 12 personer för Microsoft 365 och SharePoint över ~30 dotterbolag och 5,000+ användare i 25+ länder, plus ett separat team på 10 personer för migrering från KACE till Intune.',
-      deeper: 'Med så många dotterbolag och tidszoner är det svåra sällan själva knapptryckningen. Det handlar om att planera vågorna, hålla kommunikationen tydlig mot lokalkontoren, verifiera identiteter i Entra ID och se till att Intune-registreringen håller ihop över blandade datorflottor.',
+      deeper: 'Med så många dotterbolag och tidszoner är själva knapptryckningen sällan den stora utmaningen. Arbetet handlar om att planera migreringsvågorna, kommunicera tydligt med lokalkontoren, verifiera identiteter i Entra ID och säkerställa att Intune-registreringen fungerar för olika typer av datorer.',
       actions: [
         { label: 'M365-fallstudie →', href: '/microsoft365-migration.html' }
       ]
@@ -321,15 +321,15 @@ export default {
     cabling: {
       keywords: ['rack', 'kabel', 'kablar', 'kablage', 'kabeldragning', 'fiber', 'fluke', 'signaltek', 'netbox', 'bookstack', 'control4'],
       summary: 'Axel planerar rack och strukturerad kabeldragning på papper först, certifierar koppar- och fiberlänkar med Fluke och SignalTEK, dokumenterar portar i NetBox och BookStack och hanterar Control4-installationer när det behövs.',
-      deeper: 'Skälet till att han är noga med det fysiska lagret är enkelt: när något går ner mitt i natten eller en ny tekniker kliver in i serverrummet ska ingen behöva gissa vart en patchkabel går. Att flytta anteckningar från spridda Excel-blad till NetBox och BookStack håller kartan ärlig.',
+      deeper: 'Det fysiska lagret måste vara dokumenterat. Om något slutar fungera mitt i natten eller en ny tekniker kommer in i serverrummet ska ingen behöva gissa vart en patchkabel går. Genom att samla dokumentationen i NetBox och BookStack slipper teamet förlita sig på spridda Excel-filer.',
       actions: [
         { label: 'Rack och kablage →', href: '/physical-infrastructure.html' }
       ]
     },
     pathops_pathmove: {
-      keywords: ['pathops', 'pathmove', 'pathone', 'rbac', 'separation av behörigheter', 'tvåmansgodkännande', 'dsar', '14 avdelningar', '18 roller', '232'],
-      summary: 'PathMove & PathOps (PathOne Technologies) är en tvåsidsplattform för mobilitet och intern drift byggd i React 19, TypeScript, Vite, Tailwind CSS, Express och Firebase. PathMove täcker visumjämförelse, behörighetsguide, visumbibliotek, Google Maps-partnerkatalog och isolerade portaler. PathOps täcker 14 avdelningar, 18 kanoniska personalroller, separation av behörigheter, tvåmansgodkännande, 13 granskningsdomäner och kostnadstaksstyrd Gemini AI med människa i loopen.',
-      deeper: 'Grundidén är att vanlig plattformsadministration inte automatiskt ger tillgång till bokföring, HR-personuppgifter/lön eller integritets-DSAR. Känsliga åtgärder kräver tvåmansgodkännande och Gemini AI skapar bara utkast bakom kostnadstak och nödstopp utan autonom produktionsexekvering. Verifierad lokalt med 29 automatiserade testsviter (232 godkända tester), ännu i lokal/emulatorutveckling utan driftsättning i produktion.',
+      keywords: ['pathops', 'pathmove', 'pathone', 'rbac', 'separation av arbetsuppgifter', 'dubbel attest', 'dsar', '14 avdelningar', '18 roller', '232'],
+      summary: 'PathMove & PathOps (PathOne Technologies) är en gemensam plattform med två delar: PathMove för mobilitetstjänster och PathOps för intern verksamhetsdrift. Den är byggd med React 19, TypeScript, Vite, Tailwind CSS, Express och Firebase. PathMove innehåller visumjämförelser, en behörighetsguide, ett visumbibliotek, en partnerkatalog i Google Maps och separata portaler. PathOps omfattar 14 avdelningar, 18 fastställda personalroller, separation av arbetsuppgifter, dubbel attest, 13 revisionsområden och Gemini AI med kostnadstak och mänsklig kontroll.',
+      deeper: 'Grundprincipen är att vanlig plattformsadministration inte automatiskt ger åtkomst till bokföring, HR-personuppgifter eller löneuppgifter och inte heller till integritetsärenden enligt DSAR. Känsliga åtgärder kräver dubbel attest. Gemini AI får skapa utkast inom fastställda kostnadstak och med nödstopp, men utför inga självständiga ändringar i produktionsmiljön. Lösningen har verifierats lokalt med 29 automatiserade testsviter (232 godkända tester) och är fortfarande under lokal utveckling och testning i emulatorer.',
       actions: [
         { label: 'Utforska PathOps →', href: '/pathops/' },
         { label: 'Utforska PathMove →', href: '/pathmove/' }
@@ -337,8 +337,8 @@ export default {
     },
     pathassure: {
       keywords: ['pathassure', 'driftberedskap', 'beredskap', 'telemetri', 'bevis'],
-      summary: 'PathAssure är en separat plattform för driftberedskap och kontinuerlig uppföljning som kopplar kontroller till riktiga bevis, utgångsdatum, en demoportfölj för 7 sajter i Thailand, 12 telemetrimallar och ett oföränderligt revisionsspår. Den är inte kopplad till PathOps.',
-      deeper: 'Istället för att behandla efterlevnad som ett gammalt kalkylark en gång om året spårar PathAssure om varje kontroll faktiskt har aktuella bevis bakom sig och flaggar glapp i tid. Den lever helt fristående från PathOps.',
+      summary: 'PathAssure är en separat plattform för driftberedskap och löpande kontroll. Den kopplar varje kontroll till verifierbara underlag och deras giltighetstid. Plattformen innehåller en demomiljö med 7 anläggningar i Thailand, 12 telemetrimallar och ett oföränderligt revisionsspår. Den är inte kopplad till PathOps.',
+      deeper: 'I stället för att samla efterlevnadsarbetet i ett kalkylark som uppdateras en gång om året följer PathAssure upp om varje kontroll har aktuella och verifierbara underlag. Brister flaggas i tid. Plattformen är helt fristående från PathOps.',
       actions: [
         { label: 'Utforska PathAssure →', href: '/pathassure/' },
         { label: 'Live PathAssure ↗', href: 'https://pathassure.ai.studio', external: true }
@@ -346,16 +346,16 @@ export default {
     },
     pictalune: {
       keywords: ['pictalune', 'google photos', 'fotouppladdare', 'foton', 'pyside6', 'sha-256', 'sha256'],
-      summary: 'Pictalune är en fotouppladdare för Windows byggd i Python och PySide6 som mappar lokala fotomappar direkt till motsvarande Google Photos-album utan mellanlagringsserver.',
-      deeper: 'Säkerhetsdetaljen Axel höll hårt på: innan programmet föreslår städning till papperskorgen laddar Pictalune ner molnkopian igen och verifierar exakt filstorlek och SHA-256-kontrollsumma.',
+      summary: 'Pictalune är ett Windows-program för fotoöverföring, byggt med Python och PySide6. Det kopplar lokala fotomappar direkt till motsvarande album i Google Photos utan någon mellanliggande lagringsserver.',
+      deeper: 'En viktig säkerhetsdetalj: innan programmet föreslår att en lokal fil flyttas till papperskorgen hämtar Pictalune molnkopian på nytt och verifierar filstorlek och SHA-256-kontrollsumma.',
       actions: [
         { label: 'Öppna Pictalune →', href: '/pictalune/' }
       ]
     },
     ai: {
       keywords: ['ai', 'slm', 'llm', 'ollama', 'lm studio', 'gemini', 'mcp', 'aiops', 'automation', 'agent'],
-      summary: 'Axel jobbar med kodagenter, multimodala LLM-API:er och lokala små språkmodeller (Ollama och LM Studio) för privat loggtriagering och AIOps-experiment, alltid med en människa ansvarig för verkliga ändringar.',
-      deeper: 'Han kombinerar det praktiska arbetet med säkerhetsutbildningar (TryHackMe AI Security Path, Defending Azure, SAL1/SAL2) samt tydliga gränser som kostnadstak, nödstopp och ingen autonom produktionsexekvering.',
+      summary: 'Axel arbetar med kodagenter, multimodala LLM-API:er och lokala små språkmodeller med Ollama och LM Studio för privat logganalys och AIOps-experiment. En människa ansvarar alltid för ändringar i verkliga system.',
+      deeper: 'Han kombinerar det praktiska arbetet med säkerhetsutbildningar (TryHackMe AI Security Path, Defending Azure, SAL1/SAL2) och tydliga begränsningar: kostnadstak, nödstopp och inga självständiga ändringar i produktionsmiljön.',
       actions: [
         { label: 'Tillämpad AI →', href: '/engineering/#ai' },
         { label: 'PathOps AI-kontroller →', href: '/pathops/#ai' }
@@ -372,7 +372,7 @@ export default {
     },
     certs: {
       keywords: ['cert', 'certifiering', 'certifieringar', 'tryhackme', 'sal1', 'sal2', 'soc', 'defending azure', 'ai security', 'toeic', 'control4'],
-      summary: 'Axel har 17 listade certifieringar inom nätverk, AV/Control4, engelska (TOEIC 880, BCC C1) och cybersäkerhet, inklusive TryHackMe-spår och SAL1/SAL2.',
+      summary: 'Axel har 17 listade certifieringar inom nätverk, AV och Control4, engelska (TOEIC 880, BCC C1) samt cybersäkerhet, däribland TryHackMe-utbildningar och SAL1/SAL2.',
       deeper: 'På TryHackMe-sidan ingår bland annat AI Security, Defending Azure, Security Engineer, SOC Level 1 & 2, Pre Security, Cyber Security 101 och Advanced Endpoint Investigations. Plus EnGenius, Pakedge, Araknis PCNA Level 1 och 2 samt Control4 Tech 1.',
       actions: [
         { label: 'Visa certifieringar →', href: '/resume/#certifications' }
@@ -381,7 +381,7 @@ export default {
     cv: {
       keywords: ['cv', 'pdf', 'ladda ner', 'meritförteckning', 'rekommendation', 'rekommendationer', 'referens'],
       summary: 'Du kan bläddra i hela det interaktiva CV:t, rekommendationerna och certifieringarna på CV-sidan eller ladda ner A4-PDF:en på engelska direkt.',
-      deeper: 'CV-sidan visar även målroller (IT-chef, Head of IT, Infrastrukturchef) och informationen om arbetstillstånd i Thailand tydligt så att rekryterare slipper leta.',
+      deeper: 'CV-sidan visar även aktuella målroller (IT-chef, Head of IT och infrastrukturchef) samt tydlig information om arbetstillstånd i Thailand.',
       actions: [
         { label: 'Öppna CV →', href: '/resume/' },
         { label: 'Ladda ner A4 PDF (EN) ↗', href: '/assets/Rikard_Axel_Loosme_CV.pdf', external: true }
