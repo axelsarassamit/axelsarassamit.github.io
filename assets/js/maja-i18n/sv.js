@@ -62,7 +62,7 @@ export default {
     },
     pathops: {
       welcome: 'Hej, jag heter Maja vid Axels skrivbord. Du tittar på PathOps, den interna driftkonsolen för PathMove & PathOps. Fråga gärna hur 14 avdelningar, 18 roller eller styrd Gemini AI hänger ihop.',
-      answer: 'Du är på PathOps-sidan. Den går igenom den interna driftkonsolen (14 avdelningar, 18 kanoniska personalroller, separation av behörigheter, tvåmansgodkännande, 13 granskningsdomäner och kostnadstaksstyrd Gemini AI med människa i loopen) med 6 interaktiva diagram.',
+      answer: 'Du är på PathOps-sidan. Här visas den interna driftkonsolen med 14 avdelningar, 18 fastställda personalroller, separation av arbetsuppgifter, dubbel attest, 13 revisionsområden och Gemini AI med kostnadstak och mänsklig kontroll. Sidan innehåller 6 interaktiva diagram.',
       actions: [
         { label: 'Utforska PathMove →', href: '/pathmove/' },
         { label: 'PathOne-översikt →', href: '/product-engineering.html' }
@@ -327,8 +327,8 @@ export default {
       ]
     },
     pathops_pathmove: {
-      keywords: ['pathops', 'pathmove', 'pathone', 'rbac', 'separation av behörigheter', 'tvåmansgodkännande', 'dsar', '14 avdelningar', '18 roller', '232'],
-      summary: 'PathMove & PathOps (PathOne Technologies) är en tvåsidsplattform för mobilitet och intern drift byggd i React 19, TypeScript, Vite, Tailwind CSS, Express och Firebase. PathMove täcker visumjämförelse, behörighetsguide, visumbibliotek, Google Maps-partnerkatalog och isolerade portaler. PathOps täcker 14 avdelningar, 18 kanoniska personalroller, separation av behörigheter, tvåmansgodkännande, 13 granskningsdomäner och kostnadstaksstyrd Gemini AI med människa i loopen.',
+      keywords: ['pathops', 'pathmove', 'pathone', 'rbac', 'separation av arbetsuppgifter', 'dubbel attest', 'dsar', '14 avdelningar', '18 roller', '232'],
+      summary: 'PathMove & PathOps (PathOne Technologies) är en gemensam plattform med två delar: PathMove för mobilitetstjänster och PathOps för intern verksamhetsdrift. Den är byggd med React 19, TypeScript, Vite, Tailwind CSS, Express och Firebase. PathMove innehåller visumjämförelser, en behörighetsguide, ett visumbibliotek, en partnerkatalog i Google Maps och separata portaler. PathOps omfattar 14 avdelningar, 18 fastställda personalroller, separation av arbetsuppgifter, dubbel attest, 13 revisionsområden och Gemini AI med kostnadstak och mänsklig kontroll.',
       deeper: 'Grundprincipen är att vanlig plattformsadministration inte automatiskt ger åtkomst till bokföring, HR-personuppgifter eller löneuppgifter och inte heller till integritetsärenden enligt DSAR. Känsliga åtgärder kräver dubbel attest. Gemini AI får skapa utkast inom fastställda kostnadstak och med nödstopp, men utför inga självständiga ändringar i produktionsmiljön. Lösningen har verifierats lokalt med 29 automatiserade testsviter (232 godkända tester) och är fortfarande under lokal utveckling och testning i emulatorer.',
       actions: [
         { label: 'Utforska PathOps →', href: '/pathops/' },
