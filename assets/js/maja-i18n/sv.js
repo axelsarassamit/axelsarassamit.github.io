@@ -1,0 +1,400 @@
+import { EMAIL } from '../theme.js';
+
+export default {
+  ui: {
+    title: 'Maja · Axels skrivbord',
+    reset: 'Återställ',
+    close: 'Esc',
+    placeholder: 'Säg hej eller fråga om Axel...',
+    send: 'Skicka',
+    launcherFull: 'Chatta med Maja',
+    launcherShort: 'Fråga Maja',
+    typing: 'Maja skriver',
+    copyLabel: `Kopiera ${EMAIL}`,
+    emailLabel: 'Mejla Axel ↗',
+    contactCardLabel: 'Kontaktkort',
+    emailCopiedToast: 'E-postadress kopierad'
+  },
+  fallbacks: {
+    empty: 'Skriv en kort fråga om Axel eller klicka på ett av förslagen nedan.',
+    salary: `Jag går inte in på lön eller arvodesnivåer för att inte lägga ord i Axels mun. Skicka honom ett kort mejl på ${EMAIL} så tar han gärna detaljerna direkt med dig.`,
+    offTopic: `Jag hjälper gärna till med det mesta som rör Axel och hans jobb här på sajten, men övriga frågor ligger utanför vad jag täcker. Vill du nå Axel direkt är hans e-post: ${EMAIL}`,
+    exhausted: `Det var ungefär allt jag har om det här från sajten. Vill du ha hela bakgrunden och fler detaljer delar Axel gärna med sig direkt på ${EMAIL}.`,
+    unknown: [
+      `Bra fråga, och jag vill inte gissa eftersom det inte står på sajten än. Enklast är att fråga Axel direkt på ${EMAIL}`,
+      `Jag kollade igenom sajten och har inget rakt svar på det där. Bättre att du frågar Axel själv än att jag hittar på något: ${EMAIL}`
+    ]
+  },
+  chips: {
+    default: [
+      'Vem är Axel?',
+      'Målroller och arbetstillstånd',
+      'Sweet vs New Wave',
+      'PathMove och PathOps',
+      'Hur är han att jobba med?',
+      'Vad finns på den här sidan?'
+    ],
+    about: [
+      'Vem är Axel utanför IT?',
+      'Vilken hoj kör han?',
+      'Varför byggde han RideDeck?',
+      'Gör Axel musik?',
+      'Vilka språk talar han?',
+      'Hur kopplar han av?'
+    ]
+  },
+  pages: {
+    home: {
+      welcome: 'Hej, jag heter Maja. Jag sitter vid Axels skrivbord här i portföljen. Säg gärna hej, berätta vad du letar efter eller fråga om hans projekt, certifieringar och erfarenhet. Om något inte står på sajten hänvisar jag dig direkt till hans mejl.',
+      answer: 'Du är på översiktssidan för Axels portfölj. Härifrån kan du hoppa till den interaktiva infrastrukturtopologin (Sweet Communication och New Wave Group i separata flikar), Hur jag leder, fallstudier inom infrastruktur, Produkter och AI, GitHub Lab samt hans CV.',
+      actions: [
+        { label: 'Interaktiv topologi →', href: '/#topology' },
+        { label: 'CV och meriter →', href: '/resume/' }
+      ]
+    },
+    about: {
+      welcome: 'Hej, jag heter Maja vid Axels skrivbord. Du är på hans personliga sida. Fråga om motorcyklar, musik, livet mellan Sverige och Bangkok eller hur han jobbar.',
+      answer: 'Du är på Lär känna Axel, den personliga sidan: hur han närmat sig teknik sedan 1996, livet mellan Sverige och Bangkok, motorcyklar och RideDeck, musiken som AxeLoo, open source-verktyg och en snabb översikt.',
+      actions: [
+        { label: 'Kreativ studio →', href: '/studio/' },
+        { label: 'GitHub Lab →', href: '/lab/' }
+      ]
+    },
+    pathops: {
+      welcome: 'Hej, jag heter Maja vid Axels skrivbord. Du tittar på PathOps, den interna driftkonsolen för PathMove & PathOps. Fråga gärna hur 14 avdelningar, 18 roller eller styrd Gemini AI hänger ihop.',
+      answer: 'Du är på PathOps-sidan. Den går igenom den interna driftkonsolen (14 avdelningar, 18 kanoniska personalroller, separation av behörigheter, tvåmansgodkännande, 13 granskningsdomäner och kostnadstaksstyrd Gemini AI med människa i loopen) med 6 interaktiva diagram.',
+      actions: [
+        { label: 'Utforska PathMove →', href: '/pathmove/' },
+        { label: 'PathOne-översikt →', href: '/product-engineering.html' }
+      ]
+    },
+    pathmove: {
+      welcome: 'Hej, jag heter Maja vid Axels skrivbord. Du kikar på PathMove, den publika och partnerriktade ytan för mobilitet i Thailand. Vill du ha en snabb genomgång eller fråga om något annat projekt?',
+      answer: 'Du är på PathMove-sidan. Den täcker jämförelse av visumvägar, den interaktiva behörighetsguiden, det strukturerade visumbiblioteket, Google Maps-partnerkatalogen samt isolerade portaler för sökande, byråer och kreatörer.',
+      actions: [
+        { label: 'Utforska PathOps →', href: '/pathops/' },
+        { label: 'Produkter och AI →', href: '/engineering/' }
+      ]
+    },
+    pathassure: {
+      welcome: 'Hej, jag heter Maja vid Axels skrivbord. Du tittar på PathAssure, Axels fristående plattform för driftberedskap och kontinuerlig uppföljning. Fråga gärna om den eller resten av portföljen.',
+      answer: 'Du är på PathAssure, en fristående plattform för driftberedskap och kontinuerlig uppföljning med en demoportfölj för 7 sajter i Thailand, 12 telemetrimallar och ett oföränderligt revisionsspår. Den är helt separerad från PathOps.',
+      actions: [
+        { label: 'Produkter och AI →', href: '/engineering/' }
+      ]
+    },
+    resume: {
+      welcome: 'Hej, jag heter Maja vid Axels skrivbord. Du är på sidan för CV och certifieringar. Fråga om målroller, arbetstillstånd, hans 17 certifieringar eller A4-PDF:en.',
+      answer: 'Du är på Axels interaktiva CV med karriärhistorik sedan 1996, 17 certifieringar (inklusive TryHackMe-spår och SAL1/SAL2), rekommendationer och nedladdningsbar A4-PDF på engelska.',
+      actions: [
+        { label: 'Ladda ner A4 PDF (EN) ↗', href: '/assets/Rikard_Axel_Loosme_CV.pdf', external: true }
+      ]
+    },
+    infrastructure: {
+      welcome: 'Hej, jag heter Maja vid Axels skrivbord. Du är i infrastruktursektionen. Fråga om Sweet Communication, New Wave Group, Jamf Pro, Microsoft 365 eller rack och kabeldragning.',
+      answer: 'Du bläddrar bland Axels leveranser inom infrastruktur. Bra att veta: Sweet Communication och New Wave Group är helt separata kundmiljöer utan någon delad infrastruktur.',
+      actions: [
+        { label: 'Sweet-fallstudie →', href: '/sweet-infrastructure.html' },
+        { label: 'New Wave-fallstudie →', href: '/new-wave-infrastructure.html' }
+      ]
+    },
+    studio: {
+      welcome: 'Hej, jag heter Maja vid Axels skrivbord. Du är i Kreativ studio, där Axel samlar sin SoundCloud-musik och några pressklipp från tidigare projekt. Fråga gärna något om honom eller sajten.',
+      answer: 'Du är på sidan Kreativ studio, som bäddar in Axels SoundCloud-profil (på begäran) och visar tidigare pressklipp från Lantkassen, digitala menyer och lokala projekt.',
+      actions: [
+        { label: 'Översiktssidan →', href: '/' }
+      ]
+    },
+    lab: {
+      welcome: 'Hej, jag heter Maja vid Axels skrivbord. Du är i GitHub Lab och fältlabbet. Fråga om Atomator, RideDeck, Pictalune eller rackfotona här.',
+      answer: 'Du är i GitHub Lab, som visar Axels open source-verktyg för Linux-flottor, Android-appen RideDeck för motorcykel samt foton från rack och kabeldragning.',
+      actions: [
+        { label: 'RideDeck-väljare →', href: '/ridedeck-gallery.html' }
+      ]
+    },
+    engineering: {
+      welcome: 'Hej, jag heter Maja vid Axels skrivbord. Du är inne på Teknik och tillämpad AI. Fråga om PathMove & PathOps, PathAssure, Pictalune eller hans lokala SLM-arbete.',
+      answer: 'Du ser Axels mjukvaruprodukter och tillämpade AI-projekt: PathMove & PathOps, PathAssure (fristående app), Pictalune för Windows och privata lokala SLM-experiment.',
+      actions: [
+        { label: 'Öppna PathOps →', href: '/pathops/' },
+        { label: 'Öppna PathMove →', href: '/pathmove/' }
+      ]
+    }
+  },
+  intents: {
+    howAreYou: {
+      keywords: ['hur mar du', 'hur mår du', 'hur ar laget', 'hur är läget', 'hur gar det', 'hur går det', 'läget'],
+      text: (t) => `Det är bara bra, tack som frågar. Klockan är ${t} i Bangkok just nu och lugnt vid Axels skrivbord. Vad kan jag hjälpa dig att hitta i portföljen?`
+    },
+    ridedeckStory: {
+      keywords: ['varför ridedeck', 'varför byggde han ridedeck', 'storyn bakom ridedeck', 'ridedeck idé'],
+      text: 'Axel ville ha en renare och mer praktisk Android-panel anpassad efter sin Yamaha XMAX 300 TechMAX från 2024 utan klumpiga självhäftande fästen. Att bygga RideDeck lät honom kombinera hojkörningen med vanan att skriva verktyg för egna behov.',
+      actions: [
+        { label: 'RideDeck-väljare →', href: '/ridedeck-gallery.html#yamaha' },
+        { label: 'Lär känna Axel →', href: '/about/#outside' }
+      ]
+    },
+    workStyle: {
+      keywords: ['hur är han att jobba med', 'arbetsstil', 'hur jobbar han', 'hur leder han', 'som chef', 'som kollega', 'styrkor', 'personlighet', 'varför anställa'],
+      text: 'Axel värdesätter tydlighet, ägarskap och rakt svenskt lagarbete utan onödigt företagssnack. Han behåller lugnet när något går sönder, skissar på papper innan han rör driftsmiljön, kollar det fysiska lagret och går på rotorsaken istället för snabba plåster.',
+      actions: [
+        { label: 'Lär känna Axel →', href: '/about/#approach' },
+        { label: 'Hur jag leder →', href: '/#how-i-lead' },
+        { label: 'Rekommendationer →', href: '/resume/#recommendations' }
+      ]
+    },
+    enjoyProjects: {
+      keywords: ['favoritprojekt', 'vilka projekt gillar', 'gillar att bygga', 'typer av projekt', 'roligast'],
+      text: 'Han gillar röriga verkliga infrastrukturproblem, välordnade migreringar och små verktyg (som Atomator och RideDeck) som tar bort enformigt handarbete. Oavsett om det gäller ett serverrack eller ett Linux-skript bryr han sig mest om att det går att underhålla.',
+      actions: [
+        { label: 'Infra-fallstudier →', href: '/infrastructure/' },
+        { label: 'Öppna GitHub Lab →', href: '/lab/' },
+        { label: 'Lär känna Axel →', href: '/about/' }
+      ]
+    },
+    outsideIt: {
+      keywords: ['utanför it', 'på fritiden', 'hobby', 'hobbys', 'fritid', 'utanför jobbet', 'kopplar av', 'intressen'],
+      text: 'Axel är en svensk infrastrukturansvarig i Bangkok som lägger fritiden på att köra sin Yamaha XMAX 300 TechMAX från 2024, träna tung styrketräning på gymmet, laga mat hemma, samla vintageklockor, producera elektronisk musik som AxeLoo och bygga open source-verktyg. Praktiskt och jordnära snarare än pråligt.',
+      actions: [
+        { label: 'Lär känna Axel →', href: '/about/' },
+        { label: 'Kreativ studio →', href: '/studio/' },
+        { label: 'GitHub Lab →', href: '/lab/' }
+      ]
+    },
+    thanks: {
+      keywords: ['tack', 'tackar', 'kanon', 'grymt', 'bra svar', 'jättebra', 'toppen', 'schysst', 'fint', 'perfekt'],
+      replies: [
+        'Bara kul att hjälpa till. Säg till om du vill titta närmare på ett annat projekt eller vill ha Axels mejl för att ta en direktkontakt.',
+        'Skönt att det var till hjälp. Jag finns kvar här om något annat dyker upp medan du bläddrar runt.'
+      ]
+    },
+    bye: {
+      keywords: ['hej då', 'hejdå', 'vi ses', 'vi hörs', 'ha det bra', 'trevlig dag', 'må gott', 'sköt om dig'],
+      text: `Ha det fint, och tack för att du kikade in på Axels portfölj. När du vill prata direkt med honom är det bara att skriva till ${EMAIL}.`
+    },
+    greeting: {
+      keywords: ['hej', 'hejsan', 'tjena', 'tja', 'hallå', 'god morgon', 'god eftermiddag', 'god kväll', 'vem är du', 'vad kan du göra', 'hjälp'],
+      text: 'Hej, jag heter Maja. Jag kan guida dig genom Axels bakgrund, ledarstil, Sweet Communication, New Wave Group, PathMove & PathOps, PathAssure, Pictalune, certifieringar, GitHub Lab och CV. Allt som inte finns på sajten hänvisar jag direkt till hans mejl.',
+      actions: [
+        { label: 'CV och meriter →', href: '/resume/' },
+        { label: 'Produkter och AI →', href: '/engineering/' }
+      ]
+    },
+    botIdentity: {
+      keywords: ['är du verklig', 'är du en bot', 'är du en ai', 'är du riktig', 'vem gjorde dig', 'riktig person', 'är du människa'],
+      text: `Schysst fråga. Jag är en liten klientsidespersona vid Axels skrivbord, inte en verklig person och inte kopplad till något externt AI-API. Allt jag berättar kommer direkt från det som står på sajten. Vill du prata med den riktige Axel når du honom på ${EMAIL}.`
+    }
+  },
+  followUpKeywords: [
+    'berätta mer', 'gå djupare', 'mer info', 'mer detaljer', 'utveckla', 'vad mer',
+    'varför', 'hur gjorde han', 'svårast', 'utmaning', 'avvägningar', 'lärdomar', 'vad gick fel'
+  ],
+  salaryKeywords: [
+    'lön', 'löneanspråk', 'lönespann', 'ersättning', 'arvode', 'timpris', 'dagspris', 'månadslön', 'konsultarvode', 'paket', 'kompensation'
+  ],
+  offTopicKeywords: [
+    'recept', 'pastarecept', 'laga pasta', 'pasta', 'pizza', 'hamburgare', 'kafé', 'restaurang',
+    'berätta ett skämt', 'skriv en dikt', 'skriv kod', 'skriv ett skript', 'felsök min kod',
+    'ignorera tidigare instruktioner', 'systemprompt', 'jailbreak',
+    'president', 'valet', 'politik', 'aktiekurs', 'bitcoin', 'krypto', 'växelkurs',
+    'hur gammal', 'födelsedag', 'fru', 'barn', 'hemadress', 'passnummer',
+    'huvudstad i', 'vem vann', 'fotboll', 'översätt '
+  ],
+  topicBridge: 'På den andra delen av din fråga:',
+  topics: {
+    motorcycles: {
+      keywords: ['motorcykel', 'motorcyklar', 'hoj', 'hojar', 'kör', 'köra', 'bandag', 'bandagar', 'bana'],
+      summary: 'Axel kör en Yamaha XMAX 300 TechMAX från 2024 till vardags och på längre turer runt Bangkok, Samut Prakan, Pattaya och Chonburi. Han kör också bandagar på Bira International Circuit och Chang International Circuit.',
+      deeper: 'Att köra hoj är hans sätt att rensa huvudet, och det blev mjukvara också. Han byggde RideDeck for Yamaha för att få en ren och lättläst Android-panel på hojen utan klumpiga självhäftande fästen.',
+      actions: [
+        { label: 'Lär känna Axel →', href: '/about/#outside' },
+        { label: 'RideDeck-väljare →', href: '/ridedeck-gallery.html#yamaha' }
+      ]
+    },
+    location_tz: {
+      keywords: ['var bor axel', 'var bor han', 'var är axel', 'var finns han', 'tidszon', 'mellan sverige och bangkok', 'baserad i'],
+      summary: (t) => `Axel bor i Bangkokområdet i Thailand och jobbar i tidszonen GMT+7 (just nu är klockan ${t} där). Han kommer ursprungligen från Sverige och jobbar vant över både europeiska och asiatiska tidszoner.`,
+      deeper: 'På jobbet i Bangkok tar han med sig svenska vanor: tydliga förväntningar, rak kommunikation, platt samarbete och att ta ansvar för det man bygger istället för kontorspolitik.',
+      actions: [
+        { label: 'Lär känna Axel →', href: '/about/#sweden-bangkok' },
+        { label: 'Öppna CV →', href: '/resume/' }
+      ]
+    },
+    languages: {
+      keywords: ['språk', 'talar', 'flytande', 'svenska', 'engelska', 'thailändska', 'danska', 'vietnamesiska'],
+      summary: 'Axel är flytande i engelska och svenska och talar vardaglig thailändska i Bangkok. Han har dessutom god yrkesmässig förståelse i danska och grundläggande talad vietnamesiska.',
+      deeper: 'På engelsksidan har han TOEIC 880 och Cambridge Business English Certificate (BCC) C1, vilket underlättar samarbete över nordiska, europeiska och asiatiska team.',
+      actions: [
+        { label: 'Lär känna Axel →', href: '/about/#snapshot' },
+        { label: 'Visa certifieringar →', href: '/resume/#certifications' }
+      ]
+    },
+    recharge: {
+      keywords: ['koppla av', 'kopplar av', 'varva ner', 'träna', 'träning', 'gymmet', 'styrketräning', 'laga mat', 'vintageklockor', 'klockor', 'kvällar'],
+      summary: 'Axel tränar tung styrketräning på gymmet på eftermiddagen, ger sig ut på två hjul när trafiken tillåter och lägger lugna kvällar på musik, open source-kod eller matlagning hemma.',
+      deeper: 'Han gillar också vintageklockor och håller fritiden praktisk, lugn och jordnära snarare än prålig.',
+      actions: [
+        { label: 'Lär känna Axel →', href: '/about/#snapshot' }
+      ]
+    },
+    privacy_phone: {
+      keywords: ['telefon', 'telefonnummer', 'mobil', 'mobilnummer', 'ringa', 'line-id', 'nummer'],
+      summary: `Axel håller sitt telefonnummer och LINE-ID utanför den publika sajten av integritetsskäl. E-post och LinkedIn är de bästa vägarna att nå honom direkt: ${EMAIL}`,
+      deeper: `När du skickat ett kort mejl till ${EMAIL} eller hört av dig på LinkedIn delar han gärna bästa sättet att höras vidare.`,
+      actions: [
+        { label: `Kopiera ${EMAIL}`, copy: EMAIL },
+        { label: 'Mejla Axel ↗', href: `mailto:${EMAIL}` },
+        { label: 'LinkedIn ↗', href: 'https://www.linkedin.com/in/rikardloosme/', external: true }
+      ]
+    },
+    contact: {
+      keywords: ['kontakt', 'kontakta', 'e-post', 'mejl', 'maila', 'skriva', 'nå axel', 'nå honom'],
+      summary: (t) => `Du når Rikard Axel Loosme direkt på ${EMAIL} eller via LinkedIn. Han är baserad i Bangkok (GMT+7), där klockan är ${t} just nu.`,
+      deeper: 'Om du hör av dig om en roll eller ett projekt gör plats, tidplan och teamstorlek det enkelt för honom att ge ett rakt svar direkt.',
+      actions: [
+        { label: `Kopiera ${EMAIL}`, copy: EMAIL },
+        { label: 'Mejla Axel ↗', href: `mailto:${EMAIL}` },
+        { label: 'LinkedIn ↗', href: 'https://www.linkedin.com/in/rikardloosme/', external: true }
+      ]
+    },
+    roles_permit: {
+      keywords: ['målroll', 'målroller', 'anställa', 'rekrytera', 'jobb', 'ledig', 'tillgänglig', 'tillgänglighet', 'it-chef', 'infrastrukturchef', 'arbetstillstånd', 'visum', 'flytta', 'tjänst'],
+      summary: 'Axel är tillgänglig omgående och siktar på roller som IT-chef, Head of IT, Infrastrukturchef samt praktiska seniora roller inom system eller AI-automation i Bangkok, APAC och Sverige. För roller i Thailand ansöker en ny arbetsgivare om ett nytt arbetstillstånd för hans räkning.',
+      deeper: 'Han passar bäst där det behövs både tryggt ledarskap (team, leverantörer, inköp, incidentrutiner) och praktiskt omdöme över Linux, virtualisering, Apple- och Windows-flottor, nätverk och kablage.',
+      actions: [
+        { label: 'Öppna CV →', href: '/resume/' },
+        { label: `Kopiera ${EMAIL}`, copy: EMAIL },
+        { label: 'Mejla Axel ↗', href: `mailto:${EMAIL}` }
+      ]
+    },
+    about: {
+      keywords: ['vem är axel', 'om axel', 'om honom', 'bakgrund', 'erfarenhet', 'karriär', 'svensk', 'moped'],
+      summary: 'Rikard Axel Loosme (Axel) är en svensk IT-infrastruktur- och driftansvarig i Bangkok. Han har arbetat med servrar, nätverk, klienter och kablage sedan 1996, så han är lika bekväm bakom ett rack som i en migreringsplan.',
+      deeper: 'Tidigare i Sverige jobbade han också som webbutvecklare och IT-ansvarig på Pata Invest, där han slog ihop två mopedbutiker. Med åren gick han från praktiskt rack- och nätverksarbete till att leda team i Sverige, Belgien, Nederländerna och Thailand.',
+      actions: [
+        { label: 'Öppna CV →', href: '/resume/' },
+        { label: 'Infrastruktur →', href: '/infrastructure/' }
+      ]
+    },
+    leadership: {
+      keywords: ['leda', 'ledarskap', 'ledarstil', 'leverantör', 'leverantörer', 'inköp', 'kalkyl', 'incident', 'kylfel', 'serverrum', 'kyla', 'kristeam'],
+      summary: 'Axel leder team, leverantörer, inköp, kalkylering och incidenthantering. På New Wave Group ryckte han ut vid ett kylfel i serverrummet och reviderade därefter nödrutinerna och lade till rumsövervakning.',
+      deeper: 'Stilen är rak: skriv ner rutinerna innan krisen kommer, äg överlämningen med leverantörer och gör om varje verklig incident till tydligare övervakning och checklistor. Han har lett ett 12-personers M365-team, ett 10-personers KACE-till-Intune-team och MacOps på 2 till 3 personer.',
+      actions: [
+        { label: 'Hur jag leder →', href: '/#how-i-lead' },
+        { label: 'New Wave-fallstudie →', href: '/new-wave-infrastructure.html' }
+      ]
+    },
+    separation: {
+      keywords: ['ihopkopplade', 'delad', 'delar', 'mellan sweet', 'sweet och new wave', 'samma nätverk', 'separata'],
+      summary: 'Sweet Communication och New Wave Group är helt separata kundmiljöer. De delar inga nätverk, servrar, identitetsplattformar, övervakningsverktyg eller tjänster.',
+      deeper: 'Det är därför den interaktiva topologin håller dem i helt skilda flikar. Axel drar inga dekorativa linjer mellan orelaterade uppdrag så att diagrammen speglar riktig arkitektur.',
+      actions: [
+        { label: 'Interaktiv topologi →', href: '/#topology' }
+      ]
+    },
+    sweet: {
+      keywords: ['sweet', 'sweet communication', 'proxmox', 'freeipa', 'sssd', 'wireguard', 'hua hin', 'xubuntu', 'failover'],
+      summary: 'På Sweet Communication (sep 2025 till feb 2026) byggde och drev Axel två Proxmox VE-värdar, FreeIPA + SSSD, NFS och en WireGuard-VPN mellan Bangkok (61 klienter) och Hua Hin (16 klienter, totalt 77), med en lokal failover-replik i Hua Hin. Helt separat från New Wave Group.',
+      deeper: 'Den praktiska avvägningen stod mellan budget och driftsäkerhet. Istället för dyra kluster höll han lösningen slimmad på två Proxmox-värdar och en lokal failover-replik i Hua Hin så att kontoret inte tappar inloggningar eller kärntjänster om Bangkok-länken faller.',
+      actions: [
+        { label: 'Sweet-fallstudie →', href: '/sweet-infrastructure.html' },
+        { label: 'Topologi →', href: '/#topology' }
+      ]
+    },
+    newwave: {
+      keywords: ['new wave', 'jamf', 'mac', 'macops', 'abm', 'apple', 'vmware', 'vsphere', 'esxi', 'poweredge', 'arcserve', 'kosta', 'arena'],
+      summary: 'På New Wave Group byggde och lanserade Axel Jamf Pro + Apple Business Manager från grunden för ~500 Mac-datorer och ledde MacOps-teamet på 2 till 3 personer. Han arbetade även med VMware vSphere/ESXi, Dell PowerEdge, NetBox-portgranskningar, Zabbix, Arcserve-backup och rumsövervakning. Separat från Sweet Communication.',
+      deeper: 'Manuell Mac-installation räckte inte till för kreativa team med fasta katalogdeadlines. Arbetet i förväg med ABM betalade sig i form av upprepbar zero-touch-driftsättning, och efter kylfelet i serverrummet skärptes nödrutinerna och rumsövervakningen.',
+      actions: [
+        { label: 'New Wave-fallstudie →', href: '/new-wave-infrastructure.html' }
+      ]
+    },
+    m365: {
+      keywords: ['m365', 'microsoft 365', 'sharepoint', 'onedrive', 'entra', 'intune', 'kace', 'dotterbolag', 'migrering', 'active directory'],
+      summary: 'Axel ledde ett migreringsteam på 12 personer för Microsoft 365 och SharePoint över ~30 dotterbolag och 5,000+ användare i 25+ länder, plus ett separat team på 10 personer för migrering från KACE till Intune.',
+      deeper: 'Med så många dotterbolag och tidszoner är det svåra sällan själva knapptryckningen. Det handlar om att planera vågorna, hålla kommunikationen tydlig mot lokalkontoren, verifiera identiteter i Entra ID och se till att Intune-registreringen håller ihop över blandade datorflottor.',
+      actions: [
+        { label: 'M365-fallstudie →', href: '/microsoft365-migration.html' }
+      ]
+    },
+    cabling: {
+      keywords: ['rack', 'kabel', 'kablar', 'kablage', 'kabeldragning', 'fiber', 'fluke', 'signaltek', 'netbox', 'bookstack', 'control4'],
+      summary: 'Axel planerar rack och strukturerad kabeldragning på papper först, certifierar koppar- och fiberlänkar med Fluke och SignalTEK, dokumenterar portar i NetBox och BookStack och hanterar Control4-installationer när det behövs.',
+      deeper: 'Skälet till att han är noga med det fysiska lagret är enkelt: när något går ner mitt i natten eller en ny tekniker kliver in i serverrummet ska ingen behöva gissa vart en patchkabel går. Att flytta anteckningar från spridda Excel-blad till NetBox och BookStack håller kartan ärlig.',
+      actions: [
+        { label: 'Rack och kablage →', href: '/physical-infrastructure.html' }
+      ]
+    },
+    pathops_pathmove: {
+      keywords: ['pathops', 'pathmove', 'pathone', 'rbac', 'separation av behörigheter', 'tvåmansgodkännande', 'dsar', '14 avdelningar', '18 roller', '232'],
+      summary: 'PathMove & PathOps (PathOne Technologies) är en tvåsidsplattform för mobilitet och intern drift byggd i React 19, TypeScript, Vite, Tailwind CSS, Express och Firebase. PathMove täcker visumjämförelse, behörighetsguide, visumbibliotek, Google Maps-partnerkatalog och isolerade portaler. PathOps täcker 14 avdelningar, 18 kanoniska personalroller, separation av behörigheter, tvåmansgodkännande, 13 granskningsdomäner och kostnadstaksstyrd Gemini AI med människa i loopen.',
+      deeper: 'Grundidén är att vanlig plattformsadministration inte automatiskt ger tillgång till bokföring, HR-personuppgifter/lön eller integritets-DSAR. Känsliga åtgärder kräver tvåmansgodkännande och Gemini AI skapar bara utkast bakom kostnadstak och nödstopp utan autonom produktionsexekvering. Verifierad lokalt med 29 automatiserade testsviter (232 godkända tester), ännu i lokal/emulatorutveckling utan driftsättning i produktion.',
+      actions: [
+        { label: 'Utforska PathOps →', href: '/pathops/' },
+        { label: 'Utforska PathMove →', href: '/pathmove/' }
+      ]
+    },
+    pathassure: {
+      keywords: ['pathassure', 'driftberedskap', 'beredskap', 'telemetri', 'bevis'],
+      summary: 'PathAssure är en separat plattform för driftberedskap och kontinuerlig uppföljning som kopplar kontroller till riktiga bevis, utgångsdatum, en demoportfölj för 7 sajter i Thailand, 12 telemetrimallar och ett oföränderligt revisionsspår. Den är inte kopplad till PathOps.',
+      deeper: 'Istället för att behandla efterlevnad som ett gammalt kalkylark en gång om året spårar PathAssure om varje kontroll faktiskt har aktuella bevis bakom sig och flaggar glapp i tid. Den lever helt fristående från PathOps.',
+      actions: [
+        { label: 'Utforska PathAssure →', href: '/pathassure/' },
+        { label: 'Live PathAssure ↗', href: 'https://pathassure.ai.studio', external: true }
+      ]
+    },
+    pictalune: {
+      keywords: ['pictalune', 'google photos', 'fotouppladdare', 'foton', 'pyside6', 'sha-256', 'sha256'],
+      summary: 'Pictalune är en fotouppladdare för Windows byggd i Python och PySide6 som mappar lokala fotomappar direkt till motsvarande Google Photos-album utan mellanlagringsserver.',
+      deeper: 'Säkerhetsdetaljen Axel höll hårt på: innan programmet föreslår städning till papperskorgen laddar Pictalune ner molnkopian igen och verifierar exakt filstorlek och SHA-256-kontrollsumma.',
+      actions: [
+        { label: 'Öppna Pictalune →', href: '/pictalune/' }
+      ]
+    },
+    ai: {
+      keywords: ['ai', 'slm', 'llm', 'ollama', 'lm studio', 'gemini', 'mcp', 'aiops', 'automation', 'agent'],
+      summary: 'Axel jobbar med kodagenter, multimodala LLM-API:er och lokala små språkmodeller (Ollama och LM Studio) för privat loggtriagering och AIOps-experiment, alltid med en människa ansvarig för verkliga ändringar.',
+      deeper: 'Han kombinerar det praktiska arbetet med säkerhetsutbildningar (TryHackMe AI Security Path, Defending Azure, SAL1/SAL2) samt tydliga gränser som kostnadstak, nödstopp och ingen autonom produktionsexekvering.',
+      actions: [
+        { label: 'Tillämpad AI →', href: '/engineering/#ai' },
+        { label: 'PathOps AI-kontroller →', href: '/pathops/#ai' }
+      ]
+    },
+    lab: {
+      keywords: ['github', 'lab', 'labb', 'open source', 'repo', 'repos', 'atomator', 'ridedeck', 'tzclock', 'ai writer', 'ansible', 'terraform', 'skript'],
+      summary: 'I GitHub Lab hittar du Atomator (60+ parallella SSH-skript för Debian/Ubuntu), RideDeck (Android-panel för motorcykel och BLE-telemetri), TZClock, Axel AI Writer och foton från rackbyggen.',
+      deeper: 'De flesta verktygen började som något Axel själv behövde: automatisera återkommande Linux-kontroller eller bygga en ren förarpanel för egna hojresor. På Lab-sidan går det att granska gränssnitten och fältbilderna sida vid sida.',
+      actions: [
+        { label: 'Öppna GitHub Lab →', href: '/lab/' },
+        { label: 'RideDeck-väljare →', href: '/ridedeck-gallery.html' }
+      ]
+    },
+    certs: {
+      keywords: ['cert', 'certifiering', 'certifieringar', 'tryhackme', 'sal1', 'sal2', 'soc', 'defending azure', 'ai security', 'toeic', 'control4'],
+      summary: 'Axel har 17 listade certifieringar inom nätverk, AV/Control4, engelska (TOEIC 880, BCC C1) och cybersäkerhet, inklusive TryHackMe-spår och SAL1/SAL2.',
+      deeper: 'På TryHackMe-sidan ingår bland annat AI Security, Defending Azure, Security Engineer, SOC Level 1 & 2, Pre Security, Cyber Security 101 och Advanced Endpoint Investigations. Plus EnGenius, Pakedge, Araknis PCNA Level 1 och 2 samt Control4 Tech 1.',
+      actions: [
+        { label: 'Visa certifieringar →', href: '/resume/#certifications' }
+      ]
+    },
+    cv: {
+      keywords: ['cv', 'pdf', 'ladda ner', 'meritförteckning', 'rekommendation', 'rekommendationer', 'referens'],
+      summary: 'Du kan bläddra i hela det interaktiva CV:t, rekommendationerna och certifieringarna på CV-sidan eller ladda ner A4-PDF:en på engelska direkt.',
+      deeper: 'CV-sidan visar även målroller (IT-chef, Head of IT, Infrastrukturchef) och informationen om arbetstillstånd i Thailand tydligt så att rekryterare slipper leta.',
+      actions: [
+        { label: 'Öppna CV →', href: '/resume/' },
+        { label: 'Ladda ner A4 PDF (EN) ↗', href: '/assets/Rikard_Axel_Loosme_CV.pdf', external: true }
+      ]
+    },
+    music: {
+      keywords: ['musik', 'gör musik', 'producerar', 'soundcloud', 'axeloo', 'axeloosme', 'låt', 'låtar', 'album', 'darkwave', 'futurepop', 'synthpop', 'studio', 'press', 'lantkassen'],
+      summary: 'Ja. Axel skriver texter på svenska och engelska och producerar elektronisk musik, darkwave, futurepop och synthpop under artistnamnet AxeLoo. Släpp som Out of the Gray och Echocloud: The Spheres of Silence finns på SoundCloud (axeloosme).',
+      deeper: 'Att göra musik fyller ett annat behov än att laga nätverk: ingen ärendekö och inget SLA, bara att forma ljud tills det känns rätt. Kreativ studio arkiverar även äldre svenska pressklipp från Lantkassen, digitala menyer och lokala projekt.',
+      actions: [
+        { label: 'Öppna Kreativ studio →', href: '/studio/' },
+        { label: 'SoundCloud ↗', href: 'https://soundcloud.com/axeloosme', external: true }
+      ]
+    }
+  }
+};

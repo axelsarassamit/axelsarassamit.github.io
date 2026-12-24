@@ -1,0 +1,190 @@
+<!DOCTYPE html><html lang="sv" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Produkter och AI-system | Axel Loosme</title>
+  <meta name="description" content="Produkter och tillämpade AI-system jag byggt: PathMove, PathOps, PathAssure, fotouppladdaren Pictalune för Windows, kodagenter och lokala SLM:er.">
+  <meta name="author" content="Rikard Axel Loosme">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#060a12">
+  <link rel="canonical" href="https://axelsarassamit.github.io/engineering/">
+  <meta property="og:site_name" content="Axel Loosme">
+  <meta property="og:locale" content="sv_SE">
+  <meta property="og:title" content="Produkter och AI-system | Axel Loosme">
+  <meta property="og:description" content="PathMove, PathOps, PathAssure, Pictalune och hur jag använder kodagenter och lokala SLM:er med tydliga gränser.">
+  <meta property="og:image" content="https://axelsarassamit.github.io/assets/engineering/pathops-approvals.webp">
+  <meta property="og:url" content="https://axelsarassamit.github.io/engineering/">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Produkter och AI-system | Axel Loosme">
+  <meta name="twitter:description" content="PathMove, PathOps, PathAssure, Pictalune och praktiska arbetsflöden med lokala SLM:er byggda av Axel Loosme.">
+  <meta name="twitter:image" content="https://axelsarassamit.github.io/assets/engineering/pathops-approvals.webp">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "Products & AI Systems | Axel Loosme",
+    "url": "https://axelsarassamit.github.io/engineering/",
+    "description": "PathMove, PathOps, PathAssure, Pictalune Windows uploader, and practical local SLM workflows built by Rikard Axel Loosme.",
+    "author": {
+      "@type": "Person",
+      "name": "Rikard Axel Loosme",
+      "url": "https://axelsarassamit.github.io/"
+    }
+  }
+  </script>
+  <script>
+    try { if (localStorage.getItem('axel_chassis_theme') === 'light') document.documentElement.classList.add('light'); } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="/assets/app.css?v=20261224c">
+  <script type="module" src="/assets/js/nav.js?v=20261224c"></script>
+
+  <!-- i18n-hreflang-start -->
+  <link rel="alternate" hreflang="en" href="https://axelsarassamit.github.io/engineering/" />
+  <link rel="alternate" hreflang="sv" href="https://axelsarassamit.github.io/sv/engineering/" />
+  <link rel="alternate" hreflang="th" href="https://axelsarassamit.github.io/th/engineering/" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://axelsarassamit.github.io/zh-hans/engineering/" />
+  <link rel="alternate" hreflang="zh-Hant" href="https://axelsarassamit.github.io/zh-hant/engineering/" />
+  <link rel="alternate" hreflang="x-default" href="https://axelsarassamit.github.io/engineering/" />
+  <!-- i18n-hreflang-end -->
+</head>
+<body>
+  <a class="skip-link" href="#main">Hoppa till innehållet</a>
+  <al-site-header></al-site-header>
+
+  <main id="main" class="cad-page">
+    <div class="cad-frame px-4 sm:px-8 lg:px-10 pb-12 pt-10 sm:pt-14 space-y-14">
+    <header class="space-y-4 max-w-3xl">
+      <div class="flex items-center gap-2 text-xs font-mono text-muted"><a href="/sv/" class="text-accent hover:underline">Översikt</a> <span aria-hidden="true">/</span> <span>Produkter och AI-system</span></div>
+      <h1 class="text-3xl sm:text-5xl font-bold text-ink leading-[1.08]">Produkter, releasekontroller och tillämpad AI</h1>
+      <p class="text-base text-muted leading-relaxed">Här samlar jag apparna jag byggt utanför rent serverarbete: PathOne-verktygen (PathMove, PathOps, PathAssure), fotouppladdaren Pictalune för Windows och hur jag använder lokala SLM:er och kodagenter utan att ge dem blinda befogenheter.</p>
+    </header>
+
+    <!-- PathOne Suite -->
+    <section class="space-y-6">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div class="space-y-1.5">
+          <p class="font-mono text-xs text-accent">01. PathOne-sviten</p>
+          <h2 class="text-2xl sm:text-3xl font-bold text-ink">Kundintag, personal-RBAC och operativ säkerställan</h2>
+        </div>
+        <a href="/sv/product-engineering.html" class="btn-primary text-xs">Läs hela arkitekturbeskrivningen →</a>
+      </div>
+
+      <div class="grid lg:grid-cols-3 gap-6">
+        <article class="surface-card overflow-hidden flex flex-col">
+          <button type="button" data-zoom-src="/assets/engineering/pathmove-intake.webp" data-zoom-title="PathMove: Behörighetsguide i lokal utveckling" data-zoom-caption="Lokal utvecklingsbild av PathMoves jämförelse av thailändska visumvägar och interaktiva behörighetsguide." class="aspect-[16/11] bg-slate-950 border-b border-line p-2 flex items-center justify-center overflow-hidden cursor-zoom-in">
+            <img src="/assets/engineering/pathmove-intake.webp" alt="Gränssnitt för PathMoves behörighetsguide" loading="lazy" referrerpolicy="no-referrer" class="max-w-full max-h-full w-auto h-auto object-contain rounded">
+          </button>
+          <div class="p-6 flex-1 flex flex-col justify-between gap-4">
+            <div class="space-y-3">
+              <div class="product-logo-frame !my-0">
+                <img src="/assets/brands/pathmove-official.png" alt="PathMove" referrerpolicy="no-referrer" class="!h-7">
+              </div>
+              <div class="text-xs font-mono text-muted">React 19 · TypeScript · Google Maps · Firebase</div>
+              <h3 class="text-lg font-bold text-ink">PathMove</h3>
+              <p class="text-sm text-muted leading-relaxed">Publik och partnerriktad mobilitetsyta för jämförelse av visumvägar i Thailand, interaktiv behörighetsguide, strukturerat visumbibliotek, Google Maps-partnerkatalog och isolerade portaler.</p>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-line"><a href="/sv/pathmove/" class="text-sm font-semibold text-accent hover:underline">PathMove-sida →</a> <span class="font-mono text-xs text-muted">Lokal / emulatorutv.</span></div>
+          </div>
+        </article>
+
+        <article class="surface-card overflow-hidden flex flex-col">
+          <button type="button" data-zoom-src="/assets/engineering/pathops-approvals.webp" data-zoom-title="PathOps: Bild av intern driftkonsol" data-zoom-caption="Lokal utvecklingsbild av rollstyrda kontroller och gränser för tvåmansgodkännande i PathOps." class="aspect-[16/11] bg-slate-950 border-b border-line p-2 flex items-center justify-center overflow-hidden cursor-zoom-in">
+            <img src="/assets/engineering/pathops-approvals.webp" alt="PathOps godkännandevy som visar rollbegränsningar" loading="lazy" referrerpolicy="no-referrer" class="max-w-full max-h-full w-auto h-auto object-contain rounded">
+          </button>
+          <div class="p-6 flex-1 flex flex-col justify-between gap-4">
+            <div class="space-y-3">
+              <div class="product-logo-frame !my-0">
+                <img src="/assets/brands/pathops-official.png" alt="PathOps" referrerpolicy="no-referrer" class="!h-7">
+              </div>
+              <div class="text-xs font-mono text-muted">31 arbetsytor · 14 avdelningar · 18 roller</div>
+              <h3 class="text-lg font-bold text-ink">PathOps</h3>
+              <p class="text-sm text-muted leading-relaxed">Intern driftkonsol med 31 arbetsytor för dubbel bokföring, inköp, HR, integritets-DSAR, fail-closed separation av behörigheter, tvåmansgodkännande och styrd Gemini AI.</p>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-line"><a href="/sv/pathops/" class="text-sm font-semibold text-accent hover:underline">Utforska PathOps →</a> <span class="font-mono text-xs text-muted">232 lokala tester</span></div>
+          </div>
+        </article>
+
+        <article class="surface-card overflow-hidden flex flex-col">
+          <button type="button" data-zoom-src="/assets/engineering/pathassure-concept.webp" data-zoom-title="PathAssure: Driftberedskap och kontinuerlig uppföljning" data-zoom-caption="PathAssure-plattform som kopplar kontroller, verifierbara bevis, utgångsdatum och spärrar före driftsättning." class="aspect-[16/11] bg-slate-950 border-b border-line p-2 flex items-center justify-center overflow-hidden cursor-zoom-in">
+            <img src="/assets/engineering/pathassure-concept.webp" alt="Gränssnitt för PathAssure driftberedskap och kontinuerlig uppföljning" loading="lazy" referrerpolicy="no-referrer" class="max-w-full max-h-full w-auto h-auto object-contain rounded">
+          </button>
+          <div class="p-6 flex-1 flex flex-col justify-between gap-4">
+            <div class="space-y-3">
+              <div class="text-xs font-mono text-amber">Firebase Firestore · PA-RULES-v1.0 · Live-app</div>
+              <h3 class="text-lg font-bold text-ink">PathAssure</h3>
+              <p class="text-sm text-muted leading-relaxed">Jag byggde PathAssure så att IT-team slipper bevisa driftberedskap med gamla kalkylark. Varje platskontroll kopplas till riktiga bevis, ett utgångsdatum, en beroendegraf för 7 sajter och ett oföränderligt revisionsspår.</p>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-line"><a href="/sv/pathassure/" class="text-sm font-semibold text-accent hover:underline">PathAssure-sida →</a> <a href="https://pathassure.ai.studio" target="_blank" rel="noopener noreferrer" class="font-mono text-xs text-gold hover:underline">Live-app ↗</a></div>
+          </div>
+        </article>
+      </div>
+
+      <al-pathone-arch></al-pathone-arch>
+    </section>
+
+    <!-- Pictalune Desktop Product -->
+    <section class="surface-card overflow-hidden grid lg:grid-cols-12">
+      <div class="lg:col-span-6 p-6 sm:p-10 flex flex-col justify-between gap-6">
+        <div class="space-y-4">
+          <div class="flex items-center gap-3">
+            <img src="/pictalune/pictalune.svg" alt="Pictalune-ikon" referrerpolicy="no-referrer" class="w-9 h-9">
+            <div>
+              <p class="font-mono text-xs text-accent">02. Skrivbordsverktyg · Python och PySide6</p>
+              <h2 class="text-2xl font-bold text-ink">Pictalune</h2>
+            </div>
+          </div>
+          <p class="text-sm sm:text-base text-muted leading-relaxed">Fotouppladdare för Windows som mappar valda lokala mappar direkt till motsvarande Google Photos-album utan någon mellanlagringsserver. Innan någon lokal fil kan rensas till papperskorgen efter separat bekräftelse laddar Pictalune ner molnkopian igen och verifierar exakt filstorlek och SHA-256-hash.</p>
+          <div class="text-xs font-mono text-dim">Direkt Google Photos API · Lokala SHA-256-kvitton · RAW-stöd · Privat testning</div>
+        </div>
+        <div class="flex flex-wrap gap-3"><a href="/pictalune/" class="btn-primary text-xs">Öppna Pictalune-sida →</a> <a href="/pictalune/privacy.html" class="btn-secondary text-xs">Integritetspolicy</a></div>
+      </div>
+      <button type="button" data-zoom-src="/pictalune/app.png" data-zoom-title="Pictalune: Skrivbordsgränssnitt för Windows" data-zoom-caption="Riktigt PySide6-gränssnitt som mappar lokala mappar till Google Photos-album med SHA-256-verifiering." class="lg:col-span-6 bg-slate-950 border-t lg:border-t-0 lg:border-l border-line flex items-center justify-center p-4 cursor-zoom-in">
+        <img src="/pictalune/app.png" alt="Pictalune Windows-gränssnitt" loading="lazy" referrerpolicy="no-referrer" class="w-full h-auto object-contain rounded-lg border border-white/10">
+      </button>
+    </section>
+
+    <!-- Applied AI & Governance -->
+    <section id="ai" class="space-y-6">
+      <div class="space-y-1.5 max-w-3xl">
+        <p class="font-mono text-xs text-accent">03. Tillämpad AI och säkerhet</p>
+        <h2 class="text-2xl sm:text-3xl font-bold text-ink">Praktisk AI med en människa vid spakarna</h2>
+        <p class="text-sm text-muted leading-relaxed">Jag använder kodagenter, lokala små språkmodeller och strikta kontroller för att leverera snabbare och fånga fel tidigare, medan en människa alltid beslutar om varje verklig ändring.</p>
+      </div>
+
+      <al-ai-flow></al-ai-flow>
+      <al-cad-matrix variant="pipeline"></al-cad-matrix>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <article class="surface-card p-6 space-y-3">
+          <div class="font-mono text-xs text-accent">Agenter och multimodala API:er</div>
+          <h3 class="text-lg font-bold text-ink">Kodagenter och MCP</h3>
+          <p class="text-sm text-muted leading-relaxed">Dagligt arbete med Antigravity, Codex och Claude Code via MCP för snabbare prototyper, tester och refaktorering. Gemini- och OpenAI-API:er integrerade direkt i Axel AI Writer och TZClock.</p>
+        </article>
+
+        <article class="surface-card p-6 space-y-3">
+          <div class="font-mono text-xs text-accent">Privat och lokal drift</div>
+          <h3 class="text-lg font-bold text-ink">Lokala SLM:er och AIOps</h3>
+          <p class="text-sm text-muted leading-relaxed">Serverloggar hör inte hemma i publika moln. Jag kör lokala modeller via Ollama och LM Studio, bygger Atomator SLM-modulen och testar AI-stödd DNS-failover och Zabbix-triagering.</p>
+        </article>
+
+        <article class="surface-card p-6 space-y-3">
+          <div class="font-mono text-xs text-accent">Kontroller och verifiering</div>
+          <h3 class="text-lg font-bold text-ink">Styrning och AI-säkerhet</h3>
+          <p class="text-sm text-muted leading-relaxed">Förklarbara regler, SHA-256-verifiering och tydliga RBAC-gränser underbyggda av TryHackMes AI Security Path, Defending Azure och SAL1/SAL2.</p>
+        </article>
+      </div>
+    </section>
+    </div>
+  </main>
+
+  <al-site-footer></al-site-footer>
+  <script type="module">
+    import { bindZoomTriggers } from '/assets/js/lightbox.js';
+    import '/assets/js/cad-graphics.js?v=20261224c';
+    import '/assets/js/diagrams.js?v=20261224c';
+    bindZoomTriggers();
+  </script>
+
+
+</body></html>

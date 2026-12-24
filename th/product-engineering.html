@@ -1,0 +1,270 @@
+<!DOCTYPE html><html lang="th" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>สถาปัตยกรรม PathMove, PathOps และ PathAssure | Axel Loosme</title>
+  <meta name="description" content="ภาพรวมสถาปัตยกรรมสำหรับสาธารณะของ PathMove และ PathOps (PathOne Technologies) ด้วย React 19, TypeScript, Vite, Tailwind CSS, Express และ Firebase รวมถึง PathAssure ด้านการรับรองความพร้อมปฏิบัติการ">
+  <meta name="author" content="Rikard Axel Loosme">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#060a12">
+  <link rel="canonical" href="https://axelsarassamit.github.io/product-engineering.html">
+  <meta property="og:site_name" content="Axel Loosme">
+  <meta property="og:locale" content="th_TH">
+  <meta property="og:title" content="สถาปัตยกรรม PathMove, PathOps และ PathAssure | Axel Loosme">
+  <meta property="og:description" content="แพลตฟอร์มสองส่วน PathMove และ PathOps (14 แผนก 18 บทบาท อนุมัติสองขั้นตอน 13 ขอบเขตการตรวจสอบ และ Gemini ที่กำกับดูแล) รวมถึง PathAssure ด้านความพร้อมปฏิบัติการ">
+  <meta property="og:image" content="https://axelsarassamit.github.io/assets/engineering/pathops-approvals.webp">
+  <meta property="og:url" content="https://axelsarassamit.github.io/product-engineering.html">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="สถาปัตยกรรม PathMove, PathOps และ PathAssure | Axel Loosme">
+  <meta name="twitter:description" content="แพลตฟอร์มสองส่วน PathMove และ PathOps (14 แผนก 18 บทบาท อนุมัติสองขั้นตอน 13 ขอบเขตการตรวจสอบ และ Gemini ที่กำกับดูแล) รวมถึง PathAssure ด้านความพร้อมปฏิบัติการ">
+  <meta name="twitter:image" content="https://axelsarassamit.github.io/assets/engineering/pathops-approvals.webp">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "PathMove, PathOps & PathAssure: Platform Architecture Overview",
+    "url": "https://axelsarassamit.github.io/product-engineering.html",
+    "description": "Public-safe architecture overview of PathMove & PathOps (PathOne Technologies) and PathAssure built by Rikard Axel Loosme.",
+    "author": {
+      "@type": "Person",
+      "name": "Rikard Axel Loosme",
+      "url": "https://axelsarassamit.github.io/"
+    }
+  }
+  </script>
+  <script>
+    try { if (localStorage.getItem('axel_chassis_theme') === 'light') document.documentElement.classList.add('light'); } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="/assets/app.css?v=20261224c">
+  <script type="module" src="/assets/app.js?v=20261224c"></script>
+  <script type="module" src="/assets/js/diagrams.js?v=20261224c"></script>
+
+  <!-- i18n-hreflang-start -->
+  <link rel="alternate" hreflang="en" href="https://axelsarassamit.github.io/product-engineering.html" />
+  <link rel="alternate" hreflang="sv" href="https://axelsarassamit.github.io/sv/product-engineering.html" />
+  <link rel="alternate" hreflang="th" href="https://axelsarassamit.github.io/th/product-engineering.html" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://axelsarassamit.github.io/zh-hans/product-engineering.html" />
+  <link rel="alternate" hreflang="zh-Hant" href="https://axelsarassamit.github.io/zh-hant/product-engineering.html" />
+  <link rel="alternate" hreflang="x-default" href="https://axelsarassamit.github.io/product-engineering.html" />
+  <!-- i18n-hreflang-end -->
+</head>
+<body>
+  <a class="skip-link" href="#main">ข้ามไปยังเนื้อหาหลัก</a>
+  <al-site-header></al-site-header>
+
+  <main id="main" class="cad-page">
+    <div class="cad-frame px-4 sm:px-8 lg:px-10 pb-12 pt-10 sm:pt-14 space-y-12">
+    <section class="surface-card p-6 sm:p-10 space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-3 font-mono text-xs text-muted">
+        <div class="flex items-center gap-2"><a href="/th/engineering/" class="text-accent hover:underline">ผลิตภัณฑ์และระบบ AI</a> <span aria-hidden="true">/</span> <span>สถาปัตยกรรม PathOne</span></div>
+        <span>PathOne Technologies · ภาพรวมทางเทคนิค</span>
+      </div>
+
+      <div class="max-w-4xl space-y-4">
+        <h1 class="text-3xl sm:text-5xl font-bold leading-[1.08] text-ink">PathMove, PathOps และ PathAssure</h1>
+        <p class="text-base sm:text-lg text-muted leading-relaxed">PathMove และ PathOps (แบรนด์หลัก: PathOne Technologies) คือแพลตฟอร์มสองส่วนด้านการเคลื่อนย้ายและการปฏิบัติการองค์กรบนโค้ดเบสรวมด้วย React 19, TypeScript, Vite, Tailwind CSS, Express และ Firebase ควบคู่กับแอป PathAssure ที่แยกตัวออกมาสำหรับดูแลความพร้อมปฏิบัติการ</p>
+        <div class="status-callout"><strong>ขอบเขตการพัฒนาปัจจุบัน</strong> PathMove และ PathOps ผ่านการตรวจสอบในเครื่องด้วยชุดทดสอบอัตโนมัติ 29 ชุด ทั้ง Unit Test, Firestore Rules Emulator และ Authenticated API Emulator (ผ่าน 232 รายการ) พร้อมตรวจ TypeScript และ Security Rules อย่างเข้มงวด ยังอยู่ระหว่างพัฒนาในเครื่องและ Emulator โดยยังไม่มีการขึ้นระบบจริง ส่วน PathAssure เป็นพื้นที่ทำงานแยกต่างหากที่ใช้งานจริงบน Firebase (<a href="https://pathassure.ai.studio" target="_blank" rel="noopener noreferrer" class="text-accent hover:underline">pathassure.ai.studio</a>) พร้อมพอร์ตโฟลิโอจำลอง 7 สาขาในไทย เทมเพลตตัวเก็บข้อมูล 12 แบบ และบันทึกประวัติการตรวจสอบแบบเพิ่มได้อย่างเดียว</div>
+        <div class="flex flex-wrap items-center gap-3 pt-1"><a href="/th/pathmove/" class="btn-primary text-xs font-mono uppercase tracking-wider">ภาพรวม PathMove →</a> <a href="/th/pathops/" class="btn-primary text-xs font-mono uppercase tracking-wider">ภาพรวม PathOps →</a> <a href="/th/pathassure/" class="btn-primary text-xs font-mono uppercase tracking-wider">ภาพรวม PathAssure →</a> <a href="https://pathassure.ai.studio" target="_blank" rel="noopener noreferrer" class="btn-ghost text-xs font-mono uppercase tracking-wider">เปิด PathAssure จริง ↗</a></div>
+      </div>
+
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 pt-4 border-t border-line">
+        <div class="space-y-1">
+          <div class="font-mono text-xs text-accent">PathMove</div>
+          <div class="font-display text-lg font-bold text-ink">4 พอร์ทัลภายนอก</div>
+          <div class="text-xs text-muted">PathFinder คลังข้อมูล ทำเนียบ Google Maps และพอร์ทัลพันธมิตร</div>
+        </div>
+        <div class="space-y-1">
+          <div class="font-mono text-xs text-accent">PathOps</div>
+          <div class="font-display text-lg font-bold text-ink">31 พื้นที่ทำงาน · 14 แผนก</div>
+          <div class="text-xs text-muted">18 บทบาทหลัก การแบ่งแยกหน้าที่แบบปิดสิทธิ์อัตโนมัติ และ 13 ขอบเขตการตรวจสอบ</div>
+        </div>
+        <div class="space-y-1">
+          <div class="font-mono text-xs text-accent">AI ประยุกต์</div>
+          <div class="font-display text-lg font-bold text-ink">Gemini ที่กำกับดูแล</div>
+          <div class="text-xs text-muted">สิทธิ์ 6 ระดับ สวิตช์ตัดการทำงาน และไม่สั่งงานระบบจริงอัตโนมัติ</div>
+        </div>
+        <div class="space-y-1">
+          <div class="font-mono text-xs text-accent">การตรวจสอบคุณภาพ</div>
+          <div class="font-display text-lg font-bold text-ink">29 ชุด / 232 การทดสอบ</div>
+          <div class="text-xs text-muted">พัฒนาในเครื่องและ Emulator ต้นทุนศูนย์ · ยังไม่ขึ้นระบบจริง</div>
+        </div>
+      </div>
+    </section>
+
+    <al-pathone-arch></al-pathone-arch>
+
+    <section class="grid lg:grid-cols-12 gap-8 items-start">
+      <aside class="lg:col-span-3 lg:sticky lg:top-24 space-y-5 no-print">
+        <div class="surface-card p-4 space-y-3">
+          <div class="font-mono text-xs text-accent">เนื้อหาในหน้านี้</div>
+          <nav aria-label="หัวข้อในหน้า" class="flex flex-col gap-0.5"><a class="toc-link" href="#separation">01. การออกแบบสองส่วน</a> <a class="toc-link" href="#pathmove-engineering">02. PathMove</a> <a class="toc-link" href="#pathops-engineering">03. PathOps</a> <a class="toc-link" href="#release-controls">04. ความปลอดภัยและการควบคุม AI</a> <a class="toc-link" href="#pathassure-engineering">05. PathAssure</a> <a class="toc-link" href="#assurance-model">06. หลักฐานและการให้คะแนน</a> <a class="toc-link" href="#verification">07. การตรวจสอบและสถานะ</a></nav>
+        </div>
+        <div class="surface-card p-4 space-y-2.5 text-xs">
+          <div class="font-mono text-accent">เทคโนโลยีและมาตรการควบคุม</div>
+          <p class="font-mono text-muted leading-relaxed">React 19 · TypeScript · Vite · Tailwind CSS 4 · Node.js &amp; Express · Firebase Auth &amp; Firestore · Google Maps · Gemini ฝั่งเซิร์ฟเวอร์ · Vitest &amp; Supertest Emulators</p>
+        </div>
+      </aside>
+
+      <div class="lg:col-span-9 space-y-6 tech-prose">
+          <section id="separation" class="tech-section">
+            <div class="tech-eyebrow">01. แพลตฟอร์มสองส่วน</div>
+            <h2>โค้ดเบสเดียว แต่แบ่งพื้นที่ใช้งานเป็น 5 ส่วนอย่างชัดเจน</h2>
+            <p>PathMove และ PathOps (แบรนด์หลัก: PathOne Technologies) คือพอร์ทัลการเดินทางและพำนักในประเทศไทยควบคู่กับแพลตฟอร์มปฏิบัติการธุรกิจภายใน สร้างบนโค้ดเบสเดียวกันด้วย React 19, TypeScript, Vite, Tailwind CSS, Express และ Firebase</p>
+            <p>ผู้ใช้เข้าใช้งานผ่านหนึ่งใน 5 พื้นที่ที่แยกออกจากกันอย่างเข้มงวด ได้แก่ หน้าคำแนะนำสาธารณะ PathMove, พอร์ทัลผู้สมัครที่ยืนยันตัวตน, พอร์ทัลพันธมิตรเอเจนซี, พอร์ทัลครีเอเตอร์ภายนอก และคอนโซล PathOps ภายใน งานที่มีสิทธิ์สูงอย่างการเงิน การจัดซื้อ HR การขาย การตลาด การแนะนำ คำขอ DSAR เว็บฮุก และ AI ทั้งหมดทำงานผ่าน API ฝั่งเซิร์ฟเวอร์และกฎความปลอดภัยของฐานข้อมูลเท่านั้น</p>
+            <p>PathAssure เป็นเครื่องมือด้านความพร้อมปฏิบัติการและการรับรองระบบที่แยกตัวออกมาอย่างอิสระ เพื่อเชื่อมโยงการควบคุม หลักฐาน วันหมดอายุ และจุดติดขัดก่อนเปิดใช้งานจริง</p>
+          </section>
+
+          <section id="pathmove-engineering" class="tech-section">
+            <div class="tech-eyebrow">02. PathMove (พอร์ทัลภายนอก)</div>
+            <div class="product-logo-frame">
+              <img width="320" height="107" src="/assets/brands/pathmove-official.png" referrerpolicy="no-referrer" alt="PathMove โดย PathOne Technologies">
+            </div>
+            <h2>คำแนะนำวีซ่าประเทศไทยอย่างเป็นระบบและพอร์ทัลภายนอกที่แยกส่วนชัดเจน</h2>
+            <p>PathMove รวมการเปรียบเทียบเส้นทางวีซ่าประเทศไทย แบบประเมินสิทธิ์ PathFinder หลายขั้นตอนพร้อมส่งต่อข้อมูลร่างเมื่อเข้าสู่ระบบ คลังข้อมูลวีซ่าและข่าวสารนโยบาย รวมถึงทำเนียบเอเจนซีที่ผ่านการยืนยันบน Google Maps</p>
+            <h3>โดเมนผู้ใช้ภายนอก 4 ส่วนที่แยกจากกัน</h3>
+            <p>นอกจากหน้าค้นหาสำหรับบุคคลทั่วไป PathMove ยังมีพอร์ทัลเฉพาะสำหรับผู้สมัครที่ยืนยันตัวตน (โปรไฟล์ส่วนตัว ข้อมูลติดต่อที่แยกเก็บ เคสย้ายถิ่นฐาน รายการเอกสาร การติดต่อฝ่ายสนับสนุน และการตรวจเอกสารที่ขาด) พันธมิตรเอเจนซี (ด่านคัดกรอง โปรไฟล์ทำเนียบ กล่องข้อความ การทำงานร่วมกันบนเคส และผู้ช่วย AI) และครีเอเตอร์ภายนอก (สมัครด้วยตนเอง รหัสแนะนำ สรุปยอดรวม และสถานะจ่ายค่าตอบแทน โดยเข้าถึงพื้นที่พนักงานหรือข้อมูลส่วนบุคคลลูกค้าไม่ได้)</p>
+            <figure class="tech-figure">
+              <img src="/assets/engineering/pathmove-intake.webp" width="1440" height="1000" loading="lazy" referrerpolicy="no-referrer" alt="ภาพหน้าจอตัวช่วยประเมินสิทธิ์ PathFinder ในสภาพแวดล้อมพัฒนา">
+              <figcaption>ภาพหน้าจอขั้นตอนประเมินสิทธิ์ PathFinder จาก Emulator ในเครื่อง คลิกเพื่อขยายดูขนาดเต็ม</figcaption>
+            </figure>
+            <figure class="tech-figure">
+              <img src="/assets/engineering/pathmove-home.webp" width="1425" height="990" loading="lazy" referrerpolicy="no-referrer" alt="ภาพหน้าจอหน้าแรก PathMove ในสภาพแวดล้อมพัฒนา">
+              <figcaption>ภาพหน้าจอหน้าแรกส่วนสาธารณะของ PathMove จาก Emulator ในเครื่อง</figcaption>
+            </figure>
+          </section>
+
+          <section id="pathops-engineering" class="tech-section">
+            <div class="tech-eyebrow">03. PathOps (คอนโซลปฏิบัติการภายใน)</div>
+            <div class="product-logo-frame">
+              <img width="320" height="110" src="/assets/brands/pathops-official.png" referrerpolicy="no-referrer" alt="PathOps โดย PathOne Technologies">
+            </div>
+            <h2>31 พื้นที่ทำงานภายในครอบคลุม 14 แผนก</h2>
+            <p>PathOps รวม 14 แผนกภายในไว้ใน 31 พื้นที่ทำงาน ได้แก่ ผู้บริหาร องค์กร การกำกับดูแล โครงการ นโยบาย Service Desk สินทรัพย์ไอที ความเสี่ยง KPI การตรวจสิทธิ์ CRM ไปป์ไลน์เคส บริการลูกค้า คลังความรู้ การขายและการค้นหาลูกค้าด้วย AI การตลาดและการแนะนำ บัญชีคู่และการจัดซื้อ บุคลากรและ HR กฎหมาย ความเป็นส่วนตัว (DSAR) และการตั้งค่าแพลตฟอร์ม</p>
+            <h3>18 บทบาทพนักงานหลักและการแบ่งแยกหน้าที่ความรับผิดชอบแบบปิดสิทธิ์เมื่อผิดพลาด</h3>
+            <p>สิทธิ์ภายในผูกกับ 18 บทบาทพนักงานหลักข้าม 14 แผนก 4 โดเมนอำนาจ และ 5 ระดับชั้นความลับข้อมูล ผู้ดูแลแพลตฟอร์มฝ่ายเทคนิคทั่วไปถูกแยกออกจากสมุดบัญชีการเงิน การควบคุมการเงินจัดซื้อ ข้อมูลส่วนบุคคลและค่าตอบแทนของ HR และไฟล์ส่งออก DSAR ด้านความเป็นส่วนตัว ตัวตนใดที่ปิดใช้งาน หมดอายุ ถูกเพิกถอนเซสชัน หรือขัดแย้งกับการแบ่งแยกหน้าที่ความรับผิดชอบจะถูกตัดสิทธิ์ทั้งหมดทั้งในกฎฐานข้อมูลและ API หลังบ้าน</p>
+            <h3>ระบบการเงิน HR และการแนะนำระดับธุรกรรมที่ตรวจสอบฝั่งเซิร์ฟเวอร์</h3>
+            <p>ฝ่ายการเงินและการจัดซื้อใช้ระบบบัญชีคู่ การควบคุมการเปิดปิดงวดบัญชี ใบแจ้งหนี้ AR/AP พร้อมการคำนวณ VAT และ WHT ตามตั้งค่า การตรวจจับเลขใบแจ้งหนี้ซ้ำ ลำดับขั้นการอนุมัติแบบสองขั้นตอน การกระทบยอดธนาคาร กลไกป้องกันการบันทึกซ้ำ และการยกเลิกเอกสารแบบไม่ลบประวัติ ส่วนยอดแนะนำจะถูกตรวจสอบระดับธุรกรรมกับใบแจ้งหนี้ AR ของฝ่ายการเงิน พร้อมล็อกคำสั่งซื้อซ้ำและให้ฝ่ายการเงินเท่านั้นที่อนุมัติการจ่ายได้</p>
+            <figure class="tech-figure">
+              <img src="/assets/engineering/pathops-review.webp" width="1425" height="1025" loading="lazy" referrerpolicy="no-referrer" alt="ภาพหน้าจอพื้นที่ตรวจสอบรายแผนกใน PathOps ในสภาพแวดล้อมพัฒนา">
+              <figcaption>พื้นที่ตรวจสอบรายแผนกของ PathOps จาก Emulator ในเครื่อง</figcaption>
+            </figure>
+            <figure class="tech-figure">
+              <img src="/assets/engineering/pathops-approvals.webp" width="1425" height="990" loading="lazy" referrerpolicy="no-referrer" alt="ภาพหน้าจอพื้นที่อนุมัติสองขั้นตอนใน PathOps ในสภาพแวดล้อมพัฒนา">
+              <figcaption>พื้นที่อนุมัติใน PathOps ที่แสดงขอบเขตสิทธิ์ตามบทบาทและการควบคุมแบบสองขั้นตอน</figcaption>
+            </figure>
+          </section>
+
+          <section id="release-controls" class="tech-section">
+            <div class="tech-eyebrow">04. ความปลอดภัย การเสริมความแข็งแกร่งขอบระบบ และ AI ที่กำกับดูแล</div>
+            <h2>การอนุมัติแบบสองขั้นตอน การป้องกัน SSRF และ Gemini โดยมีมนุษย์ควบคุมในกระบวนการ</h2>
+            <p>การแก้ไขข้อมูลที่มีความเสี่ยงสูงบังคับใช้การอนุมัติแบบสองขั้นตอน (ผู้สร้างและผู้อนุมัติต้องเป็นคนละคน) และเขียนบันทึกประวัติการตรวจสอบแบบแก้ไขไม่ได้จากฝั่งเซิร์ฟเวอร์ใน 13 ขอบเขตการตรวจสอบ เว็บฮุกขาออกไม่อนุญาตให้ผู้ใช้ส่ง URL เอง และบังคับ Allowlist แบบ HTTPS พร้อม DNS pinning เพื่อป้องกัน SSRF ขณะที่จุดเชื่อมต่อ AI สำหรับผู้เยี่ยมชมมีระบบจำกัดอัตราการใช้งานแบบกระจาย</p>
+            <h3>การเชื่อมต่อ Gemini ฝั่งเซิร์ฟเวอร์โดยมีมนุษย์ควบคุมในกระบวนการ</h3>
+            <p>Gemini ฝั่งเซิร์ฟเวอร์รองรับผู้ช่วยสาธารณะและผู้สมัครที่อ้างอิงข้อมูลจริง การตรวจเอกสารที่ขาด ผู้ช่วยเอเจนซีและฝ่ายสนับสนุน การคัดกรองเคส สรุปความสัมพันธ์ CRM การตรวจคลังความรู้ การเสนอรายชื่อผู้มุ่งหวัง (พร้อมตัวกรองห้ามติดต่อและการร่างข้อความที่ตัดข้อมูลส่วนบุคคลออก) และการร่างแคมเปญ ทุกความสามารถถูกกำกับดูแลด้วยระดับสิทธิ์ 6 ระดับ สวิตช์ตัดการทำงาน เพดานค่าใช้จ่าย และไม่มีการสั่งงานระบบจริงโดยอัตโนมัติ</p>
+          </section>
+
+          <section id="pathassure-engineering" class="tech-section">
+            <div class="tech-eyebrow">05. PathAssure</div>
+            <h2>เราพร้อมหรือยัง เรายังคุมระบบอยู่ไหม และอะไรอาจเกิดปัญหาต่อไป</h2>
+            <p>PathAssure คือแพลตฟอร์มความพร้อมปฏิบัติการและการรับรองระบบที่ผมสร้างเพื่ออุดช่องว่างระหว่างเช็กลิสต์ หน้าจอมอนิเตอร์ และแผนโครงการที่กระจัดกระจาย จนตัดสินใจเปิดใช้งานจริงได้อย่างมีหลักฐานรองรับ</p>
+            <p>วงจรชีวิตครอบคลุมตั้งแต่เตรียมพร้อม ตรวจสอบ เปิดใช้งาน ปฏิบัติการ ติดตาม คาดการณ์ และปรับปรุง เพื่อให้ข้อมูลปฏิบัติการชุดเดิมยังใช้งานต่อได้หลังเปิดตัว โดยไม่สูญเสียประวัติความพร้อมตอนส่งมอบงาน</p>
+            <h3>ก่อนเปิดใช้งานจริง</h3>
+            <p>ในโหมดความพร้อม PathAssure รวบรวมโครงสร้างพื้นฐาน แอปพลิเคชัน การเชื่อมต่อ ผู้ขาย บุคลากร การฝึกอบรม เอกสาร การทดสอบ และการพึ่งพาระบบไว้ด้วยกัน ทุกรายการมีผู้รับผิดชอบและหลักฐานรองรับ ไม่ใช่แค่สถานะสีเขียว</p>
+            <p>สถานะการตัดสินใจประกอบด้วย อนุมัติเปิด อนุมัติแบบมีเงื่อนไข ถูกบล็อก หลักฐานไม่เพียงพอ และต้องให้ผู้บริหารทบทวน เพื่อให้เงื่อนไขสำคัญที่ยังขาดปรากฏให้เห็นชัดเจนแม้ส่วนอื่นจะดูครบหมดแล้ว</p>
+            <h3>หลังเปิดใช้งานจริง</h3>
+            <p>ในโหมดรับรองระบบ ข้อมูลชุดเดิมจะเก็บประวัติความพร้อมไว้และเพิ่มการควบคุม ข้อมูล Telemetry เหตุขัดข้อง การบำรุงรักษา การต่ออายุหลักฐาน และผลการดำเนินงานผู้ขายครอบคลุมข้อมูลสาธิต 7 สาขาในประเทศไทย</p>
+            <figure class="tech-figure">
+              <img src="/assets/engineering/pathassure-concept.webp" width="1280" height="908" loading="lazy" referrerpolicy="no-referrer" alt="แดชบอร์ดความพร้อมปฏิบัติการของ PathAssure">
+              <figcaption>ภาพประกอบแดชบอร์ดความพร้อมและการรับรองระบบ PathAssure พร้อมข้อมูลตัวอย่าง</figcaption>
+            </figure>
+          </section>
+
+          <section id="assurance-model" class="tech-section">
+            <div class="tech-eyebrow">06. โมเดลการรับรองระบบ</div>
+            <h2>เก็บหลักฐานจริงไว้เบื้องหลังทุกสถานะ</h2>
+            <p>PathAssure แยกการควบคุม หลักฐาน และความเสี่ยงออกจากกันชัดเจน การควบคุมอธิบายว่าสิ่งใดต้องทำงานและต้องตรวจอย่างไร หลักฐานบันทึกว่าตรวจอะไร เมื่อใด ใครรับผิดชอบ และต้องต่ออายุเมื่อใด ส่วนความเสี่ยงเกิดขึ้นจากการควบคุมที่ล้มเหลว หลักฐานที่ขาด เหตุขัดข้อง หรือการพึ่งพาที่ยังไม่ได้แก้ไข</p>
+            <h3>คะแนนสูงต้องไม่บดบังจุดติดขัดสำคัญ</h3>
+            <p>เงื่อนไขวิกฤตจะแสดงให้เห็นอยู่เสมอ คะแนนรวมสูงแค่ไหนก็ไม่สามารถข้ามจุดติดขัดด้านความปลอดภัย การกู้คืน หรือความพร้อมเปิดใช้งานได้ และการกดยกเว้นด้วยมือจำเป็นต้องระบุเหตุผลชัดเจนพร้อมเก็บประวัติการตรวจสอบ</p>
+          </section>
+
+          <section id="verification" class="tech-section space-y-5">
+            <div class="tech-eyebrow">07. การตรวจสอบและสถานะการพัฒนาอย่างโปร่งใส</div>
+            <h2>ชุดทดสอบอัตโนมัติ 29 ชุด (ผ่าน 232 การทดสอบ) ในเครื่องและ Emulator</h2>
+            <p>PathMove และ PathOps ผ่านการตรวจสอบในเครื่องด้วยชุดทดสอบอัตโนมัติ 29 ชุด ทั้ง Unit Test, Firestore Rules Emulator และ Authenticated API Emulator (ผ่าน 232 รายการ) พร้อมตรวจ TypeScript และ Security Rules อย่างเข้มงวด ยังอยู่ในขั้นตอนพัฒนาในเครื่องและ Emulator โดยยังไม่มีการขึ้นระบบจริง</p>
+            <div class="overflow-x-auto border border-line bg-surface">
+              <table class="w-full text-left text-xs font-mono border-collapse">
+                <thead>
+                  <tr class="border-b border-line bg-canvas text-teal uppercase tracking-wider">
+                    <th class="px-3.5 py-2.5">ส่วนงาน</th>
+                    <th class="px-3.5 py-2.5">พัฒนาและทดสอบผ่าน Emulator แล้ว</th>
+                    <th class="px-3.5 py-2.5">อยู่ในแผน</th>
+                    <th class="px-3.5 py-2.5">ขึ้นระบบใช้งานจริงแล้ว</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-(--line) text-muted">
+                  <tr>
+                    <td class="px-3.5 py-2.5 text-ink">พอร์ทัลสาธารณะ ผู้สมัคร เอเจนซี และครีเอเตอร์ของ PathMove</td>
+                    <td class="px-3.5 py-2.5 text-teal">ใช่ (ในเครื่องและ Emulator)</td>
+                    <td class="px-3.5 py-2.5">เปิดตัวโดเมน SEO, OCR และระบบจ่ายเงิน</td>
+                    <td class="px-3.5 py-2.5">ยังไม่มี</td>
+                  </tr>
+                  <tr>
+                    <td class="px-3.5 py-2.5 text-ink">18 บทบาท การแบ่งแยกหน้าที่ความรับผิดชอบ และกฎความปลอดภัย</td>
+                    <td class="px-3.5 py-2.5 text-teal">ใช่ (10 ชุดทดสอบกฎ + Lint)</td>
+                    <td class="px-3.5 py-2.5">การตั้งค่าระบบยืนยันตัวตนและการขึ้นระบบจริง</td>
+                    <td class="px-3.5 py-2.5">ยังไม่มี</td>
+                  </tr>
+                  <tr>
+                    <td class="px-3.5 py-2.5 text-ink">API บัญชีคู่ การจัดซื้อ และบุคลากร/HR</td>
+                    <td class="px-3.5 py-2.5 text-teal">ใช่ (Unit + API Emulator)</td>
+                    <td class="px-3.5 py-2.5">ฟีดธนาคาร ภาษีตามกฎหมาย และไฟล์ธนาคารเงินเดือน</td>
+                    <td class="px-3.5 py-2.5">ยังไม่มี</td>
+                  </tr>
+                  <tr>
+                    <td class="px-3.5 py-2.5 text-ink">CRM การขาย การตลาด การแนะนำ DSAR และเว็บฮุก</td>
+                    <td class="px-3.5 py-2.5 text-teal">ใช่ (Unit + API Emulator)</td>
+                    <td class="px-3.5 py-2.5">API เครือข่ายโฆษณา เว็บฮุกโซเชียล และการส่งออก SIEM</td>
+                    <td class="px-3.5 py-2.5">ยังไม่มี</td>
+                  </tr>
+                  <tr>
+                    <td class="px-3.5 py-2.5 text-ink">ผู้ช่วย Gemini โดยมีมนุษย์ควบคุมในกระบวนการ</td>
+                    <td class="px-3.5 py-2.5 text-teal">ใช่ (มีตัวคุมและจำลองแล้ว)</td>
+                    <td class="px-3.5 py-2.5">ตัวตั้งเวลาบนคลาวด์สำหรับงานที่อนุมัติและหยุดชั่วคราวได้</td>
+                    <td class="px-3.5 py-2.5">ยังไม่มี</td>
+                  </tr>
+                  <tr>
+                    <td class="px-3.5 py-2.5 text-ink">โฮสติ้งคลาวด์และการสลับขึ้นระบบจริง</td>
+                    <td class="px-3.5 py-2.5 text-gold">คงไว้ในโหมดพัฒนาต้นทุนศูนย์</td>
+                    <td class="px-3.5 py-2.5">รอการอนุมัติเปิดระบบจริงจากเจ้าของโครงการ</td>
+                    <td class="px-3.5 py-2.5">ยังไม่มี</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="decisions" class="tech-section space-y-4">
+            <div class="tech-eyebrow">การตัดสินใจเชิงวิศวกรรม</div>
+            <h2>เหตุผลที่ออกแบบแบบนี้</h2>
+            <article class="surface-card p-5 space-y-2 border-t-2 border-t-(--red)">
+              <div class="font-mono text-[10px] uppercase tracking-[0.12em] text-red-brand">การกำกับดูแลแอปพลิเคชัน</div>
+              <h3 class="font-display text-base font-bold text-ink">การแยกสิทธิ์หลายโดเมนและการแบ่งแยกหน้าที่ความรับผิดชอบแบบปิดสิทธิ์เมื่อผิดพลาด</h3>
+              <p class="text-xs text-muted leading-relaxed"><strong class="text-ink">ปัญหา:</strong> บทบาทผู้ดูแลแบบรวมศูนย์ทำให้พอร์ทัลภายนอก งานดูแลแพลตฟอร์มทั่วไป สมุดบัญชีคู่ ข้อมูลส่วนบุคคล HR และไฟล์ส่งออก DSAR ปะปนกัน</p>
+              <p class="text-xs text-muted leading-relaxed"><strong class="text-ink">แนวทางที่เลือก:</strong> พื้นที่แอปพลิเคชันแยกกัน 5 ส่วน 31 พื้นที่ทำงานใน 14 แผนก 18 บทบาทพนักงานหลัก การบังคับใช้ SoD แบบปิดสิทธิ์เมื่อผิดพลาดทั้งในกฎฐานข้อมูลและ API การอนุมัติแบบสองขั้นตอน และบันทึกแก้ไขไม่ได้ใน 13 ขอบเขตการตรวจสอบ</p>
+              <p class="text-xs text-muted leading-relaxed"><strong class="text-ink">ข้อแลกเปลี่ยน:</strong> ขั้นตอนตรวจสอบเข้มงวดขึ้นและไม่ให้ AI สั่งงานเองโดยอัตโนมัติ เพื่อให้ข้อมูลอ่อนไหวปลอดภัยและมีมนุษย์รับผิดชอบในทุกการเปลี่ยนแปลงจริง</p>
+            </article>
+          </section>
+
+          <p class="source-note">ภาพหน้าจอแสดงข้อมูลจำลองจาก Emulator ในเครื่อง โดยละเว้นชื่อไฟล์โค้ดภายใน เส้นทาง API โครงสร้างฐานข้อมูล URL ตัวอย่าง และรหัสโครงการออกจากพอร์ตโฟลิโอสาธารณะนี้โดยเจตนา</p>
+
+          <!-- Related Navigation -->
+          <div class="grid sm:grid-cols-2 gap-4 pt-2 no-print"><a href="/th/engineering/" class="surface-card surface-card-interactive p-5 flex flex-col justify-between gap-2"><span class="font-mono text-xs text-muted">กลับไปหน้าดัชนี</span> <span class="font-display font-bold text-base text-ink flex items-center gap-2"><span class="font-mono text-accent">←</span><span>ผลิตภัณฑ์และระบบ AI</span></span></a> <a href="/th/ridedeck-gallery.html" class="surface-card surface-card-interactive p-5 flex flex-col justify-between gap-2 sm:text-right"><span class="font-mono text-xs text-accent">เจาะลึกถัดไป</span> <span class="font-display font-bold text-base text-ink flex items-center sm:justify-end gap-2"><span>ตัวอย่างโต้ตอบ RideDeck</span><span class="font-mono text-accent">→</span></span></a></div>
+      </div>
+    </section>
+    </div>
+  </main>
+
+  <al-site-footer></al-site-footer>
+
+
+</body></html>

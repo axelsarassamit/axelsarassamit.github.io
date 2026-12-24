@@ -1,0 +1,190 @@
+<!DOCTYPE html><html lang="th" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ผลิตภัณฑ์และระบบ AI | Axel Loosme</title>
+  <meta name="description" content="ผลิตภัณฑ์และระบบ AI ประยุกต์ที่ผมสร้าง: PathMove, PathOps, PathAssure, โปรแกรมอัปโหลดภาพ Pictalune บน Windows เครื่องมือเขียนโค้ดอัตโนมัติ และโมเดล SLM ภายในเครื่อง">
+  <meta name="author" content="Rikard Axel Loosme">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#060a12">
+  <link rel="canonical" href="https://axelsarassamit.github.io/engineering/">
+  <meta property="og:site_name" content="Axel Loosme">
+  <meta property="og:locale" content="th_TH">
+  <meta property="og:title" content="ผลิตภัณฑ์และระบบ AI | Axel Loosme">
+  <meta property="og:description" content="PathMove, PathOps, PathAssure, Pictalune และแนวทางการใช้เครื่องมือเขียนโค้ดอัตโนมัติกับโมเดล SLM ภายในเครื่องอย่างมีขอบเขตชัดเจน">
+  <meta property="og:image" content="https://axelsarassamit.github.io/assets/engineering/pathops-approvals.webp">
+  <meta property="og:url" content="https://axelsarassamit.github.io/engineering/">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ผลิตภัณฑ์และระบบ AI | Axel Loosme">
+  <meta name="twitter:description" content="PathMove, PathOps, PathAssure, Pictalune และเวิร์กโฟลว์ SLM ภายในเครื่องที่ใช้งานจริงโดย Axel Loosme">
+  <meta name="twitter:image" content="https://axelsarassamit.github.io/assets/engineering/pathops-approvals.webp">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "Products & AI Systems | Axel Loosme",
+    "url": "https://axelsarassamit.github.io/engineering/",
+    "description": "PathMove, PathOps, PathAssure, Pictalune Windows uploader, and practical local SLM workflows built by Rikard Axel Loosme.",
+    "author": {
+      "@type": "Person",
+      "name": "Rikard Axel Loosme",
+      "url": "https://axelsarassamit.github.io/"
+    }
+  }
+  </script>
+  <script>
+    try { if (localStorage.getItem('axel_chassis_theme') === 'light') document.documentElement.classList.add('light'); } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="/assets/app.css?v=20261224c">
+  <script type="module" src="/assets/js/nav.js?v=20261224c"></script>
+
+  <!-- i18n-hreflang-start -->
+  <link rel="alternate" hreflang="en" href="https://axelsarassamit.github.io/engineering/" />
+  <link rel="alternate" hreflang="sv" href="https://axelsarassamit.github.io/sv/engineering/" />
+  <link rel="alternate" hreflang="th" href="https://axelsarassamit.github.io/th/engineering/" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://axelsarassamit.github.io/zh-hans/engineering/" />
+  <link rel="alternate" hreflang="zh-Hant" href="https://axelsarassamit.github.io/zh-hant/engineering/" />
+  <link rel="alternate" hreflang="x-default" href="https://axelsarassamit.github.io/engineering/" />
+  <!-- i18n-hreflang-end -->
+</head>
+<body>
+  <a class="skip-link" href="#main">ข้ามไปยังเนื้อหาหลัก</a>
+  <al-site-header></al-site-header>
+
+  <main id="main" class="cad-page">
+    <div class="cad-frame px-4 sm:px-8 lg:px-10 pb-12 pt-10 sm:pt-14 space-y-14">
+    <header class="space-y-4 max-w-3xl">
+      <div class="flex items-center gap-2 text-xs font-mono text-muted"><a href="/th/" class="text-accent hover:underline">หน้าหลัก</a> <span aria-hidden="true">/</span> <span>ผลิตภัณฑ์และระบบ AI</span></div>
+      <h1 class="text-3xl sm:text-5xl font-bold text-ink leading-[1.08]">ผลิตภัณฑ์ การควบคุมการเผยแพร่ และ AI ประยุกต์</h1>
+      <p class="text-base text-muted leading-relaxed">หน้านี้รวบรวมแอปพลิเคชันที่ผมสร้างนอกเหนือจากงานเซิร์ฟเวอร์โดยตรง ได้แก่ ชุดเครื่องมือ PathOne (PathMove, PathOps, PathAssure) โปรแกรมอัปโหลดภาพ Pictalune บน Windows และแนวทางใช้โมเดล SLM ภายในเครื่องกับเครื่องมือเขียนโค้ดอัตโนมัติโดยไม่มอบอำนาจตัดสินใจให้โดยอัตโนมัติ</p>
+    </header>
+
+    <!-- PathOne Suite -->
+    <section class="space-y-6">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div class="space-y-1.5">
+          <p class="font-mono text-xs text-accent">01. ชุดเครื่องมือ PathOne</p>
+          <h2 class="text-2xl sm:text-3xl font-bold text-ink">การรับข้อมูลลูกค้า ระบบ RBAC สำหรับพนักงาน และการรับรองความพร้อมปฏิบัติการ</h2>
+        </div>
+        <a href="/th/product-engineering.html" class="btn-primary text-xs">อ่านบทความสถาปัตยกรรมฉบับเต็ม →</a>
+      </div>
+
+      <div class="grid lg:grid-cols-3 gap-6">
+        <article class="surface-card overflow-hidden flex flex-col">
+          <button type="button" data-zoom-src="/assets/engineering/pathmove-intake.webp" data-zoom-title="PathMove: ตัวช่วยตรวจสอบสิทธิ์วีซ่าในสภาพแวดล้อมพัฒนา" data-zoom-caption="ภาพหน้าจอจากการพัฒนาภายในเครื่องของ PathMove แสดงการเปรียบเทียบเส้นทางวีซ่าประเทศไทยและตัวช่วยตรวจสอบสิทธิ์แบบโต้ตอบ" class="aspect-[16/11] bg-slate-950 border-b border-line p-2 flex items-center justify-center overflow-hidden cursor-zoom-in">
+            <img src="/assets/engineering/pathmove-intake.webp" alt="หน้าจอตัวช่วยตรวจสอบสิทธิ์ PathMove" loading="lazy" referrerpolicy="no-referrer" class="max-w-full max-h-full w-auto h-auto object-contain rounded">
+          </button>
+          <div class="p-6 flex-1 flex flex-col justify-between gap-4">
+            <div class="space-y-3">
+              <div class="product-logo-frame !my-0">
+                <img src="/assets/brands/pathmove-official.png" alt="PathMove" referrerpolicy="no-referrer" class="!h-7">
+              </div>
+              <div class="text-xs font-mono text-muted">React 19 · TypeScript · Google Maps · Firebase</div>
+              <h3 class="text-lg font-bold text-ink">PathMove</h3>
+              <p class="text-sm text-muted leading-relaxed">หน้าเว็บสำหรับบุคคลทั่วไปและพันธมิตรสำหรับการเปรียบเทียบเส้นทางวีซ่าประเทศไทย ตัวช่วยตรวจสอบสิทธิ์แบบโต้ตอบ คลังข้อมูลวีซ่าที่มีโครงสร้าง ทำเนียบพันธมิตรบน Google Maps และพอร์ทัลที่แยกส่วนกันชัดเจน</p>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-line"><a href="/th/pathmove/" class="text-sm font-semibold text-accent hover:underline">หน้า PathMove →</a> <span class="font-mono text-xs text-muted">พัฒนาในเครื่อง / Emulator</span></div>
+          </div>
+        </article>
+
+        <article class="surface-card overflow-hidden flex flex-col">
+          <button type="button" data-zoom-src="/assets/engineering/pathops-approvals.webp" data-zoom-title="PathOps: ภาพหน้าจอคอนโซลปฏิบัติการภายใน" data-zoom-caption="ภาพหน้าจอจากการพัฒนาภายในเครื่องของ PathOps แสดงการควบคุมสิทธิ์ตามบทบาทและขอบเขตการอนุมัติแบบสองขั้นตอน" class="aspect-[16/11] bg-slate-950 border-b border-line p-2 flex items-center justify-center overflow-hidden cursor-zoom-in">
+            <img src="/assets/engineering/pathops-approvals.webp" alt="พื้นที่อนุมัติใน PathOps ที่แสดงข้อจำกัดตามบทบาท" loading="lazy" referrerpolicy="no-referrer" class="max-w-full max-h-full w-auto h-auto object-contain rounded">
+          </button>
+          <div class="p-6 flex-1 flex flex-col justify-between gap-4">
+            <div class="space-y-3">
+              <div class="product-logo-frame !my-0">
+                <img src="/assets/brands/pathops-official.png" alt="PathOps" referrerpolicy="no-referrer" class="!h-7">
+              </div>
+              <div class="text-xs font-mono text-muted">31 พื้นที่ทำงาน · 14 แผนก · 18 บทบาท</div>
+              <h3 class="text-lg font-bold text-ink">PathOps</h3>
+              <p class="text-sm text-muted leading-relaxed">คอนโซลปฏิบัติการภายในครอบคลุม 31 พื้นที่ทำงาน ประกอบด้วยระบบบัญชีคู่ การจัดซื้อ HR การจัดการคำขอข้อมูลส่วนบุคคล DSAR การแบ่งแยกหน้าที่ความรับผิดชอบแบบปิดสิทธิ์เมื่อมีข้อผิดพลาด การอนุมัติแบบสองขั้นตอน และ Gemini AI ภายใต้การกำกับดูแล</p>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-line"><a href="/th/pathops/" class="text-sm font-semibold text-accent hover:underline">สำรวจ PathOps →</a> <span class="font-mono text-xs text-muted">232 การทดสอบในเครื่อง</span></div>
+          </div>
+        </article>
+
+        <article class="surface-card overflow-hidden flex flex-col">
+          <button type="button" data-zoom-src="/assets/engineering/pathassure-concept.webp" data-zoom-title="PathAssure: ความพร้อมปฏิบัติการและการรับรองระบบอย่างต่อเนื่อง" data-zoom-caption="แพลตฟอร์ม PathAssure ที่เชื่อมโยงการควบคุม หลักฐานที่ตรวจสอบได้ วันหมดอายุ และจุดติดขัดก่อนเปิดใช้งานจริง" class="aspect-[16/11] bg-slate-950 border-b border-line p-2 flex items-center justify-center overflow-hidden cursor-zoom-in">
+            <img src="/assets/engineering/pathassure-concept.webp" alt="หน้าจอ PathAssure ด้านความพร้อมปฏิบัติการและการรับรองระบบอย่างต่อเนื่อง" loading="lazy" referrerpolicy="no-referrer" class="max-w-full max-h-full w-auto h-auto object-contain rounded">
+          </button>
+          <div class="p-6 flex-1 flex flex-col justify-between gap-4">
+            <div class="space-y-3">
+              <div class="text-xs font-mono text-amber">Firebase Firestore · PA-RULES-v1.0 · แอปที่ใช้งานจริง</div>
+              <h3 class="text-lg font-bold text-ink">PathAssure</h3>
+              <p class="text-sm text-muted leading-relaxed">ผมสร้าง PathAssure เพื่อให้ทีมไอทีเลิกพิสูจน์ความพร้อมด้วยไฟล์สเปรดชีตเก่าๆ การควบคุมแต่ละข้อในแต่ละสาขาจะเชื่อมกับหลักฐานจริง วันหมดอายุ ผังการพึ่งพาระบบของ 7 สาขา และบันทึกประวัติการตรวจสอบแบบเพิ่มได้อย่างเดียว</p>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-line"><a href="/th/pathassure/" class="text-sm font-semibold text-accent hover:underline">หน้า PathAssure →</a> <a href="https://pathassure.ai.studio" target="_blank" rel="noopener noreferrer" class="font-mono text-xs text-gold hover:underline">เปิดแอปจริง ↗</a></div>
+          </div>
+        </article>
+      </div>
+
+      <al-pathone-arch></al-pathone-arch>
+    </section>
+
+    <!-- Pictalune Desktop Product -->
+    <section class="surface-card overflow-hidden grid lg:grid-cols-12">
+      <div class="lg:col-span-6 p-6 sm:p-10 flex flex-col justify-between gap-6">
+        <div class="space-y-4">
+          <div class="flex items-center gap-3">
+            <img src="/pictalune/pictalune.svg" alt="ไอคอน Pictalune" referrerpolicy="no-referrer" class="w-9 h-9">
+            <div>
+              <p class="font-mono text-xs text-accent">02. โปรแกรมเดสก์ท็อป · Python และ PySide6</p>
+              <h2 class="text-2xl font-bold text-ink">Pictalune</h2>
+            </div>
+          </div>
+          <p class="text-sm sm:text-base text-muted leading-relaxed">โปรแกรมอัปโหลดภาพสำหรับ Windows ที่จับคู่โฟลเดอร์ในเครื่องเข้ากับอัลบั้ม Google Photos โดยตรงโดยไม่ผ่านเซิร์ฟเวอร์ตัวกลางของผู้พัฒนา ก่อนที่ไฟล์ในเครื่องจะได้รับสิทธิ์ให้ลบลงถังขยะหลังการยืนยันแยกต่างหาก Pictalune จะดาวน์โหลดสำเนาจากคลาวด์กลับมาตรวจสอบขนาดไบต์และค่าแฮช SHA-256 ให้ตรงกันทุกประการ</p>
+          <div class="text-xs font-mono text-dim">เชื่อม Google Photos API โดยตรง · หลักฐาน SHA-256 ในเครื่อง · รองรับไฟล์ RAW · ทดสอบวงปิด</div>
+        </div>
+        <div class="flex flex-wrap gap-3"><a href="/pictalune/" class="btn-primary text-xs">เปิดหน้า Pictalune →</a> <a href="/pictalune/privacy.html" class="btn-secondary text-xs">นโยบายความเป็นส่วนตัว</a></div>
+      </div>
+      <button type="button" data-zoom-src="/pictalune/app.png" data-zoom-title="Pictalune: หน้าจอโปรแกรมบน Windows" data-zoom-caption="หน้าจอโปรแกรม PySide6 จริงที่จับคู่โฟลเดอร์ในเครื่องเข้ากับอัลบั้ม Google Photos พร้อมการตรวจสอบ SHA-256" class="lg:col-span-6 bg-slate-950 border-t lg:border-t-0 lg:border-l border-line flex items-center justify-center p-4 cursor-zoom-in">
+        <img src="/pictalune/app.png" alt="หน้าจอเดสก์ท็อปของ Pictalune บน Windows" loading="lazy" referrerpolicy="no-referrer" class="w-full h-auto object-contain rounded-lg border border-white/10">
+      </button>
+    </section>
+
+    <!-- Applied AI & Governance -->
+    <section id="ai" class="space-y-6">
+      <div class="space-y-1.5 max-w-3xl">
+        <p class="font-mono text-xs text-accent">03. AI ประยุกต์และความปลอดภัย</p>
+        <h2 class="text-2xl sm:text-3xl font-bold text-ink">AI ที่ใช้งานได้จริงโดยมีมนุษย์เป็นผู้ควบคุม</h2>
+        <p class="text-sm text-muted leading-relaxed">ผมใช้เครื่องมือเขียนโค้ดอัตโนมัติ โมเดลภาษาขนาดเล็กภายในเครื่อง และการตรวจสอบที่เข้มงวดเพื่อส่งมอบงานเร็วขึ้นและพบปัญหาได้เร็วขึ้น โดยให้มนุษย์ยังคงเป็นผู้ตัดสินใจหลักในทุกการเปลี่ยนแปลงจริง</p>
+      </div>
+
+      <al-ai-flow></al-ai-flow>
+      <al-cad-matrix variant="pipeline"></al-cad-matrix>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <article class="surface-card p-6 space-y-3">
+          <div class="font-mono text-xs text-accent">เอเจนต์และ API แบบหลายรูปแบบ</div>
+          <h3 class="text-lg font-bold text-ink">เครื่องมือเขียนโค้ดอัตโนมัติและ MCP</h3>
+          <p class="text-sm text-muted leading-relaxed">ทำงานประจำวันด้วย Antigravity, Codex และ Claude Code ผ่าน MCP เพื่อสร้างต้นแบบ ทดสอบ และปรับโครงสร้างโค้ดได้เร็วขึ้น รวมถึงเชื่อมต่อ Gemini และ OpenAI API โดยตรงเข้ากับ Axel AI Writer และ TZClock</p>
+        </article>
+
+        <article class="surface-card p-6 space-y-3">
+          <div class="font-mono text-xs text-accent">งานปฏิบัติการส่วนตัวภายในเครื่อง</div>
+          <h3 class="text-lg font-bold text-ink">โมเดล SLM ภายในเครื่องและ AIOps</h3>
+          <p class="text-sm text-muted leading-relaxed">Log ของเครื่องโฮสต์ไม่ควรถูกส่งขึ้นคลาวด์สาธารณะ ผมจึงรันโมเดลภายในเครื่องผ่าน Ollama และ LM Studio สร้างโมดูล Atomator SLM และทดสอบการสลับ DNS รวมถึงการคัดกรองแจ้งเตือน Zabbix ด้วย AI</p>
+        </article>
+
+        <article class="surface-card p-6 space-y-3">
+          <div class="font-mono text-xs text-accent">การควบคุมและการตรวจสอบ</div>
+          <h3 class="text-lg font-bold text-ink">การกำกับดูแลและความปลอดภัยด้าน AI</h3>
+          <p class="text-sm text-muted leading-relaxed">กฎเกณฑ์ที่อธิบายได้ การตรวจสอบ SHA-256 และขอบเขต RBAC ที่ชัดเจน รองรับด้วยหลักสูตร AI Security Path, Defending Azure และใบรับรอง SAL1/SAL2 จาก TryHackMe</p>
+        </article>
+      </div>
+    </section>
+    </div>
+  </main>
+
+  <al-site-footer></al-site-footer>
+  <script type="module">
+    import { bindZoomTriggers } from '/assets/js/lightbox.js';
+    import '/assets/js/cad-graphics.js?v=20261224c';
+    import '/assets/js/diagrams.js?v=20261224c';
+    bindZoomTriggers();
+  </script>
+
+
+</body></html>

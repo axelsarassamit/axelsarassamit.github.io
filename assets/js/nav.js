@@ -1,6 +1,7 @@
 import { EMAIL, copyText, initTheme, isLightMode, toggleTheme } from './theme.js';
-import { initCommandPalette, openCommandPalette } from './command-palette.js?v=20261224a';
-import { initPortfolioAssistant, openPortfolioAssistant } from './portfolio-assistant.js?v=20261224a';
+import { SUPPORTED_LOCALES, getLocale, getLocaleMeta, localizeHref, stripLocalePrefix, switchLocaleUrl, initRuntimeI18n } from './i18n.js?v=20261224c';
+import { initCommandPalette, openCommandPalette } from './command-palette.js?v=20261224c';
+import { initPortfolioAssistant, openPortfolioAssistant } from './portfolio-assistant.js?v=20261224c';
 
 const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -10,6 +11,7 @@ const ICONS = {
   moon: `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`,
   menu: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>`,
   x: `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>`,
+  globe: `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>`,
   arrowUpRight: `<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>`
 };
 
@@ -75,7 +77,7 @@ export function openContact() {
 }
 
 function getActiveSection() {
-  const p = window.location.pathname.toLowerCase();
+  const p = stripLocalePrefix(window.location.pathname).toLowerCase();
   if (p === '/' || p === '/index.html') return 'hub';
   if (
     p.startsWith('/infrastructure') ||
@@ -104,16 +106,37 @@ class ALSiteHeader extends HTMLElement {
     initTheme();
     initCommandPalette();
     initPortfolioAssistant();
+    initRuntimeI18n();
 
+    const activeLocale = getLocale();
+    const localeMeta = getLocaleMeta(activeLocale);
     const active = getActiveSection();
     const navItems = [
-      { id: 'hub', label: 'Overview', href: '/' },
-      { id: 'infrastructure', label: 'Infrastructure', href: '/infrastructure/' },
-      { id: 'engineering', label: 'Engineering', href: '/engineering/' },
-      { id: 'lab', label: 'GitHub Lab', href: '/lab/' },
-      { id: 'resume', label: 'Resume & CV', href: '/resume/' },
-      { id: 'about', label: 'About', href: '/about/' }
+      { id: 'hub', label: 'Overview', href: localizeHref('/') },
+      { id: 'infrastructure', label: 'Infrastructure', href: localizeHref('/infrastructure/') },
+      { id: 'engineering', label: 'Engineering', href: localizeHref('/engineering/') },
+      { id: 'lab', label: 'GitHub Lab', href: localizeHref('/lab/') },
+      { id: 'resume', label: 'Resume & CV', href: localizeHref('/resume/') },
+      { id: 'about', label: 'About', href: localizeHref('/about/') }
     ];
+
+    const langMenuHtml = SUPPORTED_LOCALES.map(
+      (loc) =>
+        `<a href="${switchLocaleUrl(loc.code)}" data-lang-link hreflang="${loc.code}" class="flex items-center justify-between gap-3 px-3 py-2 text-xs font-mono transition ${
+          loc.code === activeLocale
+            ? 'bg-elevated text-teal font-semibold'
+            : 'text-ink hover:bg-elevated'
+        }"><span>${loc.nativeLabel}</span><span class="text-[10px] text-dim">${loc.shortLabel}</span></a>`
+    ).join('');
+
+    const langDrawerHtml = SUPPORTED_LOCALES.map(
+      (loc) =>
+        `<a href="${switchLocaleUrl(loc.code)}" data-lang-link hreflang="${loc.code}" class="min-h-[40px] flex items-center justify-center px-1.5 border font-mono text-[11px] transition ${
+          loc.code === activeLocale
+            ? 'border-(--teal-bright) bg-elevated text-teal font-semibold'
+            : 'border-line bg-elevated text-ink'
+        }">${loc.shortLabel}</a>`
+    ).join('');
 
     const navHtml = navItems
       .map(
@@ -130,7 +153,7 @@ class ALSiteHeader extends HTMLElement {
       <header class="site-header sticky top-0 z-40 no-print">
         <div class="cad-page">
           <div class="max-w-[1392px] mx-auto px-4 sm:px-0 h-14 sm:h-[72px] flex items-center justify-between gap-3 sm:gap-4">
-            <a href="/" class="flex items-center gap-2.5 sm:gap-3 shrink-0 group">
+            <a href="${localizeHref('/')}" class="flex items-center gap-2.5 sm:gap-3 shrink-0 group">
               <span class="w-8 h-8 rounded-[2px] bg-red-brand font-mono text-xs font-bold flex items-center justify-center tracking-tighter">AL</span>
               <div class="leading-tight">
                 <div class="font-display font-bold text-sm sm:text-[15px] tracking-tight text-ink">AXEL LOOSME</div>
@@ -148,6 +171,16 @@ class ALSiteHeader extends HTMLElement {
                 <span class="hidden sm:inline">Search</span>
                 <kbd class="hidden md:inline text-[10px] px-1 py-0.5 border border-line text-dim">⌘K</kbd>
               </button>
+
+              <div class="relative" data-lang-wrap>
+                <button type="button" data-lang-toggle aria-expanded="false" aria-haspopup="menu" class="inline-flex items-center justify-center gap-1.5 h-10 sm:h-9 px-2 sm:px-2.5 border border-line bg-surface hover:border-(--teal-bright) text-xs font-mono text-muted hover:text-ink transition cursor-pointer" aria-label="Change language">
+                  ${ICONS.globe}
+                  <span class="text-[11px] font-semibold text-ink">${localeMeta.shortLabel}</span>
+                </button>
+                <div data-lang-menu role="menu" class="hidden absolute right-0 top-full mt-1.5 min-w-[152px] border border-line bg-surface shadow-xl z-50 divide-y divide-(--line)" data-i18n-skip>
+                  ${langMenuHtml}
+                </div>
+              </div>
 
               <button type="button" data-theme-toggle class="w-10 h-10 sm:w-9 sm:h-9 border border-line bg-surface hover:border-(--teal-bright) flex items-center justify-center text-muted hover:text-ink transition cursor-pointer" aria-label="Toggle Light and Dark theme" title="Toggle Obsidian Dark / Paper Cream Light">
                 <span data-theme-icon>${isLightMode() ? ICONS.moon : ICONS.sun}</span>
@@ -167,6 +200,10 @@ class ALSiteHeader extends HTMLElement {
 
         <!-- Mobile Drawer -->
         <div data-mobile-drawer class="hidden lg:hidden border-t border-line bg-surface px-4 py-4 space-y-4 max-h-[82dvh] overflow-y-auto">
+          <div class="space-y-2" data-i18n-skip>
+            <div class="font-mono text-[10px] uppercase tracking-[0.16em] text-dim">Language</div>
+            <div class="grid grid-cols-5 gap-1.5">${langDrawerHtml}</div>
+          </div>
           <div class="space-y-2">
             <div class="font-mono text-[10px] uppercase tracking-[0.16em] text-dim">Sections</div>
             <div class="grid grid-cols-2 gap-2 text-xs font-mono uppercase tracking-wider">
@@ -202,6 +239,20 @@ class ALSiteHeader extends HTMLElement {
     const drawer = this.querySelector('[data-mobile-drawer]');
     const mobBtn = this.querySelector('[data-mobile-toggle]');
     const themeIcon = this.querySelector('[data-theme-icon]');
+    const langBtn = this.querySelector('[data-lang-toggle]');
+    const langMenu = this.querySelector('[data-lang-menu]');
+
+    langBtn?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const hidden = langMenu.classList.toggle('hidden');
+      langBtn.setAttribute('aria-expanded', String(!hidden));
+    });
+    document.addEventListener('click', (e) => {
+      if (langMenu && !langMenu.classList.contains('hidden') && !this.querySelector('[data-lang-wrap]')?.contains(e.target)) {
+        langMenu.classList.add('hidden');
+        langBtn?.setAttribute('aria-expanded', 'false');
+      }
+    });
 
     mobBtn?.addEventListener('click', () => {
       const open = drawer.classList.toggle('hidden');

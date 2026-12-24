@@ -1,0 +1,576 @@
+<!DOCTYPE html><html lang="zh-Hant" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PathAssure：營運就緒度與持續性保證 | Axel Loosme</title>
+  <meta name="description" content="我打造 PathAssure 是為了將上線就緒度、持續性 IT 控制項、佐證到期管理與相依性影響分析整合至單一即時 Firebase 工作區，讓關鍵阻礙無所遁形。">
+  <meta name="author" content="Rikard Axel Loosme">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://axelsarassamit.github.io/pathassure/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Axel Loosme">
+  <meta property="og:url" content="https://axelsarassamit.github.io/pathassure/">
+  <meta property="og:title" content="PathAssure：營運就緒度與持續性保證 | Axel Loosme">
+  <meta property="og:description" content="在單一即時 Firebase 工作區中驗證上線前就緒度、維持上線後控制項有效性，並追蹤相依性影響範圍。">
+  <meta property="og:image" content="https://axelsarassamit.github.io/assets/engineering/pathassure-concept.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="PathAssure：營運就緒度與持續性保證 | Axel Loosme">
+  <meta name="twitter:description" content="在上線前驗證營運就緒度，並於上線後維持持續性 IT 保證。">
+  <meta name="twitter:image" content="https://axelsarassamit.github.io/assets/engineering/pathassure-concept.webp">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "PathAssure",
+    "url": "https://pathassure.ai.studio",
+    "sameAs": "https://axelsarassamit.github.io/pathassure/",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web",
+    "description": "Operational readiness and continuous IT assurance platform combining evidence-backed controls, 7-site risk management, go-live blocker gates, dependency impact analysis, and explainable AI insights.",
+    "author": {
+      "@type": "Person",
+      "name": "Rikard Axel Loosme",
+      "alternateName": "Axel Loosme",
+      "url": "https://axelsarassamit.github.io/"
+    }
+  }
+  </script>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <script>
+    try { if (localStorage.getItem('axel_chassis_theme') === 'light') document.documentElement.classList.add('light'); } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="/assets/app.css?v=20261224c">
+  <script type="module" src="/assets/js/nav.js?v=20261224c"></script>
+
+  <!-- i18n-hreflang-start -->
+  <link rel="alternate" hreflang="en" href="https://axelsarassamit.github.io/pathassure/" />
+  <link rel="alternate" hreflang="sv" href="https://axelsarassamit.github.io/sv/pathassure/" />
+  <link rel="alternate" hreflang="th" href="https://axelsarassamit.github.io/th/pathassure/" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://axelsarassamit.github.io/zh-hans/pathassure/" />
+  <link rel="alternate" hreflang="zh-Hant" href="https://axelsarassamit.github.io/zh-hant/pathassure/" />
+  <link rel="alternate" hreflang="x-default" href="https://axelsarassamit.github.io/pathassure/" />
+  <!-- i18n-hreflang-end -->
+</head>
+<body>
+  <a class="skip-link" href="#main">跳至主要內容</a>
+  <al-site-header></al-site-header>
+
+  <main id="main" class="cad-page">
+    <div class="cad-frame">
+      <!-- HERO // PATHASSURE PLATFORM SHOWCASE -->
+      <section class="relative overflow-hidden bg-[#060a12] text-[#f5f2eb] cad-corners">
+        <al-hero-canvas class="absolute inset-0 pointer-events-none opacity-75"></al-hero-canvas>
+        <div class="relative z-10 px-4 sm:px-10 lg:px-14 py-10 sm:py-16 space-y-8">
+          <div class="flex flex-wrap items-center justify-between gap-3 font-mono text-xs text-[#9aa7b8]">
+            <div class="flex items-center gap-2"><a href="/zh-hant/" class="text-[#5faab5] hover:underline">首頁總覽</a> <span aria-hidden="true">/</span> <a href="/zh-hant/engineering/" class="text-[#5faab5] hover:underline">工程與 AI</a> <span aria-hidden="true">/</span> <span class="text-[#f5f2eb]">PathAssure</span></div>
+            <span class="inline-flex items-center gap-2 px-2.5 py-1 bg-[#0b1220] border border-[#5faab5]/40 text-[10px] uppercase tracking-[0.14em] text-[#5faab5]">
+              <span class="status-dot"></span>
+              <span>已上線應用 // PATHASSURE.AI.STUDIO</span>
+            </span>
+          </div>
+
+          <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+            <div class="lg:col-span-7 space-y-6">
+              <div class="inline-flex items-center gap-3 px-3.5 py-2 border border-[#5faab5]/35 bg-[#0b1220]/90">
+                <span class="w-8 h-8 rounded-[2px] bg-[#5faab5] text-[#060a12] font-mono text-xs font-bold flex items-center justify-center">PA</span>
+                <div class="leading-tight">
+                  <div class="font-display font-bold text-sm tracking-tight text-[#f5f2eb]">PathAssure</div>
+                  <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-[#dfb044]">營運就緒度與持續性保證</div>
+                </div>
+              </div>
+
+              <h1 class="font-display text-3xl sm:text-5xl lg:text-[54px] font-bold leading-[1.04] tracking-[-0.03em] text-[#f5f2eb]">證明你已準備好上線。<br> <span class="text-[#5faab5]">上線後依然牢牢掌控。</span></h1>
+
+              <p class="text-sm sm:text-base text-[#9aa7b8] leading-relaxed max-w-2xl">我打造 PathAssure 源於實際據點建置時一再遇到的痛點：分散的檢查清單、監控儀表板與試算表永遠無法清楚告訴你，某個營運據點是否真的準備好啟用，或在半年後是否仍有有效的佐證支撐。現在一切都集中在同一個 Firebase 工作區裡，再高的總分也絕對無法掩蓋關鍵阻礙。</p>
+
+              <div class="flex flex-wrap items-center gap-3 pt-1"><a href="https://pathassure.ai.studio" target="_blank" rel="noopener noreferrer" class="btn-red font-mono text-xs uppercase tracking-wider"><span>開啟 PathAssure 線上應用</span> <span aria-hidden="true">↗</span></a> <a href="/zh-hant/pathmove/" class="px-4 py-3 border border-white/20 bg-[#0b1220] hover:border-[#5faab5] text-[#f5f2eb] font-mono text-xs uppercase tracking-wider transition"><span>PathMove →</span></a> <a href="/zh-hant/pathops/" class="px-4 py-3 border border-white/20 bg-[#0b1220] hover:border-[#dfb044] text-[#f5f2eb] font-mono text-xs uppercase tracking-wider transition"><span>PathOps →</span></a> <a href="/zh-hant/product-engineering.html#pathassure-engineering" class="px-4 py-3 border border-white/15 bg-transparent hover:border-[#5faab5] text-[#9aa7b8] hover:text-[#f5f2eb] font-mono text-xs uppercase tracking-wider transition"><span>架構筆記</span></a></div>
+
+              <div class="border border-white/12 bg-[#0b1220]/85 px-4 py-3 font-mono text-[11px] text-[#9aa7b8] leading-relaxed"><span class="text-[#dfb044]">即時工作區：</span>啟動 <code class="text-[#5faab5]">https://pathassure.ai.studio</code> 即可初始化包含完整 7 個泰國示範據點的工作區（或從空白開始），觸發即時 Firestore 遙測斷線演練，並檢視僅供附加的稽核軌跡。</div>
+            </div>
+
+            <!-- Right Column: Visual Capture + Live Workspace Modules Toggle -->
+            <div class="lg:col-span-5 space-y-3">
+              <div class="border border-[#5faab5]/35 bg-[#070d17] overflow-hidden">
+                <div class="px-3.5 py-2.5 border-b border-white/10 bg-[#0b1220] flex flex-wrap items-center justify-between gap-2">
+                  <span id="paViewBadge" class="font-mono text-[10px] uppercase tracking-[0.14em] text-[#5faab5]">預覽 // 保證儀表板</span>
+                  <div class="inline-flex border border-white/15 bg-[#060a12]" role="group" aria-label="切換 PathAssure 預覽">
+                    <button type="button" data-pa-view="visual" aria-pressed="true" class="px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider bg-[#e11d24] text-white cursor-pointer transition">視覺畫面</button>
+                    <button type="button" data-pa-view="modules" aria-pressed="false" class="px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-[#9aa7b8] hover:text-white cursor-pointer transition">10 大模組</button>
+                  </div>
+                </div>
+
+                <!-- View 1: Unaltered Dashboard Capture -->
+                <div id="paVisualPane">
+                  <button type="button" data-zoom-src="/assets/engineering/pathassure-concept.webp" data-zoom-title="PathAssure：營運就緒度與保證儀表板" data-zoom-caption="展示據點分數、佐證新鮮度與上線阻礙的 PathAssure 營運就緒度與保證介面。" class="w-full aspect-[16/11] bg-[#04070d] p-2.5 flex items-center justify-center cursor-zoom-in">
+                    <img src="/assets/engineering/pathassure-concept.webp" alt="PathAssure 營運就緒度與持續性保證介面" referrerpolicy="no-referrer" class="max-w-full max-h-full w-auto h-auto object-contain rounded-[2px]">
+                  </button>
+                  <div class="px-3.5 py-2.5 border-t border-white/10 bg-[#0b1220] flex items-center justify-between gap-3"><span class="font-mono text-[10px] text-[#9aa7b8] truncate">PathAssure 視覺擷圖 · 點擊圖片檢視原尺寸</span> <span class="font-mono text-[10px] text-[#dfb044] shrink-0">放大 +</span></div>
+                </div>
+
+                <!-- View 2: 10 Live Workspace Modules -->
+                <div id="paModulesPane" class="hidden p-4 bg-[#04070d] space-y-2.5">
+                  <div class="grid grid-cols-2 gap-2 font-mono text-[11px]">
+                    <div class="border border-white/12 bg-[#0b1220] px-2.5 py-2 text-[#f5f2eb]"><span class="text-[#5faab5] mr-1">01</span>據點總覽</div>
+                    <div class="border border-white/12 bg-[#0b1220] px-2.5 py-2 text-[#f5f2eb]"><span class="text-[#5faab5] mr-1">02</span>即時監控與維運</div>
+                    <div class="border border-white/12 bg-[#0b1220] px-2.5 py-2 text-[#f5f2eb]"><span class="text-[#5faab5] mr-1">03</span>設定連線</div>
+                    <div class="border border-white/12 bg-[#0b1220] px-2.5 py-2 text-[#f5f2eb]"><span class="text-[#5faab5] mr-1">04</span>據點與生命週期</div>
+                    <div class="border border-white/12 bg-[#0b1220] px-2.5 py-2 text-[#f5f2eb]"><span class="text-[#dfb044] mr-1">05</span>上線決策</div>
+                    <div class="border border-white/12 bg-[#0b1220] px-2.5 py-2 text-[#f5f2eb]"><span class="text-[#dfb044] mr-1">06</span>控制項與佐證</div>
+                    <div class="border border-white/12 bg-[#0b1220] px-2.5 py-2 text-[#f5f2eb]"><span class="text-[#ff3b42] mr-1">07</span>風險與處置措施</div>
+                    <div class="border border-white/12 bg-[#0b1220] px-2.5 py-2 text-[#f5f2eb]"><span class="text-[#5faab5] mr-1">08</span>系統與供應商</div>
+                    <div class="border border-white/12 bg-[#0b1220] px-2.5 py-2 text-[#f5f2eb]"><span class="text-[#dfb044] mr-1">09</span>AI 洞察與助理</div>
+                    <div class="border border-white/12 bg-[#0b1220] px-2.5 py-2 text-[#f5f2eb]"><span class="text-[#ff3b42] mr-1">10</span>報表與稽核軌跡</div>
+                  </div>
+                  <div class="pt-1 flex items-center justify-between gap-2 font-mono text-[10px] text-[#9aa7b8]"><span>全部 10 個檢視皆位於即時 Firebase 工作區內</span> <a href="https://pathassure.ai.studio" target="_blank" rel="noopener noreferrer" class="text-[#dfb044] hover:underline shrink-0">啟動 ↗</a></div>
+                </div>
+              </div>
+              <p class="font-mono text-[10px] text-[#67778c] leading-relaxed">公式版本 <code class="text-[#5faab5]">PA-RULES-v1.0</code> · React + TypeScript + Firebase Firestore · 僅供附加的稽核紀錄流。</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4-Column Operational Telemetry Strip -->
+        <div class="relative z-10 border-t border-white/12 bg-white/12 grid grid-cols-2 lg:grid-cols-4 gap-px">
+          <div class="bg-[#0b1220] px-4 sm:px-6 py-4 space-y-1">
+            <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-[#5faab5]">評分引擎</div>
+            <div class="font-display font-bold text-base sm:text-lg text-[#f5f2eb]">PA-RULES-v1.0</div>
+            <div class="text-xs text-[#9aa7b8]">就緒度 · 保證度 · 信心指數</div>
+          </div>
+          <div class="bg-[#0b1220] px-4 sm:px-6 py-4 space-y-1">
+            <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-[#dfb044]">示範據點組合</div>
+            <div class="font-display font-bold text-base sm:text-lg text-[#f5f2eb] tabular-nums">7 個跨據點營運場域</div>
+            <div class="text-xs text-[#9aa7b8]">NOC、度假村、工廠、辦公室與 WMS</div>
+          </div>
+          <div class="bg-[#0b1220] px-4 sm:px-6 py-4 space-y-1">
+            <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-[#ff3b42]">遙測收集器</div>
+            <div class="font-display font-bold text-base sm:text-lg text-[#f5f2eb] tabular-nums">12 組範本</div>
+            <div class="text-xs text-[#9aa7b8]">AWS、Azure、FortiGate、Zabbix、Veeam</div>
+          </div>
+          <div class="bg-[#0b1220] px-4 sm:px-6 py-4 space-y-1">
+            <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-[#5faab5]">稽核完整性</div>
+            <div class="font-display font-bold text-base sm:text-lg text-[#f5f2eb]">僅供附加規則</div>
+            <div class="text-xs text-[#9aa7b8]">於 Firestore 永久禁止更新與刪除</div>
+          </div>
+        </div>
+      </section>
+
+      <al-cad-ruler code="PA-01" label="PATHASSURE // MULTI-SITE READINESS &amp; BLOCKER GATE INSPECTOR" coords="SARASSAMIT GROUP DEMO PORTFOLIO // 7 SITES"></al-cad-ruler>
+
+      <!-- 01 // INTERACTIVE MULTI-SITE READINESS & BLOCKER EXPLORER -->
+      <section class="cad-rule px-4 sm:px-10 lg:px-12 py-12 sm:py-16 space-y-8 bg-canvas">
+        <div class="space-y-2.5 max-w-3xl">
+          <span class="eyebrow-box">01 // 阻礙優先治理</span>
+          <h2 class="font-display text-2xl sm:text-4xl font-bold text-ink tracking-tight">再高的分數也絕不能掩蓋關鍵阻礙。</h2>
+          <p class="text-sm sm:text-base text-muted leading-relaxed">我將營運狀態拆成三個直白的問題：<strong class="text-ink">就緒度</strong>（我們能否開幕啟用？）、<strong class="text-ink">保證度</strong>（我們能否證明現行控制項仍有效運作？）與<strong class="text-ink">營運信心</strong>（未來 90 天趨勢顯示什麼？）。點擊下方 7 個泰國示範據點，看看單一未解除的阻礙如何在其他項目看似全綠時仍鎖住上線關卡。</p>
+        </div>
+
+        <div class="border border-line bg-surface">
+          <div class="px-4 sm:px-6 py-4 border-b border-line flex flex-wrap items-center justify-between gap-3">
+            <div class="font-mono text-[11px] uppercase tracking-[0.14em] text-teal">從即時示範組合中選擇一個據點</div>
+            <div class="segmented-bar" id="paSiteTabs" role="group" aria-label="PathAssure 示範據點">
+              <button type="button" class="seg-btn" data-pa-site="noc" aria-pressed="true">BKK-NOC-01</button>
+              <button type="button" class="seg-btn" data-pa-site="phuket" aria-pressed="false">PHK-RES-01</button>
+              <button type="button" class="seg-btn" data-pa-site="plant" aria-pressed="false">BKK-MFG-02</button>
+              <button type="button" class="seg-btn" data-pa-site="hotel" aria-pressed="false">BKK-HTL-03</button>
+              <button type="button" class="seg-btn" data-pa-site="cnx" aria-pressed="false">CNX-OFC-04</button>
+              <button type="button" class="seg-btn" data-pa-site="warehouse" aria-pressed="false">PTY-WH-05</button>
+              <button type="button" class="seg-btn" data-pa-site="samui" aria-pressed="false">USM-RES-06</button>
+            </div>
+          </div>
+
+          <div class="grid lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-(--line)">
+            <div class="lg:col-span-5 p-5 sm:p-6 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2"><span id="paSiteMeta" class="font-mono text-[10px] uppercase tracking-[0.14em] text-teal">BKK-NOC-01 · 資料中心 · 保證模式</span> <span id="paSiteGate" class="font-mono text-[10px] uppercase tracking-[0.14em] text-teal font-semibold">狀態：正常營運</span></div>
+              <div class="space-y-1">
+                <h3 id="paSiteName" class="font-display font-bold text-2xl text-ink">曼谷旗艦園區與雲端 NOC</h3>
+                <p id="paSiteRegion" class="font-mono text-xs text-muted">泰國曼谷（Tier-3 核心樞紐） · 據點負責人：Kittipong N.</p>
+              </div>
+              <p id="paSiteNote" class="text-sm text-muted leading-relaxed">零關鍵阻礙，在雙 WAN BGP 核心、AWS Direct Connect + Azure ExpressRoute、FortiGate 1800F HA 雙機組以及 Veeam S3 Object Lock 不可竄改備份庫皆維持 100% 佐證完整度。</p>
+              <div class="border border-line bg-canvas p-3.5 font-mono text-[11px] text-muted space-y-1">
+                <div><span class="text-teal">網路 / 邊界：</span> <span id="paSiteNet" class="text-ink">True 10G DIA + AIS 5G/光纖 · Active-Active ECMP BGP (AS132880)</span></div>
+                <div><span class="text-gold">雲端 / 備份：</span> <span id="paSiteCloud" class="text-ink">AWS Direct Connect 2G + ExpressRoute 2G · Veeam Immutable S3</span></div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-7 p-5 sm:p-6 space-y-5">
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                <div class="border border-line bg-canvas p-3.5 space-y-1">
+                  <div class="font-mono text-[10px] uppercase tracking-wider text-dim">就緒度</div>
+                  <div id="paScoreReadiness" class="font-display text-2xl font-bold tabular-nums text-ink">98%</div>
+                  <div class="font-mono text-[10px] text-muted">上線適任度</div>
+                </div>
+                <div class="border border-line bg-canvas p-3.5 space-y-1">
+                  <div class="font-mono text-[10px] uppercase tracking-wider text-dim">保證度</div>
+                  <div id="paScoreAssurance" class="font-display text-2xl font-bold tabular-nums text-teal">97%</div>
+                  <div class="font-mono text-[10px] text-muted">現行控制項</div>
+                </div>
+                <div class="border border-line bg-canvas p-3.5 space-y-1">
+                  <div class="font-mono text-[10px] uppercase tracking-wider text-dim">信心指數</div>
+                  <div id="paScoreConfidence" class="font-display text-2xl font-bold tabular-nums text-gold">96%</div>
+                  <div class="font-mono text-[10px] text-muted">90 天展望</div>
+                </div>
+                <div class="border border-line bg-canvas p-3.5 space-y-1">
+                  <div class="font-mono text-[10px] uppercase tracking-wider text-dim">關鍵阻礙</div>
+                  <div id="paScoreBlockers" class="font-display text-2xl font-bold tabular-nums text-teal">0</div>
+                  <div id="paScoreEvidence" class="font-mono text-[10px] text-muted">100% 佐證齊備</div>
+                </div>
+              </div>
+
+              <div class="space-y-2.5">
+                <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-gold">控制領域細分</div>
+                <div id="paDomains" class="grid sm:grid-cols-2 gap-2.5 text-xs font-mono">
+                  <div class="border border-line bg-canvas px-3 py-2 flex items-center justify-between gap-2"><span class="text-muted">雙 WAN 與 BGP 核心</span><span class="text-ink font-semibold tabular-nums">99%</span></div>
+                  <div class="border border-line bg-canvas px-3 py-2 flex items-center justify-between gap-2"><span class="text-muted">雲端專線互連 (AWS/Azure)</span><span class="text-ink font-semibold tabular-nums">98%</span></div>
+                  <div class="border border-line bg-canvas px-3 py-2 flex items-center justify-between gap-2"><span class="text-muted">零信任身分與 MFA</span><span class="text-ink font-semibold tabular-nums">97%</span></div>
+                  <div class="border border-line bg-canvas px-3 py-2 flex items-center justify-between gap-2"><span class="text-muted">不可竄改備份與災難復原</span><span class="text-ink font-semibold tabular-nums">96%</span></div>
+                  <div class="border border-line bg-canvas px-3 py-2 flex items-center justify-between gap-2"><span class="text-muted">防火牆與 IPS 防護</span><span class="text-ink font-semibold tabular-nums">98%</span></div>
+                  <div class="border border-line bg-canvas px-3 py-2 flex items-center justify-between gap-2"><span class="text-muted">24/7 NOC 操作手冊</span><span class="text-ink font-semibold tabular-nums">97%</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="cad-hatch"></div>
+
+      <!-- 02 // LIFECYCLE, LIVE CAD RADAR & DEPENDENCY ARCHITECTURE -->
+      <section class="cad-rule px-4 sm:px-10 lg:px-12 py-12 sm:py-16 space-y-8 bg-surface/50">
+        <div class="space-y-2.5 max-w-3xl">
+          <span class="eyebrow-box">02 // 持續生命週期與遙測</span>
+          <h2 class="font-display text-2xl sm:text-4xl font-bold text-ink tracking-tight">別在上線當天就丟棄先前累積的就緒度成果。</h2>
+          <p class="text-sm sm:text-base text-muted leading-relaxed">太多團隊建了上線檢查表，完成交接一週後就把所有脈絡丟光了。我設計 PathAssure 讓同一組控制項、負責人與相依圖直接延續至上線後的保證階段，並串接橫跨雲端、網路、身分、備份與 OT 設備的唯讀遙測收集器。</p>
+        </div>
+
+        <!-- 7-Stage Lifecycle Rail -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-px border border-line bg-(--line) font-mono text-xs">
+          <div class="bg-canvas p-3.5 space-y-1"><div class="text-[10px] text-teal">階段 01</div><div class="font-display font-bold text-ink">準備</div></div>
+          <div class="bg-canvas p-3.5 space-y-1"><div class="text-[10px] text-teal">階段 02</div><div class="font-display font-bold text-ink">驗證</div></div>
+          <div class="bg-canvas p-3.5 space-y-1"><div class="text-[10px] text-gold">階段 03</div><div class="font-display font-bold text-ink">上線</div></div>
+          <div class="bg-canvas p-3.5 space-y-1"><div class="text-[10px] text-teal">階段 04</div><div class="font-display font-bold text-ink">維運</div></div>
+          <div class="bg-canvas p-3.5 space-y-1"><div class="text-[10px] text-red-brand">階段 05</div><div class="font-display font-bold text-ink">監控</div></div>
+          <div class="bg-canvas p-3.5 space-y-1"><div class="text-[10px] text-gold">階段 06</div><div class="font-display font-bold text-ink">預測</div></div>
+          <div class="bg-canvas p-3.5 space-y-1 col-span-2 sm:col-span-2 lg:col-span-1"><div class="text-[10px] text-teal">階段 07</div><div class="font-display font-bold text-ink">改善</div></div>
+        </div>
+
+        <al-cad-scope variant="radar"></al-cad-scope>
+
+        <div class="grid lg:grid-cols-12 gap-6 items-start">
+          <!-- 7-Layer Operational Dependency Graph -->
+          <div class="lg:col-span-6 border border-line bg-[#060a12] text-[#f5f2eb] p-5 sm:p-6 space-y-4">
+            <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-[#5faab5]">7 層營運相依圖</div>
+            <p class="text-xs text-[#9aa7b8] leading-relaxed">每個控制項與遙測收集器都會向上對應至業務服務（例如將房客入住與帳務追溯回 Oracle PMS、Entra ID、Wi-Fi 控制器與 BGP 上行線路），一旦斷線就能立即看清影響範圍。</p>
+            <div class="grid sm:grid-cols-2 gap-2 font-mono text-xs">
+              <div class="border border-white/12 bg-[#0b1220] px-3 py-2 text-[#f5f2eb]"><span class="text-[#dfb044] mr-2">L1</span>業務服務</div>
+              <div class="border border-white/12 bg-[#0b1220] px-3 py-2 text-[#f5f2eb]"><span class="text-[#5faab5] mr-2">L2</span>應用程式</div>
+              <div class="border border-white/12 bg-[#0b1220] px-3 py-2 text-[#f5f2eb]"><span class="text-[#ff3b42] mr-2">L3</span>OT / 產線設備</div>
+              <div class="border border-white/12 bg-[#0b1220] px-3 py-2 text-[#f5f2eb]"><span class="text-[#5faab5] mr-2">L4</span>身分與 MFA</div>
+              <div class="border border-white/12 bg-[#0b1220] px-3 py-2 text-[#f5f2eb]"><span class="text-[#5faab5] mr-2">L5</span>監控與基礎設施</div>
+              <div class="border border-white/12 bg-[#0b1220] px-3 py-2 text-[#f5f2eb]"><span class="text-[#dfb044] mr-2">L6</span>網路與 ISP / BGP</div>
+              <div class="border border-white/12 bg-[#0b1220] px-3 py-2 text-[#f5f2eb] sm:col-span-2"><span class="text-[#ff3b42] mr-2">L7</span>備份與復原（不可竄改災難復原）</div>
+            </div>
+          </div>
+
+          <!-- 12 Telemetry Collector Templates -->
+          <div class="lg:col-span-6 border border-line bg-surface p-5 sm:p-6 space-y-4">
+            <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-gold">12 組內建遙測收集器範本</div>
+            <p class="text-xs text-muted leading-relaxed">設定連線工作區內建唯讀收集器藍圖（IAM Role Assume、REST/mTLS、SNMP/Agent），可將可用率、延遲與備份驗證狀態直接串流至 PathAssure 控制項：</p>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 font-mono text-[11px] text-ink">
+              <div class="border border-line bg-canvas px-2.5 py-2">AWS Direct Connect</div>
+              <div class="border border-line bg-canvas px-2.5 py-2">Microsoft Azure</div>
+              <div class="border border-line bg-canvas px-2.5 py-2">Google Cloud</div>
+              <div class="border border-line bg-canvas px-2.5 py-2">M365 / Entra ID</div>
+              <div class="border border-line bg-canvas px-2.5 py-2">FortiGate HA</div>
+              <div class="border border-line bg-canvas px-2.5 py-2">企業 Wi-Fi</div>
+              <div class="border border-line bg-canvas px-2.5 py-2">雙 WAN 與 BGP</div>
+              <div class="border border-line bg-canvas px-2.5 py-2">Zabbix 探針</div>
+              <div class="border border-line bg-canvas px-2.5 py-2">Veeam B&amp;R v12</div>
+              <div class="border border-line bg-canvas px-2.5 py-2">OT 與廠務設施</div>
+              <div class="border border-line bg-canvas px-2.5 py-2">業務應用</div>
+              <div class="border border-line bg-canvas px-2.5 py-2">自訂端點</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <al-cad-ruler code="PA-02" label="EVIDENCE PROVENANCE, IMMUTABLE AUDIT &amp; EXPLAINABLE AI" coords="HUMAN-IN-CHARGE GOVERNANCE"></al-cad-ruler>
+
+      <!-- 03 // EVIDENCE WORKFLOW, IMMUTABLE AUDIT & AI ASSISTANT -->
+      <section class="cad-rule px-4 sm:px-10 lg:px-12 py-12 sm:py-16 space-y-8 bg-canvas">
+        <div class="grid md:grid-cols-3 gap-6">
+          <article class="surface-card p-6 space-y-3 border-t-2 border-t-(--teal)">
+            <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-teal">01 // 佐證生命週期</div>
+            <h3 class="font-display font-bold text-lg text-ink">啟動 → 提交佐證 → 驗證結案</h3>
+            <p class="text-sm text-muted leading-relaxed">清楚區隔控制項定義、可驗證佐證與衍生風險。備份已設定、最新作業成功以及實際還原演練成功這三件事各自獨立，分別紀錄負責人、時間戳記與有效期限。</p>
+          </article>
+
+          <article class="surface-card p-6 space-y-3 border-t-2 border-t-(--red)">
+            <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-red-brand">02 // 不可竄改稽核與演練</div>
+            <h3 class="font-display font-bold text-lg text-ink">僅供附加的 Firestore 事件流</h3>
+            <p class="text-sm text-muted leading-relaxed">每一次上線決策、遙測斷線演練與控制項驗證都會寫入僅供附加的稽核集合，Firestore 安全規則永久禁止 <code class="font-mono text-xs text-ink">update</code> 與 <code class="font-mono text-xs text-ink">delete</code>，並支援匯出 Markdown 高階主管報表。</p>
+          </article>
+
+          <article class="surface-card p-6 space-y-3 border-t-2 border-t-(--gold)">
+            <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-gold">03 // 可解釋 AI 助理</div>
+            <h3 class="font-display font-bold text-lg text-ink">基於即時紀錄的風險排序</h3>
+            <p class="text-sm text-muted leading-relaxed">PathAssure AI 會查詢即時 Firestore 風險、相依關係、供應商與決策紀錄，排序呈現營運暴露面並草擬行動計畫，同時將最終簽核權嚴格保留給應負責任的人類主管。</p>
+          </article>
+        </div>
+
+        <!-- Cross-Navigation across the PathOne Suite -->
+        <div class="grid sm:grid-cols-3 gap-4 pt-2"><a href="/zh-hant/pathmove/" class="surface-card surface-card-interactive p-5 sm:p-6 flex flex-col justify-between gap-2"><span class="font-mono text-[11px] uppercase tracking-[0.14em] text-teal">PathOne 套件 · 01</span> <span class="font-display font-bold text-lg text-ink flex items-center justify-between gap-2"><span>PathMove Thailand</span> <span class="font-mono text-teal">→</span></span></a> <a href="/zh-hant/pathops/" class="surface-card surface-card-interactive p-5 sm:p-6 flex flex-col justify-between gap-2"><span class="font-mono text-[11px] uppercase tracking-[0.14em] text-gold">PathOne 套件 · 02</span> <span class="font-display font-bold text-lg text-ink flex items-center justify-between gap-2"><span>PathOps 員工主控台</span> <span class="font-mono text-teal">→</span></span></a> <a href="/zh-hant/product-engineering.html" class="surface-card surface-card-interactive p-5 sm:p-6 flex flex-col justify-between gap-2"><span class="font-mono text-[11px] uppercase tracking-[0.14em] text-red-brand">架構深度解析</span> <span class="font-display font-bold text-lg text-ink flex items-center justify-between gap-2"><span>整合技術筆記</span> <span class="font-mono text-teal">→</span></span></a></div>
+      </section>
+    </div>
+  </main>
+
+  <al-site-footer></al-site-footer>
+
+  <script type="module">
+    import { bindZoomTriggers } from '/assets/js/lightbox.js';
+    import '/assets/js/cad-graphics.js?v=20261224c';
+
+    bindZoomTriggers();
+
+    // Preview Toggle (Dashboard Capture vs 10 Live Modules)
+    const viewBtns = document.querySelectorAll('[data-pa-view]');
+    const visualPane = document.getElementById('paVisualPane');
+    const modulesPane = document.getElementById('paModulesPane');
+    const viewBadge = document.getElementById('paViewBadge');
+
+    viewBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const mode = btn.dataset.paView;
+        const isVisual = mode === 'visual';
+        viewBtns.forEach((b) => {
+          const active = b.dataset.paView === mode;
+          b.setAttribute('aria-pressed', String(active));
+          b.classList.toggle('bg-[#e11d24]', active);
+          b.classList.toggle('text-white', active);
+          b.classList.toggle('text-[#9aa7b8]', !active);
+        });
+        visualPane?.classList.toggle('hidden', !isVisual);
+        modulesPane?.classList.toggle('hidden', isVisual);
+        if (viewBadge) {
+          viewBadge.textContent = isVisual
+            ? 'PREVIEW // ASSURANCE DASHBOARD'
+            : 'WORKSPACE // 10 LIVE MODULES';
+        }
+      });
+    });
+
+    // Interactive Multi-Site Readiness & Blocker Explorer (Verified from live PathAssure seeded portfolio)
+    const SITES = {
+      noc: {
+        meta: 'BKK-NOC-01 · DATACENTER · ASSURANCE MODE',
+        gate: 'STATE: OPERATIONAL',
+        gateColor: 'text-teal',
+        name: 'Bangkok Flagship Campus & Cloud NOC',
+        region: 'Bangkok, Thailand (Tier-3 Hub) · Site Lead: Kittipong N.',
+        note: 'Zero critical blockers with 100% evidence completeness across dual-WAN BGP core, AWS Direct Connect + Azure ExpressRoute, FortiGate 1800F HA pair, and immutable Veeam S3 Object Lock vaults.',
+        net: 'True 10G DIA + AIS 5G/Fiber · Active-Active ECMP BGP (AS132880)',
+        cloud: 'AWS Direct Connect 2G + ExpressRoute 2G · Veeam Immutable S3',
+        readiness: '98%',
+        assurance: '97%',
+        confidence: '96%',
+        blockers: '0',
+        blockerColor: 'text-teal',
+        evidence: '100% evidence',
+        domains: [
+          ['Dual-WAN & BGP Core', '99%'],
+          ['Cloud Interconnects (AWS/Azure)', '98%'],
+          ['Zero-Trust Identity & MFA', '97%'],
+          ['Immutable Backup & DR', '96%'],
+          ['Firewall & IPS Security', '98%'],
+          ['24/7 NOC Runbooks', '97%'],
+        ],
+      },
+      phuket: {
+        meta: 'PHK-RES-01 · HOSPITALITY · READINESS MODE',
+        gate: 'STATE: READY WITH CONDITIONS',
+        gateColor: 'text-gold',
+        name: 'Phuket Resort',
+        region: 'Phuket, Thailand · Site Lead: Niran Wattana · Target: 2027-01-30',
+        note: 'Pre-opening readiness stands at 74%, but 1 open critical blocker and incomplete staff training (54%) hold the launch gate in Ready With Conditions until verified evidence closes the gap.',
+        net: 'True 1G Fiber + 3BB 500M Backup · FortiGate 200F HA (3/4 SD-WAN tunnels)',
+        cloud: 'Oracle Cloud + Microsoft 365 · Veeam Local Repo → S3 SG',
+        readiness: '74%',
+        assurance: '68%',
+        confidence: '72%',
+        blockers: '1',
+        blockerColor: 'text-gold',
+        evidence: '76% evidence',
+        domains: [
+          ['Infrastructure', '88%'],
+          ['Systems & Applications', '72%'],
+          ['Vendor Handover', '61%'],
+          ['Staff Training', '54%'],
+          ['Security & Safety', '78%'],
+          ['Documentation', '79%'],
+        ],
+      },
+      plant: {
+        meta: 'BKK-MFG-02 · MANUFACTURING · ASSURANCE MODE',
+        gate: 'STATE: OPERATIONAL',
+        gateColor: 'text-teal',
+        name: 'Bangkok Production Plant',
+        region: 'Samut Prakan, Thailand · Site Lead: Somchai R.',
+        note: 'Live manufacturing operation combining IT & network assurance with OT production lines, utilities (power, water, air), machinery testing, and predictive compressor telemetry alerts.',
+        net: 'Dual-path industrial WAN + segmented OT/IT VLAN architecture',
+        cloud: 'OT & Facilities collectors · Continuous SCADA / compressor monitoring',
+        readiness: '88%',
+        assurance: '82%',
+        confidence: '84%',
+        blockers: '0',
+        blockerColor: 'text-teal',
+        evidence: '91% evidence',
+        domains: [
+          ['Facility Construction', '100%'],
+          ['Production Line Installation', '95%'],
+          ['Utilities (Power, Water, Air)', '100%'],
+          ['IT & Network', '90%'],
+          ['Machinery Testing', '83%'],
+          ['EHS Approvals', '92%'],
+        ],
+      },
+      hotel: {
+        meta: 'BKK-HTL-03 · HOSPITALITY · ASSURANCE MODE',
+        gate: 'STATE: OPERATIONAL',
+        gateColor: 'text-teal',
+        name: 'Bangkok Hotel',
+        region: 'Bangkok, Thailand · Site Lead: Pimchanok S.',
+        note: 'Post-launch assurance tracking Oracle PMS API latency, guest Wi-Fi health, and Veeam backup verification, flagging Backup & DR drift (78%) before it degrades overall operational confidence.',
+        net: 'Redundant hospitality fiber + managed guest & staff Wi-Fi VLANs',
+        cloud: 'Oracle PMS + M365 · Veeam Backup & Replication v12 (REST/mTLS)',
+        readiness: '92%',
+        assurance: '86%',
+        confidence: '88%',
+        blockers: '0',
+        blockerColor: 'text-teal',
+        evidence: '94% evidence',
+        domains: [
+          ['Control Compliance', '94%'],
+          ['Backup & DR', '78%'],
+          ['Network & Wi-Fi', '92%'],
+          ['PMS & Guest Systems', '86%'],
+        ],
+      },
+      cnx: {
+        meta: 'CNX-OFC-04 · CORPORATE OFFICE · ASSURANCE MODE',
+        gate: 'STATE: OPERATIONAL',
+        gateColor: 'text-teal',
+        name: 'Chiang Mai Office',
+        region: 'Chiang Mai, Thailand · Site Lead: Rachel Lim',
+        note: 'High-assurance regional branch office maintaining 96% evidence completeness across Microsoft Entra ID access controls, cloud M365 governance, backup recovery, and vendor SLA renewals.',
+        net: 'Branch SD-WAN tunnel to BKK-NOC-01 + Zabbix ICMP probe telemetry',
+        cloud: 'Microsoft 365 & Entra ID · Automated SLA & certificate tracking',
+        readiness: '95%',
+        assurance: '91%',
+        confidence: '92%',
+        blockers: '0',
+        blockerColor: 'text-teal',
+        evidence: '96% evidence',
+        domains: [
+          ['Identity & Access', '97%'],
+          ['Cloud & M365', '95%'],
+          ['Backup & DR', '94%'],
+          ['Vendor SLAs & Evidence', '91%'],
+        ],
+      },
+      warehouse: {
+        meta: 'PTY-WH-05 · LOGISTICS · READINESS MODE',
+        gate: 'STATE: BLOCKED',
+        gateColor: 'text-red-brand',
+        name: 'Pattaya Warehouse',
+        region: 'Chonburi, Thailand · Site Lead: Kanya Srisuk · Target: 2027-01-12',
+        note: 'Hard go-live gate enforcement in action: 2 unresolved critical blockers across Network / ISP Redundancy (38%) and WMS & Scanning (54%) lock the launch status as BLOCKED despite 68% core infrastructure progress.',
+        net: 'Redundant ISP failover pending verification (critical go-live blocker)',
+        cloud: 'WMS & RF Scanning integration · Backup & Safety proof outstanding',
+        readiness: '58%',
+        assurance: '72%',
+        confidence: '52%',
+        blockers: '2',
+        blockerColor: 'text-red-brand',
+        evidence: '58% evidence',
+        domains: [
+          ['Infrastructure', '68%'],
+          ['WMS & Scanning', '54%'],
+          ['Network / ISP Redundancy', '38%'],
+          ['Safety & Compliance', '64%'],
+        ],
+      },
+      samui: {
+        meta: 'USM-RES-06 · HOSPITALITY · READINESS MODE',
+        gate: 'STATE: READY WITH CONDITIONS',
+        gateColor: 'text-gold',
+        name: 'Samui Resort',
+        region: 'Koh Samui, Thailand · Site Lead: Ananda Chai · Target: 2027-02-20',
+        note: 'Island resort pre-opening program tracking vendor handovers, PMS/connector readiness, and evidence sign-off, flagged with 1 active critical blocker requiring management sign-off conditions.',
+        net: 'Island primary fiber + failover WAN verification in progress',
+        cloud: 'Hospitality PMS + SD-WAN link back to Bangkok Cloud NOC',
+        readiness: '67%',
+        assurance: '63%',
+        confidence: '66%',
+        blockers: '1',
+        blockerColor: 'text-gold',
+        evidence: '69% evidence',
+        domains: [
+          ['Infrastructure', '76%'],
+          ['Systems & Applications', '68%'],
+          ['Vendor Handover', '59%'],
+          ['Audit Evidence', '69%'],
+        ],
+      },
+    };
+
+    const siteBtns = document.querySelectorAll('[data-pa-site]');
+    const elMeta = document.getElementById('paSiteMeta');
+    const elGate = document.getElementById('paSiteGate');
+    const elName = document.getElementById('paSiteName');
+    const elRegion = document.getElementById('paSiteRegion');
+    const elNote = document.getElementById('paSiteNote');
+    const elNet = document.getElementById('paSiteNet');
+    const elCloud = document.getElementById('paSiteCloud');
+    const elReadiness = document.getElementById('paScoreReadiness');
+    const elAssurance = document.getElementById('paScoreAssurance');
+    const elConfidence = document.getElementById('paScoreConfidence');
+    const elBlockers = document.getElementById('paScoreBlockers');
+    const elEvidence = document.getElementById('paScoreEvidence');
+    const elDomains = document.getElementById('paDomains');
+
+    siteBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.paSite;
+        const site = SITES[key];
+        if (!site) return;
+        siteBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.paSite === key)));
+        if (elMeta) elMeta.textContent = site.meta;
+        if (elGate) {
+          elGate.textContent = site.gate;
+          elGate.className = `font-mono text-[10px] uppercase tracking-[0.14em] font-semibold ${site.gateColor}`;
+        }
+        if (elName) elName.textContent = site.name;
+        if (elRegion) elRegion.textContent = site.region;
+        if (elNote) elNote.textContent = site.note;
+        if (elNet) elNet.textContent = site.net;
+        if (elCloud) elCloud.textContent = site.cloud;
+        if (elReadiness) elReadiness.textContent = site.readiness;
+        if (elAssurance) elAssurance.textContent = site.assurance;
+        if (elConfidence) elConfidence.textContent = site.confidence;
+        if (elBlockers) {
+          elBlockers.textContent = site.blockers;
+          elBlockers.className = `font-display text-2xl font-bold tabular-nums ${site.blockerColor}`;
+        }
+        if (elEvidence) elEvidence.textContent = site.evidence;
+        if (elDomains) {
+          elDomains.innerHTML = site.domains
+            .map(
+              ([label, val]) =>
+                `<div class="border border-line bg-canvas px-3 py-2 flex items-center justify-between gap-2"><span class="text-muted">${label}</span><span class="text-ink font-semibold tabular-nums">${val}</span></div>`
+            )
+            .join('');
+        }
+      });
+    });
+  </script>
+
+
+</body></html>

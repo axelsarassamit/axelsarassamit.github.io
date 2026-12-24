@@ -1,0 +1,187 @@
+<!DOCTYPE html><html lang="sv" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Microsoft 365-migrering | Axel Loosme</title>
+  <meta name="description" content="Hur jag ledde ett migreringsteam på 12 personer som flyttade äldre filservrar och Active Directory till Microsoft 365, Entra ID, SharePoint och OneDrive på New Wave Group.">
+  <meta name="author" content="Rikard Axel Loosme">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#060a12">
+  <link rel="canonical" href="https://axelsarassamit.github.io/microsoft365-migration.html">
+  <meta property="og:site_name" content="Axel Loosme">
+  <meta property="og:locale" content="sv_SE">
+  <meta property="og:title" content="Microsoft 365-migrering | Axel Loosme">
+  <meta property="og:description" content="Ledning av ett migreringsteam på 12 personer för flytt av äldre servrar och Active Directory till Microsoft 365, SharePoint, OneDrive och Entra ID inom New Wave Group.">
+  <meta property="og:image" content="https://axelsarassamit.github.io/assets/og-banner.png">
+  <meta property="og:url" content="https://axelsarassamit.github.io/microsoft365-migration.html">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Microsoft 365-migrering | Axel Loosme">
+  <meta name="twitter:description" content="Ledning av ett migreringsteam på 12 personer för flytt av äldre servrar och Active Directory till Microsoft 365, SharePoint, OneDrive och Entra ID.">
+  <meta name="twitter:image" content="https://axelsarassamit.github.io/assets/og-banner.png">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Microsoft 365, Entra ID & SharePoint Migration Across New Wave Group",
+    "url": "https://axelsarassamit.github.io/microsoft365-migration.html",
+    "description": "Leading a 12-person project team migrating Active Directory and file servers into Microsoft 365, SharePoint, OneDrive, and Entra ID.",
+    "author": {
+      "@type": "Person",
+      "name": "Rikard Axel Loosme",
+      "url": "https://axelsarassamit.github.io/"
+    }
+  }
+  </script>
+  <script>
+    try { if (localStorage.getItem('axel_chassis_theme') === 'light') document.documentElement.classList.add('light'); } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="/assets/app.css?v=20261224c">
+  <script type="module" src="/assets/app.js?v=20261224c"></script>
+  <script type="module" src="/assets/js/diagrams.js?v=20261224c"></script>
+
+  <!-- i18n-hreflang-start -->
+  <link rel="alternate" hreflang="en" href="https://axelsarassamit.github.io/microsoft365-migration.html" />
+  <link rel="alternate" hreflang="sv" href="https://axelsarassamit.github.io/sv/microsoft365-migration.html" />
+  <link rel="alternate" hreflang="th" href="https://axelsarassamit.github.io/th/microsoft365-migration.html" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://axelsarassamit.github.io/zh-hans/microsoft365-migration.html" />
+  <link rel="alternate" hreflang="zh-Hant" href="https://axelsarassamit.github.io/zh-hant/microsoft365-migration.html" />
+  <link rel="alternate" hreflang="x-default" href="https://axelsarassamit.github.io/microsoft365-migration.html" />
+  <!-- i18n-hreflang-end -->
+</head>
+<body>
+  <a class="skip-link" href="#main">Hoppa till innehållet</a>
+  <al-site-header></al-site-header>
+
+  <main id="main" class="cad-page">
+    <div class="cad-frame px-4 sm:px-8 lg:px-10 pb-12 pt-10 sm:pt-14 space-y-12">
+    <section class="surface-card p-6 sm:p-10 space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-3 font-mono text-xs text-muted">
+        <div class="flex items-center gap-2"><a href="/sv/infrastructure/" class="text-accent hover:underline">Infrastruktur</a> <span aria-hidden="true">/</span> <span>Microsoft 365-migrering</span></div>
+        <span>New Wave Group · 2023 till 2025</span>
+      </div>
+
+      <div class="flex flex-wrap gap-2 font-mono text-[10px] uppercase tracking-[0.12em]"><span class="px-2.5 py-1 border border-[#dfb044]/40 bg-[#dfb044]/10 text-[#dfb044]">Ledde 12-personersteam</span> <span class="px-2.5 py-1 border border-line bg-elevated text-muted">Samordnade med PMO och lokal IT</span></div>
+
+      <div class="max-w-4xl space-y-4">
+        <h1 class="text-3xl sm:text-5xl font-bold leading-[1.08] text-ink">Microsoft 365-migreringen.</h1>
+        <p class="text-base sm:text-lg text-muted leading-relaxed">Ett av mina mest utmanande och givande projekt. Att flytta filer var bara en del. Det verkliga jobbet var att förstå datat, människorna, skicket på åldrande servrar och verksamhetens deadlines, och sedan bygga en upprepbar plan teamet kunde genomföra.</p>
+        <div class="grid md:grid-cols-2 gap-4 pt-2 text-sm text-muted leading-relaxed">
+          <p>Ledde projektteamet på 12 personer som flyttade lokalt Active Directory och äldre filservrar till Microsoft 365, SharePoint, OneDrive och Entra ID.</p>
+          <p>Omfattade 5,000+ användare i ~30 dotterbolag med central IT i Sverige, Belgien och Nederländerna samt lokala IT-kontakter på varje bolag.</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 pt-4 border-t border-line">
+        <div class="space-y-1">
+          <div class="font-mono text-xs text-accent">Projektteam</div>
+          <div class="font-display text-lg font-bold text-ink">12-personersteam</div>
+          <div class="text-xs text-muted">Teknisk förstudie till överlämning</div>
+        </div>
+        <div class="space-y-1">
+          <div class="font-mono text-xs text-accent">Omfattning</div>
+          <div class="font-display text-lg font-bold text-ink">AD → Entra ID</div>
+          <div class="text-xs text-muted">SharePoint, OneDrive och äldre filservrar</div>
+        </div>
+        <div class="space-y-1">
+          <div class="font-mono text-xs text-accent">Miljö</div>
+          <div class="font-display text-lg font-bold tabular-nums text-ink">5,000+ användare</div>
+          <div class="text-xs text-muted">Central IT + lokala kontakter i dotterbolagen</div>
+        </div>
+        <div class="space-y-1">
+          <div class="font-mono text-xs text-accent">Resultat</div>
+          <div class="font-display text-lg font-bold text-ink">Upprepbar metodik</div>
+          <div class="text-xs text-muted">Dokumenterad metod och serverlivscykel</div>
+        </div>
+      </div>
+    </section>
+
+    <al-case-m365></al-case-m365>
+
+    <section class="grid lg:grid-cols-12 gap-8 items-start">
+      <aside class="lg:col-span-3 lg:sticky lg:top-24 space-y-5 no-print">
+        <div class="surface-card p-4 space-y-3">
+          <div class="font-mono text-xs text-accent">På den här sidan</div>
+          <nav aria-label="Sidsektioner" class="flex flex-col gap-0.5"><a class="toc-link" href="#scope">01. Min roll</a> <a class="toc-link" href="#discovery">02. Förstudie</a> <a class="toc-link" href="#coordination">03. Människor och deadlines</a> <a class="toc-link" href="#migration-decisions">04. Ändrad plan</a> <a class="toc-link" href="#execution">05. Genomförande</a> <a class="toc-link" href="#evidence">06. Överlämning och lärdomar</a></nav>
+        </div>
+        <div class="surface-card p-4 space-y-2.5 text-xs">
+          <div class="font-mono text-accent">Huvudfokus</div>
+          <p class="font-mono text-muted leading-relaxed">Microsoft 365 · SharePoint · OneDrive · Entra ID · Active Directory · PMO-leverans</p>
+        </div>
+      </aside>
+
+      <div class="lg:col-span-9 space-y-6 tech-prose">
+          <section id="scope" class="tech-section">
+            <div class="tech-eyebrow">01. Mitt ansvar</div>
+            <h2>Jag arbetade med projektledaren för att täppa till de tekniska luckorna.</h2>
+            <p>Projektledaren samordnade projektet medan jag drev den tekniska utredningen och planeringen: verktyg, processer och filstrukturer för flytten av affärskritiska filer från gamla servrar till Microsoft 365 och SharePoint. Ansvaret fortsatte genom förberedelse, genomförande, felsökning och stöd till användarna.</p>
+            <p>Det knöt ihop den centrala planen med verkligheten ute i bolagen. På en serverlista kunde flytten se enkel ut, medan datat och arbetssätten var betydligt mer komplexa.</p>
+            <p>Jag hade även andra ansvarsområden på New Wave. MacOps, KACE-till-Intune, backup, print och Exchange var separata spår med olika team och samordnare.</p>
+          </section>
+
+          <section id="discovery" class="tech-section">
+            <div class="tech-eyebrow">02. Att förstå arbetet</div>
+            <h2>Servrarna berättade inte hela historien.</h2>
+            <p>Projektet visade sig vara större än väntat. Den första bilden fångade inte hur mycket data avdelningar som ekonomi faktiskt hade eller hur informationen användes i vardagen.</p>
+            <p>Uppläggen skiljde sig också åt. En del låg lokalt på datorer eller servrar, annat fanns redan i OneDrive eller andra molntjänster. De skillnaderna behövde vi kartlägga innan vi bestämde hur allt skulle flyttas.</p>
+            <h3>Ställ de tekniska frågorna innan genomförandet.</h3>
+            <p>Jag arbetade med förstudien tillsammans med projektledaren för att välja verktyg, metod och ordningsföljd, och avgöra vilka roller och bolag som behövde extra omsorg i varje steg.</p>
+            <p>Min huvudroll inom MacOps gav mig också insyn i hur kreativa användare jobbade med sina filer. Migreringen behövde ta höjd för det istället för att anta att alla hade samma behov.</p>
+            <p>För mig var förstudien inget dokument att lägga i en låda. Det var så vi hittade luckorna och gjorde om dem till en praktisk genomförandeplan.</p>
+          </section>
+
+          <section id="coordination" class="tech-section">
+            <div class="tech-eyebrow">03. Verksamhetsdeadlines och människor</div>
+            <h2>Ekonomi hade rapporteringsdatum. Kreativa team hade katalogdeadlines.</h2>
+            <p>Jag lyfte fram de datumen i planeringsmötena. Turordningen behövde följa vad avdelningarna faktiskt skulle leverera, inte bara vad som såg prydligt ut i det tekniska schemat.</p>
+            <p>Ett bolag kunde vara tekniskt redo medan tajmingen ändå gjorde bytet svårt för människorna som skulle jobba under tiden.</p>
+            <h3>Förklara vad filflytten kräver.</h3>
+            <p>Under själva överföringssteget behövde folk veta när källfilerna inte fick ändras. Vissa tog det med ro, andra ville jobba vidare och hade betydligt mindre tålamod med pausen.</p>
+            <p>Det krävde både rak förklaring och förståelse för deras frustration. Den delen av projektet handlade om tålamod och kommunikation, inte bara teknik.</p>
+            <h3>Samarbeta med den lokala organisationen.</h3>
+            <p>De lokala IT-kontakterna var avgörande eftersom de kunde sitt eget bolag och sin sajt. Central IT gav riktning och gemensam plattform, men lokalkännedomen gjorde flytten genomförbar.</p>
+            <p>Jag kunde inte luta mig mot direkt chefsauktoritet över alla inblandade. Istället gällde det att tydliggöra kraven, lyssna på lokala förutsättningar och driva planen framåt tillsammans.</p>
+          </section>
+
+          <section id="migration-decisions" class="tech-section">
+            <div class="tech-eyebrow">04. När planen behövde ändras</div>
+            <h2>Serverhälsan kunde bli viktigare än schemat.</h2>
+            <p>Migreringen hängde ihop med livscykeln för de lokala servrarna. Vi behövde ta hänsyn till supportdatum och hårdvarans skick, inte bara det inplanerade datumet.</p>
+            <p>Ett bolag låg månader bort i planen, men ett lagringshaveri gjorde att vi inte kunde vänta. Vi fick ändra prioritet direkt och avgöra vad som behövde göras omedelbart.</p>
+            <p>Jag jobbade med projektledaren kring omläggningen: vad som skulle göras, hur och hur resten av schemat påverkades. Planen behövde anpassa sig efter infrastrukturens faktiska skick.</p>
+            <h3>Håll hela ändringen i blickfånget.</h3>
+            <p>Flytten av data hängde ihop med avvecklingen av den gamla hårdvaran. Kvarvarande beroenden behövde kartläggas innan servrarna stängdes ner.</p>
+            <p>Det var en av sakerna jag gillade med projektet: att arbeta i de tekniska detaljerna och samtidigt se hur besluten påverkade användare, andra team och nästa steg.</p>
+          </section>
+
+          <section id="execution" class="tech-section">
+            <div class="tech-eyebrow">05. Genomförande via ett team</div>
+            <h2>Jag byggde planen så att andra kunde utföra den.</h2>
+            <p>Jag kunde inte göra varje migrering själv. Teamet behövde en metod som alla kunde följa och bygga vidare på. Jag dokumenterade genomförandet så att besluten blev praktiska steg.</p>
+            <p>Det var något annat än att lösa en migrering på egen hand. Processen behövde vara begriplig för kollegor som tog nästa steg utan att jag stod bredvid.</p>
+            <p>När uppgifter saknades eller ett beroende ändrades lyfte jag in det direkt i PMO-samordningen istället för att låta teamet köra vidare på gamla antaganden.</p>
+            <p>Samma princip går igen i allt mitt infrastrukturarbete: organisationen ska inte bli beroende av att en enda person minns hur allt hänger ihop.</p>
+          </section>
+
+          <section id="evidence" class="tech-section">
+            <div class="tech-eyebrow">06. Överlämning och lärdomar</div>
+            <h2>Ta in teknikerna tidigare i projektet.</h2>
+            <p>En av de viktigaste lärdomarna var att projektledning och chefer inte har hela bilden från start. Tekniker måste vara med tidigt och ringa in omfattningen, särskilt när data, arbetssätt och äldre hårdvara skiljer sig mellan bolagen.</p>
+            <p>Jag lärde mig mycket om hur människor reagerar på förändring, hur mycket tålamod det kan kräva och hur viktigt det är att förstå jobbet bakom deras deadlines.</p>
+            <p>Jag var också nöjd med dokumentationen. Kollegor kunde jobba vidare enligt samma metod och planen tog även höjd för avvecklingen av de gamla servrarna.</p>
+            <p>Det är därför jag beskriver projektet som både utmanande och givande. Det förenade infrastruktur, verksamhet, projektsamordning och det praktiska ansvaret att få arbetet utfört av ett team.</p>
+          </section>
+
+          <p class="source-note">Jag kan inte publicera allt projektmaterial på grund av sekretessavtal, kundhänsyn och andra begränsningar.</p>
+
+          <!-- Related Navigation -->
+          <div class="grid sm:grid-cols-2 gap-4 pt-2 no-print"><a href="/sv/new-wave-infrastructure.html" class="surface-card surface-card-interactive p-5 flex flex-col justify-between gap-2"><span class="font-mono text-xs text-muted">Föregående fallstudie</span> <span class="font-display font-bold text-base text-ink flex items-center gap-2"><span class="font-mono text-accent">←</span><span>New Wave infrastruktur och plats-IT</span></span></a> <a href="/sv/physical-infrastructure.html" class="surface-card surface-card-interactive p-5 flex flex-col justify-between gap-2 sm:text-right"><span class="font-mono text-xs text-accent">Nästa fallstudie</span> <span class="font-display font-bold text-base text-ink flex items-center sm:justify-end gap-2"><span>Rack, kablage och Control4</span><span class="font-mono text-accent">→</span></span></a></div>
+      </div>
+    </section>
+    </div>
+  </main>
+
+  <al-site-footer></al-site-footer>
+
+
+</body></html>

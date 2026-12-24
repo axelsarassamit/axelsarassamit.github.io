@@ -1,0 +1,533 @@
+<!DOCTYPE html><html lang="zh-Hans" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Axel Loosme | IT 基础设施、运维与系统工程</title>
+  <meta name="description" content="Rikard Axel Loosme（Axel），常驻曼谷的瑞典 IT 基础设施与运维负责人。擅长 Proxmox VE、VMware、Jamf Pro、Intune、Microsoft 365、综合布线及 Python 自动化。">
+  <meta name="author" content="Rikard Axel Loosme">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#060a12">
+  <link rel="canonical" href="https://axelsarassamit.github.io/">
+  <meta property="og:site_name" content="Axel Loosme">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="Axel Loosme | IT 基础设施、运维与系统工程">
+  <meta property="og:description" content="从技术方案到稳定落地的系统。不走捷径，直击根因。">
+  <meta property="og:image" content="https://axelsarassamit.github.io/assets/og-banner.png">
+  <meta property="og:url" content="https://axelsarassamit.github.io/">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Axel Loosme | IT 基础设施、运维与系统工程">
+  <meta name="twitter:description" content="从技术方案到稳定落地的系统。不走捷径，直击根因。">
+  <meta name="twitter:image" content="https://axelsarassamit.github.io/assets/og-banner.png">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "https://axelsarassamit.github.io/#person",
+        "name": "Rikard Axel Loosme",
+        "alternateName": ["Axel Loosme", "axelsarassamit"],
+        "url": "https://axelsarassamit.github.io/",
+        "image": "https://axelsarassamit.github.io/assets/axel-portrait.jpg",
+        "jobTitle": "IT Infrastructure, Operations & Systems Engineering Lead",
+        "description": "Swedish IT infrastructure and operations lead in Bangkok working across Proxmox VE, VMware vSphere, Jamf Pro, Microsoft 365, structured cabling, and open-source automation.",
+        "email": "mailto:axel.sarassamit@gmail.com",
+        "nationality": "Swedish",
+        "homeLocation": {
+          "@type": "Place",
+          "name": "Bangkok, Thailand"
+        },
+        "sameAs": [
+          "https://github.com/axelsarassamit",
+          "https://www.linkedin.com/in/rikardloosme/"
+        ],
+        "knowsAbout": [
+          "IT Infrastructure",
+          "Proxmox VE",
+          "VMware vSphere",
+          "Jamf Pro",
+          "Microsoft Intune",
+          "Microsoft 365",
+          "Entra ID",
+          "FreeIPA",
+          "WireGuard",
+          "Ansible",
+          "Terraform",
+          "Zabbix",
+          "NetBox",
+          "Structured Cabling",
+          "Control4",
+          "Python Automation",
+          "Firebase",
+          "Applied AI Governance"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://axelsarassamit.github.io/#website",
+        "url": "https://axelsarassamit.github.io/",
+        "name": "Axel Loosme: Infrastructure, Systems & Engineering",
+        "description": "Portfolio, production infrastructure case studies, open-source tools, and interactive CV of Rikard Axel Loosme.",
+        "publisher": { "@id": "https://axelsarassamit.github.io/#person" },
+        "inLanguage": "en"
+      },
+      {
+        "@type": "ProfilePage",
+        "@id": "https://axelsarassamit.github.io/#profilepage",
+        "url": "https://axelsarassamit.github.io/",
+        "name": "Axel Loosme | IT Infrastructure, Operations & Systems Engineering",
+        "mainEntity": { "@id": "https://axelsarassamit.github.io/#person" },
+        "isPartOf": { "@id": "https://axelsarassamit.github.io/#website" }
+      }
+    ]
+  }
+  </script>
+  <script>
+    try { if (localStorage.getItem('axel_chassis_theme') === 'light') document.documentElement.classList.add('light'); } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="/assets/app.css?v=20261224c">
+  <script type="module" src="/assets/js/nav.js?v=20261224c"></script>
+
+  <!-- i18n-hreflang-start -->
+  <link rel="alternate" hreflang="en" href="https://axelsarassamit.github.io/" />
+  <link rel="alternate" hreflang="sv" href="https://axelsarassamit.github.io/sv/" />
+  <link rel="alternate" hreflang="th" href="https://axelsarassamit.github.io/th/" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://axelsarassamit.github.io/zh-hans/" />
+  <link rel="alternate" hreflang="zh-Hant" href="https://axelsarassamit.github.io/zh-hant/" />
+  <link rel="alternate" hreflang="x-default" href="https://axelsarassamit.github.io/" />
+  <!-- i18n-hreflang-end -->
+</head>
+<body>
+  <a class="skip-link" href="#top">跳至正文</a>
+  <al-site-header></al-site-header>
+
+  <main id="top" class="cad-page">
+    <div class="cad-frame">
+      <!-- 01 // ORIGINAL CANVA DIAGONAL-SPLIT × ONEQODE CAD HERO + NANO BANANA 3 RACK VISUAL -->
+      <section class="relative overflow-hidden bg-[#060a12] text-[#f5f2eb] cad-corners">
+        <al-hero-canvas class="absolute inset-0 pointer-events-none opacity-85"></al-hero-canvas>
+
+        <div class="relative z-10 grid lg:grid-cols-12 min-h-[540px] lg:min-h-[620px]">
+          <!-- Left Editorial Column (58%) -->
+          <div class="lg:col-span-7 px-4 sm:px-10 lg:px-14 py-8 sm:py-14 lg:py-16 flex flex-col justify-between gap-7 sm:gap-9">
+            <div class="space-y-5 sm:space-y-6">
+              <div class="inline-flex flex-wrap items-center gap-2 sm:gap-3 px-3 sm:px-3.5 py-1.5 bg-[#0b1220]/90 border border-[#5faab5]/30 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.12em] sm:tracking-[0.14em]"><span class="inline-flex items-center gap-2 text-[#f5f2eb]"><span class="status-dot"></span> <span>泰国曼谷（GMT+7）</span></span> <span class="hidden sm:inline text-white/25">|</span> <span class="text-[#dfb044] font-semibold">可立即到岗</span></div>
+
+              <div class="font-mono text-[11px] sm:text-xs uppercase tracking-[0.14em] text-[#5faab5]">IT 经理 · IT 负责人 · 基础设施经理</div>
+
+              <h1 class="font-display text-[34px] sm:text-5xl lg:text-[62px] font-bold leading-[1.01] tracking-[-0.03em] text-[#f5f2eb]">不走捷径，<br> <span class="text-[#ff3b42]">直击根因。</span></h1>
+
+              <!-- Signature Steel-Teal Architectural Rule + Seamless Portrait & Bio -->
+              <div class="max-w-2xl space-y-3 pt-1">
+                <div class="w-32 sm:w-40 h-[2px] bg-[#5faab5]"></div>
+                <p class="font-display text-lg sm:text-xl font-semibold text-[#5faab5] tracking-tight">从技术设计到稳定运行的系统。</p>
+                <div class="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-5 pt-1">
+                  <img src="/assets/axel-portrait.jpg" alt="Rikard Axel Loosme，IT 基础设施与运维负责人" width="144" height="144" referrerpolicy="no-referrer" class="portrait-seamless-dark w-28 h-28 sm:w-36 sm:h-36 shrink-0">
+                  <p class="text-sm sm:text-base text-[#9aa7b8] leading-relaxed">我是 Rikard Axel Loosme（Axel），一名常驻曼谷的瑞典 IT 基础设施与运维负责人。自 1996 年以来一直专注服务器、网络、终端与综合布线。无论是紧张预算下的两台 Proxmox 主机、Jamf Pro 纳管的约 500 台 Mac，还是机柜背后的每一根线缆，都做到整洁、有据可查、稳定运行。</p>
+                </div>
+                <div class="inline-flex flex-wrap items-center gap-2 px-3 py-1.5 bg-[#0b1220]/90 border border-[#5faab5]/35 font-mono text-[11px] sm:text-xs text-[#f5f2eb]"><span class="text-[#5faab5] font-semibold">工作许可 //</span> <span>新雇主将为我申请新的工作许可。</span></div>
+              </div>
+
+              <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3 pt-1">
+                <a href="/zh-hans/resume/" class="inline-flex items-center justify-center gap-2 px-4 sm:px-6 py-3 sm:py-3.5 rounded-[2px] bg-[#f5f2eb] text-[#060a12] text-xs sm:text-sm font-semibold hover:opacity-90 transition">
+                  <span>查看完整简历</span>
+                  <span class="font-mono">→</span>
+                </a>
+                <button id="contactHeroBtn" type="button" class="inline-flex items-center justify-center gap-2 px-4 sm:px-6 py-3 sm:py-3.5 rounded-[2px] border border-[#5faab5]/45 bg-[#0b1220]/70 text-[#f5f2eb] text-xs sm:text-sm font-medium hover:border-[#f5f2eb] hover:bg-white/10 transition cursor-pointer"><span>联系 Axel</span> <span class="font-mono">+</span></button>
+                <button id="copyEmailHero" type="button" class="col-span-2 sm:col-auto inline-flex items-center justify-center gap-2 px-3 py-2 border border-white/15 bg-black/35 font-mono text-xs text-[#9aa7b8] hover:text-white hover:border-[#dfb044] transition cursor-pointer"><span class="text-[#dfb044]">复制 //</span> <span>axel.sarassamit@gmail.com</span></button>
+              </div>
+            </div>
+
+            <!-- Signature 6-Column Hairline Quick-Jump Bar -->
+            <div class="border border-[#5faab5]/30 bg-[#5faab5]/25 backdrop-blur-sm grid grid-cols-2 sm:grid-cols-6 gap-px font-mono text-[10px] uppercase tracking-[0.12em]"><a href="/zh-hans/#topology" class="bg-[#0b1220] px-2.5 py-2.5 sm:py-3 text-[#5faab5] hover:bg-[#5faab5]/15 hover:text-[#f5f2eb] transition text-center font-semibold">拓扑图</a> <a href="/zh-hans/#how-i-lead" class="bg-[#0b1220] px-2.5 py-2.5 sm:py-3 text-[#dfb044] hover:bg-[#5faab5]/15 hover:text-[#f5f2eb] transition text-center font-semibold">领导方式</a> <a href="/zh-hans/infrastructure/" class="bg-[#0b1220] px-2.5 py-2.5 sm:py-3 text-[#f5f2eb] hover:bg-[#5faab5]/15 hover:text-[#5faab5] transition text-center">基础设施案例</a> <a href="/zh-hans/engineering/" class="bg-[#0b1220] px-2.5 py-2.5 sm:py-3 text-[#f5f2eb] hover:bg-[#5faab5]/15 hover:text-[#5faab5] transition text-center">产品与 AI</a> <a href="/zh-hans/resume/" class="bg-[#0b1220] px-2.5 py-2.5 sm:py-3 text-[#f5f2eb] hover:bg-[#5faab5]/15 hover:text-[#5faab5] transition text-center">简历与 CV</a> <a href="/zh-hans/lab/" class="bg-[#0b1220] px-2.5 py-2.5 sm:py-3 text-[#f5f2eb] hover:bg-[#5faab5]/15 hover:text-[#5faab5] transition text-center">GitHub Lab</a></div>
+          </div>
+
+          <!-- Right 11° Diagonally Clipped Nano Banana 3 Rack Showcase (42%) -->
+          <div class="lg:col-span-5 relative min-h-[250px] sm:min-h-[340px] lg:min-h-full diag-right overflow-hidden border-t lg:border-t-0 border-[#5faab5]/30">
+            <img src="/assets/nb-hero-rack.jpg" alt="精密企业级服务器机柜通道，配钢青色光纤与深红状态指示灯" referrerpolicy="no-referrer" class="absolute inset-0 w-full h-full object-cover object-center">
+            <div class="absolute inset-0 bg-gradient-to-t from-[#060a12]/90 via-[#060a12]/20 to-[#060a12]/40 pointer-events-none"></div>
+
+            <!-- Floating Frosted Telemetry Cards -->
+            <div class="relative z-10 h-full p-4 sm:p-8 lg:pl-14 grid grid-cols-2 items-end lg:flex lg:flex-col lg:justify-between gap-2.5 lg:gap-6">
+              <div class="frosted-kpi p-3 sm:p-4 lg:max-w-[260px] lg:self-end space-y-1 sm:space-y-1.5">
+                <div class="flex items-center justify-between gap-2 font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.12em] sm:tracking-[0.14em] text-[#5faab5]"><span>生产核心</span> <span class="status-dot"></span></div>
+                <div class="font-display font-bold text-xs sm:text-sm text-[#f5f2eb]">Proxmox VE · Jamf Pro · M365</div>
+                <div class="font-mono text-[10px] sm:text-[11px] text-[#9aa7b8]">77 台跨站点终端 · 约 500 台 Mac</div>
+              </div>
+
+              <div class="frosted-kpi p-3 sm:p-4 lg:max-w-[260px] lg:self-end border-l-2 border-l-[#e11d24] space-y-1 sm:space-y-1.5">
+                <div class="font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.12em] sm:tracking-[0.14em] text-[#dfb044]">活跃的 GitHub 与实验室</div>
+                <div class="font-display font-bold text-xs sm:text-sm text-[#f5f2eb]">Atomator · RideDeck · Axel AI</div>
+                <div class="font-mono text-[10px] sm:text-[11px] text-[#9aa7b8]">11 个公开仓库 · 实时数据</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4-Column Hairline Operational Metrics Strip (Context-Separated) -->
+        <div class="relative z-10 border-t border-white/12 bg-white/12">
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-px">
+            <div class="bg-[#080e1a] p-4 sm:p-6">
+              <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-[#5faab5]">01 // 经验</div>
+              <div class="font-display text-xl sm:text-3xl font-bold mt-1 tabular-nums text-[#f5f2eb]">始于 1996</div>
+              <div class="text-xs text-[#9aa7b8] mt-1">一线 IT、网络、硬件与系统实践</div>
+            </div>
+            <div class="bg-[#080e1a] p-4 sm:p-6">
+              <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-[#5faab5]">02 // MacOps 机群</div>
+              <div class="font-display text-xl sm:text-3xl font-bold mt-1 tabular-nums text-[#ff3b42]">约 500 台 Mac</div>
+              <div class="text-xs text-[#9aa7b8] mt-1">New Wave Jamf Pro 与 ABM 零接触部署体系</div>
+            </div>
+            <div class="bg-[#080e1a] p-4 sm:p-6">
+              <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-[#5faab5]">03 // 云迁移</div>
+              <div class="font-display text-xl sm:text-3xl font-bold mt-1 tabular-nums text-[#dfb044]">约 30 家子公司</div>
+              <div class="text-xs text-[#9aa7b8] mt-1">12 人 M365 与 Entra ID 团队（5,000+ 用户）</div>
+            </div>
+            <div class="bg-[#080e1a] p-4 sm:p-6">
+              <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-[#5faab5]">04 // Linux 多站点</div>
+              <div class="font-display text-xl sm:text-3xl font-bold mt-1 tabular-nums text-[#f5f2eb]">77 台终端</div>
+              <div class="text-xs text-[#9aa7b8] mt-1">Sweet Proxmox、FreeIPA 与 WireGuard（曼谷 + 华欣）</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02 // LIVE CAD TELEMETRY OSCILLOSCOPE + EXECUTIVE PROFILE + PLATFORM MARQUEE -->
+      <div class="cad-rule bg-[#060a12]">
+        <al-cad-scope variant="latency"></al-cad-scope>
+      </div>
+
+      <section class="cad-rule px-4 sm:px-10 lg:px-12 py-10 sm:py-12 bg-surface/50 space-y-6">
+        <div class="space-y-2 max-w-3xl">
+          <span class="eyebrow-box">管理概况</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-ink tracking-tight">两个互补方向，一种务实思维。</h2>
+          <p class="text-sm text-muted leading-relaxed">以上每项数据都对应特定雇主或项目，范围严格区分，绝不混为一谈。</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-5">
+          <article class="surface-card p-6 space-y-2 border-t-2 border-t-(--teal)">
+            <div class="font-mono text-[11px] uppercase tracking-[0.12em] text-teal">方向 01 // 领导力与运维</div>
+            <h3 class="font-display text-xl font-bold text-ink">IT 基础设施与运维领导</h3>
+            <p class="text-sm text-muted leading-relaxed">面向 IT 经理、IT 负责人与基础设施经理岗位。统筹可用性、故障响应、变更管控、文档、采购、供应商协调与成本核算，同时贴近硬件一线，确保交付经得起验证。</p>
+            <div class="font-mono text-xs text-dim pt-2 border-t border-line">Proxmox VE · VMware vSphere · Jamf Pro · Intune · M365 · FreeIPA · 备份与容灾</div>
+          </article>
+
+          <article class="surface-card p-6 space-y-2 border-t-2 border-t-(--gold)">
+            <div class="font-mono text-[11px] uppercase tracking-[0.12em] text-gold">方向 02 // AI 与系统工程</div>
+            <h3 class="font-display text-xl font-bold text-ink">应用 AI 与系统工程</h3>
+            <p class="text-sm text-muted leading-relaxed">围绕本地小语言模型、AIOps 日志分诊、编程智能体与人机协同审批开展务实探索，并结合机柜、供电、制冷、综合布线及供应商交付经验，支撑数据中心与机房落地。</p>
+            <div class="font-mono text-xs text-dim pt-2 border-t border-line">Ollama · LM Studio · MCP · Firebase RBAC · SHA-256 校验 · 站点调试交付</div>
+          </article>
+        </div>
+      </section>
+
+      <al-cad-ruler code="TOPO-01" label="INTERACTIVE INFRASTRUCTURE TOPOLOGY // LIVE NODE GRAPH" coords="CLICK NODES · SIMULATE FAILOVER"></al-cad-ruler>
+
+      <section id="topology" class="cad-rule px-4 sm:px-10 lg:px-12 py-12 sm:py-16 space-y-6">
+        <div class="space-y-2 max-w-3xl">
+          <span class="eyebrow-box text-teal">交互式拓扑</span>
+          <h2 class="font-display text-2xl sm:text-4xl font-bold text-ink tracking-tight">直观查看系统如何互联与故障转移。</h2>
+          <p class="text-sm text-muted leading-relaxed">可按环境筛选，点击任意节点查看权责与架构取舍，或模拟断开曼谷至华欣的 WireGuard 链路，观察本地故障转移副本如何自动接管。</p>
+        </div>
+        <al-infra-topology></al-infra-topology>
+      </section>
+
+      <div class="cad-rule py-4 bg-surface">
+        <div class="marquee-mask">
+          <div class="marquee-track font-mono text-xs uppercase tracking-[0.16em] text-muted"><span>Proxmox VE</span><span class="text-red-brand">•</span> <span>VMware vSphere</span><span class="text-teal">•</span> <span>Jamf Pro &amp; ABM</span><span class="text-red-brand">•</span> <span>Microsoft 365 &amp; Entra ID</span><span class="text-teal">•</span> <span>FreeIPA &amp; WireGuard</span><span class="text-red-brand">•</span> <span>Ansible &amp; Terraform</span><span class="text-teal">•</span> <span>Zabbix &amp; NetBox</span><span class="text-red-brand">•</span> <span>Control4 &amp; Fluke</span><span class="text-teal">•</span> <span>Proxmox VE</span><span class="text-red-brand">•</span> <span>VMware vSphere</span><span class="text-teal">•</span> <span>Jamf Pro &amp; ABM</span><span class="text-red-brand">•</span> <span>Microsoft 365 &amp; Entra ID</span><span class="text-teal">•</span> <span>FreeIPA &amp; WireGuard</span><span class="text-red-brand">•</span> <span>Ansible &amp; Terraform</span><span class="text-teal">•</span> <span>Zabbix &amp; NetBox</span><span class="text-red-brand">•</span> <span>Control4 &amp; Fluke</span><span class="text-teal">•</span></div>
+        </div>
+      </div>
+
+      <al-cad-ruler code="SEC-01" label="WHAT I DO // CORE DISCIPLINES" coords="BKK 13.7563° N · 100.5018° E"></al-cad-ruler>
+
+      <!-- 03 // WHAT I DO (3 NANO BANANA 3 STUDIO PLATES) -->
+      <section class="cad-rule">
+        <div class="px-4 py-6 sm:px-8 sm:py-7 lg:px-10 lg:py-8 space-y-2.5">
+          <span class="eyebrow-box">我做什么</span>
+          <h2 class="font-display text-[clamp(1.25rem,1.72vw,1.55rem)] font-bold leading-[1.2] tracking-[-0.025em] text-wrap">我搭建的基础设施要运行稳定、图纸清晰，而且在我离开后依然不会散架。</h2>
+        </div>
+
+        <div class="cad-rule grid md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-(--line)">
+          <article class="group px-4 py-7 sm:p-8 flex flex-col gap-5 bg-surface/40 hover:bg-surface/80 transition">
+            <div class="halftone-media aspect-[4/3] border border-line">
+              <img src="/assets/nb-compute-towers.jpg" alt="双塔式虚拟化服务器等轴剖面图，配钢青色电路与深红状态条" loading="lazy" referrerpolicy="no-referrer" class="w-full h-full object-cover group-hover:scale-[1.03] transition duration-500">
+            </div>
+            <div class="space-y-2">
+              <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-teal">01 // 全链路负责</div>
+              <h3 class="font-display text-xl font-bold tracking-tight">掌控整体架构。</h3>
+              <p class="text-sm text-muted leading-relaxed">我跨机柜、Proxmox、VMware、FreeIPA、Active Directory、Jamf Pro、Intune 和 Google Workspace 工作，让每个组件严丝合缝地协同。</p>
+            </div>
+          </article>
+
+          <article class="group px-4 py-7 sm:p-8 flex flex-col gap-5 bg-surface/40 hover:bg-surface/80 transition">
+            <div class="halftone-media aspect-[4/3] border border-line">
+              <img src="/assets/nb-cabling.jpg" alt="整齐梳理的哑光黑综合布线与光纤配线架，配钢青色 LED 与金色卡环" loading="lazy" referrerpolicy="no-referrer" class="w-full h-full object-cover group-hover:scale-[1.03] transition duration-500">
+            </div>
+            <div class="space-y-2">
+              <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-gold">02 // 线缆与记录</div>
+              <h3 class="font-display text-xl font-bold tracking-tight">每根线都清楚去向。</h3>
+              <p class="text-sm text-muted leading-relaxed">我习惯先在纸上规划，用 Fluke 和 SignalTEK 测试线缆并标记每个端口。我将站点记录从 Excel 迁入 NetBox 与 BookStack，让任何人接手都不用靠猜。</p>
+            </div>
+          </article>
+
+          <article class="group px-4 py-7 sm:p-8 flex flex-col gap-5 bg-surface/40 hover:bg-surface/80 transition">
+            <div class="halftone-media aspect-[4/3] border border-line">
+              <img src="/assets/nb-telemetry.jpg" alt="碳纤维与枪灰色精密遥测模块，配金色刻度环、深红指针与钢青色走线" loading="lazy" referrerpolicy="no-referrer" class="w-full h-full object-cover group-hover:scale-[1.03] transition duration-500">
+            </div>
+            <div class="space-y-2">
+              <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-red-brand">03 // 可重复工作</div>
+              <h3 class="font-display text-xl font-bold tracking-tight">让重复工作自动化。</h3>
+              <p class="text-sm text-muted leading-relaxed">我不会整天手工修同一批机器。通过 Ansible、Terraform、零接触 ABM 和自研开源脚本，让日常运维保持稳定可重复。</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <div class="cad-hatch"></div>
+
+      <!-- 04 // INTERACTIVE 50/50 CAD TELEMETRY STAGE (HOW I WORK) -->
+      <section class="cad-rule">
+        <div class="grid lg:grid-cols-12 items-start">
+          <div class="lg:col-span-5 px-4 py-10 sm:p-10 lg:p-12 space-y-6 lg:border-r border-line">
+            <span class="eyebrow-box text-gold">我的工作方式</span>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold leading-[1.08] tracking-[-0.025em]">从墙里的网线到保持系统运转的脚本，我都亲手参与。</h2>
+            <div><a href="/zh-hans/infrastructure/" class="btn-ghost text-xs font-mono uppercase tracking-wider"><span>阅读案例研究</span> <span>→</span></a></div>
+
+            <div id="cadPillars" class="pt-4">
+              <div class="pillar-item" role="button" tabindex="0" aria-pressed="true" data-stage-idx="0" data-active="true">
+                <div class="flex items-center justify-between gap-2">
+                  <h3 class="font-display text-lg font-bold">01 // 服务器与虚拟化</h3>
+                  <span data-pillar-tag="" class="font-mono text-[10px] uppercase tracking-widest text-teal">计算层</span>
+                </div>
+                <p class="pillar-desc text-sm text-muted leading-relaxed mt-2">围绕业务需求与预算搭建系统，涵盖 Proxmox VE、VMware vSphere/ESXi、Dell PowerEdge、FreeIPA 与 Active Directory。我会实际演练 Arcserve 恢复，而不是只看备份任务显示成功。</p>
+                <div class="pillar-bar"><div class="pillar-bar-fill"></div></div>
+              </div>
+
+              <div class="pillar-item" role="button" tabindex="0" aria-pressed="false" data-stage-idx="1" data-active="false">
+                <div class="flex items-center justify-between gap-2">
+                  <h3 class="font-display text-lg font-bold text-muted">02 // 网络、站点与布线</h3>
+                  <span data-pillar-tag="" class="font-mono text-[10px] uppercase tracking-widest text-dim">网络层</span>
+                </div>
+                <p class="pillar-desc hidden text-sm text-muted leading-relaxed mt-2">通过 WireGuard VPN 与本地故障转移连接多站点，规划 VLAN 隔离并配置 Palo Alto、Aruba 与 Meraki；需要时也会亲自完成铜缆、光纤与 Control4 安装调试。</p>
+                <div class="pillar-bar"><div class="pillar-bar-fill"></div></div>
+              </div>
+
+              <div class="pillar-item" role="button" tabindex="0" aria-pressed="false" data-stage-idx="2" data-active="false">
+                <div class="flex items-center justify-between gap-2">
+                  <h3 class="font-display text-lg font-bold text-muted">03 // 终端、机群与 AI 工具</h3>
+                  <span data-pillar-tag="" class="font-mono text-[10px] uppercase tracking-widest text-dim">自动化</span>
+                </div>
+                <p class="pillar-desc hidden text-sm text-muted leading-relaxed mt-2">我从零搭建了 New Wave 面向约 500 台 Mac 的 Jamf Pro 与 Apple Business Manager 体系，带领 10 人 KACE 转 Intune Windows MDM 迁移团队，并开发开源 Linux 机群工具、Android 应用与 AI 工作流。</p>
+                <div class="pillar-bar"><div class="pillar-bar-fill"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 px-4 pb-10 sm:p-10 lg:p-12 lg:sticky lg:top-24">
+            <al-cad-stage id="cadStage"></al-cad-stage>
+          </div>
+        </div>
+      </section>
+
+      <!-- HOW I LEAD -->
+      <section id="how-i-lead" class="cad-rule px-4 sm:px-10 lg:px-12 py-12 sm:py-16 space-y-6 bg-surface/40">
+        <div class="space-y-2 max-w-3xl">
+          <span class="eyebrow-box text-gold">我的领导方式</span>
+          <h2 class="font-display text-2xl sm:text-4xl font-bold leading-[1.08] tracking-[-0.025em] text-ink">团队、供应商、优先级，以及冷静应对故障。</h2>
+          <p class="text-sm text-muted leading-relaxed">我会清楚区分哪些是自己亲手搭建，哪些是带领团队交付。以下每一条都来自真实可核实的履历。</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-5">
+          <article class="surface-card p-6 space-y-2 border-t-2 border-t-(--teal)">
+            <div class="font-mono text-[11px] uppercase tracking-[0.14em] text-teal">01 // 团队</div>
+            <h3 class="font-display text-lg font-bold text-ink">项目统筹与人员管理</h3>
+            <p class="text-sm text-muted leading-relaxed">在 New Wave Group，我组建并带领了 2 至 3 人的 MacOps 团队、12 人的 M365 迁移团队、10 人的 KACE 转 Intune 团队，以及 2 人的备份团队。在 LOBIC Solutions AB，我正式承担现场技术员的人员管理职责。</p>
+          </article>
+
+          <article class="surface-card p-6 space-y-2 border-t-2 border-t-(--gold)">
+            <div class="font-mono text-[11px] uppercase tracking-[0.14em] text-gold">02 // 采购与供应商</div>
+            <h3 class="font-display text-lg font-bold text-ink">采购、供应商协调与成本核算</h3>
+            <p class="text-sm text-muted leading-relaxed">在 New Wave Group 负责硬件与布线采购谈判；在 LOBIC Solutions AB 全面负责从平面图到调试交付阶段的采购、供应商协调、BOM 成本核算以及分包商交接验收。</p>
+          </article>
+
+          <article class="surface-card p-6 space-y-2 border-t-2 border-t-(--teal)">
+            <div class="font-mono text-[11px] uppercase tracking-[0.14em] text-teal">03 // 优先级</div>
+            <h3 class="font-display text-lg font-bold text-ink">业务影响优先</h3>
+            <p class="text-sm text-muted leading-relaxed">创意画册截稿、酒店入住办理和仓库打标不会等人。我按业务影响排序工作，在 SysAid 中追踪变更，并在紧急故障稳住后彻底排查根因。</p>
+          </article>
+
+          <article class="surface-card p-6 space-y-2 border-t-2 border-t-(--red)">
+            <div class="font-mono text-[11px] uppercase tracking-[0.14em] text-red-brand">04 // 故障处置</div>
+            <h3 class="font-display text-lg font-bold text-ink">New Wave 机房制冷故障</h3>
+            <p class="text-sm text-muted leading-relaxed">某机房空调失效时，我作为 New Wave 应急团队成员到场处置。事后我们修订了应急流程并补齐了机房环境监控，让今后的响应不再依赖个人记忆。</p>
+          </article>
+        </div>
+      </section>
+
+      <al-cad-ruler code="SEC-03" label="LIVE SYSTEM BLUEPRINTS // INTERACTIVE CAD DRAFTING BOARD" coords="SCALE 1:1 // 60FPS VECTOR"></al-cad-ruler>
+
+      <!-- 05 // INTERACTIVE 4-BLUEPRINT CAD DRAFTING BOARD -->
+      <section id="blueprints" class="cad-rule px-4 sm:px-10 lg:px-12 py-12 sm:py-16 space-y-8 bg-surface/50">
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <div class="space-y-3 max-w-2xl">
+            <span class="eyebrow-box text-red-brand">动态 CAD 蓝图</span>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold leading-[1.08] tracking-[-0.025em]">动态审视真实系统架构。</h2>
+            <p class="text-sm text-muted leading-relaxed">可在四张源自真实生产系统的动态工程原理图之间切换。将鼠标移过蓝图视口即可平移 CAD 投影并追踪活动链路。</p>
+          </div>
+          <div class="flex flex-wrap gap-2"><a href="/zh-hans/infrastructure/" class="btn-ghost text-xs font-mono uppercase tracking-wider">基础设施规格 →</a> <a href="/zh-hans/lab/" class="btn-ghost text-xs font-mono uppercase tracking-wider">打开 GitHub Lab →</a></div>
+        </div>
+
+        <al-cad-blueprint></al-cad-blueprint>
+      </section>
+
+      <div class="cad-hatch"></div>
+
+      <!-- APPLIED AI & HUMAN-IN-THE-LOOP GOVERNANCE FLOW -->
+      <section id="ai-flow" class="cad-rule px-4 sm:px-10 lg:px-12 py-12 sm:py-16 space-y-6 bg-surface/40">
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <div class="space-y-2 max-w-3xl">
+            <span class="eyebrow-box text-gold">应用 AI 与治理</span>
+            <h2 class="font-display text-2xl sm:text-4xl font-bold text-ink tracking-tight">把 AI 工具当作真实基础设施来治理。</h2>
+            <p class="text-sm text-muted leading-relaxed">在下方运行一次模拟变更请求，查看本地 SLM、编程智能体、RBAC 和 SHA-256 校验如何将最终签核权交回给人工。</p>
+          </div>
+          <a href="/zh-hans/engineering/" class="btn-ghost text-xs font-mono uppercase tracking-wider">打开工程板块 →</a>
+        </div>
+
+        <al-ai-flow></al-ai-flow>
+        <al-cad-matrix variant="pipeline"></al-cad-matrix>
+      </section>
+
+      <div class="cad-hatch"></div>
+
+      <!-- 06 // LEAN 4-PORTAL ROUTING GRID -->
+      <section id="systems" class="cad-rule px-4 sm:px-10 lg:px-12 py-12 sm:py-16 space-y-8">
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <div class="space-y-2">
+            <div class="eyebrow-box">工程入口</div>
+            <h2 class="font-display text-2xl sm:text-4xl font-bold text-ink tracking-tight">选择系统领域</h2>
+          </div>
+          <p class="font-mono text-xs text-muted">在任意页面按下 <kbd class="px-1.5 py-0.5 border border-line bg-elevated text-gold">Ctrl/⌘ + K</kbd>，即可直达任意仓库或系统。</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6">
+          <a href="/zh-hans/infrastructure/" class="group surface-card surface-card-interactive overflow-hidden flex flex-col">
+            <div class="aspect-[16/9] halftone-media border-b border-line">
+              <img src="/assets/rack-build-02.jpg" alt="结构化数据中心布线与企业级机柜建设" loading="lazy" referrerpolicy="no-referrer" class="w-full h-full object-cover group-hover:scale-[1.03] transition duration-300">
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between gap-4">
+              <div class="space-y-2">
+                <div class="font-mono text-[11px] uppercase tracking-[0.14em] text-teal">数据中心 · Proxmox · M365 · Jamf MDM</div>
+                <h3 class="font-display text-xl font-bold text-ink group-hover:text-red-brand transition">企业级基础设施</h3>
+                <p class="text-sm text-muted leading-relaxed">可筛选索引，涵盖 Sweet Communication、New Wave Group、30 家子公司 M365 迁移，以及带前后对比滑块和架构抽屉的物理机柜建设。</p>
+              </div>
+              <span class="font-mono text-xs font-semibold text-gold">进入基础设施 →</span>
+            </div>
+          </a>
+
+          <article class="group surface-card surface-card-interactive overflow-hidden flex flex-col">
+            <a href="/zh-hans/engineering/" class="aspect-[16/9] bg-[#070d17] border-b border-line p-2 flex items-center justify-center overflow-hidden">
+              <img src="/assets/engineering/pathops-approvals.webp" alt="PathOps RBAC 员工审批工作区" loading="lazy" referrerpolicy="no-referrer" class="max-w-full max-h-full w-auto h-auto object-contain group-hover:scale-[1.02] transition duration-300">
+            </a>
+            <div class="p-6 flex-1 flex flex-col justify-between gap-4">
+              <div class="space-y-2">
+                <div class="font-mono text-[11px] uppercase tracking-[0.14em] text-teal">PathMove · PathOps · PathAssure · Pictalune</div>
+                <a href="/zh-hans/engineering/" class="block">
+                  <h3 class="font-display text-xl font-bold text-ink group-hover:text-red-brand transition">产品与 AI 系统</h3>
+                </a>
+                <p class="text-sm text-muted leading-relaxed">涵盖处于本地/模拟器开发阶段的 PathMove &amp; PathOps、已上线的 PathAssure 应用、Pictalune 以及带人机协同审批边界的本地 SLM 架构总览。</p>
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-line font-mono text-xs">
+                <a href="/zh-hans/engineering/" class="font-semibold text-gold hover:underline">进入工程与 AI →</a>
+                <div class="flex items-center gap-2.5"><a href="/zh-hans/pathmove/" class="text-teal hover:underline">PathMove</a> <span class="text-dim">/</span> <a href="/zh-hans/pathops/" class="text-teal hover:underline">PathOps</a> <span class="text-dim">/</span> <a href="/zh-hans/pathassure/" class="text-teal hover:underline">PathAssure</a></div>
+              </div>
+            </div>
+          </article>
+
+          <a href="/zh-hans/lab/" class="group surface-card surface-card-interactive overflow-hidden flex flex-col">
+            <div class="aspect-[16/9] bg-[#070d17] border-b border-line p-2 flex items-center justify-center overflow-hidden">
+              <img src="/assets/ridedeck/yamaha-dark-landscape.webp" alt="RideDeck for Yamaha 真实仪表盘界面" loading="lazy" referrerpolicy="no-referrer" class="max-w-full max-h-full w-auto h-auto object-contain group-hover:scale-[1.02] transition duration-300">
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between gap-4">
+              <div class="space-y-2">
+                <div class="font-mono text-[11px] uppercase tracking-[0.14em] text-teal">Atomator · Calculus Pro · TZClock · RideDeck · Axel AI</div>
+                <h3 class="font-display text-xl font-bold text-ink group-hover:text-red-brand transition">开源与 GitHub Lab</h3>
+                <p class="text-sm text-muted leading-relaxed">收录 <span class="font-mono text-ink">github.com/axelsarassamit</span> 的全部公开仓库，展示未经修改的真实应用界面、实时 GitHub 数据以及 RideDeck 设备切换器。</p>
+              </div>
+              <span class="font-mono text-xs font-semibold text-gold">进入 GitHub Lab →</span>
+            </div>
+          </a>
+
+          <a href="/zh-hans/resume/" class="group surface-card surface-card-interactive overflow-hidden flex flex-col">
+            <div class="aspect-[16/9] bg-elevated border-b border-line p-6 flex flex-col justify-between">
+              <div class="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.14em] text-teal"><span>1996 至 2026</span> <span class="text-gold">17 项核实认证</span></div>
+              <div class="grid grid-cols-3 gap-3">
+                <div class="p-3 bg-surface border border-line">
+                  <div class="font-display text-xl font-bold tabular-nums text-red-brand">10</div>
+                  <div class="font-mono text-[11px] text-muted">TryHackMe</div>
+                </div>
+                <div class="p-3 bg-surface border border-line">
+                  <div class="font-display text-xl font-bold tabular-nums text-ink">5</div>
+                  <div class="font-mono text-[11px] text-muted">网络与 AV</div>
+                </div>
+                <div class="p-3 bg-surface border border-line">
+                  <div class="font-display text-xl font-bold tabular-nums text-gold">C1</div>
+                  <div class="font-mono text-[11px] text-muted">BEC · 880 TOEIC</div>
+                </div>
+              </div>
+              <div class="font-mono text-[11px] text-dim">SEC0 · SEC1 · SAL1 · SAL2 · AI Security · Defending Azure · Control4 Tech 1</div>
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between gap-4">
+              <div class="space-y-2">
+                <div class="font-mono text-[11px] uppercase tracking-[0.14em] text-teal">管理摘要 / 完整技术栈切换 · A4 打印简历</div>
+                <h3 class="font-display text-xl font-bold text-ink group-hover:text-red-brand transition">交互式简历与认证</h3>
+                <p class="text-sm text-muted leading-relaxed">清晰区分 Sweet Communication、New Wave Group 与 LOBIC Solutions AB 的工作范围，并提供可直接打印的 A4 白头竖版简历样式。</p>
+              </div>
+              <span class="font-mono text-xs font-semibold text-gold">打开交互式简历 →</span>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- 06 // ENDORSEMENTS -->
+      <section id="endorsements" class="cad-rule bg-surface px-4 sm:px-10 lg:px-12 py-12 sm:py-16 space-y-6">
+        <div class="space-y-2">
+          <div class="eyebrow-box text-gold">同事推荐</div>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-ink">来自共事过的同事</h2>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6">
+          <figure class="p-6 bg-canvas border border-line border-t-2 border-t-(--teal) flex flex-col justify-between gap-4">
+            <blockquote class="text-base text-ink leading-relaxed">“Rikard 在基础设施领域具备极高的专业能力，能够带领团队，态度积极且乐于学习。”</blockquote>
+            <figcaption class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-muted pt-3 border-t border-line"><span><strong class="text-ink">Virpi Andersson</strong> · IT 项目经理 / 业务分析师</span> <a href="https://www.linkedin.com/in/rikardloosme/details/recommendations/" target="_blank" rel="noopener noreferrer" class="text-gold hover:underline">LinkedIn ↗</a></figcaption>
+          </figure>
+
+          <figure class="p-6 bg-canvas border border-line border-t-2 border-t-(--red) flex flex-col justify-between gap-4">
+            <blockquote class="text-base text-ink leading-relaxed">“我非常推荐 Rikard 负责日常 IT 支持工作。”</blockquote>
+            <figcaption class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-muted pt-3 border-t border-line"><span><strong class="text-ink">Thomas Nord</strong> · 创意总监，KANSO SPORTS</span> <a href="https://www.linkedin.com/in/rikardloosme/details/recommendations/" target="_blank" rel="noopener noreferrer" class="text-gold hover:underline">LinkedIn ↗</a></figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <al-cad-ruler code="SEC-05" label="TECHNOLOGY &amp; VENDOR ECOSYSTEM // PRODUCTION STACK" coords="16 VERIFIED PLATFORMS"></al-cad-ruler>
+
+      <!-- 08 // ENTERPRISE TECHNOLOGY & VENDOR LOGO MATRIX -->
+      <al-cad-ecosystem></al-cad-ecosystem>
+    </div>
+  </main>
+
+  <al-site-footer></al-site-footer>
+
+  <script type="module">
+    import { openContact } from '/assets/js/nav.js?v=20261224c';
+    import { EMAIL, copyText } from '/assets/js/theme.js';
+    import { initCadPillars } from '/assets/js/cad-stage.js?v=20261224c';
+    import '/assets/js/cad-graphics.js?v=20261224c';
+    import '/assets/js/diagrams.js?v=20261224c';
+
+    document.getElementById('contactHeroBtn')?.addEventListener('click', openContact);
+    document.getElementById('copyEmailHero')?.addEventListener('click', () => copyText(EMAIL, 'Email copied'));
+    initCadPillars('#cadPillars', 'cadStage');
+  </script>
+
+
+</body></html>

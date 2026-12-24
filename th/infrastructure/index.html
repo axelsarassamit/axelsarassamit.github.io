@@ -1,0 +1,199 @@
+<!DOCTYPE html><html lang="th" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>การส่งมอบโครงสร้างพื้นฐานระดับองค์กร | Axel Loosme</title>
+  <meta name="description" content="กรณีศึกษาโครงสร้างพื้นฐานไอทีระดับใช้งานจริงที่ผมสร้างและส่งมอบในสวีเดนและไทย ทั้ง Proxmox VE, VMware vSphere, Jamf Pro MacOps, การย้ายระบบ Microsoft 365, การเดินสายสัญญาณแบบมีโครงสร้าง และ Control4">
+  <meta name="author" content="Rikard Axel Loosme">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#060a12">
+  <link rel="canonical" href="https://axelsarassamit.github.io/infrastructure/">
+  <meta property="og:site_name" content="Axel Loosme">
+  <meta property="og:locale" content="th_TH">
+  <meta property="og:title" content="การส่งมอบโครงสร้างพื้นฐานระดับองค์กร | Axel Loosme">
+  <meta property="og:description" content="กรณีศึกษาโครงสร้างพื้นฐานจริงในสวีเดนและไทย: Proxmox VE, VMware, Jamf Pro, การย้ายระบบ Microsoft 365 และการเดินสายสัญญาณแบบมีโครงสร้าง">
+  <meta property="og:image" content="https://axelsarassamit.github.io/assets/rack-build-02.jpg">
+  <meta property="og:url" content="https://axelsarassamit.github.io/infrastructure/">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="การส่งมอบโครงสร้างพื้นฐานระดับองค์กร | Axel Loosme">
+  <meta name="twitter:description" content="กรณีศึกษาโครงสร้างพื้นฐานจริงในสวีเดนและไทย: Proxmox VE, VMware, Jamf Pro, M365 และการเดินสายสัญญาณ">
+  <meta name="twitter:image" content="https://axelsarassamit.github.io/assets/rack-build-02.jpg">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "Enterprise Infrastructure Delivery | Axel Loosme",
+    "url": "https://axelsarassamit.github.io/infrastructure/",
+    "description": "Production IT infrastructure case studies built, migrated, documented, and handed over by Rikard Axel Loosme across Sweden and Thailand.",
+    "author": {
+      "@type": "Person",
+      "name": "Rikard Axel Loosme",
+      "url": "https://axelsarassamit.github.io/"
+    }
+  }
+  </script>
+  <script>
+    try { if (localStorage.getItem('axel_chassis_theme') === 'light') document.documentElement.classList.add('light'); } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="/assets/app.css?v=20261224c">
+  <script type="module" src="/assets/js/nav.js?v=20261224c"></script>
+
+  <!-- i18n-hreflang-start -->
+  <link rel="alternate" hreflang="en" href="https://axelsarassamit.github.io/infrastructure/" />
+  <link rel="alternate" hreflang="sv" href="https://axelsarassamit.github.io/sv/infrastructure/" />
+  <link rel="alternate" hreflang="th" href="https://axelsarassamit.github.io/th/infrastructure/" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://axelsarassamit.github.io/zh-hans/infrastructure/" />
+  <link rel="alternate" hreflang="zh-Hant" href="https://axelsarassamit.github.io/zh-hant/infrastructure/" />
+  <link rel="alternate" hreflang="x-default" href="https://axelsarassamit.github.io/infrastructure/" />
+  <!-- i18n-hreflang-end -->
+</head>
+<body>
+  <a class="skip-link" href="#main">ข้ามไปยังเนื้อหาหลัก</a>
+  <al-site-header></al-site-header>
+
+  <main id="main" class="cad-page">
+    <div class="cad-frame px-4 sm:px-8 lg:px-10 pb-12 pt-10 sm:pt-14 space-y-12">
+    <header class="grid lg:grid-cols-12 gap-8 items-center">
+      <div class="lg:col-span-6 space-y-4">
+        <div class="flex items-center gap-2 text-xs font-mono text-muted"><a href="/th/" class="text-accent hover:underline">หน้าหลัก</a> <span aria-hidden="true">/</span> <span>โครงสร้างพื้นฐานระดับองค์กร</span></div>
+        <h1 class="text-3xl sm:text-5xl font-bold text-ink leading-[1.08]">การส่งมอบงานระดับองค์กรและกรณีศึกษา</h1>
+        <p class="text-base text-muted leading-relaxed">ระบบใช้งานจริงที่ผมติดตั้ง ย้ายระบบ จัดทำเอกสาร และส่งมอบในสวีเดนและไทย กรองตามหมวดหมู่หรือคลิกที่เทคโนโลยีเพื่อดูวิธีดูแลงานจริง</p>
+      </div>
+      <div class="lg:col-span-6">
+        <al-cad-scope variant="elevation"></al-cad-scope>
+      </div>
+    </header>
+
+    <al-cad-ruler code="INFRA-01" label="PRODUCTION CASE STUDIES // SWEDEN &amp; THAILAND" coords="PROXMOX · VMWARE · JAMF · M365"></al-cad-ruler>
+
+    <!-- Interactive Category Filter -->
+    <section class="space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div id="infraFilters" class="segmented-bar" role="group" aria-label="กรองกรณีศึกษาโครงสร้างพื้นฐาน">
+          <button type="button" data-cat="all" aria-pressed="true" class="seg-btn cursor-pointer">ทั้งหมด (4)</button>
+          <button type="button" data-cat="cabling" aria-pressed="false" class="seg-btn cursor-pointer">ศูนย์ข้อมูลและการเดินสาย</button>
+          <button type="button" data-cat="proxmox" aria-pressed="false" class="seg-btn cursor-pointer">ระบบเสมือนและ Proxmox</button>
+          <button type="button" data-cat="m365" aria-pressed="false" class="seg-btn cursor-pointer">การยืนยันตัวตนและ M365</button>
+          <button type="button" data-cat="jamf" aria-pressed="false" class="seg-btn cursor-pointer">Apple และ Jamf MDM</button>
+        </div>
+        <span id="infraCount" class="font-mono text-xs text-muted tabular-nums">กำลังแสดง 4 กรณีศึกษา</span>
+      </div>
+
+      <div id="infraGrid" class="grid md:grid-cols-2 gap-6">
+        <!-- Sweet Communication -->
+        <article data-cats="proxmox m365" class="surface-card surface-card-interactive overflow-hidden flex flex-col">
+          <a href="/th/sweet-infrastructure.html" class="block aspect-[16/10] bg-slate-900 overflow-hidden border-b border-line">
+            <img src="/assets/rack-build-06-masked.webp" alt="การเดินสายด้านหลังตู้แร็คแบบมีโครงสร้างและโครงสร้างพื้นฐานฮาร์ดแวร์" loading="lazy" referrerpolicy="no-referrer" class="w-full h-full object-cover hover:scale-[1.02] transition duration-300">
+          </a>
+          <div class="p-6 flex-1 flex flex-col justify-between gap-5">
+            <div class="space-y-2.5">
+              <div class="flex flex-wrap items-center gap-2 text-xs font-mono text-muted"><span class="text-accent">ระบบเสมือนและ Linux</span> <span aria-hidden="true">·</span> <span>ก.ย. 2025 ถึง ก.พ. 2026</span> <span aria-hidden="true">·</span> <span>กรุงเทพฯ และหัวหิน</span></div>
+              <h2 class="text-xl font-bold text-ink"><a href="/th/sweet-infrastructure.html" class="hover:text-accent transition">Sweet Communication: ระบบหลัก Proxmox และ FreeIPA สองเมือง</a></h2>
+              <p class="text-sm text-muted leading-relaxed">เปลี่ยนพีซีเดิมสองเครื่องให้เป็นโฮสต์ Proxmox VE รองรับอุปกรณ์ 77 เครื่อง (กรุงเทพฯ 61 หัวหิน 16) พร้อมระบบยืนยันตัวตน FreeIPA ระบบ WireGuard เชื่อมต่อสาขาพร้อมสลับทำงานสำรอง ระบบติดตาม Zabbix และระบบอัตโนมัติ Ansible/Semaphore</p>
+            </div>
+            <div class="pt-4 border-t border-line flex items-center justify-between gap-3"><span class="font-mono text-xs text-dim">Proxmox · FreeIPA · WireGuard · Zabbix</span> <a href="/th/sweet-infrastructure.html" class="text-sm font-semibold text-accent whitespace-nowrap">อ่านบันทึก →</a></div>
+          </div>
+        </article>
+
+        <!-- New Wave Group -->
+        <article data-cats="jamf proxmox cabling" class="surface-card surface-card-interactive overflow-hidden flex flex-col">
+          <a href="/th/new-wave-infrastructure.html" class="block aspect-[16/10] bg-slate-900 overflow-hidden border-b border-line">
+            <img src="/assets/network-patching-01-masked.webp" alt="การจัดระเบียบสวิตช์และแผงแพตช์แบบมีโครงสร้าง" loading="lazy" referrerpolicy="no-referrer" class="w-full h-full object-cover hover:scale-[1.02] transition duration-300">
+          </a>
+          <div class="p-6 flex-1 flex flex-col justify-between gap-5">
+            <div class="space-y-2.5">
+              <div class="flex flex-wrap items-center gap-2 text-xs font-mono text-muted"><span class="text-accent">Apple MDM และไอทีประจำสาขา</span> <span aria-hidden="true">·</span> <span>ม.ค. 2023 ถึง ก.พ. 2025</span> <span aria-hidden="true">·</span> <span>สวีเดนและเบเนลักซ์</span></div>
+              <h2 class="text-xl font-bold text-ink"><a href="/th/new-wave-infrastructure.html" class="hover:text-accent transition">New Wave Group: Jamf Pro MacOps และการดูแลหลายสาขา</a></h2>
+              <p class="text-sm text-muted leading-relaxed">วางระบบ Jamf Pro และ Apple Business Manager แบบไร้การสัมผัสตั้งแต่เริ่มต้น (~500 Macs) จัดตั้งทีม MacOps ดูแลศูนย์ข้อมูล VMware ที่ Kosta ซ้อมกู้คืน Arcserve โรงแรม Kosta Boda Art Hotel และ CRAFT Arena</p>
+            </div>
+            <div class="pt-4 border-t border-line flex items-center justify-between gap-3"><span class="font-mono text-xs text-dim">Jamf Pro · VMware ESXi · Palo Alto · Aruba</span> <a href="/th/new-wave-infrastructure.html" class="text-sm font-semibold text-accent whitespace-nowrap">อ่านบันทึก →</a></div>
+          </div>
+        </article>
+
+        <!-- Microsoft 365 Migration -->
+        <article data-cats="m365" class="surface-card surface-card-interactive overflow-hidden flex flex-col">
+          <a href="/th/microsoft365-migration.html" class="block aspect-[16/10] bg-slate-900 overflow-hidden border-b border-line">
+            <img src="/assets/nb-compute-towers.jpg" alt="ระบบเสมือนระดับองค์กรและโครงสร้างพื้นฐานการย้ายระบบขึ้นคลาวด์" loading="lazy" referrerpolicy="no-referrer" class="w-full h-full object-cover hover:scale-[1.02] transition duration-300">
+          </a>
+          <div class="p-6 flex-1 flex flex-col justify-between gap-5">
+            <div class="space-y-2.5">
+              <div class="flex flex-wrap items-center gap-2 text-xs font-mono text-muted"><span class="text-accent">การยืนยันตัวตนและการย้ายขึ้นคลาวด์</span> <span aria-hidden="true">·</span> <span>2023 ถึง 2025</span> <span aria-hidden="true">·</span> <span>~30 บริษัทย่อย</span></div>
+              <h2 class="text-xl font-bold text-ink"><a href="/th/microsoft365-migration.html" class="hover:text-accent transition">การย้ายระบบ Microsoft 365, SharePoint และ Entra ID</a></h2>
+              <p class="text-sm text-muted leading-relaxed">นำทีมย้ายระบบ M365 จำนวน 12 คน และทีมย้าย Windows MDM จาก KACE ไป Intune จำนวน 10 คน ครอบคลุมผู้ใช้ 5,000+ คน โดยจัดลำดับการปลดระวางเซิร์ฟเวอร์เดิมให้สอดคล้องกับกำหนดส่งงบการเงินและแคตตาล็อกของทีมครีเอทีฟ</p>
+            </div>
+            <div class="pt-4 border-t border-line flex items-center justify-between gap-3"><span class="font-mono text-xs text-dim">Entra ID · SharePoint · OneDrive · Intune</span> <a href="/th/microsoft365-migration.html" class="text-sm font-semibold text-accent whitespace-nowrap">อ่านบันทึก →</a></div>
+          </div>
+        </article>
+
+        <!-- Physical Infrastructure -->
+        <article data-cats="cabling" class="surface-card surface-card-interactive overflow-hidden flex flex-col">
+          <a href="/th/physical-infrastructure.html" class="block aspect-[16/10] bg-slate-900 overflow-hidden border-b border-line">
+            <img src="/assets/rack-build-01-masked.webp" alt="ตู้แร็คแบบมีโครงสร้างที่ส่งมอบงานพร้อมการจัดเรียงสายสัญญาณเรียบร้อย" loading="lazy" referrerpolicy="no-referrer" class="w-full h-full object-cover hover:scale-[1.02] transition duration-300">
+          </a>
+          <div class="p-6 flex-1 flex flex-col justify-between gap-5">
+            <div class="space-y-2.5">
+              <div class="flex flex-wrap items-center gap-2 text-xs font-mono text-muted"><span class="text-accent">ชั้นกายภาพและการส่งมอบงาน</span> <span aria-hidden="true">·</span> <span>เม.ย. 2018 ถึง ก.พ. 2025</span> <span aria-hidden="true">·</span> <span>LOBIC และ New Wave</span></div>
+              <h2 class="text-xl font-bold text-ink"><a href="/th/physical-infrastructure.html" class="hover:text-accent transition">ตู้แร็ค การเดินสายสัญญาณแบบมีโครงสร้าง Control4 และ NetBox</a></h2>
+              <p class="text-sm text-muted leading-relaxed">ส่งมอบงานครบวงจรตั้งแต่สำรวจหน้างาน แบบแปลนที่ลงรายละเอียด การเข้าหัวสายทองแดงและไฟเบอร์ การทดสอบด้วย Fluke และ SignalTEK การตั้งโปรแกรม Control4 Tech 1 และภาพเปรียบเทียบตู้แร็คก่อนและหลัง</p>
+            </div>
+            <div class="pt-4 border-t border-line flex items-center justify-between gap-3"><span class="font-mono text-xs text-dim">Fluke · SignalTEK · Control4 · NetBox</span> <a href="/th/physical-infrastructure.html" class="text-sm font-semibold text-accent whitespace-nowrap">อ่านและดูภาพเปรียบเทียบ →</a></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Interactive Stack Specification Drawer Triggers -->
+    <section class="surface-card p-6 sm:p-8 space-y-5">
+      <div class="space-y-1.5">
+        <p class="font-mono text-xs text-accent">รายละเอียดเทคโนโลยีแบบโต้ตอบ</p>
+        <h2 class="text-xl sm:text-2xl font-bold text-ink">สำรวจสถาปัตยกรรมและขอบเขตการใช้งานจริงแยกตามเทคโนโลยี</h2>
+        <p class="text-sm text-muted">เลือกแพลตฟอร์มด้านล่างเพื่อเปิดบันทึกการติดตั้งและกรณีศึกษาที่เกี่ยวข้องในแผงด้านข้าง</p>
+      </div>
+      <div class="flex flex-wrap gap-2.5">
+        <button type="button" data-spec="proxmox" class="spec-trigger">Proxmox VE</button>
+        <button type="button" data-spec="zfs" class="spec-trigger">ZFS / พื้นที่จัดเก็บและการสำรองข้อมูล</button>
+        <button type="button" data-spec="wireguard" class="spec-trigger">WireGuard VPN</button>
+        <button type="button" data-spec="freeipa" class="spec-trigger">FreeIPA &amp; SSSD</button>
+        <button type="button" data-spec="netbox" class="spec-trigger">NetBox &amp; BookStack</button>
+        <button type="button" data-spec="ansible" class="spec-trigger">Ansible &amp; Semaphore</button>
+        <button type="button" data-spec="jamf" class="spec-trigger">Jamf Pro &amp; ABM</button>
+        <button type="button" data-spec="control4" class="spec-trigger">Control4 และการเดินสายสัญญาณ</button>
+      </div>
+    </section>
+
+    <div class="-mx-4 sm:-mx-8 lg:-mx-10">
+      <al-cad-ecosystem></al-cad-ecosystem>
+    </div>
+    </div>
+  </main>
+
+  <al-site-footer></al-site-footer>
+
+  <script type="module">
+    import { initSpecDrawers } from '/assets/js/spec-drawer.js';
+    import '/assets/js/cad-graphics.js?v=20261224c';
+    initSpecDrawers();
+
+    const filterBtns = document.querySelectorAll('#infraFilters [data-cat]');
+    const cards = document.querySelectorAll('#infraGrid article');
+    const countEl = document.getElementById('infraCount');
+
+    filterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const cat = btn.dataset.cat;
+        filterBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        let shown = 0;
+        cards.forEach((card) => {
+          const cats = (card.dataset.cats || '').split(' ');
+          const match = cat === 'all' || cats.includes(cat);
+          card.classList.toggle('hidden', !match);
+          if (match) shown++;
+        });
+        countEl.textContent = `Showing ${shown} case ${shown === 1 ? 'study' : 'studies'}`;
+      });
+    });
+  </script>
+
+
+</body></html>

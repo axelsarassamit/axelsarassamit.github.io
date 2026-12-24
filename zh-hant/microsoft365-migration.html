@@ -1,0 +1,187 @@
+<!DOCTYPE html><html lang="zh-Hant" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Microsoft 365 遷移 | Axel Loosme</title>
+  <meta name="description" content="我如何在 New Wave Group 帶領 12 人遷移團隊，將老舊檔案伺服器與 Active Directory 移轉至 Microsoft 365、Entra ID、SharePoint 與 OneDrive。">
+  <meta name="author" content="Rikard Axel Loosme">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#060a12">
+  <link rel="canonical" href="https://axelsarassamit.github.io/microsoft365-migration.html">
+  <meta property="og:site_name" content="Axel Loosme">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:title" content="Microsoft 365 遷移 | Axel Loosme">
+  <meta property="og:description" content="帶領 12 人遷移團隊將 New Wave Group 的老舊伺服器與 Active Directory 移轉至 Microsoft 365、SharePoint、OneDrive 與 Entra ID。">
+  <meta property="og:image" content="https://axelsarassamit.github.io/assets/og-banner.png">
+  <meta property="og:url" content="https://axelsarassamit.github.io/microsoft365-migration.html">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Microsoft 365 遷移 | Axel Loosme">
+  <meta name="twitter:description" content="帶領 12 人遷移團隊將老舊伺服器與 Active Directory 移轉至 Microsoft 365、SharePoint、OneDrive 與 Entra ID。">
+  <meta name="twitter:image" content="https://axelsarassamit.github.io/assets/og-banner.png">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Microsoft 365, Entra ID & SharePoint Migration Across New Wave Group",
+    "url": "https://axelsarassamit.github.io/microsoft365-migration.html",
+    "description": "Leading a 12-person project team migrating Active Directory and file servers into Microsoft 365, SharePoint, OneDrive, and Entra ID.",
+    "author": {
+      "@type": "Person",
+      "name": "Rikard Axel Loosme",
+      "url": "https://axelsarassamit.github.io/"
+    }
+  }
+  </script>
+  <script>
+    try { if (localStorage.getItem('axel_chassis_theme') === 'light') document.documentElement.classList.add('light'); } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="/assets/app.css?v=20261224c">
+  <script type="module" src="/assets/app.js?v=20261224c"></script>
+  <script type="module" src="/assets/js/diagrams.js?v=20261224c"></script>
+
+  <!-- i18n-hreflang-start -->
+  <link rel="alternate" hreflang="en" href="https://axelsarassamit.github.io/microsoft365-migration.html" />
+  <link rel="alternate" hreflang="sv" href="https://axelsarassamit.github.io/sv/microsoft365-migration.html" />
+  <link rel="alternate" hreflang="th" href="https://axelsarassamit.github.io/th/microsoft365-migration.html" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://axelsarassamit.github.io/zh-hans/microsoft365-migration.html" />
+  <link rel="alternate" hreflang="zh-Hant" href="https://axelsarassamit.github.io/zh-hant/microsoft365-migration.html" />
+  <link rel="alternate" hreflang="x-default" href="https://axelsarassamit.github.io/microsoft365-migration.html" />
+  <!-- i18n-hreflang-end -->
+</head>
+<body>
+  <a class="skip-link" href="#main">跳至主要內容</a>
+  <al-site-header></al-site-header>
+
+  <main id="main" class="cad-page">
+    <div class="cad-frame px-4 sm:px-8 lg:px-10 pb-12 pt-10 sm:pt-14 space-y-12">
+    <section class="surface-card p-6 sm:p-10 space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-3 font-mono text-xs text-muted">
+        <div class="flex items-center gap-2"><a href="/zh-hant/infrastructure/" class="text-accent hover:underline">基礎設施</a> <span aria-hidden="true">/</span> <span>Microsoft 365 遷移</span></div>
+        <span>New Wave Group · 2023 至 2025</span>
+      </div>
+
+      <div class="flex flex-wrap gap-2 font-mono text-[10px] uppercase tracking-[0.12em]"><span class="px-2.5 py-1 border border-[#dfb044]/40 bg-[#dfb044]/10 text-[#dfb044]">帶領 12 人團隊</span> <span class="px-2.5 py-1 border border-line bg-elevated text-muted">與 PMO 及當地 IT 協作</span></div>
+
+      <div class="max-w-4xl space-y-4">
+        <h1 class="text-3xl sm:text-5xl font-bold leading-[1.08] text-ink">Microsoft 365 遷移專案。</h1>
+        <p class="text-base sm:text-lg text-muted leading-relaxed">這是我最具挑戰性也最有成就感的專案之一。搬移檔案只是其中一部分，真正的考驗在於摸清資料現況、人員習慣、老舊伺服器健康度與業務期限，然後打造出一套團隊可以反覆執行的標準計畫。</p>
+        <div class="grid md:grid-cols-2 gap-4 pt-2 text-sm text-muted leading-relaxed">
+          <p>帶領 12 人專案團隊將地端 Active Directory 與老舊檔案伺服器遷移至 Microsoft 365、SharePoint、OneDrive 與 Entra ID。</p>
+          <p>涵蓋橫跨約 30 家子公司超過 5,000 位使用者，串聯位於瑞典、比利時與荷蘭的中央 IT 以及各公司當地 IT 窗口。</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 pt-4 border-t border-line">
+        <div class="space-y-1">
+          <div class="font-mono text-xs text-accent">專案團隊</div>
+          <div class="font-display text-lg font-bold text-ink">12 人團隊</div>
+          <div class="text-xs text-muted">從技術前期調研到正式交接</div>
+        </div>
+        <div class="space-y-1">
+          <div class="font-mono text-xs text-accent">專案範疇</div>
+          <div class="font-display text-lg font-bold text-ink">AD → Entra ID</div>
+          <div class="text-xs text-muted">SharePoint、OneDrive 與老舊檔案伺服器</div>
+        </div>
+        <div class="space-y-1">
+          <div class="font-mono text-xs text-accent">環境架構</div>
+          <div class="font-display text-lg font-bold tabular-nums text-ink">5,000+ 位使用者</div>
+          <div class="text-xs text-muted">中央 IT + 子公司當地窗口</div>
+        </div>
+        <div class="space-y-1">
+          <div class="font-mono text-xs text-accent">成果</div>
+          <div class="font-display text-lg font-bold text-ink">可重複執行手冊</div>
+          <div class="text-xs text-muted">文件化方法論與伺服器生命週期</div>
+        </div>
+      </div>
+    </section>
+
+    <al-case-m365></al-case-m365>
+
+    <section class="grid lg:grid-cols-12 gap-8 items-start">
+      <aside class="lg:col-span-3 lg:sticky lg:top-24 space-y-5 no-print">
+        <div class="surface-card p-4 space-y-3">
+          <div class="font-mono text-xs text-accent">本頁目錄</div>
+          <nav aria-label="頁面章節" class="flex flex-col gap-0.5"><a class="toc-link" href="#scope">01. 我的角色</a> <a class="toc-link" href="#discovery">02. 前期調研</a> <a class="toc-link" href="#coordination">03. 人員與期限</a> <a class="toc-link" href="#migration-decisions">04. 調整計畫</a> <a class="toc-link" href="#execution">05. 團隊執行</a> <a class="toc-link" href="#evidence">06. 交接與心得</a></nav>
+        </div>
+        <div class="surface-card p-4 space-y-2.5 text-xs">
+          <div class="font-mono text-accent">核心重點</div>
+          <p class="font-mono text-muted leading-relaxed">Microsoft 365 · SharePoint · OneDrive · Entra ID · Active Directory · PMO 交付</p>
+        </div>
+      </aside>
+
+      <div class="lg:col-span-9 space-y-6 tech-prose">
+          <section id="scope" class="tech-section">
+            <div class="tech-eyebrow">01. 我的職責</div>
+            <h2>我與專案經理合作補齊所有技術盲點。</h2>
+            <p>專案經理負責統籌協調，我則從旁主導技術研究與規劃，針對工具、流程與檔案結構制定方案，將關鍵業務檔案從舊伺服器搬遷至 Microsoft 365（含 SharePoint）。我的責任一路延伸至前置準備、實際執行、故障排除與使用者引導，確保我們清楚掌握資料範圍、工具策略、切入順序以及需要特別關照的公司與使用者。</p>
+            <p>這份工作把中央藍圖與各公司的真實運作銜接在一起。單看伺服器清單時專案看似單純，但底下的資料與人員作業模式往往複雜得多。</p>
+            <p>我在 New Wave 同時也肩負其他職責。MacOps、KACE 轉 Intune 遷移、備份、列印與 Exchange 都是各自獨立的工作流與團隊，我透過各專案團隊與協調員推進合作。</p>
+          </section>
+
+          <section id="discovery" class="tech-section">
+            <div class="tech-eyebrow">02. 釐清實際作業</div>
+            <h2>伺服器清單並未揭露全部真相。</h2>
+            <p>實際專案規模遠比預期龐大。最初的盤點並未完整反映財務等部門究竟持有多少資料，以及員工日常作業依賴多少檔案。</p>
+            <p>大家原本的存放習慣也各不相同：部分檔案在本機或地端儲存設備，部分人員則已在使用 OneDrive 或其他雲端空間。我們必須先搞清楚這些差異，再決定遷移方案。</p>
+            <h3>在動手執行前先提出關鍵技術問題。</h3>
+            <p>我與專案經理一同進行前期調研，據此選定工具、方法與順序，包含決定從哪裡開始，以及哪些使用者、角色或公司在特定階段需要最審慎的對待。</p>
+            <p>我主導 MacOps 的經驗也讓我清楚掌握創意設計使用者的檔案作業方式。遷移計畫必須顧及這些差異，而不能假設所有人的儲存模式與截稿壓力都一模一樣。</p>
+            <p>對我來說，前期調研不是寫完就擱著的文件，而是找出資訊盲點並將其轉化為可行執行計畫的關鍵過程。</p>
+          </section>
+
+          <section id="coordination" class="tech-section">
+            <div class="tech-eyebrow">03. 業務期限與人員協作</div>
+            <h2>財務部門有結帳報表日，創意團隊有型錄截稿期限。</h2>
+            <p>我在規劃會議中主動提出這些關鍵日期。遷移順序必須貼合各部門的業務交付節奏，而不能只照技術排程硬推。</p>
+            <p>這代表必須與專案經理及當地窗口協調誰能在什麼時候搬遷。某家公司或部門在技術上可能已準備好，但當下的業務時點卻未必適合變更。</p>
+            <h3>清楚說明檔案轉移期間的配合事項。</h3>
+            <p>在資料轉移階段，大家必須清楚何時暫時不能修改來源檔案。有人能輕鬆配合，但也有人急著趕工、對限制缺乏耐心。</p>
+            <p>我必須一邊說明原因，一邊同理他們焦慮的處境。他們有自己的截稿壓力，而 IT 卻要求他們暫停或改變習慣。這個環節考驗的不只是技術，更是耐心與溝通能力。</p>
+            <h3>與當地組織緊密合作。</h3>
+            <p>當地 IT 窗口至關重要，因為他們最了解自家公司與據點。中央 IT 能提供共享架構與方向，但仍需結合在地經驗才能讓變更真正落地。</p>
+            <p>我無法靠直接行政權限指揮所有人，而是必須把技術需求講清楚、傾聽當地處境，並與專案經理及窗口共同推動計畫。</p>
+          </section>
+
+          <section id="migration-decisions" class="tech-section">
+            <div class="tech-eyebrow">04. 當計畫必須隨現實調整</div>
+            <h2>伺服器的健康狀況有時比原訂排程更緊迫。</h2>
+            <p>遷移專案與地端伺服器的生命週期息息相關。我們除了看排程日期，也必須考量設備原廠支援期限與實際硬體健康狀態。</p>
+            <p>有一家子公司原本排在好幾個月後，但突如其來的儲存設備故障讓我們無法照原訂時段等待，必須立刻調整優先順序並決定緊急處置步驟。</p>
+            <p>我與專案經理合作處理這項變動：釐清要做什麼、怎麼做，以及對其餘排程的影響。計畫必須能即時回應基礎設施的真實狀態。</p>
+            <h3>掌握變更對整體的連鎖影響。</h3>
+            <p>搬移資料與舊設備後續的除役息息相關。我們必須盤清所有殘留的相依關係，確保地端伺服器關機時不會連帶中斷其他服務。</p>
+            <p>這正是我喜歡這個專案的原因之一：我既能鑽研技術細節，又能同時看見每項決策如何影響使用者、其他團隊與後續階段。</p>
+          </section>
+
+          <section id="execution" class="tech-section">
+            <div class="tech-eyebrow">05. 透過團隊規模化執行</div>
+            <h2>我制定計畫的標準是讓其他人也能照著執行。</h2>
+            <p>我不可能親自完成每一家公司的遷移。這項專案需要一套整個團隊都能沿用的方法，因此我完整記錄執行步驟，把技術決策轉化成他人也能遵循的作業計畫。</p>
+            <p>這與自己單獨解決一次遷移完全不同。流程必須清晰到即使我不在旁邊盯著，同事也能獨立完成下一波任務。</p>
+            <p>我與 PMO 及團隊協調機制配合，將規劃與現場執行緊密對齊。每當缺少資訊或相依條件改變，我會立即提出討論，避免團隊抱持已失效的假設繼續推進。</p>
+            <p>這個信念貫穿了我所有的基礎設施工作：組織不該仰賴單一個人把所有運作細節記在腦海裡。</p>
+          </section>
+
+          <section id="evidence" class="tech-section">
+            <div class="tech-eyebrow">06. 交接與專案學習</div>
+            <h2>讓技術人員更早加入專案。</h2>
+            <p>我獲得的最大心得之一是：專案經理與管理層不可能在一開始就掌握全部細節。尤其在各子公司資料量、作業習慣與老舊硬體差異極大的情況下，技術人員必須及早參與範疇探索。</p>
+            <p>這項專案也讓我更深入體會人們面對變革時的反應、這當中需要多少耐心，以及理解對方截稿壓力背後原因的重要性。</p>
+            <p>我對留下的技術文件同樣感到自豪。同事能繼續沿用這套方法，計畫中也涵蓋了舊伺服器後續的除役週期，讓這份成果的價值延續到當天遷移之外。</p>
+            <p>這就是為什麼我形容這個專案既充滿挑戰又收穫滿滿。它將基礎設施、業務需求、專案協調與帶領團隊務實交付的責任融為一體。</p>
+          </section>
+
+          <p class="source-note">基於保密協議 (NDA)、客戶機密與其他限制，我無法公開所有專案素材。</p>
+
+          <!-- Related Navigation -->
+          <div class="grid sm:grid-cols-2 gap-4 pt-2 no-print"><a href="/zh-hant/new-wave-infrastructure.html" class="surface-card surface-card-interactive p-5 flex flex-col justify-between gap-2"><span class="font-mono text-xs text-muted">上一個案例研究</span> <span class="font-display font-bold text-base text-ink flex items-center gap-2"><span class="font-mono text-accent">←</span><span>New Wave 基礎設施與據點 IT</span></span></a> <a href="/zh-hant/physical-infrastructure.html" class="surface-card surface-card-interactive p-5 flex flex-col justify-between gap-2 sm:text-right"><span class="font-mono text-xs text-accent">下一個案例研究</span> <span class="font-display font-bold text-base text-ink flex items-center sm:justify-end gap-2"><span>機櫃、佈線與 Control4</span><span class="font-mono text-accent">→</span></span></a></div>
+      </div>
+    </section>
+    </div>
+  </main>
+
+  <al-site-footer></al-site-footer>
+
+
+</body></html>

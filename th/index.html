@@ -1,0 +1,533 @@
+<!DOCTYPE html><html lang="th" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Axel Loosme | โครงสร้างพื้นฐานไอที การปฏิบัติการ และวิศวกรรมระบบ</title>
+  <meta name="description" content="Rikard Axel Loosme (Axel) หัวหน้าด้านโครงสร้างพื้นฐานและการปฏิบัติการไอทีชาวสวีเดนในกรุงเทพฯ เชี่ยวชาญ Proxmox VE, VMware, Jamf Pro, Intune, Microsoft 365, การเดินสายสัญญาณแบบมีโครงสร้าง และระบบอัตโนมัติด้วย Python">
+  <meta name="author" content="Rikard Axel Loosme">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#060a12">
+  <link rel="canonical" href="https://axelsarassamit.github.io/">
+  <meta property="og:site_name" content="Axel Loosme">
+  <meta property="og:locale" content="th_TH">
+  <meta property="og:title" content="Axel Loosme | โครงสร้างพื้นฐานไอที การปฏิบัติการ และวิศวกรรมระบบ">
+  <meta property="og:description" content="ตั้งแต่การออกแบบทางเทคนิคไปจนถึงระบบที่ใช้งานได้จริง ไม่ใช้ทางลัด แก้ปัญหาที่ต้นเหตุ">
+  <meta property="og:image" content="https://axelsarassamit.github.io/assets/og-banner.png">
+  <meta property="og:url" content="https://axelsarassamit.github.io/">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Axel Loosme | โครงสร้างพื้นฐานไอที การปฏิบัติการ และวิศวกรรมระบบ">
+  <meta name="twitter:description" content="ตั้งแต่การออกแบบทางเทคนิคไปจนถึงระบบที่ใช้งานได้จริง ไม่ใช้ทางลัด แก้ปัญหาที่ต้นเหตุ">
+  <meta name="twitter:image" content="https://axelsarassamit.github.io/assets/og-banner.png">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "https://axelsarassamit.github.io/#person",
+        "name": "Rikard Axel Loosme",
+        "alternateName": ["Axel Loosme", "axelsarassamit"],
+        "url": "https://axelsarassamit.github.io/",
+        "image": "https://axelsarassamit.github.io/assets/axel-portrait.jpg",
+        "jobTitle": "IT Infrastructure, Operations & Systems Engineering Lead",
+        "description": "Swedish IT infrastructure and operations lead in Bangkok working across Proxmox VE, VMware vSphere, Jamf Pro, Microsoft 365, structured cabling, and open-source automation.",
+        "email": "mailto:axel.sarassamit@gmail.com",
+        "nationality": "Swedish",
+        "homeLocation": {
+          "@type": "Place",
+          "name": "Bangkok, Thailand"
+        },
+        "sameAs": [
+          "https://github.com/axelsarassamit",
+          "https://www.linkedin.com/in/rikardloosme/"
+        ],
+        "knowsAbout": [
+          "IT Infrastructure",
+          "Proxmox VE",
+          "VMware vSphere",
+          "Jamf Pro",
+          "Microsoft Intune",
+          "Microsoft 365",
+          "Entra ID",
+          "FreeIPA",
+          "WireGuard",
+          "Ansible",
+          "Terraform",
+          "Zabbix",
+          "NetBox",
+          "Structured Cabling",
+          "Control4",
+          "Python Automation",
+          "Firebase",
+          "Applied AI Governance"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://axelsarassamit.github.io/#website",
+        "url": "https://axelsarassamit.github.io/",
+        "name": "Axel Loosme: Infrastructure, Systems & Engineering",
+        "description": "Portfolio, production infrastructure case studies, open-source tools, and interactive CV of Rikard Axel Loosme.",
+        "publisher": { "@id": "https://axelsarassamit.github.io/#person" },
+        "inLanguage": "en"
+      },
+      {
+        "@type": "ProfilePage",
+        "@id": "https://axelsarassamit.github.io/#profilepage",
+        "url": "https://axelsarassamit.github.io/",
+        "name": "Axel Loosme | IT Infrastructure, Operations & Systems Engineering",
+        "mainEntity": { "@id": "https://axelsarassamit.github.io/#person" },
+        "isPartOf": { "@id": "https://axelsarassamit.github.io/#website" }
+      }
+    ]
+  }
+  </script>
+  <script>
+    try { if (localStorage.getItem('axel_chassis_theme') === 'light') document.documentElement.classList.add('light'); } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="/assets/app.css?v=20261224c">
+  <script type="module" src="/assets/js/nav.js?v=20261224c"></script>
+
+  <!-- i18n-hreflang-start -->
+  <link rel="alternate" hreflang="en" href="https://axelsarassamit.github.io/" />
+  <link rel="alternate" hreflang="sv" href="https://axelsarassamit.github.io/sv/" />
+  <link rel="alternate" hreflang="th" href="https://axelsarassamit.github.io/th/" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://axelsarassamit.github.io/zh-hans/" />
+  <link rel="alternate" hreflang="zh-Hant" href="https://axelsarassamit.github.io/zh-hant/" />
+  <link rel="alternate" hreflang="x-default" href="https://axelsarassamit.github.io/" />
+  <!-- i18n-hreflang-end -->
+</head>
+<body>
+  <a class="skip-link" href="#top">ข้ามไปยังเนื้อหาหลัก</a>
+  <al-site-header></al-site-header>
+
+  <main id="top" class="cad-page">
+    <div class="cad-frame">
+      <!-- 01 // ORIGINAL CANVA DIAGONAL-SPLIT × ONEQODE CAD HERO + NANO BANANA 3 RACK VISUAL -->
+      <section class="relative overflow-hidden bg-[#060a12] text-[#f5f2eb] cad-corners">
+        <al-hero-canvas class="absolute inset-0 pointer-events-none opacity-85"></al-hero-canvas>
+
+        <div class="relative z-10 grid lg:grid-cols-12 min-h-[540px] lg:min-h-[620px]">
+          <!-- Left Editorial Column (58%) -->
+          <div class="lg:col-span-7 px-4 sm:px-10 lg:px-14 py-8 sm:py-14 lg:py-16 flex flex-col justify-between gap-7 sm:gap-9">
+            <div class="space-y-5 sm:space-y-6">
+              <div class="inline-flex flex-wrap items-center gap-2 sm:gap-3 px-3 sm:px-3.5 py-1.5 bg-[#0b1220]/90 border border-[#5faab5]/30 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.12em] sm:tracking-[0.14em]"><span class="inline-flex items-center gap-2 text-[#f5f2eb]"><span class="status-dot"></span> <span>กรุงเทพมหานคร ประเทศไทย (GMT+7)</span></span> <span class="hidden sm:inline text-white/25">|</span> <span class="text-[#dfb044] font-semibold">พร้อมเริ่มงานทันที</span></div>
+
+              <div class="font-mono text-[11px] sm:text-xs uppercase tracking-[0.14em] text-[#5faab5]">ผู้จัดการฝ่ายไอที · หัวหน้าฝ่ายไอที · ผู้จัดการโครงสร้างพื้นฐาน</div>
+
+              <h1 class="font-display text-[34px] sm:text-5xl lg:text-[62px] font-bold leading-[1.01] tracking-[-0.03em] text-[#f5f2eb]">ไม่ใช้ทางลัด<br> <span class="text-[#ff3b42]">แก้ปัญหาที่ต้นเหตุ</span></h1>
+
+              <!-- Signature Steel-Teal Architectural Rule + Seamless Portrait & Bio -->
+              <div class="max-w-2xl space-y-3 pt-1">
+                <div class="w-32 sm:w-40 h-[2px] bg-[#5faab5]"></div>
+                <p class="font-display text-lg sm:text-xl font-semibold text-[#5faab5] tracking-tight">ตั้งแต่การออกแบบทางเทคนิคไปจนถึงระบบที่ใช้งานได้จริง</p>
+                <div class="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-5 pt-1">
+                  <img src="/assets/axel-portrait.jpg" alt="Rikard Axel Loosme หัวหน้าด้านโครงสร้างพื้นฐานและการปฏิบัติการไอที" width="144" height="144" referrerpolicy="no-referrer" class="portrait-seamless-dark w-28 h-28 sm:w-36 sm:h-36 shrink-0">
+                  <p class="text-sm sm:text-base text-[#9aa7b8] leading-relaxed">ผมชื่อ Rikard Axel Loosme (Axel) หัวหน้าด้านโครงสร้างพื้นฐานและการปฏิบัติการไอทีชาวสวีเดนที่ทำงานในกรุงเทพฯ ผมทำงานกับเซิร์ฟเวอร์ เครือข่าย อุปกรณ์ปลายทาง และการเดินสายสัญญาณแบบมีโครงสร้างมาตั้งแต่ปี 1996 ไม่ว่าจะเป็นโฮสต์ Proxmox สองเครื่องภายใต้งบประมาณจำกัด เครื่อง Mac ~500 เครื่องบน Jamf Pro หรือสายสัญญาณหลังตู้แร็ค ทุกอย่างต้องเรียบร้อย มีเอกสารกำกับ และใช้งานได้จริง</p>
+                </div>
+                <div class="inline-flex flex-wrap items-center gap-2 px-3 py-1.5 bg-[#0b1220]/90 border border-[#5faab5]/35 font-mono text-[11px] sm:text-xs text-[#f5f2eb]"><span class="text-[#5faab5] font-semibold">ใบอนุญาตทำงาน //</span> <span>นายจ้างใหม่เป็นผู้ยื่นขอใบอนุญาตทำงานฉบับใหม่ให้ผม</span></div>
+              </div>
+
+              <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3 pt-1">
+                <a href="/th/resume/" class="inline-flex items-center justify-center gap-2 px-4 sm:px-6 py-3 sm:py-3.5 rounded-[2px] bg-[#f5f2eb] text-[#060a12] text-xs sm:text-sm font-semibold hover:opacity-90 transition">
+                  <span>ดูประวัติการทำงานฉบับเต็ม</span>
+                  <span class="font-mono">→</span>
+                </a>
+                <button id="contactHeroBtn" type="button" class="inline-flex items-center justify-center gap-2 px-4 sm:px-6 py-3 sm:py-3.5 rounded-[2px] border border-[#5faab5]/45 bg-[#0b1220]/70 text-[#f5f2eb] text-xs sm:text-sm font-medium hover:border-[#f5f2eb] hover:bg-white/10 transition cursor-pointer"><span>ติดต่อ Axel</span> <span class="font-mono">+</span></button>
+                <button id="copyEmailHero" type="button" class="col-span-2 sm:col-auto inline-flex items-center justify-center gap-2 px-3 py-2 border border-white/15 bg-black/35 font-mono text-xs text-[#9aa7b8] hover:text-white hover:border-[#dfb044] transition cursor-pointer"><span class="text-[#dfb044]">คัดลอก //</span> <span>axel.sarassamit@gmail.com</span></button>
+              </div>
+            </div>
+
+            <!-- Signature 6-Column Hairline Quick-Jump Bar -->
+            <div class="border border-[#5faab5]/30 bg-[#5faab5]/25 backdrop-blur-sm grid grid-cols-2 sm:grid-cols-6 gap-px font-mono text-[10px] uppercase tracking-[0.12em]"><a href="/th/#topology" class="bg-[#0b1220] px-2.5 py-2.5 sm:py-3 text-[#5faab5] hover:bg-[#5faab5]/15 hover:text-[#f5f2eb] transition text-center font-semibold">ผังเครือข่าย</a> <a href="/th/#how-i-lead" class="bg-[#0b1220] px-2.5 py-2.5 sm:py-3 text-[#dfb044] hover:bg-[#5faab5]/15 hover:text-[#f5f2eb] transition text-center font-semibold">แนวทางการบริหารทีม</a> <a href="/th/infrastructure/" class="bg-[#0b1220] px-2.5 py-2.5 sm:py-3 text-[#f5f2eb] hover:bg-[#5faab5]/15 hover:text-[#5faab5] transition text-center">กรณีศึกษาโครงสร้างพื้นฐาน</a> <a href="/th/engineering/" class="bg-[#0b1220] px-2.5 py-2.5 sm:py-3 text-[#f5f2eb] hover:bg-[#5faab5]/15 hover:text-[#5faab5] transition text-center">ผลิตภัณฑ์และ AI</a> <a href="/th/resume/" class="bg-[#0b1220] px-2.5 py-2.5 sm:py-3 text-[#f5f2eb] hover:bg-[#5faab5]/15 hover:text-[#5faab5] transition text-center">ประวัติและ CV</a> <a href="/th/lab/" class="bg-[#0b1220] px-2.5 py-2.5 sm:py-3 text-[#f5f2eb] hover:bg-[#5faab5]/15 hover:text-[#5faab5] transition text-center">GitHub Lab</a></div>
+          </div>
+
+          <!-- Right 11° Diagonally Clipped Nano Banana 3 Rack Showcase (42%) -->
+          <div class="lg:col-span-5 relative min-h-[250px] sm:min-h-[340px] lg:min-h-full diag-right overflow-hidden border-t lg:border-t-0 border-[#5faab5]/30">
+            <img src="/assets/nb-hero-rack.jpg" alt="ช่องทางเดินตู้แร็คเซิร์ฟเวอร์ระดับองค์กรที่มีสายไฟเบอร์ออปติกสีน้ำเงินอมเขียวและไฟแสดงสถานะสีแดงเข้ม" referrerpolicy="no-referrer" class="absolute inset-0 w-full h-full object-cover object-center">
+            <div class="absolute inset-0 bg-gradient-to-t from-[#060a12]/90 via-[#060a12]/20 to-[#060a12]/40 pointer-events-none"></div>
+
+            <!-- Floating Frosted Telemetry Cards -->
+            <div class="relative z-10 h-full p-4 sm:p-8 lg:pl-14 grid grid-cols-2 items-end lg:flex lg:flex-col lg:justify-between gap-2.5 lg:gap-6">
+              <div class="frosted-kpi p-3 sm:p-4 lg:max-w-[260px] lg:self-end space-y-1 sm:space-y-1.5">
+                <div class="flex items-center justify-between gap-2 font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.12em] sm:tracking-[0.14em] text-[#5faab5]"><span>ระบบหลักที่ใช้งานจริง</span> <span class="status-dot"></span></div>
+                <div class="font-display font-bold text-xs sm:text-sm text-[#f5f2eb]">Proxmox VE · Jamf Pro · M365</div>
+                <div class="font-mono text-[10px] sm:text-[11px] text-[#9aa7b8]">77 อุปกรณ์หลายสาขา · Mac ~500 เครื่อง</div>
+              </div>
+
+              <div class="frosted-kpi p-3 sm:p-4 lg:max-w-[260px] lg:self-end border-l-2 border-l-[#e11d24] space-y-1 sm:space-y-1.5">
+                <div class="font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.12em] sm:tracking-[0.14em] text-[#dfb044]">GITHUB และแล็บที่ใช้งานจริง</div>
+                <div class="font-display font-bold text-xs sm:text-sm text-[#f5f2eb]">Atomator · RideDeck · Axel AI</div>
+                <div class="font-mono text-[10px] sm:text-[11px] text-[#9aa7b8]">11 คลังโค้ดสาธารณะ · ข้อมูลสถานะแบบเรียลไทม์</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4-Column Hairline Operational Metrics Strip (Context-Separated) -->
+        <div class="relative z-10 border-t border-white/12 bg-white/12">
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-px">
+            <div class="bg-[#080e1a] p-4 sm:p-6">
+              <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-[#5faab5]">01 // ประสบการณ์ทำงาน</div>
+              <div class="font-display text-xl sm:text-3xl font-bold mt-1 tabular-nums text-[#f5f2eb]">ตั้งแต่ปี 1996</div>
+              <div class="text-xs text-[#9aa7b8] mt-1">ลงมือจริงด้านไอที เครือข่าย ฮาร์ดแวร์ และระบบ</div>
+            </div>
+            <div class="bg-[#080e1a] p-4 sm:p-6">
+              <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-[#5faab5]">02 // กลุ่มเครื่อง MacOps</div>
+              <div class="font-display text-xl sm:text-3xl font-bold mt-1 tabular-nums text-[#ff3b42]">Mac ~500 เครื่อง</div>
+              <div class="text-xs text-[#9aa7b8] mt-1">วางระบบ Jamf Pro และ ABM แบบไร้การสัมผัสที่ New Wave</div>
+            </div>
+            <div class="bg-[#080e1a] p-4 sm:p-6">
+              <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-[#5faab5]">03 // การย้ายระบบขึ้นคลาวด์</div>
+              <div class="font-display text-xl sm:text-3xl font-bold mt-1 tabular-nums text-[#dfb044]">~30 บริษัทย่อย</div>
+              <div class="text-xs text-[#9aa7b8] mt-1">นำทีม M365 และ Entra ID จำนวน 12 คน (ผู้ใช้ 5,000+ คน)</div>
+            </div>
+            <div class="bg-[#080e1a] p-4 sm:p-6">
+              <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-[#5faab5]">04 // Linux หลายสาขา</div>
+              <div class="font-display text-xl sm:text-3xl font-bold mt-1 tabular-nums text-[#f5f2eb]">77 อุปกรณ์ปลายทาง</div>
+              <div class="text-xs text-[#9aa7b8] mt-1">Sweet: Proxmox, FreeIPA และ WireGuard (กรุงเทพฯ + หัวหิน)</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02 // LIVE CAD TELEMETRY OSCILLOSCOPE + EXECUTIVE PROFILE + PLATFORM MARQUEE -->
+      <div class="cad-rule bg-[#060a12]">
+        <al-cad-scope variant="latency"></al-cad-scope>
+      </div>
+
+      <section class="cad-rule px-4 sm:px-10 lg:px-12 py-10 sm:py-12 bg-surface/50 space-y-6">
+        <div class="space-y-2 max-w-3xl">
+          <span class="eyebrow-box">ภาพรวมสำหรับผู้บริหาร</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-ink tracking-tight">สองสายงานที่เสริมกัน ภายใต้แนวคิดการทำงานจริง</h2>
+          <p class="text-sm text-muted leading-relaxed">ตัวเลขแต่ละรายการข้างต้นมาจากนายจ้างหรือโครงการเฉพาะเจาะจง ผมแยกขอบเขตงานอย่างชัดเจนเพื่อไม่ให้ข้อมูลปะปนกัน</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-5">
+          <article class="surface-card p-6 space-y-2 border-t-2 border-t-(--teal)">
+            <div class="font-mono text-[11px] uppercase tracking-[0.12em] text-teal">สายงาน 01 // การบริหารทีมและการปฏิบัติการ</div>
+            <h3 class="font-display text-xl font-bold text-ink">การบริหารโครงสร้างพื้นฐานและการปฏิบัติการไอที</h3>
+            <p class="text-sm text-muted leading-relaxed">มุ่งเน้นตำแหน่งผู้จัดการฝ่ายไอที หัวหน้าฝ่ายไอที และผู้จัดการโครงสร้างพื้นฐาน ดูแลความพร้อมใช้งานของระบบ การรับมือเหตุขัดข้อง การควบคุมการเปลี่ยนแปลง เอกสาร การจัดซื้อ การประสานงานซัพพลายเออร์ และการคำนวณต้นทุน พร้อมลงไปตรวจสอบฮาร์ดแวร์หน้างานได้จริง</p>
+            <div class="font-mono text-xs text-dim pt-2 border-t border-line">Proxmox VE · VMware vSphere · Jamf Pro · Intune · M365 · FreeIPA · Backup &amp; DR</div>
+          </article>
+
+          <article class="surface-card p-6 space-y-2 border-t-2 border-t-(--gold)">
+            <div class="font-mono text-[11px] uppercase tracking-[0.12em] text-gold">สายงาน 02 // AI และวิศวกรรมระบบ</div>
+            <h3 class="font-display text-xl font-bold text-ink">AI ประยุกต์และวิศวกรรมระบบ</h3>
+            <p class="text-sm text-muted leading-relaxed">ใช้งานจริงกับโมเดลภาษาขนาดเล็กแบบภายในองค์กร การคัดกรอง Log ด้วย AIOps เครื่องมือเขียนโค้ดอัตโนมัติ และการควบคุมโดยมีมนุษย์อยู่ในกระบวนการ ผสานกับทักษะหน้างานด้านตู้แร็ค ระบบไฟ ระบบทำความเย็น การเดินสาย และการส่งมอบงานซัพพลายเออร์สำหรับศูนย์ข้อมูลและห้องเซิร์ฟเวอร์</p>
+            <div class="font-mono text-xs text-dim pt-2 border-t border-line">Ollama · LM Studio · MCP · Firebase RBAC · การตรวจสอบ SHA-256 · การส่งมอบหน้างาน</div>
+          </article>
+        </div>
+      </section>
+
+      <al-cad-ruler code="TOPO-01" label="INTERACTIVE INFRASTRUCTURE TOPOLOGY // LIVE NODE GRAPH" coords="CLICK NODES · SIMULATE FAILOVER"></al-cad-ruler>
+
+      <section id="topology" class="cad-rule px-4 sm:px-10 lg:px-12 py-12 sm:py-16 space-y-6">
+        <div class="space-y-2 max-w-3xl">
+          <span class="eyebrow-box text-teal">ผังระบบแบบโต้ตอบ</span>
+          <h2 class="font-display text-2xl sm:text-4xl font-bold text-ink tracking-tight">สำรวจการเชื่อมต่อและการสลับทำงานสำรองของระบบ</h2>
+          <p class="text-sm text-muted leading-relaxed">กรองตามสภาพแวดล้อม คลิกที่โหนดใดก็ได้เพื่อดูความรับผิดชอบและข้อแลกเปลี่ยน หรือจำลองการตัดลิงก์ WireGuard ระหว่างกรุงเทพฯ กับหัวหินเพื่อดูเซิร์ฟเวอร์สำรองพร้อมสลับทำงานในพื้นที่ทำงานแทน</p>
+        </div>
+        <al-infra-topology></al-infra-topology>
+      </section>
+
+      <div class="cad-rule py-4 bg-surface">
+        <div class="marquee-mask">
+          <div class="marquee-track font-mono text-xs uppercase tracking-[0.16em] text-muted"><span>Proxmox VE</span><span class="text-red-brand">•</span> <span>VMware vSphere</span><span class="text-teal">•</span> <span>Jamf Pro &amp; ABM</span><span class="text-red-brand">•</span> <span>Microsoft 365 &amp; Entra ID</span><span class="text-teal">•</span> <span>FreeIPA &amp; WireGuard</span><span class="text-red-brand">•</span> <span>Ansible &amp; Terraform</span><span class="text-teal">•</span> <span>Zabbix &amp; NetBox</span><span class="text-red-brand">•</span> <span>Control4 &amp; Fluke</span><span class="text-teal">•</span> <span>Proxmox VE</span><span class="text-red-brand">•</span> <span>VMware vSphere</span><span class="text-teal">•</span> <span>Jamf Pro &amp; ABM</span><span class="text-red-brand">•</span> <span>Microsoft 365 &amp; Entra ID</span><span class="text-teal">•</span> <span>FreeIPA &amp; WireGuard</span><span class="text-red-brand">•</span> <span>Ansible &amp; Terraform</span><span class="text-teal">•</span> <span>Zabbix &amp; NetBox</span><span class="text-red-brand">•</span> <span>Control4 &amp; Fluke</span><span class="text-teal">•</span></div>
+        </div>
+      </div>
+
+      <al-cad-ruler code="SEC-01" label="WHAT I DO // CORE DISCIPLINES" coords="BKK 13.7563° N · 100.5018° E"></al-cad-ruler>
+
+      <!-- 03 // WHAT I DO (3 NANO BANANA 3 STUDIO PLATES) -->
+      <section class="cad-rule">
+        <div class="px-4 py-6 sm:px-8 sm:py-7 lg:px-10 lg:py-8 space-y-2.5">
+          <span class="eyebrow-box">สิ่งที่ผมทำ</span>
+          <h2 class="font-display text-[clamp(1.25rem,1.72vw,1.55rem)] font-bold leading-[1.2] tracking-[-0.025em] text-wrap">ผมสร้างโครงสร้างพื้นฐานที่ทำงานต่อเนื่อง อ่านเข้าใจง่ายบนเอกสาร และไม่พังทลายเมื่อผมส่งมอบงานต่อ</h2>
+        </div>
+
+        <div class="cad-rule grid md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-(--line)">
+          <article class="group px-4 py-7 sm:p-8 flex flex-col gap-5 bg-surface/40 hover:bg-surface/80 transition">
+            <div class="halftone-media aspect-[4/3] border border-line">
+              <img src="/assets/nb-compute-towers.jpg" alt="ภาพตัดขวางสามมิติของทาวเวอร์เซิร์ฟเวอร์จำลองคู่ พร้อมวงจรสีน้ำเงินอมเขียวและแถบสถานะสีแดงเข้ม" loading="lazy" referrerpolicy="no-referrer" class="w-full h-full object-cover group-hover:scale-[1.03] transition duration-500">
+            </div>
+            <div class="space-y-2">
+              <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-teal">01 // ดูแลทั้งห่วงโซ่ระบบ</div>
+              <h3 class="font-display text-xl font-bold tracking-tight">รับผิดชอบระบบครบวงจร</h3>
+              <p class="text-sm text-muted leading-relaxed">ผมทำงานครอบคลุมตั้งแต่ตู้แร็ค, Proxmox, VMware, FreeIPA, Active Directory, Jamf Pro, Intune และ Google Workspace ทำให้ทุกส่วนทำงานร่วมกันได้อย่างไร้รอยต่อ</p>
+            </div>
+          </article>
+
+          <article class="group px-4 py-7 sm:p-8 flex flex-col gap-5 bg-surface/40 hover:bg-surface/80 transition">
+            <div class="halftone-media aspect-[4/3] border border-line">
+              <img src="/assets/nb-cabling.jpg" alt="แผงแพตช์ไฟเบอร์และการเดินสายสัญญาณแบบมีโครงสร้างสีดำด้านที่จัดเรียงอย่างประณีต พร้อมไฟ LED สีน้ำเงินอมเขียวและปลอกสีทอง" loading="lazy" referrerpolicy="no-referrer" class="w-full h-full object-cover group-hover:scale-[1.03] transition duration-500">
+            </div>
+            <div class="space-y-2">
+              <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-gold">02 // สายสัญญาณและเอกสาร</div>
+              <h3 class="font-display text-xl font-bold tracking-tight">รู้ที่มาที่ไปของทุกเส้นสาย</h3>
+              <p class="text-sm text-muted leading-relaxed">ผมวางแผนบนกระดาษก่อนเสมอ ทดสอบสายด้วย Fluke และ SignalTEK และติดป้ายระบุทุกพอร์ต พร้อมย้ายบันทึกหน้างานจาก Excel เข้าสู่ NetBox และ BookStack เพื่อไม่ให้ใครต้องมานั่งเดา</p>
+            </div>
+          </article>
+
+          <article class="group px-4 py-7 sm:p-8 flex flex-col gap-5 bg-surface/40 hover:bg-surface/80 transition">
+            <div class="halftone-media aspect-[4/3] border border-line">
+              <img src="/assets/nb-telemetry.jpg" alt="โมดูลวัดค่าระยะไกลวัสดุคาร์บอนไฟเบอร์และสีกันเมทัล พร้อมวงแหวนสอบเทียบสีทอง เข็มสีแดงเข้ม และลายวงจรสีน้ำเงินอมเขียว" loading="lazy" referrerpolicy="no-referrer" class="w-full h-full object-cover group-hover:scale-[1.03] transition duration-500">
+            </div>
+            <div class="space-y-2">
+              <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-red-brand">03 // งานที่ทำซ้ำได้อย่างแม่นยำ</div>
+              <h3 class="font-display text-xl font-bold tracking-tight">ทำให้สิ่งที่ต้องทำซ้ำเป็นอัตโนมัติ</h3>
+              <p class="text-sm text-muted leading-relaxed">ผมไม่มานั่งแก้ปัญหาเครื่องเดิมๆ ด้วยมือทั้งวัน ผมใช้ Ansible, Terraform, ABM แบบไร้การสัมผัส และสคริปต์โอเพนซอร์สที่เขียนเองเพื่อให้งานประจำทำซ้ำได้เหมือนเดิมทุกครั้ง</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <div class="cad-hatch"></div>
+
+      <!-- 04 // INTERACTIVE 50/50 CAD TELEMETRY STAGE (HOW I WORK) -->
+      <section class="cad-rule">
+        <div class="grid lg:grid-cols-12 items-start">
+          <div class="lg:col-span-5 px-4 py-10 sm:p-10 lg:p-12 space-y-6 lg:border-r border-line">
+            <span class="eyebrow-box text-gold">วิธีการทำงานของผม</span>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold leading-[1.08] tracking-[-0.025em]">ผมดูแลตั้งแต่สายสัญญาณในผนังไปจนถึงสคริปต์ที่ทำให้ระบบทำงานต่อเนื่อง</h2>
+            <div><a href="/th/infrastructure/" class="btn-ghost text-xs font-mono uppercase tracking-wider"><span>อ่านกรณีศึกษา</span> <span>→</span></a></div>
+
+            <div id="cadPillars" class="pt-4">
+              <div class="pillar-item" role="button" tabindex="0" aria-pressed="true" data-stage-idx="0" data-active="true">
+                <div class="flex items-center justify-between gap-2">
+                  <h3 class="font-display text-lg font-bold">01 // เซิร์ฟเวอร์และระบบเสมือน</h3>
+                  <span data-pillar-tag="" class="font-mono text-[10px] uppercase tracking-widest text-teal">ระบบประมวลผล</span>
+                </div>
+                <p class="pillar-desc text-sm text-muted leading-relaxed mt-2">ผมออกแบบระบบให้เหมาะกับความต้องการและงบประมาณของธุรกิจ ทั้ง Proxmox VE, VMware vSphere/ESXi, Dell PowerEdge, FreeIPA และ Active Directory ผมทดสอบการกู้คืนข้อมูลบน Arcserve จริงแทนที่จะเชื่อแค่สถานะงานสำรองข้อมูล</p>
+                <div class="pillar-bar"><div class="pillar-bar-fill"></div></div>
+              </div>
+
+              <div class="pillar-item" role="button" tabindex="0" aria-pressed="false" data-stage-idx="1" data-active="false">
+                <div class="flex items-center justify-between gap-2">
+                  <h3 class="font-display text-lg font-bold text-muted">02 // เครือข่าย สาขา และการเดินสาย</h3>
+                  <span data-pillar-tag="" class="font-mono text-[10px] uppercase tracking-widest text-dim">ระบบเครือข่าย</span>
+                </div>
+                <p class="pillar-desc hidden text-sm text-muted leading-relaxed mt-2">ผมเชื่อมต่อสาขาด้วย WireGuard VPN พร้อมระบบสำรองในพื้นที่ แบ่ง VLAN และตั้งค่า Palo Alto, Aruba และ Meraki รวมถึงลงมือติดตั้งสายทองแดง ไฟเบอร์ และ Control4 ด้วยตัวเองเมื่อจำเป็น</p>
+                <div class="pillar-bar"><div class="pillar-bar-fill"></div></div>
+              </div>
+
+              <div class="pillar-item" role="button" tabindex="0" aria-pressed="false" data-stage-idx="2" data-active="false">
+                <div class="flex items-center justify-between gap-2">
+                  <h3 class="font-display text-lg font-bold text-muted">03 // อุปกรณ์ปลายทาง และเครื่องมือ AI</h3>
+                  <span data-pillar-tag="" class="font-mono text-[10px] uppercase tracking-widest text-dim">ระบบอัตโนมัติ</span>
+                </div>
+                <p class="pillar-desc hidden text-sm text-muted leading-relaxed mt-2">ผมวางระบบ Jamf Pro และ Apple Business Manager สำหรับเครื่อง Mac ~500 เครื่องของ New Wave ตั้งแต่เริ่มต้น นำทีมย้ายระบบ MDM ของ Windows จาก KACE ไป Intune จำนวน 10 คน และพัฒนาเครื่องมือจัดการกลุ่มเครื่อง Linux แบบโอเพนซอร์ส แอป Android รวมถึงเวิร์กโฟลว์ AI</p>
+                <div class="pillar-bar"><div class="pillar-bar-fill"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 px-4 pb-10 sm:p-10 lg:p-12 lg:sticky lg:top-24">
+            <al-cad-stage id="cadStage"></al-cad-stage>
+          </div>
+        </div>
+      </section>
+
+      <!-- HOW I LEAD -->
+      <section id="how-i-lead" class="cad-rule px-4 sm:px-10 lg:px-12 py-12 sm:py-16 space-y-6 bg-surface/40">
+        <div class="space-y-2 max-w-3xl">
+          <span class="eyebrow-box text-gold">แนวทางการบริหารทีม</span>
+          <h2 class="font-display text-2xl sm:text-4xl font-bold leading-[1.08] tracking-[-0.025em] text-ink">การดูแลทีม ซัพพลายเออร์ การจัดลำดับความสำคัญ และการรับมือเหตุขัดข้องอย่างใจเย็น</h2>
+          <p class="text-sm text-muted leading-relaxed">ผมแยกชัดเจนระหว่างสิ่งที่ลงมือสร้างเองกับสิ่งที่นำทีมทำ ทุกบรรทัดด้านล่างมาจากบทบาทหน้าที่จริงที่ตรวจสอบได้</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-5">
+          <article class="surface-card p-6 space-y-2 border-t-2 border-t-(--teal)">
+            <div class="font-mono text-[11px] uppercase tracking-[0.14em] text-teal">01 // ทีมงาน</div>
+            <h3 class="font-display text-lg font-bold text-ink">การนำโครงการและการบริหารบุคลากร</h3>
+            <p class="text-sm text-muted leading-relaxed">ที่ New Wave Group ผมก่อตั้งและนำทีม MacOps 2 ถึง 3 คน ทีมย้ายระบบ M365 12 คน ทีม KACE ไป Intune 10 คน และทีมสำรองข้อมูล 2 คน ส่วนที่ LOBIC Solutions AB ผมรับผิดชอบการบริหารบุคลากรสำหรับช่างเทคนิคภาคสนามอย่างเป็นทางการ</p>
+          </article>
+
+          <article class="surface-card p-6 space-y-2 border-t-2 border-t-(--gold)">
+            <div class="font-mono text-[11px] uppercase tracking-[0.14em] text-gold">02 // การจัดซื้อและซัพพลายเออร์</div>
+            <h3 class="font-display text-lg font-bold text-ink">การจัดซื้อ การประสานงานซัพพลายเออร์ และการคำนวณต้นทุน</h3>
+            <p class="text-sm text-muted leading-relaxed">ผมเจรจาจัดซื้อฮาร์ดแวร์และสายสัญญาณที่ New Wave Group ส่วนที่ LOBIC Solutions AB ผมรับผิดชอบการจัดซื้อ การประสานงานซัพพลายเออร์ การคำนวณต้นทุน BOM และการตรวจรับมอบงานผู้รับเหมาช่วงตั้งแต่แบบแปลนจนถึงการส่งมอบระบบ</p>
+          </article>
+
+          <article class="surface-card p-6 space-y-2 border-t-2 border-t-(--teal)">
+            <div class="font-mono text-[11px] uppercase tracking-[0.14em] text-teal">03 // การจัดลำดับความสำคัญ</div>
+            <h3 class="font-display text-lg font-bold text-ink">ยึดผลกระทบต่อธุรกิจเป็นหลัก</h3>
+            <p class="text-sm text-muted leading-relaxed">กำหนดส่งแคตตาล็อกของทีมครีเอทีฟ การเช็กอินโรงแรม และการพิมพ์ในคลังสินค้าไม่เคยรอใคร ผมจัดลำดับงานตามผลกระทบทางธุรกิจ บันทึกการเปลี่ยนแปลงใน SysAid และแก้ปัญหาที่ต้นเหตุทันทีที่สถานการณ์เร่งด่วนนิ่งแล้ว</p>
+          </article>
+
+          <article class="surface-card p-6 space-y-2 border-t-2 border-t-(--red)">
+            <div class="font-mono text-[11px] uppercase tracking-[0.14em] text-red-brand">04 // เหตุการณ์ฉุกเฉิน</div>
+            <h3 class="font-display text-lg font-bold text-ink">ระบบทำความเย็นห้องเซิร์ฟเวอร์ขัดข้องที่ New Wave</h3>
+            <p class="text-sm text-muted leading-relaxed">เมื่อเครื่องปรับอากาศในห้องเซิร์ฟเวอร์ขัดข้อง ผมเข้าหน้างานในฐานะสมาชิกทีมฉุกเฉินของ New Wave หลังจากนั้นเราปรับปรุงขั้นตอนรับมือฉุกเฉินและติดตั้งระบบตรวจสอบสภาพห้องเพื่อไม่ให้การแก้ปัญหาครั้งต่อไปต้องพึ่งพาความจำ</p>
+          </article>
+        </div>
+      </section>
+
+      <al-cad-ruler code="SEC-03" label="LIVE SYSTEM BLUEPRINTS // INTERACTIVE CAD DRAFTING BOARD" coords="SCALE 1:1 // 60FPS VECTOR"></al-cad-ruler>
+
+      <!-- 05 // INTERACTIVE 4-BLUEPRINT CAD DRAFTING BOARD -->
+      <section id="blueprints" class="cad-rule px-4 sm:px-10 lg:px-12 py-12 sm:py-16 space-y-8 bg-surface/50">
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <div class="space-y-3 max-w-2xl">
+            <span class="eyebrow-box text-red-brand">พิมพ์เขียว CAD แบบโต้ตอบ</span>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold leading-[1.08] tracking-[-0.025em]">สำรวจสถาปัตยกรรมระบบจริงที่กำลังทำงาน</h2>
+            <p class="text-sm text-muted leading-relaxed">สลับดูแผนผังทางวิศวกรรมทั้งสี่ชุดจากระบบจริงที่ผมสร้าง เลื่อนเมาส์บนหน้าต่างพิมพ์เขียวเพื่อดูมุมมอง CAD และติดตามเส้นทางลิงก์ที่ทำงานอยู่</p>
+          </div>
+          <div class="flex flex-wrap gap-2"><a href="/th/infrastructure/" class="btn-ghost text-xs font-mono uppercase tracking-wider">รายละเอียดโครงสร้างพื้นฐาน →</a> <a href="/th/lab/" class="btn-ghost text-xs font-mono uppercase tracking-wider">เปิด GitHub Lab →</a></div>
+        </div>
+
+        <al-cad-blueprint></al-cad-blueprint>
+      </section>
+
+      <div class="cad-hatch"></div>
+
+      <!-- APPLIED AI & HUMAN-IN-THE-LOOP GOVERNANCE FLOW -->
+      <section id="ai-flow" class="cad-rule px-4 sm:px-10 lg:px-12 py-12 sm:py-16 space-y-6 bg-surface/40">
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <div class="space-y-2 max-w-3xl">
+            <span class="eyebrow-box text-gold">AI ประยุกต์และการกำกับดูแล</span>
+            <h2 class="font-display text-2xl sm:text-4xl font-bold text-ink tracking-tight">จัดการเครื่องมือ AI ด้วยมาตรฐานเดียวกับโครงสร้างพื้นฐานจริง</h2>
+            <p class="text-sm text-muted leading-relaxed">ลองจำลองคำขอเปลี่ยนแปลงด้านล่างเพื่อดูว่าโมเดล SLM ภายในองค์กร เครื่องมือเขียนโค้ด RBAC และการตรวจสอบ SHA-256 ส่งต่อการอนุมัติขั้นสุดท้ายให้มนุษย์อย่างไร</p>
+          </div>
+          <a href="/th/engineering/" class="btn-ghost text-xs font-mono uppercase tracking-wider">เปิดหน้าวิศวกรรมและผลิตภัณฑ์ →</a>
+        </div>
+
+        <al-ai-flow></al-ai-flow>
+        <al-cad-matrix variant="pipeline"></al-cad-matrix>
+      </section>
+
+      <div class="cad-hatch"></div>
+
+      <!-- 06 // LEAN 4-PORTAL ROUTING GRID -->
+      <section id="systems" class="cad-rule px-4 sm:px-10 lg:px-12 py-12 sm:py-16 space-y-8">
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <div class="space-y-2">
+            <div class="eyebrow-box">ประตูสู่ส่วนงานวิศวกรรม</div>
+            <h2 class="font-display text-2xl sm:text-4xl font-bold text-ink tracking-tight">เลือกกลุ่มระบบที่ต้องการสำรวจ</h2>
+          </div>
+          <p class="font-mono text-xs text-muted">กด <kbd class="px-1.5 py-0.5 border border-line bg-elevated text-gold">Ctrl/⌘ + K</kbd> จากหน้าใดก็ได้เพื่อข้ามไปยังคลังโค้ดหรือระบบที่ต้องการทันที</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6">
+          <a href="/th/infrastructure/" class="group surface-card surface-card-interactive overflow-hidden flex flex-col">
+            <div class="aspect-[16/9] halftone-media border-b border-line">
+              <img src="/assets/rack-build-02.jpg" alt="การเดินสายสัญญาณแบบมีโครงสร้างและการประกอบตู้แร็คระดับองค์กร" loading="lazy" referrerpolicy="no-referrer" class="w-full h-full object-cover group-hover:scale-[1.03] transition duration-300">
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between gap-4">
+              <div class="space-y-2">
+                <div class="font-mono text-[11px] uppercase tracking-[0.14em] text-teal">ศูนย์ข้อมูล · Proxmox · M365 · Jamf MDM</div>
+                <h3 class="font-display text-xl font-bold text-ink group-hover:text-red-brand transition">โครงสร้างพื้นฐานระดับองค์กร</h3>
+                <p class="text-sm text-muted leading-relaxed">ดัชนีกรณีศึกษาที่กรองข้อมูลได้ ครอบคลุม Sweet Communication, New Wave Group, การย้ายระบบ M365 กว่า 30 บริษัทย่อย และการประกอบตู้แร็คจริงพร้อมแถบเลื่อนเปรียบเทียบก่อนและหลัง</p>
+              </div>
+              <span class="font-mono text-xs font-semibold text-gold">เปิดหน้าโครงสร้างพื้นฐาน →</span>
+            </div>
+          </a>
+
+          <article class="group surface-card surface-card-interactive overflow-hidden flex flex-col">
+            <a href="/th/engineering/" class="aspect-[16/9] bg-[#070d17] border-b border-line p-2 flex items-center justify-center overflow-hidden">
+              <img src="/assets/engineering/pathops-approvals.webp" alt="พื้นที่ทำงานอนุมัติของพนักงานพร้อมระบบ RBAC ใน PathOps" loading="lazy" referrerpolicy="no-referrer" class="max-w-full max-h-full w-auto h-auto object-contain group-hover:scale-[1.02] transition duration-300">
+            </a>
+            <div class="p-6 flex-1 flex flex-col justify-between gap-4">
+              <div class="space-y-2">
+                <div class="font-mono text-[11px] uppercase tracking-[0.14em] text-teal">PathMove · PathOps · PathAssure · Pictalune</div>
+                <a href="/th/engineering/" class="block">
+                  <h3 class="font-display text-xl font-bold text-ink group-hover:text-red-brand transition">ผลิตภัณฑ์และระบบ AI</h3>
+                </a>
+                <p class="text-sm text-muted leading-relaxed">ภาพรวมสถาปัตยกรรมของ PathMove และ PathOps (อยู่ระหว่างพัฒนาในเครื่องและ Emulator) รวมถึงแอป PathAssure ที่ใช้งานจริง พร้อม Pictalune และโมเดล SLM ภายในองค์กรโดยมีมนุษย์ควบคุมในกระบวนการ</p>
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-line font-mono text-xs">
+                <a href="/th/engineering/" class="font-semibold text-gold hover:underline">เปิดหน้าวิศวกรรม →</a>
+                <div class="flex items-center gap-2.5"><a href="/th/pathmove/" class="text-teal hover:underline">PathMove</a> <span class="text-dim">/</span> <a href="/th/pathops/" class="text-teal hover:underline">PathOps</a> <span class="text-dim">/</span> <a href="/th/pathassure/" class="text-teal hover:underline">PathAssure</a></div>
+              </div>
+            </div>
+          </article>
+
+          <a href="/th/lab/" class="group surface-card surface-card-interactive overflow-hidden flex flex-col">
+            <div class="aspect-[16/9] bg-[#070d17] border-b border-line p-2 flex items-center justify-center overflow-hidden">
+              <img src="/assets/ridedeck/yamaha-dark-landscape.webp" alt="หน้าจอแดชบอร์ดจริงของ RideDeck for Yamaha" loading="lazy" referrerpolicy="no-referrer" class="max-w-full max-h-full w-auto h-auto object-contain group-hover:scale-[1.02] transition duration-300">
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between gap-4">
+              <div class="space-y-2">
+                <div class="font-mono text-[11px] uppercase tracking-[0.14em] text-teal">Atomator · Calculus Pro · TZClock · RideDeck · Axel AI</div>
+                <h3 class="font-display text-xl font-bold text-ink group-hover:text-red-brand transition">โอเพนซอร์สและ GitHub Lab</h3>
+                <p class="text-sm text-muted leading-relaxed">คลังโค้ดสาธารณะทั้งหมดจาก <span class="font-mono text-ink">github.com/axelsarassamit</span> แสดงหน้าตาแอปจริงโดยไม่ดัดแปลง พร้อมสถิติจาก GitHub แบบเรียลไทม์และตัวสลับดูหน้าจอ RideDeck</p>
+              </div>
+              <span class="font-mono text-xs font-semibold text-gold">เปิด GITHUB LAB →</span>
+            </div>
+          </a>
+
+          <a href="/th/resume/" class="group surface-card surface-card-interactive overflow-hidden flex flex-col">
+            <div class="aspect-[16/9] bg-elevated border-b border-line p-6 flex flex-col justify-between">
+              <div class="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.14em] text-teal"><span>ปี 1996 ถึง 2026</span> <span class="text-gold">17 ใบรับรองที่ตรวจสอบแล้ว</span></div>
+              <div class="grid grid-cols-3 gap-3">
+                <div class="p-3 bg-surface border border-line">
+                  <div class="font-display text-xl font-bold tabular-nums text-red-brand">10</div>
+                  <div class="font-mono text-[11px] text-muted">TryHackMe</div>
+                </div>
+                <div class="p-3 bg-surface border border-line">
+                  <div class="font-display text-xl font-bold tabular-nums text-ink">5</div>
+                  <div class="font-mono text-[11px] text-muted">เครือข่ายและ AV</div>
+                </div>
+                <div class="p-3 bg-surface border border-line">
+                  <div class="font-display text-xl font-bold tabular-nums text-gold">C1</div>
+                  <div class="font-mono text-[11px] text-muted">BEC · 880 TOEIC</div>
+                </div>
+              </div>
+              <div class="font-mono text-[11px] text-dim">SEC0 · SEC1 · SAL1 · SAL2 · AI Security · Defending Azure · Control4 Tech 1</div>
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between gap-4">
+              <div class="space-y-2">
+                <div class="font-mono text-[11px] uppercase tracking-[0.14em] text-teal">สลับมุมมองผู้บริหารและเทคนิค · พิมพ์ CV ขนาด A4</div>
+                <h3 class="font-display text-xl font-bold text-ink group-hover:text-red-brand transition">ประวัติการทำงานและใบรับรองแบบโต้ตอบ</h3>
+                <p class="text-sm text-muted leading-relaxed">แยกประสบการณ์ของ Sweet Communication, New Wave Group และ LOBIC Solutions AB อย่างชัดเจน พร้อมรูปแบบการพิมพ์แนวตั้งขนาด A4 พื้นขาว</p>
+              </div>
+              <span class="font-mono text-xs font-semibold text-gold">เปิด CV แบบโต้ตอบ →</span>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- 06 // ENDORSEMENTS -->
+      <section id="endorsements" class="cad-rule bg-surface px-4 sm:px-10 lg:px-12 py-12 sm:py-16 space-y-6">
+        <div class="space-y-2">
+          <div class="eyebrow-box text-gold">คำรับรองจากเพื่อนร่วมงาน</div>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-ink">จากเพื่อนร่วมงานที่เคยสร้างระบบด้วยกัน</h2>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6">
+          <figure class="p-6 bg-canvas border border-line border-t-2 border-t-(--teal) flex flex-col justify-between gap-4">
+            <blockquote class="text-base text-ink leading-relaxed">“Rikard มีความเชี่ยวชาญสูงมากด้านโครงสร้างพื้นฐาน สามารถนำทีมได้ มีทัศนคติเชิงบวก และพร้อมเรียนรู้สิ่งใหม่อยู่เสมอ”</blockquote>
+            <figcaption class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-muted pt-3 border-t border-line"><span><strong class="text-ink">Virpi Andersson</strong> · IT Project Manager / BA</span> <a href="https://www.linkedin.com/in/rikardloosme/details/recommendations/" target="_blank" rel="noopener noreferrer" class="text-gold hover:underline">LinkedIn ↗</a></figcaption>
+          </figure>
+
+          <figure class="p-6 bg-canvas border border-line border-t-2 border-t-(--red) flex flex-col justify-between gap-4">
+            <blockquote class="text-base text-ink leading-relaxed">“ผมขอแนะนำ Rikard อย่างยิ่งสำหรับการดูแลและสนับสนุนด้านไอทีในชีวิตประจำวันของคุณ”</blockquote>
+            <figcaption class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-muted pt-3 border-t border-line"><span><strong class="text-ink">Thomas Nord</strong> · Creative Director, KANSO SPORTS</span> <a href="https://www.linkedin.com/in/rikardloosme/details/recommendations/" target="_blank" rel="noopener noreferrer" class="text-gold hover:underline">LinkedIn ↗</a></figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <al-cad-ruler code="SEC-05" label="TECHNOLOGY &amp; VENDOR ECOSYSTEM // PRODUCTION STACK" coords="16 VERIFIED PLATFORMS"></al-cad-ruler>
+
+      <!-- 08 // ENTERPRISE TECHNOLOGY & VENDOR LOGO MATRIX -->
+      <al-cad-ecosystem></al-cad-ecosystem>
+    </div>
+  </main>
+
+  <al-site-footer></al-site-footer>
+
+  <script type="module">
+    import { openContact } from '/assets/js/nav.js?v=20261224c';
+    import { EMAIL, copyText } from '/assets/js/theme.js';
+    import { initCadPillars } from '/assets/js/cad-stage.js?v=20261224c';
+    import '/assets/js/cad-graphics.js?v=20261224c';
+    import '/assets/js/diagrams.js?v=20261224c';
+
+    document.getElementById('contactHeroBtn')?.addEventListener('click', openContact);
+    document.getElementById('copyEmailHero')?.addEventListener('click', () => copyText(EMAIL, 'Email copied'));
+    initCadPillars('#cadPillars', 'cadStage');
+  </script>
+
+
+</body></html>

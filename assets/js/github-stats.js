@@ -32,8 +32,18 @@ function formatRelativeDate(iso) {
   return `Updated ${new Date(iso).toLocaleDateString('en-US', { month: 'short', year: 'numeric' })}`;
 }
 
+async function fetchWithTimeout(url, opts = {}, timeoutMs = 3500) {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+  try {
+    return await fetch(url, { ...opts, signal: ctrl.signal });
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 async function fetchAllTelemetry() {
-  const res = await fetch(`https://api.github.com/users/${OWNER}/repos?per_page=100&sort=updated`, {
+  const res = await fetchWithTimeout(`https://api.github.com/users/${OWNER}/repos?per_page=100&sort=updated`, {
     headers: { Accept: 'application/vnd.github+json' }
   });
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -58,7 +68,7 @@ async function fetchAllTelemetry() {
   await Promise.all(
     RELEASE_REPOS.filter((name) => map[name]).map(async (name) => {
       try {
-        const relRes = await fetch(`https://api.github.com/repos/${OWNER}/${name}/releases?per_page=10`, {
+        const relRes = await fetchWithTimeout(`https://api.github.com/repos/${OWNER}/${name}/releases?per_page=10`, {
           headers: { Accept: 'application/vnd.github+json' }
         });
         if (!relRes.ok) return;

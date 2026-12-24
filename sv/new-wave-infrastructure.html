@@ -1,0 +1,224 @@
+<!DOCTYPE html><html lang="sv" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>New Wave infrastruktur och plats-IT | Axel Loosme</title>
+  <meta name="description" content="Mitt arbete med infrastruktur, Jamf Pro MacOps (~500 Mac-datorer), VMware vSphere, backup, hotell, CRAFT Arena och industriell plats-IT på New Wave Group och Orrefors Kosta Boda.">
+  <meta name="author" content="Rikard Axel Loosme">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#060a12">
+  <link rel="canonical" href="https://axelsarassamit.github.io/new-wave-infrastructure.html">
+  <meta property="og:site_name" content="Axel Loosme">
+  <meta property="og:locale" content="sv_SE">
+  <meta property="og:title" content="New Wave infrastruktur och plats-IT | Axel Loosme">
+  <meta property="og:description" content="Jamf Pro MacOps (~500 Mac-datorer), VMware vSphere-datacenter, hotellåteröppning, etablering av CRAFT Arena och central IT för 5,000+ användare.">
+  <meta property="og:image" content="https://axelsarassamit.github.io/assets/og-banner.png">
+  <meta property="og:url" content="https://axelsarassamit.github.io/new-wave-infrastructure.html">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="New Wave infrastruktur och plats-IT | Axel Loosme">
+  <meta name="twitter:description" content="Jamf Pro MacOps (~500 Mac-datorer), VMware vSphere-datacenter, hotellåteröppning, etablering av CRAFT Arena och central IT för 5,000+ användare.">
+  <meta name="twitter:image" content="https://axelsarassamit.github.io/assets/og-banner.png">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "New Wave Group & Orrefors Kosta Boda: Enterprise Infrastructure & Jamf Pro MacOps",
+    "url": "https://axelsarassamit.github.io/new-wave-infrastructure.html",
+    "description": "Infrastructure, Jamf Pro MacOps (~500 Macs), VMware vSphere, backups, hospitality, and manufacturing site IT at New Wave Group.",
+    "author": {
+      "@type": "Person",
+      "name": "Rikard Axel Loosme",
+      "url": "https://axelsarassamit.github.io/"
+    }
+  }
+  </script>
+  <script>
+    try { if (localStorage.getItem('axel_chassis_theme') === 'light') document.documentElement.classList.add('light'); } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="/assets/app.css?v=20261224c">
+  <script type="module" src="/assets/app.js?v=20261224c"></script>
+  <script type="module" src="/assets/js/diagrams.js?v=20261224c"></script>
+
+  <!-- i18n-hreflang-start -->
+  <link rel="alternate" hreflang="en" href="https://axelsarassamit.github.io/new-wave-infrastructure.html" />
+  <link rel="alternate" hreflang="sv" href="https://axelsarassamit.github.io/sv/new-wave-infrastructure.html" />
+  <link rel="alternate" hreflang="th" href="https://axelsarassamit.github.io/th/new-wave-infrastructure.html" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://axelsarassamit.github.io/zh-hans/new-wave-infrastructure.html" />
+  <link rel="alternate" hreflang="zh-Hant" href="https://axelsarassamit.github.io/zh-hant/new-wave-infrastructure.html" />
+  <link rel="alternate" hreflang="x-default" href="https://axelsarassamit.github.io/new-wave-infrastructure.html" />
+  <!-- i18n-hreflang-end -->
+</head>
+<body>
+  <a class="skip-link" href="#main">Hoppa till innehållet</a>
+  <al-site-header></al-site-header>
+
+  <main id="main" class="cad-page">
+    <div class="cad-frame px-4 sm:px-8 lg:px-10 pb-12 pt-10 sm:pt-14 space-y-12">
+    <section class="surface-card p-6 sm:p-10 space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-3 font-mono text-xs text-muted">
+        <div class="flex items-center gap-2"><a href="/sv/infrastructure/" class="text-accent hover:underline">Infrastruktur</a> <span aria-hidden="true">/</span> <span>New Wave Group</span></div>
+        <span>Orrefors Kosta Boda · Jan 2023 till Feb 2025</span>
+      </div>
+
+      <div class="flex flex-wrap gap-2 font-mono text-[10px] uppercase tracking-[0.12em]"><span class="px-2.5 py-1 border border-[#5faab5]/40 bg-[#5faab5]/10 text-[#5faab5]">Infört (Jamf Pro)</span> <span class="px-2.5 py-1 border border-[#dfb044]/40 bg-[#dfb044]/10 text-[#dfb044]">Lett (MacOps och backup)</span> <span class="px-2.5 py-1 border border-line bg-elevated text-muted">Stöttat (plats-IT)</span></div>
+
+      <div class="max-w-4xl space-y-4">
+        <h1 class="text-3xl sm:text-5xl font-bold leading-[1.08] text-ink">Infrastruktur och plats-IT på New Wave.</h1>
+        <p class="text-base sm:text-lg text-muted leading-relaxed">Mitt arbete knöt ihop central IT med utrustningen, systemen och människorna på orterna: Mac-hantering, migreringar, servrar, nätverk, backup, produktion, hotell och den nya arenan.</p>
+        <div class="grid md:grid-cols-2 gap-4 pt-2 text-sm text-muted leading-relaxed">
+          <p>Anställd av Orrefors Kosta Boda AB inom New Wave Groups centrala IT för 5,000+ användare i 25+ länder, med centrala IT-team i Sverige, Belgien och Nederländerna.</p>
+          <p>Den organisationen formade arbetssättet: akuta insatser i serverrum på plats, migreringssamordning med PMO, kreativa Mac-deadlines och lokala IT-kontakter ute i dotterbolagen.</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 pt-4 border-t border-line">
+        <div class="space-y-1">
+          <div class="font-mono text-xs text-accent">Koncernstorlek</div>
+          <div class="font-display text-lg font-bold tabular-nums text-ink">5,000+ användare</div>
+          <div class="text-xs text-muted">Sverige, Belgien, Nederländerna och globalt</div>
+        </div>
+        <div class="space-y-1">
+          <div class="font-mono text-xs text-accent">MacOps-ansvarig</div>
+          <div class="font-display text-lg font-bold tabular-nums text-ink">~500 Mac-datorer</div>
+          <div class="text-xs text-muted">Jamf Pro + ABM zero-touch-driftsättning</div>
+        </div>
+        <div class="space-y-1">
+          <div class="font-mono text-xs text-accent">Projektteam</div>
+          <div class="font-display text-lg font-bold text-ink">M365 och Intune</div>
+          <div class="text-xs text-muted">12-personers M365 + 10-personers KACE-till-Intune</div>
+        </div>
+        <div class="space-y-1">
+          <div class="font-mono text-xs text-accent">Platsleverans</div>
+          <div class="font-display text-lg font-bold text-ink">Hotell och arena</div>
+          <div class="text-xs text-muted">Kosta Boda Art Hotel, CRAFT Arena, fabrik</div>
+        </div>
+      </div>
+    </section>
+
+    <al-case-newwave></al-case-newwave>
+
+    <section class="grid lg:grid-cols-12 gap-8 items-start">
+      <aside class="lg:col-span-3 lg:sticky lg:top-24 space-y-5 no-print">
+        <div class="surface-card p-4 space-y-3">
+          <div class="font-mono text-xs text-accent">På den här sidan</div>
+          <nav aria-label="Sidsektioner" class="flex flex-col gap-0.5"><a class="toc-link" href="#macops">01. Bygga MacOps</a> <a class="toc-link" href="#migrations">02. Migreringar och team</a> <a class="toc-link" href="#infrastructure">03. Servrar och nätverk</a> <a class="toc-link" href="#recovery">04. Backup och incidenter</a> <a class="toc-link" href="#sites">05. Hotell och arena</a> <a class="toc-link" href="#manufacturing">06. Produktion</a> <a class="toc-link" href="#teams">07. Människor och överlämning</a></nav>
+        </div>
+        <div class="surface-card p-4 space-y-2.5 text-xs">
+          <div class="font-mono text-accent">Kärnstack</div>
+          <p class="font-mono text-muted leading-relaxed">Jamf Pro · ABM · VMware ESXi · Entra ID · Intune · Palo Alto · Arcserve · SysAid</p>
+        </div>
+      </aside>
+
+      <div class="lg:col-span-9 space-y-6 tech-prose">
+          <section id="macops" class="tech-section">
+            <div class="tech-eyebrow">01. Att bygga MacOps</div>
+            <h2>Jag byggde Jamf-miljön och teamet runt den.</h2>
+            <p>Jag byggde koncernens Jamf Pro-miljö från grunden, integrerade Apple Business Manager och satte upp zero-touch-driftsättning. Jag ägde och samordnade Apple-spåret och formade teamet som levererade och stöttade MacOps.</p>
+            <p>MacOps-teamet bestod av två till tre personer och stöttade cirka 500 Mac-användare och enheter i koncernen, bland annat kreativa team med hårda deadlines.</p>
+            <h3>Att förstå vad användaren behövde leverera</h3>
+            <p>Att få in en dator i hanteringen och att få miljön att fungera i vardagen var två olika saker. Kreativa team hade katalogdatum och andra fasta deadlines. Ett utskriftsfel, ett appstrul eller flyttade filer blev snabbt akut.</p>
+            <p>Jag behövde förstå den pressen medan jag löste tekniken. MacOps handlade både om plattformen och om relationerna som höll arbetet rullande.</p>
+            <p>Arbetet behövde också kunna drivas vidare av ett team. Miljön fick inte stå och falla med att jag personligen satte upp eller lagade varje dator. Teambildning, samordning och dokumentation ingick i ansvaret.</p>
+          </section>
+
+          <section id="migrations" class="tech-section">
+            <div class="tech-eyebrow">02. Migreringar och projektteam</div>
+            <h2>Olika projekt hade olika team.</h2>
+            <p>Jag ledde 12-personersteamet för flytten från lokalt Active Directory till Microsoft 365 och Entra ID, inklusive OneDrive. Jag jobbade tillsammans med projektledaren med förstudie, angreppssätt, prioriteringar och genomförande. Jag utvärderade migreringsverktyg, arbetade med filstrukturer och förberedde arbetet kring affärskritiska filer så att folk hittade och kunde jobba vidare efter flytten.</p>
+            <p>Filmigreringen var en av de tuffaste delarna. Datamängden och hur folk faktiskt använde filerna syntes inte i den ursprungliga serverlistan. Ekonomirapportering, katalogdeadlines och skicket på de gamla servrarna styrde ordningen.</p>
+            <p>Jag ledde även det separata 10-personersteamet för migrering från KACE till Intune som MDM-expert. Det rörde Windows-klienter och utrullning, skilt från fil- och identitetsmigreringen.</p>
+            <h3>Andra arbetsområden</h3>
+            <p>I mitt ansvar ingick även ett backupteam på två personer, ett printteam på tre personer och ett Exchange-team på fyra personer. Jag arbetade med PMO och teamsamordnare tvärs över projekten. Det var skilda grupper med olika uppdrag, inte ett sammanslaget permanent team.</p>
+            <p>Jag behövde samordna arbetet och hålla berörda informerade, inklusive att tydligt säga ifrån när en föreslagen tidplan krockade med verksamhetens deadlines eller när ett tekniskt problem krävde en ny plan.</p>
+            <p><a class="inline-case-link" href="/sv/microsoft365-migration.html"><span>Besluten, problemen och överlämningen i migreringen</span> <span class="font-mono">→</span></a></p>
+          </section>
+
+          <section id="infrastructure" class="tech-section">
+            <div class="tech-eyebrow">03. Servrar, nätverk och arbetsplatstjänster</div>
+            <h2>Jag arbetade både med den fysiska utrustningen och tjänsterna ovanpå.</h2>
+            <p>Infrastrukturarbetet omfattade VMware vSphere/ESXi, Windows Server, Active Directory och Microsoft Azure tillsammans med Microsoft 365 och klienthantering. I Kosta arbetade jag också praktiskt inne i serverrummen.</p>
+            <p>Den fysiska miljön bestod av Dell PowerEdge-servrar, NAS/SAN-lagring, rack, kablage och UPS. Att sätta in eller ändra utrustning innebar att hantera både själva installationen och tjänsterna den bar upp.</p>
+            <p>Windows- och katalogarbetet omfattade användare, Group Policy, DNS och DHCP. I Microsoft 365 jobbade jag med Exchange Online, Teams, SharePoint, OneDrive och Entra ID samt Intune i en koncernmiljö med cirka 3,500 klientdatorer.</p>
+            <h3>Nätverk och säkerhet</h3>
+            <p>Jag arbetade med Aruba- och Meraki-nätverk samt Palo Alto, inklusive GlobalProtect VPN och Cortex XDR i säkerhetsmiljön, parallellt med Windows-tjänster, klientsupport och lokala platsnät.</p>
+            <p>Kabelarbetet var en stor del av praktiken. Jag testade och bytte kablar med Fluke och SignalTEK. Jag ville ha tydliga anteckningar om kopplingarna, inte ett rack som måste tydas på nytt varje gång någon öppnar dörren.</p>
+            <p>På plats noterade jag kabelnamn, switchar och portar i Excel. Efteråt importerade jag uppgifterna i NetBox, följde upp kopplingarna och dubbelkollade allt som såg tveksamt ut.</p>
+            <h3>Incident- och ändringslogg</h3>
+            <p>Jag använde SysAid för ärenden, ändringsposter och SLA-uppföljning. Posten behövde koppla ihop felrapporten med utfört arbete och inblandade personer för att hålla ordning på driften över olika orter och team.</p>
+          </section>
+
+          <section id="recovery" class="tech-section">
+            <div class="tech-eyebrow">04. Backup och kritiska incidenter</div>
+            <h2>Återställningen behövde fungera i verkligheten.</h2>
+            <p>Jag ledde backupteamet på två personer. Arbetet omfattade Arcserve, Dell-bandutrustning, återställningsövningar och kontroll av återställningsmål, plus förändringar i backuphårdvaran.</p>
+            <p>Ett backupjobb hängde ihop med hårdvaran, datat och förmågan att faktiskt få tillbaka det. Återställningsövningarna var viktiga för att teamet skulle kunna processen, inte bara veta var backupsystemet stod.</p>
+            <h3>Kylincidenten</h3>
+            <p>Vi fick ett kylfel i ett serverrum som krävde snabb insats. Efteråt reviderade vi nödrutinerna för kyla och lade till övervakning i rummet.</p>
+            <p>Nästa gång behövde insatsen vara förberedd och begriplig utan att hänga på att samma personer var på plats och mindes hur de gjorde senast.</p>
+            <p>Jag ingick i New Waves kristeam för kritiska IT-incidenter och infrastrukturinsatser. Där möttes den fysiska installationen, övervakningen, dokumentationen och människorna som kunde agera.</p>
+          </section>
+
+          <section id="sites" class="tech-section">
+            <div class="tech-eyebrow">05. Hotell- och arena-IT</div>
+            <h2>Hotellåteröppningen och arenan var två skilda projekt.</h2>
+            <h3>Kosta Boda Art Hotel</h3>
+            <p>Jag stöttade IT vid återöppningen av Kosta Boda Art Hotel. Arbetet omfattade nätverk och system runt hotellet, inklusive Hotsoft PMS, kassa och betalterminaler, rumsnät, nyckelkorts- och passagesystem, utskrifter och konferens-AV.</p>
+            <p>Hotellmiljön inkluderade också restaurang- och köksskärmssystem, spa-integrationer och gränslandet mellan gäst- och personalsystem. Gäst-Wi-Fi och personalnät hade olika syften och separerades i nätverksdesignen.</p>
+            <p>Det innebar att platsarbetet sträckte sig långt utanför kontorsdatorer. Reception, restaurang, spa, konferens och rum var alla beroende av infrastrukturen med egna vardagsflöden och kontaktpersoner.</p>
+            <h3>Nya CRAFT Arena</h3>
+            <p>CRAFT Arena var en helt ny anläggning. Mitt arbete omfattade nätverk, Wi-Fi-infrastruktur och kassasystem för besökarverksamheten, fristående från hotellåteröppningen.</p>
+            <p>Samma praktiska krav gällde här som överallt annars: förbindelser, hårdvara och användare behövde fungera ihop. Anläggningen behövde användbar infrastruktur, inte bara en lista över monterade enheter.</p>
+            <h3>Butiker och besöksytor</h3>
+            <p>Jag stöttade också handel och besöksytor runt Kosta, inklusive outlet, fabriksbutik och närliggande områden: kassaterminaler, kortläsare, kvittoskrivare, streckkodsläsare och nätverket bakom.</p>
+          </section>
+
+          <section id="manufacturing" class="tech-section">
+            <div class="tech-eyebrow">06. Produktion och logistik</div>
+            <h2>Att stötta systemen bakom arbetet</h2>
+            <p>Platsansvaret omfattade glasbruk, kontor och lager/logistik. De användarna var beroende av uppkoppling, handterminaler och etikettutskrifter på ett helt annat sätt än vanliga kontorsanvändare.</p>
+            <p>Lagerarbetet omfattade nätverksanslutning och support för streckkods- och etikettutrustning: Zebra-handterminaler och skannrar, etikettskrivare samt bakomliggande Windows-, server- och utskriftstjänster.</p>
+            <p>Jag ansvarade för infrastrukturlagret och samordnade med applikationsägare, leverantörer och lokal IT när affärssystem var inblandade. Applikationsägarna ägde lagersystemet; jag såg till att systemen och enheterna det lutade sig mot fungerade.</p>
+            <h3>Utskrifter var ett eget ansvarsområde.</h3>
+            <p>Jag ledde också printspåret med molnbaserad och central utskriftshantering för Xerox- och HP-enheter över kontor, butik och hotell.</p>
+            <p>Det är ett av skälen till att jag inte beskriver rollen som enbart Mac-hantering eller enbart serverdrift. Infrastrukturen mötte verksamheten på många olika ställen och jag behövde förstå vad användaren faktiskt skulle åstadkomma.</p>
+          </section>
+
+          <section id="teams" class="tech-section">
+            <div class="tech-eyebrow">07. Människor, inköp och överlämning</div>
+            <h2>Jag kunde inte luta mig mot formell chefsauktoritet över varje lokal kontakt.</h2>
+            <p>Den centrala IT-organisationen fanns i Sverige, Belgien och Nederländerna medan dotterbolagen hade egna lokala IT-kontakter. Jag jobbade över den strukturen och reste till Belgien och Nederländerna för utrullning och standardisering.</p>
+            <p>Att få igenom en ändring krävde tålamod, förhandling och förståelse för den lokala vardagen. Jag behövde samarbeta med människor som hade egna prioriteringar istället för att bara peka med hela handen.</p>
+            <h3>PMO och det tekniska arbetet</h3>
+            <p>Jag arbetade nära PMO och teamsamordnare. En lärdom från migreringen var att tekniker måste in tidigt. Projektledare och chefer vet inte automatiskt hur mycket data som finns, hur gammal hårdvara mår eller vilka verksamhetsdeadlines som styr.</p>
+            <p>Jag hjälpte till att fylla kunskapsluckorna och göra om dem till en genomförbar plan. Jag dokumenterade också metoden så att kollegor kunde fortsätta utan att varje uppgift hängde på mig.</p>
+            <h3>Inköp och leverantörer</h3>
+            <p>Jag tog med mig erfarenhet av inköp och leverantörer från tidigare jobb. På New Wave hittade jag bättre priser och inköpskanaler för IT-delar, kablage och material. Fokus var rätt utrustning och leveransbesked teamet kunde planera efter.</p>
+            <p>Arbetssättet var att kommunicera tydligt, be om skriftliga besked och hitta en praktisk lösning när något blev försenat, oavsett om det gällde en lokal sajt, ett annat team eller en leverantör.</p>
+          </section>
+
+          <section id="decisions" class="tech-section space-y-4">
+            <div class="tech-eyebrow">Tekniska vägval</div>
+            <h2>Varför jag byggde det på det här sättet.</h2>
+            <article class="surface-card p-5 space-y-2 border-t-2 border-t-(--gold)">
+              <div class="font-mono text-[10px] uppercase tracking-[0.12em] text-gold">Klientdriftsättning</div>
+              <h3 class="font-display text-base font-bold text-ink">Jamf Pro, Apple Business Manager och upprepbar automation</h3>
+              <p class="text-xs text-muted leading-relaxed"><strong class="text-ink">Problem:</strong> Manuell installation skalade inte för ~500 Mac-datorer hos kreativa team med tajta deadlines.</p>
+              <p class="text-xs text-muted leading-relaxed"><strong class="text-ink">Val:</strong> Byggde zero-touch-driftsättning i Jamf Pro och Apple Business Manager tillsammans med ett MacOps-team på 2 till 3 personer.</p>
+              <p class="text-xs text-muted leading-relaxed"><strong class="text-ink">Avvägning:</strong> Mer design- och dokumentationsarbete i förväg, följt av upprepbara utrullningar som inte hängde på en enda person.</p>
+            </article>
+          </section>
+
+          <p class="source-note">Jag kan inte publicera allt mitt arbete på grund av sekretessavtal, kundhänsyn och andra begränsningar.</p>
+
+          <!-- Related Navigation -->
+          <div class="grid sm:grid-cols-2 gap-4 pt-2 no-print"><a href="/sv/sweet-infrastructure.html" class="surface-card surface-card-interactive p-5 flex flex-col justify-between gap-2"><span class="font-mono text-xs text-muted">Föregående fallstudie</span> <span class="font-display font-bold text-base text-ink flex items-center gap-2"><span class="font-mono text-accent">←</span><span>Sweet Communication infra</span></span></a> <a href="/sv/microsoft365-migration.html" class="surface-card surface-card-interactive p-5 flex flex-col justify-between gap-2 sm:text-right"><span class="font-mono text-xs text-accent">Nästa fallstudie</span> <span class="font-display font-bold text-base text-ink flex items-center sm:justify-end gap-2"><span>Microsoft 365-migrering</span><span class="font-mono text-accent">→</span></span></a></div>
+      </div>
+    </section>
+    </div>
+  </main>
+
+  <al-site-footer></al-site-footer>
+
+
+</body></html>

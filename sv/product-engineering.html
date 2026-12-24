@@ -1,0 +1,270 @@
+<!DOCTYPE html><html lang="sv" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arkitektur för PathMove, PathOps och PathAssure | Axel Loosme</title>
+  <meta name="description" content="Publikt säker arkitekturöversikt för PathMove &amp; PathOps (PathOne Technologies) i React 19, TypeScript, Vite, Tailwind CSS, Express och Firebase, plus PathAssure för driftberedskap och uppföljning.">
+  <meta name="author" content="Rikard Axel Loosme">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#060a12">
+  <link rel="canonical" href="https://axelsarassamit.github.io/product-engineering.html">
+  <meta property="og:site_name" content="Axel Loosme">
+  <meta property="og:locale" content="sv_SE">
+  <meta property="og:title" content="Arkitektur för PathMove, PathOps och PathAssure | Axel Loosme">
+  <meta property="og:description" content="Tvåsidsplattformen PathMove &amp; PathOps (14 avdelningar, 18 roller, tvåmansgodkännande, 13 granskningsdomäner, styrd Gemini) samt PathAssure driftberedskap.">
+  <meta property="og:image" content="https://axelsarassamit.github.io/assets/engineering/pathops-approvals.webp">
+  <meta property="og:url" content="https://axelsarassamit.github.io/product-engineering.html">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Arkitektur för PathMove, PathOps och PathAssure | Axel Loosme">
+  <meta name="twitter:description" content="Tvåsidsplattformen PathMove &amp; PathOps (14 avdelningar, 18 roller, tvåmansgodkännande, 13 granskningsdomäner, styrd Gemini) samt PathAssure driftberedskap.">
+  <meta name="twitter:image" content="https://axelsarassamit.github.io/assets/engineering/pathops-approvals.webp">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "PathMove, PathOps & PathAssure: Platform Architecture Overview",
+    "url": "https://axelsarassamit.github.io/product-engineering.html",
+    "description": "Public-safe architecture overview of PathMove & PathOps (PathOne Technologies) and PathAssure built by Rikard Axel Loosme.",
+    "author": {
+      "@type": "Person",
+      "name": "Rikard Axel Loosme",
+      "url": "https://axelsarassamit.github.io/"
+    }
+  }
+  </script>
+  <script>
+    try { if (localStorage.getItem('axel_chassis_theme') === 'light') document.documentElement.classList.add('light'); } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="/assets/app.css?v=20261224c">
+  <script type="module" src="/assets/app.js?v=20261224c"></script>
+  <script type="module" src="/assets/js/diagrams.js?v=20261224c"></script>
+
+  <!-- i18n-hreflang-start -->
+  <link rel="alternate" hreflang="en" href="https://axelsarassamit.github.io/product-engineering.html" />
+  <link rel="alternate" hreflang="sv" href="https://axelsarassamit.github.io/sv/product-engineering.html" />
+  <link rel="alternate" hreflang="th" href="https://axelsarassamit.github.io/th/product-engineering.html" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://axelsarassamit.github.io/zh-hans/product-engineering.html" />
+  <link rel="alternate" hreflang="zh-Hant" href="https://axelsarassamit.github.io/zh-hant/product-engineering.html" />
+  <link rel="alternate" hreflang="x-default" href="https://axelsarassamit.github.io/product-engineering.html" />
+  <!-- i18n-hreflang-end -->
+</head>
+<body>
+  <a class="skip-link" href="#main">Hoppa till innehållet</a>
+  <al-site-header></al-site-header>
+
+  <main id="main" class="cad-page">
+    <div class="cad-frame px-4 sm:px-8 lg:px-10 pb-12 pt-10 sm:pt-14 space-y-12">
+    <section class="surface-card p-6 sm:p-10 space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-3 font-mono text-xs text-muted">
+        <div class="flex items-center gap-2"><a href="/sv/engineering/" class="text-accent hover:underline">Produkter och AI-system</a> <span aria-hidden="true">/</span> <span>PathOne-arkitektur</span></div>
+        <span>PathOne Technologies · Teknisk översikt</span>
+      </div>
+
+      <div class="max-w-4xl space-y-4">
+        <h1 class="text-3xl sm:text-5xl font-bold leading-[1.08] text-ink">PathMove, PathOps och PathAssure.</h1>
+        <p class="text-base sm:text-lg text-muted leading-relaxed">PathMove &amp; PathOps (modervarumärke: PathOne Technologies) är en tvåsidsplattform för mobilitet och företagsdrift byggd i en gemensam kodbas med React 19, TypeScript, Vite, Tailwind CSS, Express och Firebase, vid sidan av min fristående app PathAssure för driftberedskap.</p>
+        <div class="status-callout"><strong>Nuvarande utvecklingsläge</strong> PathMove &amp; PathOps är verifierade lokalt med 29 automatiserade testsviter för enhetstester, Firestore Rules-emulator och autentiserad API-emulator (232 godkända tester), plus strikt TypeScript- och säkerhetsregellinting. I lokal/emulatorutveckling utan driftsättning i driftsmiljö ännu. PathAssure är en separat aktiv Firebase-arbetsyta (<a href="https://pathassure.ai.studio" target="_blank" rel="noopener noreferrer" class="text-accent hover:underline">pathassure.ai.studio</a>) med en demoportfölj för 7 sajter i Thailand, 12 telemetrimallar och oföränderligt revisionsspår.</div>
+        <div class="flex flex-wrap items-center gap-3 pt-1"><a href="/sv/pathmove/" class="btn-primary text-xs font-mono uppercase tracking-wider">PathMove översikt →</a> <a href="/sv/pathops/" class="btn-primary text-xs font-mono uppercase tracking-wider">PathOps översikt →</a> <a href="/sv/pathassure/" class="btn-primary text-xs font-mono uppercase tracking-wider">PathAssure översikt →</a> <a href="https://pathassure.ai.studio" target="_blank" rel="noopener noreferrer" class="btn-ghost text-xs font-mono uppercase tracking-wider">Live PathAssure ↗</a></div>
+      </div>
+
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 pt-4 border-t border-line">
+        <div class="space-y-1">
+          <div class="font-mono text-xs text-accent">PathMove</div>
+          <div class="font-display text-lg font-bold text-ink">4 externa portaler</div>
+          <div class="text-xs text-muted">PathFinder, bibliotek, Google Maps-katalog och partnerportaler</div>
+        </div>
+        <div class="space-y-1">
+          <div class="font-mono text-xs text-accent">PathOps</div>
+          <div class="font-display text-lg font-bold text-ink">31 arbetsytor · 14 avd.</div>
+          <div class="text-xs text-muted">18 kanoniska roller, fail-closed SoD och 13 granskningsdomäner</div>
+        </div>
+        <div class="space-y-1">
+          <div class="font-mono text-xs text-accent">Tillämpad AI</div>
+          <div class="font-display text-lg font-bold text-ink">Styrd Gemini</div>
+          <div class="text-xs text-muted">6-nivås behörighet, nödstopp och ingen autonom prod-exekvering</div>
+        </div>
+        <div class="space-y-1">
+          <div class="font-mono text-xs text-accent">Verifiering</div>
+          <div class="font-display text-lg font-bold text-ink">29 sviter / 232 tester</div>
+          <div class="text-xs text-muted">Kostnadsfri lokal/emulatorutv. · Ingen driftsättning i driftsmiljö ännu</div>
+        </div>
+      </div>
+    </section>
+
+    <al-pathone-arch></al-pathone-arch>
+
+    <section class="grid lg:grid-cols-12 gap-8 items-start">
+      <aside class="lg:col-span-3 lg:sticky lg:top-24 space-y-5 no-print">
+        <div class="surface-card p-4 space-y-3">
+          <div class="font-mono text-xs text-accent">På den här sidan</div>
+          <nav aria-label="Sidsektioner" class="flex flex-col gap-0.5"><a class="toc-link" href="#separation">01. Tvåsidsdesign</a> <a class="toc-link" href="#pathmove-engineering">02. PathMove</a> <a class="toc-link" href="#pathops-engineering">03. PathOps</a> <a class="toc-link" href="#release-controls">04. Säkerhet och AI-kontroller</a> <a class="toc-link" href="#pathassure-engineering">05. PathAssure</a> <a class="toc-link" href="#assurance-model">06. Bevis och poäng</a> <a class="toc-link" href="#verification">07. Verifiering och status</a></nav>
+        </div>
+        <div class="surface-card p-4 space-y-2.5 text-xs">
+          <div class="font-mono text-accent">Stack och kontroller</div>
+          <p class="font-mono text-muted leading-relaxed">React 19 · TypeScript · Vite · Tailwind CSS 4 · Node.js och Express · Firebase Auth och Firestore · Google Maps · Serverbaserad Gemini · Vitest och Supertest-emulatorer</p>
+        </div>
+      </aside>
+
+      <div class="lg:col-span-9 space-y-6 tech-prose">
+          <section id="separation" class="tech-section">
+            <div class="tech-eyebrow">01. Tvåsidsplattform</div>
+            <h2>En gemensam kodbas, fem strikt avgränsade applikationsytor.</h2>
+            <p>PathMove &amp; PathOps (modervarumärke: PathOne Technologies) är en tvåsidsplattform med publik mobilitetsportal för Thailand och intern driftkonsol byggd i en gemensam kodbas med React 19, TypeScript, Vite, Tailwind CSS, Express och Firebase.</p>
+            <p>Användare går in via en av fem strikt separerade ytor: publik vägledning i PathMove, autentiserad sökandeportal, portal för verifierade byråpartners, extern kreatörs- och influencerportal eller interna PathOps-konsolen. Känsliga åtgärder för ekonomi, inköp, HR, försäljning, marknad, värvningar, DSAR, webhooks och AI körs uteslutande via serverstyrda API:er och databasens säkerhetsregler.</p>
+            <p>PathAssure är ett separat verktyg för driftberedskap och kontinuerlig uppföljning byggt fristående för att koppla kontroller, bevis, utgångsdatum och spärrar före driftstart.</p>
+          </section>
+
+          <section id="pathmove-engineering" class="tech-section">
+            <div class="tech-eyebrow">02. PathMove (externa portaler)</div>
+            <div class="product-logo-frame">
+              <img width="320" height="107" src="/assets/brands/pathmove-official.png" referrerpolicy="no-referrer" alt="PathMove av PathOne Technologies">
+            </div>
+            <h2>Strukturerad visumvägledning för Thailand och isolerade externa portaler.</h2>
+            <p>PathMove kombinerar jämförelse av thailändska visumvägar, flerstegsbedömningen PathFinder med bibehållet utkast vid inloggning, ett publicerat visumbibliotek med policyuppdateringar och en verifierad byråkatalog integrerad med Google Maps.</p>
+            <h3>Fyra isolerade externa användardomäner</h3>
+            <p>Utöver den publika ytan har PathMove särskilda portaler för verifierade sökande (profil, isolerade privata kontaktuppgifter, ärenden, dokumentchecklistor, supporttrådar och kontroll av saknade dokument), verifierade byråpartners (godkännandesteg, katalogprofil, förfrågningsinkorg, ärendesamarbete och AI-copilot) samt externa kreatörer/influencers (självservice-onboarding, värvningskoder, aggregerade konverteringar och utbetalningsstatus utan åtkomst till personalarbetsytor eller kunddata).</p>
+            <figure class="tech-figure">
+              <img src="/assets/engineering/pathmove-intake.webp" width="1440" height="1000" loading="lazy" referrerpolicy="no-referrer" alt="Bild av PathMove PathFinder behörighetsflöde lokalt">
+              <figcaption>Bild av behörighetsflödet i PathMove PathFinder från lokal emulatorutveckling. Klicka för full storlek.</figcaption>
+            </figure>
+            <figure class="tech-figure">
+              <img src="/assets/engineering/pathmove-home.webp" width="1425" height="990" loading="lazy" referrerpolicy="no-referrer" alt="Bild av PathMoves startsida lokalt">
+              <figcaption>Bild av PathMoves publika startsida från lokal emulatorutveckling.</figcaption>
+            </figure>
+          </section>
+
+          <section id="pathops-engineering" class="tech-section">
+            <div class="tech-eyebrow">03. PathOps (intern driftkonsol)</div>
+            <div class="product-logo-frame">
+              <img width="320" height="110" src="/assets/brands/pathops-official.png" referrerpolicy="no-referrer" alt="PathOps av PathOne Technologies">
+            </div>
+            <h2>31 interna arbetsytor fördelade på 14 avdelningar.</h2>
+            <p>PathOps samlar 14 interna avdelningar i 31 arbetsytor: ledning, organisation, styrning, projekt, policyer, servicedesk, IT-tillgångar, risker, KPI:er, behörighetsgranskning, CRM, ärendeflöde, kundservice, kunskap och auktoritet, försäljning och AI-stödd prospektering, marknad och värvningar, dubbel bokföring och inköp, personal och HR, juridik, integritet (DSAR) samt plattformsinställningar.</p>
+            <h3>18 kanoniska personalroller och fail-closed separation av behörigheter</h3>
+            <p>Intern åtkomst mappar 18 kanoniska personalroller över 14 avdelningar, 4 behörighetsdomäner och 5 informationsklassningsnivåer. Vanliga tekniska plattformsadministratörer hålls strikt borta från bokföring, ekonomiska kontroller i inköp, HR-personuppgifter och lön samt DSAR-exporter. Varje inaktiv, utgången, återkallad eller rollkonflikterad identitet stängs ute helt i både databasregler och backend-API:er.</p>
+            <h3>Serverstyrd ekonomi, HR och transaktionella värvningar</h3>
+            <p>Ekonomi och inköp hanterar dubbel bokföring, öppning och stängning av redovisningsperioder, kund- och leverantörsfakturor med konfigurerad moms- och källskatteberäkning, dublettkontroll av fakturanycklar, godkännandenivåer med tvåmansgodkännande, bankavstämning, idempotenta skrivlås och makulering utan radering. Värvningskonverteringar verifieras transaktionellt mot auktoritativa kundfakturor med orderlås och utbetalningsgodkännande endast av ekonomiavdelningen.</p>
+            <figure class="tech-figure">
+              <img src="/assets/engineering/pathops-review.webp" width="1425" height="1025" loading="lazy" referrerpolicy="no-referrer" alt="Bild av PathOps avdelningsgranskning lokalt">
+              <figcaption>Arbetsyta för avdelningsgranskning i PathOps från lokal emulatorutveckling.</figcaption>
+            </figure>
+            <figure class="tech-figure">
+              <img src="/assets/engineering/pathops-approvals.webp" width="1425" height="990" loading="lazy" referrerpolicy="no-referrer" alt="Bild av PathOps tvåmansgodkännande lokalt">
+              <figcaption>Godkännandevy i PathOps som visar rollgränser och kontroller för tvåmansgodkännande.</figcaption>
+            </figure>
+          </section>
+
+          <section id="release-controls" class="tech-section">
+            <div class="tech-eyebrow">04. Säkerhet, härdning och styrd AI</div>
+            <h2>Tvåmansgodkännande, SSRF-skydd och Gemini med människa i loopen.</h2>
+            <p>Känsliga ändringar kräver tvåmansgodkännande (skilda personer för skapare och godkännare) och skriver servergenererade oföränderliga poster över 13 granskningsdomäner. Utgående webhooks tillåter inga klientangivna URL:er utan tillämpar strikt HTTPS-vitlistning med DNS-låsning mot SSRF, medan gäst-AI-slutpunkter har distribuerad hastighetsbegränsning.</p>
+            <h3>Serverbaserad Gemini-integration med människa i loopen</h3>
+            <p>Serverbaserad Gemini-integration driver grundade assistenter för gäster och sökande, kontroll av saknade dokument, copilots för byrå och support, ärendetriagering, CRM-sammanfattningar, kunskapsgranskningar, förslagsbaserad prospektering (med spärrlista och avidentifierade utkast) samt kampanjutkast. Alla AI-funktioner styrs av 6-nivås behörighetsklassificering, globala och ytspecifika nödstopp, konfigurerbara kostnadstak och ingen autonom exekvering i driftsmiljö.</p>
+          </section>
+
+          <section id="pathassure-engineering" class="tech-section">
+            <div class="tech-eyebrow">05. PathAssure</div>
+            <h2>Är vi redo, har vi kontroll och vad kan gå fel härnäst?</h2>
+            <p>PathAssure är min plattform för driftberedskap och kontinuerlig uppföljning byggd för glappet mellan spridda checklistor, övervakningsvyer, projektplaner och ett välgrundat beslut om driftstart.</p>
+            <p>Livscykeln omfattar förbereda, validera, driftsätta, drifta, övervaka, förutse och förbättra så att samma driftunderlag fortsätter vara användbart efter lansering istället för att tappas bort vid överlämning.</p>
+            <h3>Före driftstart</h3>
+            <p>I beredskapsläge samlar PathAssure infrastruktur, applikationer, integrationer, leverantörer, bemanning, utbildning, dokumentation, tester och beroenden. Varje punkt har en ägare och verifierande bevis, inte bara en grön markering.</p>
+            <p>Beslutslägena inkluderar godkänd, godkänd med villkor, spärrad, otillräckliga bevis och ledningsbeslut krävs så att en saknad kritisk förutsättning förblir synlig även när andra områden ser klara ut.</p>
+            <h3>Efter driftstart</h3>
+            <p>I uppföljningsläge behåller samma post historiken från beredskapsfasen och lägger till kontroller, telemetri, incidenter, underhåll, förnyelse av bevis och leverantörsprestanda över en demoportfölj på 7 sajter i Thailand.</p>
+            <figure class="tech-figure">
+              <img src="/assets/engineering/pathassure-concept.webp" width="1280" height="908" loading="lazy" referrerpolicy="no-referrer" alt="PathAssure instrumentpanel för driftberedskap">
+              <figcaption>Illustration av PathAssures panel för driftberedskap och uppföljning med exempelvärden.</figcaption>
+            </figure>
+          </section>
+
+          <section id="assurance-model" class="tech-section">
+            <div class="tech-eyebrow">06. Uppföljningsmodellen</div>
+            <h2>Behåll bevisen bakom statusen.</h2>
+            <p>PathAssure skiljer på kontroll, bevis och risk. En kontroll beskriver vad som ska fungera och hur det ska verifieras. Beviset visar vad som kontrollerades, när det samlades in, vem som äger det och när det behöver förnyas. En risk uppstår från en underkänd kontroll, saknade bevis, en incident eller ett olöst beroende.</p>
+            <h3>Ett högt betyg får inte dölja en spärr.</h3>
+            <p>Kritiska villkor förblir synliga. En hög totalsiffra kör aldrig över en spärr inom säkerhet, återställning, personsäkerhet eller driftstart, och manuella undantag kräver uttrycklig motivering och revisionsspår.</p>
+          </section>
+
+          <section id="verification" class="tech-section space-y-5">
+            <div class="tech-eyebrow">07. Verifiering och transparent utvecklingsstatus</div>
+            <h2>29 automatiserade testsviter (232 godkända tester) i lokal/emulatorutveckling.</h2>
+            <p>PathMove &amp; PathOps är verifierade lokalt med 29 automatiserade testsviter för enhetstester, Firestore Rules-emulator och autentiserad API-emulator (232 godkända tester), plus strikt TypeScript- och säkerhetsregellinting. I lokal/emulatorutveckling utan driftsättning i driftsmiljö ännu.</p>
+            <div class="overflow-x-auto border border-line bg-surface">
+              <table class="w-full text-left text-xs font-mono border-collapse">
+                <thead>
+                  <tr class="border-b border-line bg-canvas text-teal uppercase tracking-wider">
+                    <th class="px-3.5 py-2.5">Funktionsområde</th>
+                    <th class="px-3.5 py-2.5">Implementerat och verifierat i emulator</th>
+                    <th class="px-3.5 py-2.5">Planerat</th>
+                    <th class="px-3.5 py-2.5">I driftsmiljö</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-(--line) text-muted">
+                  <tr>
+                    <td class="px-3.5 py-2.5 text-ink">PathMove publika, sökande-, byrå- och kreatörsportaler</td>
+                    <td class="px-3.5 py-2.5 text-teal">Ja (lokalt och emulator)</td>
+                    <td class="px-3.5 py-2.5">SEO-domänlansering, OCR och utbetalningskanaler</td>
+                    <td class="px-3.5 py-2.5">Ingen ännu</td>
+                  </tr>
+                  <tr>
+                    <td class="px-3.5 py-2.5 text-ink">18 roller, separation av behörigheter och säkerhetsregler</td>
+                    <td class="px-3.5 py-2.5 text-teal">Ja (10 regelsviter + lint)</td>
+                    <td class="px-3.5 py-2.5">Identitetsuppstart och driftsättning i driftsmiljö</td>
+                    <td class="px-3.5 py-2.5">Ingen ännu</td>
+                  </tr>
+                  <tr>
+                    <td class="px-3.5 py-2.5 text-ink">API:er för dubbel bokföring, inköp och personal/HR</td>
+                    <td class="px-3.5 py-2.5 text-teal">Ja (enhet + API-emulatorer)</td>
+                    <td class="px-3.5 py-2.5">Bankkopplingar, lagstadgad skatt och lönefiler</td>
+                    <td class="px-3.5 py-2.5">Ingen ännu</td>
+                  </tr>
+                  <tr>
+                    <td class="px-3.5 py-2.5 text-ink">CRM, försäljning, marknad, värvningar, DSAR och webhooks</td>
+                    <td class="px-3.5 py-2.5 text-teal">Ja (enhet + API-emulatorer)</td>
+                    <td class="px-3.5 py-2.5">Annons-API:er, sociala webhooks och SIEM-export</td>
+                    <td class="px-3.5 py-2.5">Ingen ännu</td>
+                  </tr>
+                  <tr>
+                    <td class="px-3.5 py-2.5 text-ink">Styrda Gemini-assistenter med människa i loopen</td>
+                    <td class="px-3.5 py-2.5 text-teal">Ja (skyddad / emulerad)</td>
+                    <td class="px-3.5 py-2.5">Molnschemaläggare för godkända pausbara jobb</td>
+                    <td class="px-3.5 py-2.5">Ingen ännu</td>
+                  </tr>
+                  <tr>
+                    <td class="px-3.5 py-2.5 text-ink">Molndrift och skarp driftsättning</td>
+                    <td class="px-3.5 py-2.5 text-gold">Hålls i kostnadsfritt utvecklingsläge</td>
+                    <td class="px-3.5 py-2.5">Ägargodkänd aktivering i driftsmiljö</td>
+                    <td class="px-3.5 py-2.5">Ingen ännu</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="decisions" class="tech-section space-y-4">
+            <div class="tech-eyebrow">Tekniska vägval</div>
+            <h2>Varför jag byggde det på det här sättet.</h2>
+            <article class="surface-card p-5 space-y-2 border-t-2 border-t-(--red)">
+              <div class="font-mono text-[10px] uppercase tracking-[0.12em] text-red-brand">Applikationsstyrning</div>
+              <h3 class="font-display text-base font-bold text-ink">Flerdomänisolering och fail-closed separation av behörigheter</h3>
+              <p class="text-xs text-muted leading-relaxed"><strong class="text-ink">Problem:</strong> Bredbandiga adminroller blandar ihop externa portaler, vanlig plattformsadministration, dubbel bokföring, HR-personuppgifter och integritets-DSAR-exporter.</p>
+              <p class="text-xs text-muted leading-relaxed"><strong class="text-ink">Val:</strong> Fem isolerade applikationsytor, 31 arbetsytor över 14 avdelningar, 18 kanoniska personalroller, fail-closed separation av behörigheter i både databasregler och API:er, tvåmansgodkännande och oföränderlig loggning över 13 granskningsdomäner.</p>
+              <p class="text-xs text-muted leading-relaxed"><strong class="text-ink">Avvägning:</strong> Striktare granskningssteg och ingen autonom AI-exekvering så att känsliga områden förblir skyddade och en människa bär ansvaret för varje åtgärd i driftsmiljö.</p>
+            </article>
+          </section>
+
+          <p class="source-note">Skärmdumparna visar syntetisk lokal emulatordata. Interna filnamn, API-sökvägar, databasscheman, förhandsvisnings-URL:er och projektidentifierare har medvetet utelämnats ur denna publika portfölj.</p>
+
+          <!-- Related Navigation -->
+          <div class="grid sm:grid-cols-2 gap-4 pt-2 no-print"><a href="/sv/engineering/" class="surface-card surface-card-interactive p-5 flex flex-col justify-between gap-2"><span class="font-mono text-xs text-muted">Tillbaka till översikten</span> <span class="font-display font-bold text-base text-ink flex items-center gap-2"><span class="font-mono text-accent">←</span><span>Produkter och AI-system</span></span></a> <a href="/sv/ridedeck-gallery.html" class="surface-card surface-card-interactive p-5 flex flex-col justify-between gap-2 sm:text-right"><span class="font-mono text-xs text-accent">Nästa fördjupning</span> <span class="font-display font-bold text-base text-ink flex items-center sm:justify-end gap-2"><span>RideDeck interaktiv vy</span><span class="font-mono text-accent">→</span></span></a></div>
+      </div>
+    </section>
+    </div>
+  </main>
+
+  <al-site-footer></al-site-footer>
+
+
+</body></html>

@@ -1,0 +1,199 @@
+<!DOCTYPE html><html lang="zh-Hans" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>企业级基础设施交付 | Axel Loosme</title>
+  <meta name="description" content="我在瑞典与泰国亲手搭建并交接的生产级 IT 基础设施案例：Proxmox VE、VMware vSphere、Jamf Pro MacOps、Microsoft 365 迁移、综合布线及 Control4。">
+  <meta name="author" content="Rikard Axel Loosme">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#060a12">
+  <link rel="canonical" href="https://axelsarassamit.github.io/infrastructure/">
+  <meta property="og:site_name" content="Axel Loosme">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="企业级基础设施交付 | Axel Loosme">
+  <meta property="og:description" content="横跨瑞典与泰国的真实基础设施案例：Proxmox VE、VMware、Jamf Pro、Microsoft 365 迁移与综合布线。">
+  <meta property="og:image" content="https://axelsarassamit.github.io/assets/rack-build-02.jpg">
+  <meta property="og:url" content="https://axelsarassamit.github.io/infrastructure/">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="企业级基础设施交付 | Axel Loosme">
+  <meta name="twitter:description" content="横跨瑞典与泰国的真实基础设施案例：Proxmox VE、VMware、Jamf Pro、M365 与布线。">
+  <meta name="twitter:image" content="https://axelsarassamit.github.io/assets/rack-build-02.jpg">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "Enterprise Infrastructure Delivery | Axel Loosme",
+    "url": "https://axelsarassamit.github.io/infrastructure/",
+    "description": "Production IT infrastructure case studies built, migrated, documented, and handed over by Rikard Axel Loosme across Sweden and Thailand.",
+    "author": {
+      "@type": "Person",
+      "name": "Rikard Axel Loosme",
+      "url": "https://axelsarassamit.github.io/"
+    }
+  }
+  </script>
+  <script>
+    try { if (localStorage.getItem('axel_chassis_theme') === 'light') document.documentElement.classList.add('light'); } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="/assets/app.css?v=20261224c">
+  <script type="module" src="/assets/js/nav.js?v=20261224c"></script>
+
+  <!-- i18n-hreflang-start -->
+  <link rel="alternate" hreflang="en" href="https://axelsarassamit.github.io/infrastructure/" />
+  <link rel="alternate" hreflang="sv" href="https://axelsarassamit.github.io/sv/infrastructure/" />
+  <link rel="alternate" hreflang="th" href="https://axelsarassamit.github.io/th/infrastructure/" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://axelsarassamit.github.io/zh-hans/infrastructure/" />
+  <link rel="alternate" hreflang="zh-Hant" href="https://axelsarassamit.github.io/zh-hant/infrastructure/" />
+  <link rel="alternate" hreflang="x-default" href="https://axelsarassamit.github.io/infrastructure/" />
+  <!-- i18n-hreflang-end -->
+</head>
+<body>
+  <a class="skip-link" href="#main">跳至正文</a>
+  <al-site-header></al-site-header>
+
+  <main id="main" class="cad-page">
+    <div class="cad-frame px-4 sm:px-8 lg:px-10 pb-12 pt-10 sm:pt-14 space-y-12">
+    <header class="grid lg:grid-cols-12 gap-8 items-center">
+      <div class="lg:col-span-6 space-y-4">
+        <div class="flex items-center gap-2 text-xs font-mono text-muted"><a href="/zh-hans/" class="text-accent hover:underline">总览</a> <span aria-hidden="true">/</span> <span>企业级基础设施</span></div>
+        <h1 class="text-3xl sm:text-5xl font-bold text-ink leading-[1.08]">企业交付与案例研究</h1>
+        <p class="text-base text-muted leading-relaxed">我在瑞典和泰国搭建、迁移、记录并交接的生产环境。可按领域筛选，或点击任意技术栈条目查看实际运行细节。</p>
+      </div>
+      <div class="lg:col-span-6">
+        <al-cad-scope variant="elevation"></al-cad-scope>
+      </div>
+    </header>
+
+    <al-cad-ruler code="INFRA-01" label="PRODUCTION CASE STUDIES // SWEDEN &amp; THAILAND" coords="PROXMOX · VMWARE · JAMF · M365"></al-cad-ruler>
+
+    <!-- Interactive Category Filter -->
+    <section class="space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div id="infraFilters" class="segmented-bar" role="group" aria-label="筛选基础设施案例">
+          <button type="button" data-cat="all" aria-pressed="true" class="seg-btn cursor-pointer">全部交付（4）</button>
+          <button type="button" data-cat="cabling" aria-pressed="false" class="seg-btn cursor-pointer">数据中心与布线</button>
+          <button type="button" data-cat="proxmox" aria-pressed="false" class="seg-btn cursor-pointer">虚拟化与 Proxmox</button>
+          <button type="button" data-cat="m365" aria-pressed="false" class="seg-btn cursor-pointer">身份与 M365</button>
+          <button type="button" data-cat="jamf" aria-pressed="false" class="seg-btn cursor-pointer">Apple 与 Jamf MDM</button>
+        </div>
+        <span id="infraCount" class="font-mono text-xs text-muted tabular-nums">当前显示 4 个案例</span>
+      </div>
+
+      <div id="infraGrid" class="grid md:grid-cols-2 gap-6">
+        <!-- Sweet Communication -->
+        <article data-cats="proxmox m365" class="surface-card surface-card-interactive overflow-hidden flex flex-col">
+          <a href="/zh-hans/sweet-infrastructure.html" class="block aspect-[16/10] bg-slate-900 overflow-hidden border-b border-line">
+            <img src="/assets/rack-build-06-masked.webp" alt="整洁的机柜背部理线与硬件基础设施" loading="lazy" referrerpolicy="no-referrer" class="w-full h-full object-cover hover:scale-[1.02] transition duration-300">
+          </a>
+          <div class="p-6 flex-1 flex flex-col justify-between gap-5">
+            <div class="space-y-2.5">
+              <div class="flex flex-wrap items-center gap-2 text-xs font-mono text-muted"><span class="text-accent">虚拟化与 Linux</span> <span aria-hidden="true">·</span> <span>2025 年 9 月至 2026 年 2 月</span> <span aria-hidden="true">·</span> <span>曼谷与华欣</span></div>
+              <h2 class="text-xl font-bold text-ink"><a href="/zh-hans/sweet-infrastructure.html" class="hover:text-accent transition">Sweet Communication：双城 Proxmox 与 FreeIPA 核心架构</a></h2>
+              <p class="text-sm text-muted leading-relaxed">将两台现有 PC 改造为 Proxmox VE 主机，服务 77 台终端（曼谷 61 台、华欣 16 台），配置 FreeIPA 身份认证、WireGuard 跨站点故障转移、Zabbix 监控与 Ansible/Semaphore 自动化。</p>
+            </div>
+            <div class="pt-4 border-t border-line flex items-center justify-between gap-3"><span class="font-mono text-xs text-dim">Proxmox · FreeIPA · WireGuard · Zabbix</span> <a href="/zh-hans/sweet-infrastructure.html" class="text-sm font-semibold text-accent whitespace-nowrap">阅读笔记 →</a></div>
+          </div>
+        </article>
+
+        <!-- New Wave Group -->
+        <article data-cats="jamf proxmox cabling" class="surface-card surface-card-interactive overflow-hidden flex flex-col">
+          <a href="/zh-hans/new-wave-infrastructure.html" class="block aspect-[16/10] bg-slate-900 overflow-hidden border-b border-line">
+            <img src="/assets/network-patching-01-masked.webp" alt="规整的交换机与配线架排布" loading="lazy" referrerpolicy="no-referrer" class="w-full h-full object-cover hover:scale-[1.02] transition duration-300">
+          </a>
+          <div class="p-6 flex-1 flex flex-col justify-between gap-5">
+            <div class="space-y-2.5">
+              <div class="flex flex-wrap items-center gap-2 text-xs font-mono text-muted"><span class="text-accent">Apple MDM 与站点 IT</span> <span aria-hidden="true">·</span> <span>2023 年 1 月至 2025 年 2 月</span> <span aria-hidden="true">·</span> <span>瑞典与比荷卢</span></div>
+              <h2 class="text-xl font-bold text-ink"><a href="/zh-hans/new-wave-infrastructure.html" class="hover:text-accent transition">New Wave Group：Jamf Pro MacOps 与多站点运维</a></h2>
+              <p class="text-sm text-muted leading-relaxed">从零搭建 Jamf Pro + Apple Business Manager 零接触注册（约 500 台 Mac）并组建 MacOps，支撑 Kosta VMware 数据中心、Arcserve 恢复演练、Kosta Boda Art Hotel 及 CRAFT Arena。</p>
+            </div>
+            <div class="pt-4 border-t border-line flex items-center justify-between gap-3"><span class="font-mono text-xs text-dim">Jamf Pro · VMware ESXi · Palo Alto · Aruba</span> <a href="/zh-hans/new-wave-infrastructure.html" class="text-sm font-semibold text-accent whitespace-nowrap">阅读笔记 →</a></div>
+          </div>
+        </article>
+
+        <!-- Microsoft 365 Migration -->
+        <article data-cats="m365" class="surface-card surface-card-interactive overflow-hidden flex flex-col">
+          <a href="/zh-hans/microsoft365-migration.html" class="block aspect-[16/10] bg-slate-900 overflow-hidden border-b border-line">
+            <img src="/assets/nb-compute-towers.jpg" alt="企业虚拟化与云迁移基础设施" loading="lazy" referrerpolicy="no-referrer" class="w-full h-full object-cover hover:scale-[1.02] transition duration-300">
+          </a>
+          <div class="p-6 flex-1 flex flex-col justify-between gap-5">
+            <div class="space-y-2.5">
+              <div class="flex flex-wrap items-center gap-2 text-xs font-mono text-muted"><span class="text-accent">身份与云迁移</span> <span aria-hidden="true">·</span> <span>2023 至 2025</span> <span aria-hidden="true">·</span> <span>约 30 家子公司</span></div>
+              <h2 class="text-xl font-bold text-ink"><a href="/zh-hans/microsoft365-migration.html" class="hover:text-accent transition">Microsoft 365、SharePoint 与 Entra ID 迁移</a></h2>
+              <p class="text-sm text-muted leading-relaxed">带领 12 人 M365 迁移团队与 10 人 KACE 转 Intune Windows MDM 团队服务 5,000+ 用户，使旧服务器下线计划契合财务报表与创意画册截稿节点。</p>
+            </div>
+            <div class="pt-4 border-t border-line flex items-center justify-between gap-3"><span class="font-mono text-xs text-dim">Entra ID · SharePoint · OneDrive · Intune</span> <a href="/zh-hans/microsoft365-migration.html" class="text-sm font-semibold text-accent whitespace-nowrap">阅读笔记 →</a></div>
+          </div>
+        </article>
+
+        <!-- Physical Infrastructure -->
+        <article data-cats="cabling" class="surface-card surface-card-interactive overflow-hidden flex flex-col">
+          <a href="/zh-hans/physical-infrastructure.html" class="block aspect-[16/10] bg-slate-900 overflow-hidden border-b border-line">
+            <img src="/assets/rack-build-01-masked.webp" alt="已调试交付且理线规整的结构化机柜" loading="lazy" referrerpolicy="no-referrer" class="w-full h-full object-cover hover:scale-[1.02] transition duration-300">
+          </a>
+          <div class="p-6 flex-1 flex flex-col justify-between gap-5">
+            <div class="space-y-2.5">
+              <div class="flex flex-wrap items-center gap-2 text-xs font-mono text-muted"><span class="text-accent">物理层与交接</span> <span aria-hidden="true">·</span> <span>2018 年 4 月至 2025 年 2 月</span> <span aria-hidden="true">·</span> <span>LOBIC 与 New Wave</span></div>
+              <h2 class="text-xl font-bold text-ink"><a href="/zh-hans/physical-infrastructure.html" class="hover:text-accent transition">机柜、综合布线、Control4 与 NetBox</a></h2>
+              <p class="text-sm text-muted leading-relaxed">端到端交付，涵盖现场勘察、标注平面图、铜缆/光纤制作端接、Fluke 与 SignalTEK 验证、Control4 Tech 1 编程，并附带交互式机柜前后对比。</p>
+            </div>
+            <div class="pt-4 border-t border-line flex items-center justify-between gap-3"><span class="font-mono text-xs text-dim">Fluke · SignalTEK · Control4 · NetBox</span> <a href="/zh-hans/physical-infrastructure.html" class="text-sm font-semibold text-accent whitespace-nowrap">详情 + 对比滑块 →</a></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Interactive Stack Specification Drawer Triggers -->
+    <section class="surface-card p-6 sm:p-8 space-y-5">
+      <div class="space-y-1.5">
+        <p class="font-mono text-xs text-accent">交互式技术栈规格</p>
+        <h2 class="text-xl sm:text-2xl font-bold text-ink">按技术查看架构与生产范围</h2>
+        <p class="text-sm text-muted">点击下方任意平台，在侧边抽屉中查看其部署笔记和关联案例。</p>
+      </div>
+      <div class="flex flex-wrap gap-2.5">
+        <button type="button" data-spec="proxmox" class="spec-trigger">Proxmox VE</button>
+        <button type="button" data-spec="zfs" class="spec-trigger">ZFS / 存储与备份</button>
+        <button type="button" data-spec="wireguard" class="spec-trigger">WireGuard VPN</button>
+        <button type="button" data-spec="freeipa" class="spec-trigger">FreeIPA 与 SSSD</button>
+        <button type="button" data-spec="netbox" class="spec-trigger">NetBox 与 BookStack</button>
+        <button type="button" data-spec="ansible" class="spec-trigger">Ansible 与 Semaphore</button>
+        <button type="button" data-spec="jamf" class="spec-trigger">Jamf Pro 与 ABM</button>
+        <button type="button" data-spec="control4" class="spec-trigger">Control4 与布线</button>
+      </div>
+    </section>
+
+    <div class="-mx-4 sm:-mx-8 lg:-mx-10">
+      <al-cad-ecosystem></al-cad-ecosystem>
+    </div>
+    </div>
+  </main>
+
+  <al-site-footer></al-site-footer>
+
+  <script type="module">
+    import { initSpecDrawers } from '/assets/js/spec-drawer.js';
+    import '/assets/js/cad-graphics.js?v=20261224c';
+    initSpecDrawers();
+
+    const filterBtns = document.querySelectorAll('#infraFilters [data-cat]');
+    const cards = document.querySelectorAll('#infraGrid article');
+    const countEl = document.getElementById('infraCount');
+
+    filterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const cat = btn.dataset.cat;
+        filterBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        let shown = 0;
+        cards.forEach((card) => {
+          const cats = (card.dataset.cats || '').split(' ');
+          const match = cat === 'all' || cats.includes(cat);
+          card.classList.toggle('hidden', !match);
+          if (match) shown++;
+        });
+        countEl.textContent = `Showing ${shown} case ${shown === 1 ? 'study' : 'studies'}`;
+      });
+    });
+  </script>
+
+
+</body></html>

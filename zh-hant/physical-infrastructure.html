@@ -1,0 +1,244 @@
+<!DOCTYPE html><html lang="zh-Hant" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>機櫃、佈線與維運交接 | Axel Loosme</title>
+  <meta name="description" content="我如何規劃、配線、測試並記錄實體伺服器機櫃、結構化佈線、Control4 系統與 NetBox 檔案，實現清晰的維運交接。">
+  <meta name="author" content="Rikard Axel Loosme">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#060a12">
+  <link rel="canonical" href="https://axelsarassamit.github.io/physical-infrastructure.html">
+  <meta property="og:site_name" content="Axel Loosme">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:title" content="機櫃、佈線與維運交接 | Axel Loosme">
+  <meta property="og:description" content="結構化佈線、Fluke/SignalTEK 測試、Control4 安裝、NetBox 連接埠紀錄以及機櫃建置前後對比。">
+  <meta property="og:image" content="https://axelsarassamit.github.io/assets/rack-build-02.jpg">
+  <meta property="og:url" content="https://axelsarassamit.github.io/physical-infrastructure.html">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="機櫃、佈線與維運交接 | Axel Loosme">
+  <meta name="twitter:description" content="結構化佈線、Fluke/SignalTEK 測試、Control4 安裝、NetBox 紀錄以及機櫃建置前後對比。">
+  <meta name="twitter:image" content="https://axelsarassamit.github.io/assets/rack-build-02.jpg">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Racks, Structured Cabling & Operational Handover",
+    "url": "https://axelsarassamit.github.io/physical-infrastructure.html",
+    "description": "Practical site planning, cable testing, Control4 programming, NetBox records, and server-room handover by Rikard Axel Loosme.",
+    "author": {
+      "@type": "Person",
+      "name": "Rikard Axel Loosme",
+      "url": "https://axelsarassamit.github.io/"
+    }
+  }
+  </script>
+  <script>
+    try { if (localStorage.getItem('axel_chassis_theme') === 'light') document.documentElement.classList.add('light'); } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="/assets/app.css?v=20261224c">
+  <script type="module" src="/assets/app.js?v=20261224c"></script>
+
+  <!-- i18n-hreflang-start -->
+  <link rel="alternate" hreflang="en" href="https://axelsarassamit.github.io/physical-infrastructure.html" />
+  <link rel="alternate" hreflang="sv" href="https://axelsarassamit.github.io/sv/physical-infrastructure.html" />
+  <link rel="alternate" hreflang="th" href="https://axelsarassamit.github.io/th/physical-infrastructure.html" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://axelsarassamit.github.io/zh-hans/physical-infrastructure.html" />
+  <link rel="alternate" hreflang="zh-Hant" href="https://axelsarassamit.github.io/zh-hant/physical-infrastructure.html" />
+  <link rel="alternate" hreflang="x-default" href="https://axelsarassamit.github.io/physical-infrastructure.html" />
+  <!-- i18n-hreflang-end -->
+</head>
+<body>
+  <a class="skip-link" href="#main">跳至主要內容</a>
+  <al-site-header></al-site-header>
+
+  <main id="main" class="cad-page">
+    <div class="cad-frame px-4 sm:px-8 lg:px-10 pb-12 pt-10 sm:pt-14 space-y-12">
+    <section class="surface-card p-6 sm:p-10 space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-3 text-xs font-mono text-muted">
+        <div class="flex items-center gap-2"><a href="/zh-hant/infrastructure/" class="text-accent hover:underline">基礎設施</a> <span aria-hidden="true">/</span> <span>實體層與交接</span></div>
+        <span>LOBIC Solutions 與 New Wave Group</span>
+      </div>
+
+      <div class="flex flex-wrap gap-2 font-mono text-[10px] uppercase tracking-[0.12em]"><span class="px-2.5 py-1 border border-[#5faab5]/40 bg-[#5faab5]/10 text-[#5faab5]">親自施工建置</span> <span class="px-2.5 py-1 border border-[#dfb044]/40 bg-[#dfb044]/10 text-[#dfb044]">帶領現場技術人員</span> <span class="px-2.5 py-1 border border-line bg-elevated text-muted">協調供應商</span></div>
+
+      <div class="max-w-4xl space-y-4">
+        <h1 class="text-3xl sm:text-5xl font-bold leading-[1.08] text-ink">我必須清楚知道每一條線接去哪裡。</h1>
+        <p class="text-base sm:text-lg text-muted leading-relaxed">當系統故障時，我必須能立刻找到對應連線並明白它的用途。這一切從施工前的規劃就開始，貫穿佈線、設定、測試直到文件紀錄。</p>
+        <div class="grid md:grid-cols-2 gap-4 pt-2 text-sm text-muted leading-relaxed">
+          <p>在 LOBIC 期間，我擔任客戶安裝專案的專案經理與主工程師，親自負責現場勘查、設計、試算、報價與採購，接著完成施工、設定與調校驗收。</p>
+          <p>在 New Wave 處理機房與據點基礎設施時，我延續了對線纜、紀錄與存取的同樣嚴謹標準：當需要快速變更時，我能不能一眼找到、立刻看懂並安全動手？</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 pt-4 border-t border-line">
+        <div class="space-y-1">
+          <div class="font-mono text-xs text-accent">權責範圍</div>
+          <div class="font-display text-lg font-bold text-ink">勘查 → 交接</div>
+          <div class="text-xs text-muted">設計、成本核算、採購、調校驗收</div>
+        </div>
+        <div class="space-y-1">
+          <div class="font-mono text-xs text-accent">驗證結果</div>
+          <div class="font-display text-lg font-bold text-ink">Fluke 與 SignalTEK</div>
+          <div class="text-xs text-muted">銅纜、光纖施工與測試紀錄</div>
+        </div>
+        <div class="space-y-1">
+          <div class="font-mono text-xs text-accent">系統整合</div>
+          <div class="font-display text-lg font-bold text-ink">Control4 與 VLAN</div>
+          <div class="text-xs text-muted">Control4 Tech 1 認證、燈光與影音</div>
+        </div>
+        <div class="space-y-1">
+          <div class="font-mono text-xs text-accent">技術文件</div>
+          <div class="font-display text-lg font-bold text-ink">Excel → NetBox</div>
+          <div class="text-xs text-muted">線纜標籤與交換器及連接埠紀錄完全對應</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Draggable Before / After Rack & Cabling Slider -->
+    <section class="surface-card p-6 sm:p-8 space-y-5">
+      <div class="space-y-1.5">
+        <p class="font-mono text-xs text-accent">互動式檢視</p>
+        <h2 class="text-2xl font-bold text-ink">機櫃與佈線改造前後對比</h2>
+        <p class="text-sm text-muted">拖曳分隔線或切換建置階段，比較原始粗佈線與紙本平面圖以及完成驗收的機櫃成果。</p>
+      </div>
+      <div id="rackCompareSlider"></div>
+    </section>
+
+    <!-- Main Reading Shell + Clickable Stack Spec Drawer -->
+    <section class="grid lg:grid-cols-12 gap-8 items-start">
+      <aside class="lg:col-span-3 lg:sticky lg:top-24 space-y-5 no-print">
+        <div class="surface-card p-4 space-y-3">
+          <div class="font-mono text-xs text-accent">本頁目錄</div>
+          <nav aria-label="頁面章節" class="flex flex-col gap-0.5"><a class="toc-link" href="#planning">01. 勘查與規劃</a> <a class="toc-link" href="#rack-build">02. 機櫃與設備</a> <a class="toc-link" href="#cabling">03. 佈線與測試</a> <a class="toc-link" href="#control4">04. Control4 與影音</a> <a class="toc-link" href="#records">05. 標籤與 NetBox</a> <a class="toc-link" href="#operations">06. 機房作業</a> <a class="toc-link" href="#network-configuration">07. 網路設備設定</a> <a class="toc-link" href="#vendors">08. 供應商</a> <a class="toc-link" href="#evidence">09. 交接</a></nav>
+        </div>
+
+        <div class="surface-card p-4 space-y-3">
+          <div class="font-mono text-xs text-accent">技術堆疊規格（點擊開啟）</div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" data-spec="proxmox" class="spec-trigger">Proxmox</button>
+            <button type="button" data-spec="zfs" class="spec-trigger">ZFS / 備份</button>
+            <button type="button" data-spec="wireguard" class="spec-trigger">WireGuard</button>
+            <button type="button" data-spec="freeipa" class="spec-trigger">FreeIPA</button>
+            <button type="button" data-spec="netbox" class="spec-trigger">NetBox</button>
+            <button type="button" data-spec="ansible" class="spec-trigger">Ansible</button>
+            <button type="button" data-spec="control4" class="spec-trigger">Control4</button>
+          </div>
+        </div>
+      </aside>
+
+      <div class="lg:col-span-9 space-y-6 tech-prose">
+        <section id="planning" class="tech-section">
+          <div class="tech-eyebrow">01. 現場勘查與設計</div>
+          <h2>我習慣先在紙上完成規劃。</h2>
+          <p>我從客戶對系統的實際需求出發，親赴現場檢視每個空間與設備條件，將其轉化為完整的技術藍圖。網路、Wi-Fi、揚聲器、顯示器、攝影機與控制系統都必須完美融入同一套架構。</p>
+          <p>我的規劃涵蓋走線路徑、機櫃配置、無線基地台覆蓋範圍與揚聲器定位。在動手拉線前，我會先把所有設備位置與連線標註在圖面上，作為計算物料、準備報價與下單採購的可靠依據。</p>
+          <h3>圖紙是用來指導現場施工的工作文件。</h3>
+          <p>這裡展示的圖紙保留了我的手寫註記、編號連線與設備定位，將空間平面與實際施工直接對應。平面圖上畫一顆無線基地台，背後就必須同時對應線纜、網路連接埠與支援設備。</p>
+          <div class="image-pair">
+            <figure class="tech-figure">
+              <a href="/assets/installation-planning-detail.webp"><img src="/assets/installation-planning-detail.webp" loading="lazy" referrerpolicy="no-referrer" alt="附註記的安裝平面圖"></a>
+              <figcaption>設備定位與編號連線。點擊檢視原尺寸。</figcaption>
+            </figure>
+            <figure class="tech-figure">
+              <a href="/assets/installation-planning-onsite.webp"><img src="/assets/installation-planning-onsite.webp" loading="lazy" referrerpolicy="no-referrer" alt="現場施工用安裝規劃圖"></a>
+              <figcaption>攜帶至現場使用的規劃圖紙，含註記與設備圖例。</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section id="rack-build" class="tech-section">
+          <div class="tech-eyebrow">02. 機櫃與網路設備</div>
+          <h2>設備必須讓日後維護的人員能夠輕鬆上手。</h2>
+          <p>我設計並組裝用於網路、影音與智慧家庭系統的機櫃，涵蓋規劃設備擺放位置、配線走向，以及日後需要維修或更換時該如何順利操作。</p>
+          <p>我絕不想做出一座只有當初組裝者才看得懂連線的機櫃。整齊的理線與清晰的紀錄，在需要追蹤訊號、更換交換器或抽換故障跳線時至關重要。</p>
+          <h3>安裝硬體只是工作的一部分。</h3>
+          <p>我負責設定並驗收防火牆、交換器、無線基地台與 VPN，涵蓋 Araknis、EnGenius、Pakedge 與 Ubiquiti 等品牌。在 LOBIC 期間我也兼顧採購與專案成本核算，確保商業決策緊扣技術現實。</p>
+          <p><a class="inline-case-link" href="/zh-hant/lab/#gallery">檢視我的機櫃與現場安裝實拍 →</a></p>
+        </section>
+
+        <section id="cabling" class="tech-section">
+          <div class="tech-eyebrow">03. 佈線施工與測試</div>
+          <h2>測線儀是我最重要的工具之一。</h2>
+          <p>我親自製作並端接 Cat5e/Cat6 線纜（含壓接與打線作業），為客戶專案執行結構化佈線，並處理光纖熔接端接、更換與測試。</p>
+          <p>我在安裝過程中就會使用 Fluke 與 SignalTEK 工具進行測試，而不是等全部接完才驗收。即使有人跟我說某條線已經測過了，我還是要看到測試紀錄。</p>
+          <h3>我的 3D 列印理線梳</h3>
+          <p>我重新設計了一款理線梳並請朋友協助 3D 列印，讓外圈可旋轉同時維持單條線纜方便抽出，既能把線束梳理得整整齊齊，日後也能輕鬆追蹤或更換單一故障線纜。</p>
+          <div class="image-pair">
+            <figure class="tech-figure">
+              <img src="/assets/cable-comb-closeup.webp" loading="lazy" referrerpolicy="no-referrer" alt="重新設計的 3D 列印理線梳特寫">
+              <figcaption>專為整齊梳理主幹線束而重新設計並 3D 列印的理線梳。</figcaption>
+            </figure>
+            <figure class="tech-figure">
+              <img src="/assets/cable-routing-construction-01-masked.webp" loading="lazy" referrerpolicy="no-referrer" alt="使用中的理線梳梳理線束實拍">
+              <figcaption>安裝期間實際使用理線梳的畫面。可識別的線纜標籤已進行遮蔽。</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section id="control4" class="tech-section">
+          <div class="tech-eyebrow">04. Control4、燈光與影音</div>
+          <h2>我不只安裝硬體，也親自完成系統程式設定。</h2>
+          <p>我的 Control4 工作涵蓋燈光控制、影音矩陣路由、多房間音響與智慧家庭整合。我於 2019 年取得 Control4 Tech 1 認證，從電路規劃圖、程式編寫到客戶教育訓練一手包辦。</p>
+          <div class="image-pair">
+            <figure class="tech-figure">
+              <a href="/assets/control4-lighting-plan.webp"><img src="/assets/control4-lighting-plan.webp" loading="lazy" referrerpolicy="no-referrer" alt="顯示按鍵面板、調光器與分區的數位燈光配置圖"></a>
+              <figcaption>區分室內外分區與 8 通道自適應調光器的數位燈光配置圖。</figcaption>
+            </figure>
+            <figure class="tech-figure">
+              <a href="/assets/control4-network-plan.webp"><img src="/assets/control4-network-plan.webp" loading="lazy" referrerpolicy="no-referrer" alt="顯示無線基地台、攝影機與 Cat6 資訊插座的數位網路與影音配置圖"></a>
+              <figcaption>標示無線基地台、攝影機、顯示器與雙孔 Cat6 出線口的數位網路與影音平面圖。</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section id="records" class="tech-section">
+          <div class="tech-eyebrow">05. 標籤與紀錄</div>
+          <h2>我在現場用 Excel 記錄，事後匯入 NetBox。</h2>
+          <p>在 New Wave 執行實體機櫃作業時，我會先用 Excel 快速記下線纜名稱、交換器與連接埠，再匯入 NetBox 進行稽核比對，確保每張標籤都能直接對應到完整的交換器連接埠與設備紀錄。</p>
+        </section>
+
+        <section id="operations" class="tech-section">
+          <div class="tech-eyebrow">06. New Wave 機房作業</div>
+          <h2>設備、備份與緊急應變程序。</h2>
+          <p>在 New Wave 期間我部署並維護伺服器、儲存設備、機櫃與 UPS，共同負責 Arcserve 與 Dell 磁帶備份還原演練，並擔任重大 IT 事件緊急應變小組成員。在空調故障事件之後，我們修訂了機房冷卻應變程序並加裝環境監控。</p>
+          <p><a class="inline-case-link" href="/zh-hant/new-wave-infrastructure.html">進一步了解我的 New Wave 基礎設施與據點經驗 →</a></p>
+        </section>
+
+        <section id="network-configuration" class="tech-section">
+          <div class="tech-eyebrow">07. 網路設定與遠端管理</div>
+          <h2>網路設備設定與持續生命週期支援。</h2>
+          <p>設定 Araknis、EnGenius、Pakedge 與 Ubiquiti 的交換器、防火牆、無線基地台、VLAN 與 VPN，並搭配 OvrC 與 AWS EC2 遠端管理測試，支援交接後的升級與故障排除。</p>
+        </section>
+
+        <section id="vendors" class="tech-section">
+          <div class="tech-eyebrow">08. 採購與供應商</div>
+          <h2>重視清楚的書面承諾，而非互相推諉。</h2>
+          <p>在 LOBIC 負責報價、採購與供應商升級處理，並協助 New Wave 爭取更佳的 IT 零件與線纜採購管道。當交期延誤時，我會要求對方給出書面日期、同時安排替代過渡方案，並在承諾跳票時冷靜升級處理。</p>
+        </section>
+
+        <section id="evidence" class="tech-section">
+          <div class="tech-eyebrow">09. 交接與後續支援</div>
+          <h2>隨時要假設明天就會有其他人需要接手。</h2>
+          <p>我始終維持技術文件與線纜標籤處於最新狀態，並直接培訓同事與客戶。因為自己也經營過事業，我深知過度依賴單一人員對工程師和公司兩邊都會造成傷害。</p>
+        </section>
+
+        <p class="source-note">基於保密協議 (NDA)、客戶機密與其他限制，我無法公開所有工作內容。此處展示的範例皆為可公開分享的精選資料。</p>
+
+        <div class="grid sm:grid-cols-2 gap-4 pt-2 no-print"><a href="/zh-hant/microsoft365-migration.html" class="surface-card surface-card-interactive p-5 flex flex-col justify-between gap-2"><span class="font-mono text-xs text-muted">上一個案例研究</span> <span class="font-display font-bold text-base text-ink">← Microsoft 365 遷移</span></a> <a href="/zh-hant/engineering/" class="surface-card surface-card-interactive p-5 flex flex-col justify-between gap-2 sm:text-right"><span class="font-mono text-xs text-accent">下一個區塊</span> <span class="font-display font-bold text-base text-ink">產品與 AI 系統 →</span></a></div>
+      </div>
+    </section>
+    </div>
+  </main>
+
+  <al-site-footer></al-site-footer>
+
+  <script type="module">
+    import { initCompareSlider } from '/assets/js/compare-slider.js';
+    import { initSpecDrawers } from '/assets/js/spec-drawer.js';
+    initCompareSlider('rackCompareSlider');
+    initSpecDrawers();
+  </script>
+
+
+</body></html>

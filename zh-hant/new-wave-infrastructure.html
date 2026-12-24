@@ -1,0 +1,224 @@
+<!DOCTYPE html><html lang="zh-Hant" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>New Wave 基礎設施與據點 IT | Axel Loosme</title>
+  <meta name="description" content="我在 New Wave Group 與 Orrefors Kosta Boda 的基礎設施、Jamf Pro MacOps（約 500 台 Mac）、VMware vSphere、備份、飯店、CRAFT Arena 與製造據點 IT 經歷。">
+  <meta name="author" content="Rikard Axel Loosme">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#060a12">
+  <link rel="canonical" href="https://axelsarassamit.github.io/new-wave-infrastructure.html">
+  <meta property="og:site_name" content="Axel Loosme">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:title" content="New Wave 基礎設施與據點 IT | Axel Loosme">
+  <meta property="og:description" content="Jamf Pro MacOps（約 500 台 Mac）、VMware vSphere 資料中心、飯店重新開業、CRAFT Arena 啟用，以及服務超過 5,000 位使用者的中央 IT。">
+  <meta property="og:image" content="https://axelsarassamit.github.io/assets/og-banner.png">
+  <meta property="og:url" content="https://axelsarassamit.github.io/new-wave-infrastructure.html">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="New Wave 基礎設施與據點 IT | Axel Loosme">
+  <meta name="twitter:description" content="Jamf Pro MacOps（約 500 台 Mac）、VMware vSphere 資料中心、飯店重新開業、CRAFT Arena 啟用，以及服務超過 5,000 位使用者的中央 IT。">
+  <meta name="twitter:image" content="https://axelsarassamit.github.io/assets/og-banner.png">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "New Wave Group & Orrefors Kosta Boda: Enterprise Infrastructure & Jamf Pro MacOps",
+    "url": "https://axelsarassamit.github.io/new-wave-infrastructure.html",
+    "description": "Infrastructure, Jamf Pro MacOps (~500 Macs), VMware vSphere, backups, hospitality, and manufacturing site IT at New Wave Group.",
+    "author": {
+      "@type": "Person",
+      "name": "Rikard Axel Loosme",
+      "url": "https://axelsarassamit.github.io/"
+    }
+  }
+  </script>
+  <script>
+    try { if (localStorage.getItem('axel_chassis_theme') === 'light') document.documentElement.classList.add('light'); } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="/assets/app.css?v=20261224c">
+  <script type="module" src="/assets/app.js?v=20261224c"></script>
+  <script type="module" src="/assets/js/diagrams.js?v=20261224c"></script>
+
+  <!-- i18n-hreflang-start -->
+  <link rel="alternate" hreflang="en" href="https://axelsarassamit.github.io/new-wave-infrastructure.html" />
+  <link rel="alternate" hreflang="sv" href="https://axelsarassamit.github.io/sv/new-wave-infrastructure.html" />
+  <link rel="alternate" hreflang="th" href="https://axelsarassamit.github.io/th/new-wave-infrastructure.html" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://axelsarassamit.github.io/zh-hans/new-wave-infrastructure.html" />
+  <link rel="alternate" hreflang="zh-Hant" href="https://axelsarassamit.github.io/zh-hant/new-wave-infrastructure.html" />
+  <link rel="alternate" hreflang="x-default" href="https://axelsarassamit.github.io/new-wave-infrastructure.html" />
+  <!-- i18n-hreflang-end -->
+</head>
+<body>
+  <a class="skip-link" href="#main">跳至主要內容</a>
+  <al-site-header></al-site-header>
+
+  <main id="main" class="cad-page">
+    <div class="cad-frame px-4 sm:px-8 lg:px-10 pb-12 pt-10 sm:pt-14 space-y-12">
+    <section class="surface-card p-6 sm:p-10 space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-3 font-mono text-xs text-muted">
+        <div class="flex items-center gap-2"><a href="/zh-hant/infrastructure/" class="text-accent hover:underline">基礎設施</a> <span aria-hidden="true">/</span> <span>New Wave Group</span></div>
+        <span>Orrefors Kosta Boda · 2023 年 1 月至 2025 年 2 月</span>
+      </div>
+
+      <div class="flex flex-wrap gap-2 font-mono text-[10px] uppercase tracking-[0.12em]"><span class="px-2.5 py-1 border border-[#5faab5]/40 bg-[#5faab5]/10 text-[#5faab5]">親自建置 (Jamf Pro)</span> <span class="px-2.5 py-1 border border-[#dfb044]/40 bg-[#dfb044]/10 text-[#dfb044]">團隊領導 (MacOps 與備份)</span> <span class="px-2.5 py-1 border border-line bg-elevated text-muted">支援維運 (據點 IT)</span></div>
+
+      <div class="max-w-4xl space-y-4">
+        <h1 class="text-3xl sm:text-5xl font-bold leading-[1.08] text-ink">New Wave 的基礎設施與據點 IT。</h1>
+        <p class="text-base sm:text-lg text-muted leading-relaxed">我的工作將中央 IT 與各據點的設備、系統和團隊串聯起來，橫跨 Mac 管理、遷移專案、伺服器、網路、備份、製造工廠、飯店與全新場館。</p>
+        <div class="grid md:grid-cols-2 gap-4 pt-2 text-sm text-muted leading-relaxed">
+          <p>任職於 New Wave Group 中央 IT 體系下的 Orrefors Kosta Boda AB，服務橫跨 25+ 國家超過 5,000 位使用者，中央 IT 團隊分布於瑞典、比利時與荷蘭。</p>
+          <p>這樣的跨國組織塑造了我的工作模式：親赴現場處理機房突發事件、與 PMO 協調遷移專案、顧及創意設計團隊的 Mac 截稿時程，並與各子公司的當地 IT 窗口合作。</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 pt-4 border-t border-line">
+        <div class="space-y-1">
+          <div class="font-mono text-xs text-accent">集團規模</div>
+          <div class="font-display text-lg font-bold tabular-nums text-ink">5,000+ 位使用者</div>
+          <div class="text-xs text-muted">瑞典、比利時、荷蘭與全球據點</div>
+        </div>
+        <div class="space-y-1">
+          <div class="font-mono text-xs text-accent">MacOps 負責人</div>
+          <div class="font-display text-lg font-bold tabular-nums text-ink">約 500 台 Mac</div>
+          <div class="text-xs text-muted">Jamf Pro + ABM 零接觸部署</div>
+        </div>
+        <div class="space-y-1">
+          <div class="font-mono text-xs text-accent">專案團隊</div>
+          <div class="font-display text-lg font-bold text-ink">M365 與 Intune</div>
+          <div class="text-xs text-muted">12 人 M365 + 10 人 KACE 轉 Intune</div>
+        </div>
+        <div class="space-y-1">
+          <div class="font-mono text-xs text-accent">據點交付</div>
+          <div class="font-display text-lg font-bold text-ink">飯店與場館</div>
+          <div class="text-xs text-muted">Kosta Boda Art Hotel、CRAFT Arena、工廠</div>
+        </div>
+      </div>
+    </section>
+
+    <al-case-newwave></al-case-newwave>
+
+    <section class="grid lg:grid-cols-12 gap-8 items-start">
+      <aside class="lg:col-span-3 lg:sticky lg:top-24 space-y-5 no-print">
+        <div class="surface-card p-4 space-y-3">
+          <div class="font-mono text-xs text-accent">本頁目錄</div>
+          <nav aria-label="頁面章節" class="flex flex-col gap-0.5"><a class="toc-link" href="#macops">01. 建置 MacOps</a> <a class="toc-link" href="#migrations">02. 遷移與團隊</a> <a class="toc-link" href="#infrastructure">03. 伺服器與網路</a> <a class="toc-link" href="#recovery">04. 備份與事件</a> <a class="toc-link" href="#sites">05. 飯店與場館</a> <a class="toc-link" href="#manufacturing">06. 製造物流</a> <a class="toc-link" href="#teams">07. 人員與交接</a></nav>
+        </div>
+        <div class="surface-card p-4 space-y-2.5 text-xs">
+          <div class="font-mono text-accent">核心技術堆疊</div>
+          <p class="font-mono text-muted leading-relaxed">Jamf Pro · ABM · VMware ESXi · Entra ID · Intune · Palo Alto · Arcserve · SysAid</p>
+        </div>
+      </aside>
+
+      <div class="lg:col-span-9 space-y-6 tech-prose">
+          <section id="macops" class="tech-section">
+            <div class="tech-eyebrow">01. 建置 MacOps</div>
+            <h2>我從零建置 Jamf 環境與背後的支援團隊。</h2>
+            <p>我從頭建立集團的 Jamf Pro 環境、整合 Apple Business Manager 並設定零接觸註冊流程。我主導並協調 Apple 裝置管理工作流，同時組建負責交付與支援的 MacOps 團隊。</p>
+            <p>MacOps 團隊由 2 至 3 人組成，支援集團內約 500 台 Mac 裝置與使用者。這批機隊涵蓋許多仰賴電腦準時交件的創意設計人員。</p>
+            <h3>理解使用者實際要完成的工作</h3>
+            <p>讓電腦完成註冊只是第一步，讓環境真正符合使用者作業需求是另一回事。創意團隊面臨型錄印製與專案截稿日，任何列印問題、應用程式異常或檔案儲存位置異動，都可能迅速演變成緊急狀況。</p>
+            <p>我在排查技術問題時必須體認到背後的時間壓力。支援 MacOps 代表不只要建好管理平台，還要建立讓團隊順利工作的信任關係。</p>
+            <p>我也必須確保運作能透過團隊持續推進，不能仰賴我親自設定或修復每一台電腦。團隊組建、跨單位協調與完整文件化都是核心職責。</p>
+          </section>
+
+          <section id="migrations" class="tech-section">
+            <div class="tech-eyebrow">02. 遷移與專案團隊</div>
+            <h2>不同專案配置各自獨立的團隊。</h2>
+            <p>我帶領 12 人專案團隊執行從地端 Active Directory 遷移至 Microsoft 365 與 Entra ID（含 OneDrive）的專案。我與專案經理合作完成前期調研、遷移策略、優先順序排定與執行，評估遷移工具與流程，梳理檔案結構並準備關鍵業務檔案的技術移轉。由於 SharePoint 與 OneDrive 是 Microsoft 365 的核心，規劃時也必須考量使用者遷移後如何查找與使用檔案。</p>
+            <p>檔案遷移是這份工作中最具挑戰性的環節之一。單從最初的伺服器清單根本看不出實際資料量與使用方式；財務結帳日、型錄截稿期限以及老舊伺服器的健康狀況，全都牽動著遷移順序。</p>
+            <p>我另外以 MDM 專家身分帶領獨立的 10 人 KACE 轉 Intune 遷移團隊。該專案聚焦於 Windows 部署與裝置管理環境，與檔案及身分遷移是兩條不同的工作流。</p>
+            <h3>其他工作流</h3>
+            <p>我的職責還涵蓋 2 人備份團隊、3 人列印團隊與 4 人 Exchange 郵件團隊，並跨專案與 PMO 及協調人員合作。這些都是各自負責不同任務的獨立小組，而非加總成同一支常設團隊。</p>
+            <p>我必須在這些職責之間妥善協調並保持透明溝通，包括在排程與業務期限衝突或遇到技術阻礙必須調整計畫時，清楚說明原因與影響。</p>
+            <p><a class="inline-case-link" href="/zh-hant/microsoft365-migration.html"><span>遷移決策、挑戰與交接紀錄</span> <span class="font-mono">→</span></a></p>
+          </section>
+
+          <section id="infrastructure" class="tech-section">
+            <div class="tech-eyebrow">03. 伺服器、網路與職場服務</div>
+            <h2>我同時掌握實體設備與運行其上的各項服務。</h2>
+            <p>我的基礎設施工作涵蓋 VMware vSphere/ESXi、Windows Server、Active Directory 與 Microsoft Azure，並搭配 Microsoft 365 管理與端點管理。在 Kosta 期間我也親自操作機房實體設備。</p>
+            <p>實體環境包含 Dell PowerEdge 伺服器、NAS/SAN 儲存設備、機櫃、線纜連線與 UPS 不斷電系統。部署或變更設備時，必須同時處理硬體安裝與其承載的服務。</p>
+            <p>Windows 與目錄服務工作涵蓋帳號、群組原則 (Group Policy)、DNS 與 DHCP。在 Microsoft 365 方面則管理 Exchange Online、Teams、SharePoint、OneDrive 與 Entra ID，並結合 Intune。這些服務支援整個集團約 3,500 台用戶端電腦。</p>
+            <h3>網路與資訊安全</h3>
+            <p>我操作 Aruba 與 Meraki 網路設備以及 Palo Alto 安全系統，涵蓋整體資安架構中的 GlobalProtect VPN 與 Cortex XDR，與 Windows 服務、裝置支援及日常據點網路並行運作。</p>
+            <p>佈線是現場實務中很大的一塊。我使用 Fluke 與 SignalTEK 工具測試與更換線纜，確保每一條連線都有清晰紀錄，避免每次打開機櫃都要從頭摸索。</p>
+            <p>現場施工時我會先在 Excel 快速記錄線纜名稱、交換器與連接埠，事後再輸入或匯入 NetBox，逐一比對連線並回頭複查任何異常之處。</p>
+            <h3>事件與變更紀錄</h3>
+            <p>我透過 SysAid 管理事件處理、變更紀錄與 SLA 追蹤，將使用者回報、實際處置與相關負責人串聯起來，作為跨據點與跨團隊持續維運的一環。</p>
+          </section>
+
+          <section id="recovery" class="tech-section">
+            <div class="tech-eyebrow">04. 備份與重大事件</div>
+            <h2>災難復原工作必須能真正派上用場。</h2>
+            <p>我帶領 2 人備份團隊，負責 Arcserve 備份管理、Dell 磁帶設備、還原演練與復原目標檢核，同時處理備份設備異動與例行維運任務。</p>
+            <p>備份作業緊扣設備、資料與實際復原能力。還原演練之所以重要，是因為團隊必須真正熟悉復原步驟，而不只是知道備份系統裝在哪裡。</p>
+            <h3>機房空調故障事件</h3>
+            <p>機房曾發生空調故障，需要立即緊急應變。事後我們修訂了機房冷卻應變程序，並加裝環境監控設備。</p>
+            <p>我們希望確保未來再遇到類似狀況時，應變方式清晰明確且事先演練妥當，不必仰賴同樣的人剛好在場且記得上次怎麼做。</p>
+            <p>我當時是 New Wave 重大 IT 事件與基礎設施緊急應變團隊的成員，該工作結合了實體設備、監控系統、應變文件與能夠迅速行動的人員。</p>
+          </section>
+
+          <section id="sites" class="tech-section">
+            <div class="tech-eyebrow">05. 飯店與場館 IT</div>
+            <h2>飯店重新開業與新場館建置是兩個獨立專案。</h2>
+            <h3>Kosta Boda Art Hotel</h3>
+            <p>我支援 Kosta Boda Art Hotel 重新開業的 IT 建置，涵蓋整體網路與飯店核心系統，包含 Hotsoft PMS、POS 與刷卡終端、客房網路、門禁與房卡系統、列印服務以及會議室影音設備。</p>
+            <p>飯店環境還涵蓋餐廳與廚房顯示系統 (KDS)、水療中心整合以及對客與員工系統之間的連線。訪客 Wi-Fi 與員工網路用途不同，在網路設計上已嚴格隔離。</p>
+            <p>這代表現場工作範圍遠超過一般辦公電腦。櫃檯、餐廳、水療、會議與客房系統全都依賴這套基礎設施，且各區都有獨立的日常作業與協調窗口。</p>
+            <h3>新建 CRAFT Arena 場館</h3>
+            <p>CRAFT Arena 是一座全新落成的場館。我的工作包含網路與 Wi-Fi 基礎設施以及服務現場訪客的 POS 系統。此案獨立於飯店重新開業之外，擁有專屬的安裝與營運情境。</p>
+            <p>我負責支援該場館的 IT 架構，考量重點與其他專案一致：連線、設備與實際使用者必須緊密配合。現場需要的是真正好用的基礎設施，而不只是一份已安裝設備清單。</p>
+            <h3>商店與訪客區域</h3>
+            <p>我也支援 Kosta 周邊的零售與訪客營運據點，包含 Outlet、工廠直營店與相關區域，涵蓋 POS 終端、刷卡機、收據印表機、條碼掃描器及其背後的網路架構。</p>
+          </section>
+
+          <section id="manufacturing" class="tech-section">
+            <div class="tech-eyebrow">06. 製造與物流</div>
+            <h2>支援第一線作業背後的系統</h2>
+            <p>我的據點職責包含玻璃製造工廠、辦公室與倉儲物流基礎設施。這些使用者的連線、裝置與列印需求與一般坐辦公室的員工截然不同。</p>
+            <p>倉儲作業涵蓋網路連線以及條碼與標籤設備支援，包含 Zebra 行動電腦與掃描器、標籤印表機以及周邊的 Windows/伺服器與列印服務。</p>
+            <p>我專注於基礎設施層，涉及業務應用時會與應用程式負責人、供應商與當地 IT 窗口協調合作。倉儲應用程式仍由其負責人主導，我的工作是確保底層系統與裝置穩定運作。</p>
+            <h3>列印管理是一項獨立職責。</h3>
+            <p>我也帶領列印工作流，涵蓋雲端與集中式列印管理，並管理遍布辦公室、零售與飯店區域的 Xerox 與 HP 設備，串聯裝置設定、列印環境與需要印出文件或標籤的使用者。</p>
+            <p>這正是我不會將這份工作簡化為「只管 Mac」或「只管伺服器」的原因。基礎設施在許多節點與業務直接交會，我必須理解使用者當下想完成什麼任務。</p>
+          </section>
+
+          <section id="teams" class="tech-section">
+            <div class="tech-eyebrow">07. 人員、採購與交接</div>
+            <h2>我不能仰賴對每位當地窗口的直接行政權限。</h2>
+            <p>中央 IT 組織橫跨瑞典、比利時與荷蘭，各子公司與據點又各有自己的 IT 窗口。我在這套跨國架構中協作，並多次前往比利時與荷蘭推動部署與標準化作業。</p>
+            <p>要順利推動變更需要耐心、協商能力與對當地情況的理解。我必須與各自背負日常職責和優先順序的夥伴合作，而不是單純發號施令。</p>
+            <h3>PMO 與技術實務</h3>
+            <p>我與 PMO 及團隊協調員緊密合作。遷移專案帶給我的一大體悟是：技術人員必須及早介入。專案經理與管理層不會自動知道資料量究竟有多大、舊設備正面臨什麼狀況，或哪些業務期限會影響執行。</p>
+            <p>我協助補齊這些資訊落差並轉化為團隊可執行的計畫，同時將方法完整文件化，讓同事在不需要處處依賴我的情況下也能順利接續。</p>
+            <h3>採購與供應商</h3>
+            <p>我將過往累積的採購與供應商管理經驗帶到 New Wave，為 IT 零件、線纜與耗材找到更具競爭力的價格與採購管道。我需要合適的設備，以及團隊可以據以規劃時程的供應商承諾。</p>
+            <p>我的做法始終如一：溝通清楚、要求書面承諾，並在延誤發生時務實尋找替代方案。無論面對當地據點、其他團隊或外部供應商皆是如此。</p>
+          </section>
+
+          <section id="decisions" class="tech-section space-y-4">
+            <div class="tech-eyebrow">工程決策</div>
+            <h2>為什麼我這樣設計。</h2>
+            <article class="surface-card p-5 space-y-2 border-t-2 border-t-(--gold)">
+              <div class="font-mono text-[10px] uppercase tracking-[0.12em] text-gold">端點佈建</div>
+              <h3 class="font-display text-base font-bold text-ink">Jamf Pro、Apple Business Manager 與可重複自動化</h3>
+              <p class="text-xs text-muted leading-relaxed"><strong class="text-ink">問題：</strong>手動設定無法因應支援高時效創意團隊的約 500 台 Mac 機隊規模。</p>
+              <p class="text-xs text-muted leading-relaxed"><strong class="text-ink">選擇：</strong>建置零接觸 Jamf Pro 與 Apple Business Manager 註冊平台，並搭配 2 至 3 人的 MacOps 團隊。</p>
+              <p class="text-xs text-muted leading-relaxed"><strong class="text-ink">取捨：</strong>前期需投入較多註冊流程設計與文件撰寫，換來不再依賴單一成員的可重複部署能力。</p>
+            </article>
+          </section>
+
+          <p class="source-note">基於保密協議 (NDA)、客戶機密與其他限制，我無法公開所有工作內容。</p>
+
+          <!-- Related Navigation -->
+          <div class="grid sm:grid-cols-2 gap-4 pt-2 no-print"><a href="/zh-hant/sweet-infrastructure.html" class="surface-card surface-card-interactive p-5 flex flex-col justify-between gap-2"><span class="font-mono text-xs text-muted">上一個案例研究</span> <span class="font-display font-bold text-base text-ink flex items-center gap-2"><span class="font-mono text-accent">←</span><span>Sweet Communication 基礎設施</span></span></a> <a href="/zh-hant/microsoft365-migration.html" class="surface-card surface-card-interactive p-5 flex flex-col justify-between gap-2 sm:text-right"><span class="font-mono text-xs text-accent">下一個案例研究</span> <span class="font-display font-bold text-base text-ink flex items-center sm:justify-end gap-2"><span>Microsoft 365 遷移</span><span class="font-mono text-accent">→</span></span></a></div>
+      </div>
+    </section>
+    </div>
+  </main>
+
+  <al-site-footer></al-site-footer>
+
+
+</body></html>

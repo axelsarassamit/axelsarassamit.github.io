@@ -1,0 +1,270 @@
+<!DOCTYPE html><html lang="zh-Hant" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PathMove、PathOps 與 PathAssure 架構 | Axel Loosme</title>
+  <meta name="description" content="公開安全的 PathMove 與 PathOps（PathOne Technologies）架構總覽（React 19、TypeScript、Vite、Tailwind CSS、Express 與 Firebase），以及獨立的 PathAssure 營運保證平台。">
+  <meta name="author" content="Rikard Axel Loosme">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#060a12">
+  <link rel="canonical" href="https://axelsarassamit.github.io/product-engineering.html">
+  <meta property="og:site_name" content="Axel Loosme">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:title" content="PathMove、PathOps 與 PathAssure 架構 | Axel Loosme">
+  <meta property="og:description" content="雙介面 PathMove 與 PathOps 平台（14 個部門、18 種角色、雙重審核、13 個稽核網域、受控 Gemini）以及獨立的 PathAssure 就緒度平台。">
+  <meta property="og:image" content="https://axelsarassamit.github.io/assets/engineering/pathops-approvals.webp">
+  <meta property="og:url" content="https://axelsarassamit.github.io/product-engineering.html">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="PathMove、PathOps 與 PathAssure 架構 | Axel Loosme">
+  <meta name="twitter:description" content="雙介面 PathMove 與 PathOps 平台（14 個部門、18 種角色、雙重審核、13 個稽核網域、受控 Gemini）以及獨立的 PathAssure 就緒度平台。">
+  <meta name="twitter:image" content="https://axelsarassamit.github.io/assets/engineering/pathops-approvals.webp">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "PathMove, PathOps & PathAssure: Platform Architecture Overview",
+    "url": "https://axelsarassamit.github.io/product-engineering.html",
+    "description": "Public-safe architecture overview of PathMove & PathOps (PathOne Technologies) and PathAssure built by Rikard Axel Loosme.",
+    "author": {
+      "@type": "Person",
+      "name": "Rikard Axel Loosme",
+      "url": "https://axelsarassamit.github.io/"
+    }
+  }
+  </script>
+  <script>
+    try { if (localStorage.getItem('axel_chassis_theme') === 'light') document.documentElement.classList.add('light'); } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="/assets/app.css?v=20261224c">
+  <script type="module" src="/assets/app.js?v=20261224c"></script>
+  <script type="module" src="/assets/js/diagrams.js?v=20261224c"></script>
+
+  <!-- i18n-hreflang-start -->
+  <link rel="alternate" hreflang="en" href="https://axelsarassamit.github.io/product-engineering.html" />
+  <link rel="alternate" hreflang="sv" href="https://axelsarassamit.github.io/sv/product-engineering.html" />
+  <link rel="alternate" hreflang="th" href="https://axelsarassamit.github.io/th/product-engineering.html" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://axelsarassamit.github.io/zh-hans/product-engineering.html" />
+  <link rel="alternate" hreflang="zh-Hant" href="https://axelsarassamit.github.io/zh-hant/product-engineering.html" />
+  <link rel="alternate" hreflang="x-default" href="https://axelsarassamit.github.io/product-engineering.html" />
+  <!-- i18n-hreflang-end -->
+</head>
+<body>
+  <a class="skip-link" href="#main">跳至主要內容</a>
+  <al-site-header></al-site-header>
+
+  <main id="main" class="cad-page">
+    <div class="cad-frame px-4 sm:px-8 lg:px-10 pb-12 pt-10 sm:pt-14 space-y-12">
+    <section class="surface-card p-6 sm:p-10 space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-3 font-mono text-xs text-muted">
+        <div class="flex items-center gap-2"><a href="/zh-hant/engineering/" class="text-accent hover:underline">產品與 AI 系統</a> <span aria-hidden="true">/</span> <span>PathOne 架構</span></div>
+        <span>PathOne Technologies · 技術總覽</span>
+      </div>
+
+      <div class="max-w-4xl space-y-4">
+        <h1 class="text-3xl sm:text-5xl font-bold leading-[1.08] text-ink">PathMove、PathOps 與 PathAssure。</h1>
+        <p class="text-base sm:text-lg text-muted leading-relaxed">PathMove 與 PathOps（母品牌：PathOne Technologies）是建置於單一 React 19、TypeScript、Vite、Tailwind CSS、Express 與 Firebase 程式碼庫的雙介面移居服務與企業營運平台，另有我獨立開發的 PathAssure 營運就緒度應用程式。</p>
+        <div class="status-callout"><strong>目前開發範疇</strong> PathMove 與 PathOps 已於本地完成 29 組自動化單元測試、Firestore Rules 模擬器與驗證 API 模擬器測試套件驗證（232 項測試通過），並完成嚴格 TypeScript 與安全規則靜態檢查，目前處於本地/模擬器開發階段且尚未部署正式環境。PathAssure 則是獨立的即時 Firebase 工作區（<a href="https://pathassure.ai.studio" target="_blank" rel="noopener noreferrer" class="text-accent hover:underline">pathassure.ai.studio</a>），內含 7 個泰國示範據點組合、12 組遙測收集器範本與僅供附加的稽核管控。</div>
+        <div class="flex flex-wrap items-center gap-3 pt-1"><a href="/zh-hant/pathmove/" class="btn-primary text-xs font-mono uppercase tracking-wider">PathMove 總覽 →</a> <a href="/zh-hant/pathops/" class="btn-primary text-xs font-mono uppercase tracking-wider">PathOps 總覽 →</a> <a href="/zh-hant/pathassure/" class="btn-primary text-xs font-mono uppercase tracking-wider">PathAssure 總覽 →</a> <a href="https://pathassure.ai.studio" target="_blank" rel="noopener noreferrer" class="btn-ghost text-xs font-mono uppercase tracking-wider">開啟 PathAssure ↗</a></div>
+      </div>
+
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 pt-4 border-t border-line">
+        <div class="space-y-1">
+          <div class="font-mono text-xs text-accent">PathMove</div>
+          <div class="font-display text-lg font-bold text-ink">4 個外部入口網站</div>
+          <div class="text-xs text-muted">PathFinder、資料庫、Google Maps 名錄與合作夥伴入口</div>
+        </div>
+        <div class="space-y-1">
+          <div class="font-mono text-xs text-accent">PathOps</div>
+          <div class="font-display text-lg font-bold text-ink">31 個工作區 · 14 個部門</div>
+          <div class="text-xs text-muted">18 種標準角色、預設拒絕的職責分離與 13 個稽核網域</div>
+        </div>
+        <div class="space-y-1">
+          <div class="font-mono text-xs text-accent">應用 AI</div>
+          <div class="font-display text-lg font-bold text-ink">受控 Gemini</div>
+          <div class="text-xs text-muted">6 級權限管控、緊急停用開關與零自主正式環境執行</div>
+        </div>
+        <div class="space-y-1">
+          <div class="font-mono text-xs text-accent">驗證結果</div>
+          <div class="font-display text-lg font-bold text-ink">29 組套件 / 232 項測試</div>
+          <div class="text-xs text-muted">零成本本地/模擬器開發 · 尚未部署正式環境</div>
+        </div>
+      </div>
+    </section>
+
+    <al-pathone-arch></al-pathone-arch>
+
+    <section class="grid lg:grid-cols-12 gap-8 items-start">
+      <aside class="lg:col-span-3 lg:sticky lg:top-24 space-y-5 no-print">
+        <div class="surface-card p-4 space-y-3">
+          <div class="font-mono text-xs text-accent">本頁目錄</div>
+          <nav aria-label="頁面章節" class="flex flex-col gap-0.5"><a class="toc-link" href="#separation">01. 雙介面設計</a> <a class="toc-link" href="#pathmove-engineering">02. PathMove</a> <a class="toc-link" href="#pathops-engineering">03. PathOps</a> <a class="toc-link" href="#release-controls">04. 資安與 AI 管控</a> <a class="toc-link" href="#pathassure-engineering">05. PathAssure</a> <a class="toc-link" href="#assurance-model">06. 佐證與評分</a> <a class="toc-link" href="#verification">07. 驗證與狀態</a></nav>
+        </div>
+        <div class="surface-card p-4 space-y-2.5 text-xs">
+          <div class="font-mono text-accent">技術堆疊與管控</div>
+          <p class="font-mono text-muted leading-relaxed">React 19 · TypeScript · Vite · Tailwind CSS 4 · Node.js &amp; Express · Firebase Auth &amp; Firestore · Google Maps · 伺服器端 Gemini · Vitest &amp; Supertest 模擬器</p>
+        </div>
+      </aside>
+
+      <div class="lg:col-span-9 space-y-6 tech-prose">
+          <section id="separation" class="tech-section">
+            <div class="tech-eyebrow">01. 雙介面平台</div>
+            <h2>單一統合程式碼庫，五個權限嚴格劃分的應用介面。</h2>
+            <p>PathMove 與 PathOps（母品牌：PathOne Technologies）是以單一 React 19、TypeScript、Vite、Tailwind CSS、Express 與 Firebase 程式碼庫建置的雙介面泰國移居入口網站與內部營運平台。</p>
+            <p>使用者透過五個嚴格隔離的介面之一進入系統：公開 PathMove 指引、需驗證的申請人入口網站、已驗證代理商夥伴入口網站、外部創作者/意見領袖入口網站，或內部 PathOps 主控台。所有涉及財務、採購、人資、業務、行銷、推薦分潤、DSAR、Webhook 與 AI 的特權操作皆僅能透過伺服器端授權 API 與資料庫安全規則執行。</p>
+            <p>PathAssure 是獨立建置的營運就緒度與保證工具，用於連結控制項、佐證、有效期限與上線阻礙。</p>
+          </section>
+
+          <section id="pathmove-engineering" class="tech-section">
+            <div class="tech-eyebrow">02. PathMove（外部入口網站）</div>
+            <div class="product-logo-frame">
+              <img width="320" height="107" src="/assets/brands/pathmove-official.png" referrerpolicy="no-referrer" alt="PathOne Technologies 旗下的 PathMove">
+            </div>
+            <h2>結構化泰國簽證指引與彼此隔離的外部入口網站。</h2>
+            <p>PathMove 整合泰國簽證方案比較、可在登入時無縫銜接草稿的多步驟 PathFinder 資格評估、已發佈簽證資料庫與政策動態，以及結合 Google Maps 的已驗證代理商名錄。</p>
+            <h3>四個彼此隔離的外部使用者網域</h3>
+            <p>除了公開訪客瀏覽外，PathMove 也為三類外部對象提供專屬入口網站：已驗證申請人（個人檔案、隔離私密聯絡資訊、移居案件、文件清單、支援對話串與缺漏檢查）、已驗證代理商夥伴（入駐審核關卡、夥伴名錄檔案、詢價收件匣、案件協作與代理商 AI 副駕駛），以及外部創作者/意見領袖（自助入駐、推薦代碼、彙總轉換數據與分潤狀態，且完全無法存取員工工作區或客戶個資）。</p>
+            <figure class="tech-figure">
+              <img src="/assets/engineering/pathmove-intake.webp" width="1440" height="1000" loading="lazy" referrerpolicy="no-referrer" alt="本地 PathMove PathFinder 資格評估畫面">
+              <figcaption>來自本地模擬器開發環境的 PathMove PathFinder 資格評估流程畫面。點擊檢視原尺寸。</figcaption>
+            </figure>
+            <figure class="tech-figure">
+              <img src="/assets/engineering/pathmove-home.webp" width="1425" height="990" loading="lazy" referrerpolicy="no-referrer" alt="本地 PathMove 首頁畫面">
+              <figcaption>來自本地模擬器開發環境的 PathMove 公開介面首頁畫面。</figcaption>
+            </figure>
+          </section>
+
+          <section id="pathops-engineering" class="tech-section">
+            <div class="tech-eyebrow">03. PathOps（內部營運主控台）</div>
+            <div class="product-logo-frame">
+              <img width="320" height="110" src="/assets/brands/pathops-official.png" referrerpolicy="no-referrer" alt="PathOne Technologies 旗下的 PathOps">
+            </div>
+            <h2>橫跨 14 個部門的 31 個內部工作區。</h2>
+            <p>PathOps 將 14 個內部部門集中於 31 個工作區：高階主管、組織架構、治理、專案、政策、服務台、IT 資產、風險、KPI、存取稽核、CRM、案件流程、客戶服務、知識與權限、業務與 AI 潛客探勘、行銷與推薦分潤、複式簿記財務與採購、人員與人資、法務、隱私 (DSAR) 以及平台設定。</p>
+            <h3>18 種標準員工角色與預設拒絕的職責分離</h3>
+            <p>內部存取將 18 種標準員工角色對應至 14 個部門、4 個授權網域與 5 個資料分類等級。一般技術平台管理員與財務總帳、採購財務控制、人資個資與薪資紀錄，以及隱私 DSAR 匯出嚴格隔離。任何停用、過期、工作階段遭撤銷或發生職責分離衝突的身分，在資料庫規則與後端 API 皆會預設拒絕且不授予任何權限。</p>
+            <h3>伺服器端授權的財務、人資與交易式推薦分潤</h3>
+            <p>財務與採購模組支援複式分錄、會計期間開關帳管控、可設定 VAT 與 WHT 稅額計算的應收/應付發票、重複發票鍵值正規化、分層雙重審核機制、銀行對帳、冪等異動租約以及非破壞性作廢。推薦轉換會以交易方式比對正式財務應收帳款發票，具備訂單層級防重複鎖定並限定由財務部門核准撥款。</p>
+            <figure class="tech-figure">
+              <img src="/assets/engineering/pathops-review.webp" width="1425" height="1025" loading="lazy" referrerpolicy="no-referrer" alt="本地 PathOps 部門審查工作區畫面">
+              <figcaption>來自本地模擬器開發環境的 PathOps 部門審查工作區。</figcaption>
+            </figure>
+            <figure class="tech-figure">
+              <img src="/assets/engineering/pathops-approvals.webp" width="1425" height="990" loading="lazy" referrerpolicy="no-referrer" alt="本地 PathOps 雙重審核工作區畫面">
+              <figcaption>顯示角色範圍邊界與雙重審核管控的 PathOps 審核工作區。</figcaption>
+            </figure>
+          </section>
+
+          <section id="release-controls" class="tech-section">
+            <div class="tech-eyebrow">04. 資安、邊界強化與受控 AI</div>
+            <h2>雙重審核機制、SSRF 防護與人機協同審核 Gemini。</h2>
+            <p>高風險營運異動強制執行雙重審核機制（建立者與核准者必須不同），並於 13 個稽核網域寫入由伺服器產生的不可竄改稽核紀錄。對外 Webhook 禁止使用用戶端傳入的網址，並透過嚴格 HTTPS 白名單與 DNS 解析固定防範 SSRF；訪客 AI 端點則套用分散式速率限制。</p>
+            <h3>伺服器端人機協同審核 Gemini 整合</h3>
+            <p>伺服器端 Gemini 整合支援有據可查的公開與申請人助理、文件缺漏檢查、代理商與客服副駕駛、案件分流、CRM 關係摘要、知識稽核、僅供建議的業務潛客探勘（具備拒絕聯絡名單過濾與去識別化開發信擬稿）以及行銷活動草稿。所有 AI 能力皆受 6 級權限分級、全域與個別介面緊急停用開關、可設定費用上限管控，且零自主正式環境執行。</p>
+          </section>
+
+          <section id="pathassure-engineering" class="tech-section">
+            <div class="tech-eyebrow">05. PathAssure</div>
+            <h2>我們準備好了嗎？現況受控嗎？接下來哪裡可能出錯？</h2>
+            <p>PathAssure 是我針對分散檢查清單、監控畫面、專案計畫與「能否做出有據可依的上線決策」之間的落差所打造的營運就緒度與保證平台。</p>
+            <p>其生命週期涵蓋準備、驗證、上線、維運、監控、預測與改善，讓同一份營運紀錄在上線後仍持續發揮價值，不會在交接時遺失就緒度歷程。</p>
+            <h3>上線前</h3>
+            <p>在就緒度模式下，PathAssure 彙整基礎設施、應用程式、整合項目、供應商、人員、教育訓練、文件、測試與相依關係。每個項目都有明確負責人與佐證資料，而不只是一個綠燈狀態。</p>
+            <p>決策狀態包含准予上線、附條件上線、受阻、佐證不足與需管理層審查，確保即使其他領域看似完成，缺失的關鍵條件依然清晰可見。</p>
+            <h3>上線後</h3>
+            <p>在保證模式下，同一份營運紀錄保留上線前的就緒度歷程，並納入橫跨 7 個泰國示範據點的控制項、遙測、事件、維護、佐證更新與供應商績效。</p>
+            <figure class="tech-figure">
+              <img src="/assets/engineering/pathassure-concept.webp" width="1280" height="908" loading="lazy" referrerpolicy="no-referrer" alt="PathAssure 營運就緒度儀表板">
+              <figcaption>使用範例數值的 PathAssure 就緒度與保證儀表板示意圖。</figcaption>
+            </figure>
+          </section>
+
+          <section id="assurance-model" class="tech-section">
+            <div class="tech-eyebrow">06. 保證模型</div>
+            <h2>讓每個狀態背後都有佐證支撐。</h2>
+            <p>PathAssure 將控制項、佐證與風險各自獨立。控制項定義什麼必須運作及如何檢查；佐證記錄已檢查內容、收集時間、負責人與到期更新日；風險則源自失效的控制項、缺失的佐證、突發事件或未解決的相依關係。</p>
+            <h3>高分絕不能掩蓋阻礙。</h3>
+            <p>關鍵條件始終維持可見。高總分絕不會覆寫資安、復原、安全或上線關鍵阻礙；任何手動覆寫皆需提供明確理由並留下稽核軌跡。</p>
+          </section>
+
+          <section id="verification" class="tech-section space-y-5">
+            <div class="tech-eyebrow">07. 驗證與透明的開發狀態</div>
+            <h2>於本地/模擬器開發環境中完成 29 組自動化測試套件（232 項測試通過）。</h2>
+            <p>PathMove 與 PathOps 已於本地透過 29 組自動化單元測試、Firestore Rules 模擬器與驗證 API 模擬器測試套件驗證（232 項測試通過），並完成嚴格 TypeScript 與安全規則靜態檢查。目前處於本地/模擬器開發階段，尚未部署正式環境。</p>
+            <div class="overflow-x-auto border border-line bg-surface">
+              <table class="w-full text-left text-xs font-mono border-collapse">
+                <thead>
+                  <tr class="border-b border-line bg-canvas text-teal uppercase tracking-wider">
+                    <th class="px-3.5 py-2.5">功能領域</th>
+                    <th class="px-3.5 py-2.5">已實作並通過模擬器驗證</th>
+                    <th class="px-3.5 py-2.5">規劃中</th>
+                    <th class="px-3.5 py-2.5">已部署正式環境</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-(--line) text-muted">
+                  <tr>
+                    <td class="px-3.5 py-2.5 text-ink">PathMove 公開、申請人、代理商與創作者入口網站</td>
+                    <td class="px-3.5 py-2.5 text-teal">是（本地與模擬器）</td>
+                    <td class="px-3.5 py-2.5">SEO 網域上線、OCR 與撥款通道</td>
+                    <td class="px-3.5 py-2.5">尚無</td>
+                  </tr>
+                  <tr>
+                    <td class="px-3.5 py-2.5 text-ink">18 種角色、職責分離與安全規則</td>
+                    <td class="px-3.5 py-2.5 text-teal">是（10 組規則套件 + 靜態檢查）</td>
+                    <td class="px-3.5 py-2.5">正式環境身分初始化與部署</td>
+                    <td class="px-3.5 py-2.5">尚無</td>
+                  </tr>
+                  <tr>
+                    <td class="px-3.5 py-2.5 text-ink">複式簿記財務、採購與人員/人資 API</td>
+                    <td class="px-3.5 py-2.5 text-teal">是（單元測試 + API 模擬器）</td>
+                    <td class="px-3.5 py-2.5">銀行對帳資料流、法定稅務與薪資轉帳檔</td>
+                    <td class="px-3.5 py-2.5">尚無</td>
+                  </tr>
+                  <tr>
+                    <td class="px-3.5 py-2.5 text-ink">CRM、業務、行銷、推薦分潤、DSAR 與 Webhook</td>
+                    <td class="px-3.5 py-2.5 text-teal">是（單元測試 + API 模擬器）</td>
+                    <td class="px-3.5 py-2.5">廣告聯播網 API、社群 Webhook 與 SIEM 匯出</td>
+                    <td class="px-3.5 py-2.5">尚無</td>
+                  </tr>
+                  <tr>
+                    <td class="px-3.5 py-2.5 text-ink">受控的人機協同審核 Gemini 助理</td>
+                    <td class="px-3.5 py-2.5 text-teal">是（具護欄 / 模擬驗證）</td>
+                    <td class="px-3.5 py-2.5">用於已核准可暫停任務的雲端排程器</td>
+                    <td class="px-3.5 py-2.5">尚無</td>
+                  </tr>
+                  <tr>
+                    <td class="px-3.5 py-2.5 text-ink">正式雲端託管與上線切換</td>
+                    <td class="px-3.5 py-2.5 text-gold">維持於零成本開發模式</td>
+                    <td class="px-3.5 py-2.5">待擁有者授權後啟用正式環境</td>
+                    <td class="px-3.5 py-2.5">尚無</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="decisions" class="tech-section space-y-4">
+            <div class="tech-eyebrow">工程決策</div>
+            <h2>為什麼我這樣設計。</h2>
+            <article class="surface-card p-5 space-y-2 border-t-2 border-t-(--red)">
+              <div class="font-mono text-[10px] uppercase tracking-[0.12em] text-red-brand">應用治理</div>
+              <h3 class="font-display text-base font-bold text-ink">多網域隔離與預設拒絕的職責分離</h3>
+              <p class="text-xs text-muted leading-relaxed"><strong class="text-ink">問題：</strong>萬能管理員角色會混淆外部入口網站、一般平台管理、複式簿記財務總帳、人資個資與隱私 DSAR 匯出之間的邊界。</p>
+              <p class="text-xs text-muted leading-relaxed"><strong class="text-ink">選擇：</strong>五個隔離的應用介面、橫跨 14 個部門的 31 個工作區、18 種標準員工角色、在資料庫規則與 API 雙層執行預設拒絕的職責分離、雙重審核機制以及 13 個稽核網域的不可竄改紀錄。</p>
+              <p class="text-xs text-muted leading-relaxed"><strong class="text-ink">取捨：</strong>較嚴格的審查關卡與零自主 AI 執行，確保敏感領域受到保護，且每項正式操作皆由人類負責。</p>
+            </article>
+          </section>
+
+          <p class="source-note">畫面擷圖顯示的皆為本地模擬器合成資料。本公開作品集已刻意省略內部原始檔名、API 路由路徑、資料庫結構、預覽網址與專案識別碼。</p>
+
+          <!-- Related Navigation -->
+          <div class="grid sm:grid-cols-2 gap-4 pt-2 no-print"><a href="/zh-hant/engineering/" class="surface-card surface-card-interactive p-5 flex flex-col justify-between gap-2"><span class="font-mono text-xs text-muted">返回索引</span> <span class="font-display font-bold text-base text-ink flex items-center gap-2"><span class="font-mono text-accent">←</span><span>產品與 AI 系統</span></span></a> <a href="/zh-hant/ridedeck-gallery.html" class="surface-card surface-card-interactive p-5 flex flex-col justify-between gap-2 sm:text-right"><span class="font-mono text-xs text-accent">下一個深度解析</span> <span class="font-display font-bold text-base text-ink flex items-center sm:justify-end gap-2"><span>RideDeck 互動式預覽</span><span class="font-mono text-accent">→</span></span></a></div>
+      </div>
+    </section>
+    </div>
+  </main>
+
+  <al-site-footer></al-site-footer>
+
+
+</body></html>

@@ -1,0 +1,408 @@
+<!DOCTYPE html><html lang="th" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PathMove: พอร์ทัลบริการเคลื่อนย้ายสำหรับสาธารณะและพันธมิตร | Axel Loosme</title>
+  <meta name="description" content="PathMove (PathOne Technologies) คือส่วนหน้าบ้านของแพลตฟอร์มรวม PathMove และ PathOps ครอบคลุมการเปรียบเทียบเส้นทางวีซ่าประเทศไทย ตัวช่วยตรวจสอบสิทธิ์ PathFinder แบบหลายขั้นตอน คลังข้อมูลวีซ่า ทำเนียบพันธมิตรที่ผ่านการยืนยันบน Google Maps และพอร์ทัลที่แยกส่วนสำหรับผู้สมัคร เอเจนซี และครีเอเตอร์">
+  <meta name="author" content="Rikard Axel Loosme">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://axelsarassamit.github.io/pathmove/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Axel Loosme">
+  <meta property="og:url" content="https://axelsarassamit.github.io/pathmove/">
+  <meta property="og:title" content="PathMove: พอร์ทัลบริการเคลื่อนย้ายสำหรับสาธารณะและพันธมิตร | Axel Loosme">
+  <meta property="og:description" content="การเปรียบเทียบเส้นทางวีซ่าประเทศไทย ตัวช่วยตรวจสอบสิทธิ์ PathFinder แบบหลายขั้นตอน คลังข้อมูลวีซ่า ทำเนียบเอเจนซีที่ยืนยันแล้วบน Google Maps และพอร์ทัลแยกส่วน ผ่านการทดสอบอัตโนมัติในเครื่อง 29 ชุด (232 รายการ)">
+  <meta property="og:image" content="https://axelsarassamit.github.io/assets/engineering/pathmove-home.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="PathMove: พอร์ทัลบริการเคลื่อนย้ายสำหรับสาธารณะและพันธมิตร | Axel Loosme">
+  <meta name="twitter:description" content="ส่วนบริการสาธารณะและพันธมิตรของ PathMove และ PathOps โดย PathOne Technologies (29 ชุดทดสอบอัตโนมัติ / ผ่าน 232 รายการในเครื่องและ Emulator)">
+  <meta name="twitter:image" content="https://axelsarassamit.github.io/assets/engineering/pathmove-home.webp">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "PathMove (PathOne Technologies)",
+    "url": "https://axelsarassamit.github.io/pathmove/",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web",
+    "description": "Public and partner surface of the unified PathMove & PathOps platform built in React 19, TypeScript, Vite, Tailwind CSS, Express, and Firebase. Includes Thailand visa pathway comparison, interactive PathFinder eligibility wizard, structured visa library, verified agency directory with Google Maps, and isolated applicant, verified agency, and external creator portals. Verified locally across 29 automated test suites (232 passing tests) with no production deployment yet.",
+    "author": {
+      "@type": "Person",
+      "name": "Rikard Axel Loosme",
+      "alternateName": "Axel Loosme",
+      "url": "https://axelsarassamit.github.io/"
+    }
+  }
+  </script>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <script>
+    try { if (localStorage.getItem('axel_chassis_theme') === 'light') document.documentElement.classList.add('light'); } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="/assets/app.css?v=20261224c">
+  <script type="module" src="/assets/js/nav.js?v=20261224c"></script>
+
+  <!-- i18n-hreflang-start -->
+  <link rel="alternate" hreflang="en" href="https://axelsarassamit.github.io/pathmove/" />
+  <link rel="alternate" hreflang="sv" href="https://axelsarassamit.github.io/sv/pathmove/" />
+  <link rel="alternate" hreflang="th" href="https://axelsarassamit.github.io/th/pathmove/" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://axelsarassamit.github.io/zh-hans/pathmove/" />
+  <link rel="alternate" hreflang="zh-Hant" href="https://axelsarassamit.github.io/zh-hant/pathmove/" />
+  <link rel="alternate" hreflang="x-default" href="https://axelsarassamit.github.io/pathmove/" />
+  <!-- i18n-hreflang-end -->
+</head>
+<body>
+  <a class="skip-link" href="#main">ข้ามไปยังเนื้อหาหลัก</a>
+  <al-site-header></al-site-header>
+
+  <main id="main" class="cad-page">
+    <div class="cad-frame">
+      <!-- HERO // PATHMOVE PUBLIC & PARTNER SURFACE -->
+      <section class="relative overflow-hidden bg-[#060a12] text-[#f5f2eb] cad-corners">
+        <al-hero-canvas class="absolute inset-0 pointer-events-none opacity-75"></al-hero-canvas>
+        <div class="relative z-10 px-4 sm:px-10 lg:px-14 py-10 sm:py-16 space-y-8">
+          <div class="flex flex-wrap items-center justify-between gap-3 font-mono text-xs text-[#9aa7b8]">
+            <div class="flex items-center gap-2"><a href="/th/" class="text-[#5faab5] hover:underline">หน้าหลัก</a> <span aria-hidden="true">/</span> <a href="/th/engineering/" class="text-[#5faab5] hover:underline">วิศวกรรมและ AI</a> <span aria-hidden="true">/</span> <span class="text-[#f5f2eb]">PathMove</span></div>
+            <span class="inline-flex items-center gap-2 px-2.5 py-1 bg-[#0b1220] border border-[#5faab5]/35 text-[10px] uppercase tracking-[0.14em] text-[#dfb044]">
+              <span class="status-dot"></span>
+              <span>พัฒนาในเครื่อง / EMULATOR // PATHONE TECHNOLOGIES</span>
+            </span>
+          </div>
+
+          <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+            <div class="lg:col-span-7 space-y-6">
+              <div class="product-logo-frame !mt-0 !mb-5">
+                <img src="/assets/brands/pathmove-official.png" alt="PathMove โดย PathOne Technologies" width="240" height="80" class="!h-9 w-auto">
+              </div>
+
+              <h1 class="font-display text-3xl sm:text-5xl lg:text-[54px] font-bold leading-[1.04] tracking-[-0.03em] text-[#f5f2eb]">พอร์ทัลการเดินทางและพำนักในประเทศไทย<br> <span class="text-[#5faab5]">สร้างภายในแพลตฟอร์มสองส่วนแบบครบวงจร</span></h1>
+
+              <p class="text-sm sm:text-base text-[#9aa7b8] leading-relaxed max-w-2xl">ผู้สมัครต่างชาติและเอเจนซีด้านการย้ายถิ่นฐานที่ต้องดูแลวีซ่าประเทศไทยมักเจอกฎเกณฑ์ที่กระจัดกระจาย นโยบายที่เปลี่ยนบ่อย การตรวจเอกสารด้วยมือ และการสื่อสารที่แยกส่วน PathMove คือหน้าเว็บภายนอกของ <strong class="text-[#f5f2eb]">PathMove &amp; PathOps</strong> (PathOne Technologies) ที่พัฒนาบนโค้ดเบสรวมด้วย React 19, TypeScript, Vite, Tailwind CSS, Express และ Firebase</p>
+
+              <div class="flex flex-wrap items-center gap-3 pt-1"><a href="/th/pathops/" class="btn-red font-mono text-xs uppercase tracking-wider"><span>สำรวจคอนโซล PathOps</span> <span aria-hidden="true">→</span></a> <a href="/th/product-engineering.html#pathmove-engineering" class="px-4 py-3 border border-white/20 bg-[#0b1220] hover:border-[#5faab5] text-[#f5f2eb] font-mono text-xs uppercase tracking-wider transition"><span>ภาพรวมสถาปัตยกรรม</span></a> <a href="/th/engineering/" class="px-4 py-3 border border-white/15 bg-transparent hover:border-[#dfb044] text-[#9aa7b8] hover:text-[#f5f2eb] font-mono text-xs uppercase tracking-wider transition"><span>ผลิตภัณฑ์ทั้งหมด</span></a></div>
+
+              <div class="border border-white/12 bg-[#0b1220]/85 px-4 py-3 font-mono text-[11px] text-[#9aa7b8] leading-relaxed"><span class="text-[#dfb044]">สถานะปัจจุบัน:</span> ตรวจสอบในเครื่องแล้วด้วยชุดทดสอบอัตโนมัติ 29 ชุด ทั้ง Unit Test, Firestore Rules Emulator และ Authenticated API Emulator (ผ่าน 232 รายการ) พร้อมตรวจ TypeScript และ Security Rules อย่างเข้มงวด ยังอยู่ในขั้นตอนพัฒนาในเครื่องและ Emulator โดยยังไม่มีการขึ้นระบบจริง</div>
+            </div>
+
+            <!-- Interactive Capture Stage (Local Development Captures) -->
+            <div class="lg:col-span-5 space-y-3">
+              <div class="border border-[#5faab5]/35 bg-[#070d17] overflow-hidden">
+                <div class="px-3.5 py-2.5 border-b border-white/10 bg-[#0b1220] flex flex-wrap items-center justify-between gap-2">
+                  <span id="pmShotBadge" class="font-mono text-[10px] uppercase tracking-[0.14em] text-[#5faab5]">ภาพที่ 01 // หน้าแรกสาธารณะ</span>
+                  <div class="inline-flex border border-white/15 bg-[#060a12]" role="group" aria-label="สลับภาพหน้าจอ PathMove">
+                    <button type="button" data-pm-shot="home" aria-pressed="true" class="px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider bg-[#e11d24] text-white cursor-pointer transition">หน้าแรก</button>
+                    <button type="button" data-pm-shot="intake" aria-pressed="false" class="px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-[#9aa7b8] hover:text-white cursor-pointer transition">PathFinder</button>
+                  </div>
+                </div>
+                <button type="button" id="pmShotZoom" data-zoom-src="/assets/engineering/pathmove-home.webp" data-zoom-title="PathMove: ภาพหน้าจอหน้าแรกในสภาพแวดล้อมพัฒนา" data-zoom-caption="ภาพหน้าจอส่วนสาธารณะของ PathMove จากการพัฒนาบน Emulator แสดงการเปรียบเทียบเส้นทางวีซ่าประเทศไทยและขั้นตอนรับข้อมูลนำทาง" class="w-full aspect-[16/11] bg-[#04070d] p-2.5 flex items-center justify-center cursor-zoom-in">
+                  <img id="pmShotImg" src="/assets/engineering/pathmove-home.webp" alt="ภาพหน้าจอหน้าแรกของ PathMove จากสภาพแวดล้อมพัฒนา" class="max-w-full max-h-full w-auto h-auto object-contain rounded-[2px]">
+                </button>
+                <div class="px-3.5 py-2.5 border-t border-white/10 bg-[#0b1220] flex items-center justify-between gap-3"><span id="pmShotCaption" class="font-mono text-[10px] text-[#9aa7b8] truncate">ภาพจาก Emulator ในเครื่อง · คลิกภาพเพื่อขยายดูขนาดเต็ม</span> <span class="font-mono text-[10px] text-[#dfb044] shrink-0">ขยาย +</span></div>
+              </div>
+              <p class="font-mono text-[10px] text-[#67778c] leading-relaxed">ภาพจำลองจาก Emulator ในเครื่อง พัฒนาและทดสอบในโหมดต้นทุนศูนย์โดยยังไม่เปิดใช้งานบนระบบจริง</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4-Column Operational Telemetry Strip -->
+        <div class="relative z-10 border-t border-white/12 bg-white/12 grid grid-cols-2 lg:grid-cols-4 gap-px">
+          <div class="bg-[#0b1220] px-4 sm:px-6 py-4 space-y-1">
+            <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-[#5faab5]">โค้ดเบสรวม</div>
+            <div class="font-display font-bold text-base sm:text-lg text-[#f5f2eb]">React 19 · TS · Express</div>
+            <div class="text-xs text-[#9aa7b8]">Vite, Tailwind CSS 4 และ Firebase</div>
+          </div>
+          <div class="bg-[#0b1220] px-4 sm:px-6 py-4 space-y-1">
+            <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-[#5faab5]">การค้นหาพันธมิตร</div>
+            <div class="font-display font-bold text-base sm:text-lg text-[#f5f2eb]">ทำเนียบ Google Maps</div>
+            <div class="text-xs text-[#9aa7b8]">แผนที่แสดงพันธมิตรเอเจนซีที่ยืนยันแล้ว</div>
+          </div>
+          <div class="bg-[#0b1220] px-4 sm:px-6 py-4 space-y-1">
+            <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-[#dfb044]">ส่วนใช้งานภายนอก</div>
+            <div class="font-display font-bold text-base sm:text-lg text-[#f5f2eb]">4 พอร์ทัลแยกส่วน</div>
+            <div class="text-xs text-[#9aa7b8]">บุคคลทั่วไป ผู้สมัคร เอเจนซี ครีเอเตอร์</div>
+          </div>
+          <div class="bg-[#0b1220] px-4 sm:px-6 py-4 space-y-1">
+            <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-[#ff3b42]">การทดสอบถดถอย</div>
+            <div class="font-display font-bold text-base sm:text-lg text-[#f5f2eb]">ผ่าน 232 การทดสอบ</div>
+            <div class="text-xs text-[#9aa7b8]">29 ชุดทดสอบ Unit, Rules และ API Emulator</div>
+          </div>
+        </div>
+      </section>
+
+      <al-cad-ruler code="PM-01" label="PATHMOVE // PUBLIC GUIDANCE, PATHFINDER &amp; ISOLATED PORTALS" coords="VISA LIBRARY · PATHFINDER · PARTNER MAP · 4 PORTALS"></al-cad-ruler>
+
+      <!-- 01 // CORE PUBLIC & PARTNER CAPABILITIES -->
+      <section class="cad-rule px-4 sm:px-10 lg:px-12 py-12 sm:py-16 space-y-10 bg-canvas">
+        <div class="grid lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-5 space-y-4">
+            <span class="eyebrow-box">01 // ส่วนบริการสาธารณะและพันธมิตร</span>
+            <h2 class="font-display text-2xl sm:text-4xl font-bold text-ink leading-[1.08] tracking-tight">คำแนะนำวีซ่าประเทศไทยอย่างเป็นระบบและการทำงานร่วมกับพันธมิตรที่ยืนยันแล้ว</h2>
+            <p class="text-sm sm:text-base text-muted leading-relaxed">PathMove รวบรวมการเปรียบเทียบเส้นทางวีซ่าประเทศไทย แบบประเมินสิทธิ์ PathFinder หลายขั้นตอนที่ส่งต่อร่างข้อมูลได้เมื่อเข้าสู่ระบบ คลังข้อมูลวีซ่าและข่าวสารนโยบาย รวมถึงทำเนียบเอเจนซีที่ผ่านการยืนยันบน Google Maps</p>
+            <div class="status-callout"><strong>โหมดพัฒนาต้นทุนศูนย์</strong> ทั้ง PathMove และ PathOps พัฒนาและทดสอบภายในเครื่องด้วย Vitest, Supertest และ Firebase Auth + Firestore Emulator Suite โดยยังไม่เปิดใช้งานบนระบบจริง</div>
+          </div>
+
+          <div class="lg:col-span-7 space-y-4">
+            <div class="grid sm:grid-cols-2 gap-px bg-(--line) border border-line">
+              <div class="bg-surface p-5 space-y-2.5">
+                <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-teal">ความสามารถ 01</div>
+                <h3 class="font-display font-bold text-lg text-ink">การเปรียบเทียบเส้นทางและคลังข้อมูลวีซ่า</h3>
+                <p class="text-xs text-muted leading-relaxed">แคตตาล็อกเส้นทางวีซ่าประเทศไทยที่เผยแพร่แล้ว การเปรียบเทียบเคียงข้างกัน และการอัปเดตนโยบายวีซ่าอย่างเป็นระบบจากข้อมูลภายในที่ผ่านการตรวจทาน</p>
+              </div>
+              <div class="bg-surface p-5 space-y-2.5">
+                <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-gold">ความสามารถ 02</div>
+                <h3 class="font-display font-bold text-lg text-ink">ตัวช่วยประเมินสิทธิ์ PathFinder หลายขั้นตอน</h3>
+                <p class="text-xs text-muted leading-relaxed">แบบประเมินสิทธิ์แบบโต้ตอบที่ช่วยคัดกรองตัวเลือกวีซ่าทีละขั้นตอน และเก็บข้อมูลร่างไว้ส่งต่อไปยังพอร์ทัลผู้สมัครได้ทันทีเมื่อเข้าสู่ระบบ</p>
+              </div>
+              <div class="bg-surface p-5 space-y-2.5">
+                <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-red-brand">ความสามารถ 03</div>
+                <h3 class="font-display font-bold text-lg text-ink">แผนที่พันธมิตรที่ผ่านการยืนยัน</h3>
+                <p class="text-xs text-muted leading-relaxed">ทำเนียบเอเจนซีย้ายถิ่นฐานและวีซ่าที่เชื่อมต่อกับ Google Maps เพื่อให้ผู้สมัครค้นหาข้อมูลพันธมิตรที่ผ่านการตรวจสอบตามพื้นที่ได้</p>
+              </div>
+              <div class="bg-surface p-5 space-y-2.5">
+                <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-teal">ความสามารถ 04</div>
+                <h3 class="font-display font-bold text-lg text-ink">ผู้ช่วย AI โดยมีมนุษย์ควบคุมในกระบวนการ</h3>
+                <p class="text-xs text-muted leading-relaxed">ผู้ช่วย Gemini ฝั่งเซิร์ฟเวอร์ที่อ้างอิงเฉพาะข้อมูลแคตตาล็อกที่เผยแพร่แล้ว เพื่อช่วยแนะนำผู้เยี่ยมชม ตรวจเอกสารที่ขาด ร่างทิกเก็ต และเป็นผู้ช่วยเอเจนซีที่ผ่านการยืนยัน</p>
+              </div>
+            </div>
+
+            <!-- 4 Isolated Portals -->
+            <div class="border border-line bg-surface p-5 sm:p-6 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2"><span class="font-mono text-[11px] uppercase tracking-[0.14em] text-teal">สี่ส่วนใช้งานภายนอกที่แยกจากกัน</span> <span class="font-mono text-[10px] text-dim">พนักงานภายในแยกอยู่ใน PathOps</span></div>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+                <div class="border border-line bg-canvas p-3 space-y-1">
+                  <div class="font-display font-bold text-ink">คำแนะนำสาธารณะ</div>
+                  <div class="text-muted leading-snug">ตัวช่วย PathFinder คลังวีซ่า ห้องข่าว และทำเนียบ Google Maps</div>
+                </div>
+                <div class="border border-line bg-canvas p-3 space-y-1">
+                  <div class="font-display font-bold text-ink">พอร์ทัลผู้สมัคร</div>
+                  <div class="text-muted leading-snug">ข้อมูลติดต่อส่วนตัว เคสการย้ายถิ่นฐาน รายการเอกสาร และการตรวจจุดขาด</div>
+                </div>
+                <div class="border border-line bg-canvas p-3 space-y-1">
+                  <div class="font-display font-bold text-ink">เอเจนซีที่ผ่านการยืนยัน</div>
+                  <div class="text-muted leading-snug">ด่านตรวจสอบการเข้าร่วม โปรไฟล์พันธมิตร กล่องข้อความสอบถาม และผู้ช่วย AI สำหรับเอเจนซี</div>
+                </div>
+                <div class="border border-line bg-canvas p-3 space-y-1">
+                  <div class="font-display font-bold text-ink">ครีเอเตอร์และอินฟลูเอนเซอร์</div>
+                  <div class="text-muted leading-snug">การสมัครด้วยตนเอง รหัสแนะนำ สถิติภาพรวม และสถานะการจ่ายค่าตอบแทน</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="cad-hatch"></div>
+
+      <!-- 02 // SECURITY, GOVERNANCE & HUMAN-IN-THE-LOOP AI -->
+      <section class="cad-rule px-4 sm:px-10 lg:px-12 py-12 sm:py-16 space-y-8 bg-surface/50">
+        <div class="space-y-2.5 max-w-3xl">
+          <span class="eyebrow-box">02 // การแยกโดเมนและ AI ภายใต้การกำกับดูแล</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-ink tracking-tight">แยกตัวตนอย่างเข้มงวดและไม่มีการสั่งงานระบบจริงโดยอัตโนมัติ</h2>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6">
+          <article class="surface-card p-6 border-t-2 border-t-(--teal) space-y-3">
+            <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-teal">การแยกสิทธิ์หลายโดเมน</div>
+            <h3 class="font-display font-bold text-lg text-ink">ขอบเขตเด็ดขาดระหว่างภายนอกและภายใน</h3>
+            <p class="text-sm text-muted leading-relaxed">ผู้เยี่ยมชมทั่วไป ผู้สมัครที่ยืนยันตัวตน พันธมิตรเอเจนซี ครีเอเตอร์ภายนอก และบทบาทพนักงานภายในทั้ง 18 บทบาทถูกแยกออกจากกันทั้งระดับ API ฝั่งเซิร์ฟเวอร์และกฎความปลอดภัยของฐานข้อมูล บัญชีภายนอกไม่สามารถเข้าถึงงานภายในหรือข้อมูลส่วนบุคคลของผู้ใช้อื่นได้</p>
+          </article>
+
+          <article class="surface-card p-6 border-t-2 border-t-(--gold) space-y-3">
+            <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-gold">ความถูกต้องของธุรกรรม</div>
+            <h3 class="font-display font-bold text-lg text-ink">การแนะนำที่ตรวจสอบโดยฝ่ายการเงิน</h3>
+            <p class="text-sm text-muted leading-relaxed">ยอดคอนเวอร์ชันจากการแนะนำของครีเอเตอร์ถูกตรวจสอบในระดับธุรกรรมเทียบกับใบแจ้งหนี้ลูกหนี้การค้า (AR) ของฝ่ายการเงิน พร้อมระบบล็อกคำสั่งซื้อซ้ำและการอนุมัติจ่ายโดยฝ่ายการเงินเท่านั้น ป้องกันการปลอมยอดจากฝั่งผู้ใช้</p>
+          </article>
+
+          <article class="surface-card p-6 border-t-2 border-t-(--red) space-y-3">
+            <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-red-brand">มาตรการป้องกันสำหรับ AI ประยุกต์</div>
+            <h3 class="font-display font-bold text-lg text-ink">Gemini ฝั่งเซิร์ฟเวอร์ภายใต้การกำกับดูแล</h3>
+            <p class="text-sm text-muted leading-relaxed">ผู้ช่วย Gemini ทั้งหมดทำงานบนเซิร์ฟเวอร์หลังบ้านเท่านั้น ภายใต้การจำแนกสิทธิ์ 6 ระดับ สวิตช์ตัดการทำงานทั้งระดับระบบและรายส่วน เพดานค่าใช้จ่ายที่ปรับได้ การจำกัดอัตราการเรียกใช้สำหรับผู้เยี่ยมชม และไม่มีการสั่งงานระบบจริงโดยอัตโนมัติ</p>
+          </article>
+        </div>
+      </section>
+
+      <al-cad-ruler code="PM-02" label="INTERACTIVE DOMAIN EXPLORER &amp; EMULATOR VERIFICATION" coords="29 AUTOMATED SUITES // 232 PASSING TESTS"></al-cad-ruler>
+
+      <!-- 03 // INTERACTIVE SURFACE & DOMAIN ISOLATION EXPLORER -->
+      <section class="cad-rule px-4 sm:px-10 lg:px-12 py-12 sm:py-16 space-y-8 bg-canvas">
+        <div class="space-y-2.5 max-w-3xl">
+          <span class="eyebrow-box">03 // สำรวจส่วนใช้งานภายนอก</span>
+          <h2 class="font-display text-2xl sm:text-4xl font-bold text-ink tracking-tight">โค้ดเบสเดียว แต่แบ่งพื้นที่ใช้งานเป็น 5 ส่วนอย่างชัดเจน</h2>
+          <p class="text-sm sm:text-base text-muted leading-relaxed">ดูว่าแต่ละส่วนภายนอกของ PathMove แยกขั้นตอนการทำงานออกจากแผนกพนักงานใน PathOps และบัญชีผู้ใช้ภายนอกอื่นๆ อย่างไร</p>
+        </div>
+
+        <div class="border border-line bg-surface">
+          <div class="px-4 sm:px-6 py-4 border-b border-line flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-teal">ขอบเขตโดเมนสาธารณะและพันธมิตร</div>
+              <div class="font-display font-bold text-base text-ink">เลือกส่วนใช้งานภายนอกเพื่อดูขอบเขตสิทธิ์</div>
+            </div>
+            <div class="segmented-bar" id="pmDomainTabs" role="group" aria-label="ส่วนใช้งานภายนอกของ PathMove">
+              <button type="button" class="seg-btn" data-pm-domain="public" aria-pressed="true">ผู้เยี่ยมชมทั่วไป</button>
+              <button type="button" class="seg-btn" data-pm-domain="applicants" aria-pressed="false">ผู้สมัคร</button>
+              <button type="button" class="seg-btn" data-pm-domain="agencies" aria-pressed="false">เอเจนซีที่ผ่านการยืนยัน</button>
+              <button type="button" class="seg-btn" data-pm-domain="creators" aria-pressed="false">ครีเอเตอร์</button>
+            </div>
+          </div>
+
+          <div class="grid lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-(--line)">
+            <div class="lg:col-span-7 p-5 sm:p-6 space-y-3">
+              <div class="flex items-center gap-2.5"><span id="pmDomainTag" class="px-2 py-0.5 bg-[#5faab5]/20 border border-[#5faab5]/40 font-mono text-[10px] uppercase tracking-wider text-teal">ส่วนที่ 01: ผู้เยี่ยมชมทั่วไป</span> <span id="pmDomainScope" class="font-mono text-[11px] text-dim">คำแนะนำสาธารณะ PATHMOVE</span></div>
+              <h3 id="pmDomainTitle" class="font-display font-bold text-xl text-ink">PathFinder คลังวีซ่า ห้องข่าว และแผนที่พันธมิตร</h3>
+              <p id="pmDomainDesc" class="text-sm text-muted leading-relaxed">ผู้เยี่ยมชมทั่วไปสามารถเลือกดูเส้นทางวีซ่าประเทศไทย ทำแบบประเมิน PathFinder หลายขั้นตอนพร้อมส่งต่อข้อมูลร่างเมื่อเข้าสู่ระบบ อ่านอัปเดตนโยบายที่เผยแพร่แล้ว และค้นหาเอเจนซีที่ผ่านการคัดกรองบนแผนที่ Google Maps พร้อมผู้ช่วย AI ที่จำกัดอัตราการใช้งาน</p>
+            </div>
+            <div class="lg:col-span-5 bg-[#060a12] p-5 sm:p-6 font-mono text-xs text-[#f5f2eb] space-y-2.5">
+              <div class="text-[10px] uppercase tracking-[0.14em] text-[#dfb044]">สรุปขอบเขต</div>
+              <ul id="pmDomainPoints" class="space-y-2 text-[#9aa7b8] leading-relaxed">
+                <li class="flex items-start gap-2"><span class="text-[#5faab5]">+</span><span>คลังวีซ่าที่เผยแพร่แล้ว ห้องข่าว และขั้นตอนประเมินสิทธิ์ PathFinder</span></li>
+                <li class="flex items-start gap-2"><span class="text-[#5faab5]">+</span><span>ทำเนียบพันธมิตรที่ยืนยันบน Google Maps และผู้ช่วยที่อ้างอิงข้อมูลจริง</span></li>
+                <li class="flex items-start gap-2"><span class="text-[#ff3b42]">×</span><span>ไม่มีสิทธิ์เข้าถึงข้อมูลส่วนบุคคลผู้สมัคร พอร์ทัลเอเจนซี หรือพื้นที่พนักงาน PathOps</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Verification Summary & Cross-Navigation -->
+        <div class="border border-line bg-surface p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="space-y-1">
+            <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-gold">การทดสอบถดถอยในเครื่องและ Emulator</div>
+            <p class="text-sm text-muted leading-relaxed max-w-3xl">ผ่านการตรวจสอบในเครื่องด้วย <strong class="text-ink">ชุดทดสอบอัตโนมัติ 29 ชุด ทั้ง Unit Test, Firestore Rules Emulator และ Authenticated API Emulator (ผ่าน 232 รายการ)</strong> พร้อมตรวจ TypeScript และ Security Rules อย่างเข้มงวด ยังอยู่ระหว่างพัฒนาในเครื่องและ Emulator โดยยังไม่มีการขึ้นระบบจริง</p>
+          </div>
+          <a href="/th/pathops/" class="btn-ghost text-xs font-mono uppercase tracking-wider shrink-0">ดู PathOps →</a>
+        </div>
+
+        <div class="grid sm:grid-cols-3 gap-4 pt-2"><a href="/th/pathops/" class="surface-card surface-card-interactive p-5 sm:p-6 flex flex-col justify-between gap-2"><span class="font-mono text-[11px] uppercase tracking-[0.14em] text-red-brand">คอนโซลปฏิบัติการภายใน</span> <span class="font-display font-bold text-lg text-ink flex items-center justify-between gap-2"><span>สำรวจ PathOps</span> <span class="font-mono text-teal">→</span></span></a> <a href="/th/pathassure/" class="surface-card surface-card-interactive p-5 sm:p-6 flex flex-col justify-between gap-2"><span class="font-mono text-[11px] uppercase tracking-[0.14em] text-teal">การรับรองความพร้อมปฏิบัติการ</span> <span class="font-display font-bold text-lg text-ink flex items-center justify-between gap-2"><span>สำรวจ PathAssure</span> <span class="font-mono text-teal">→</span></span></a> <a href="/th/product-engineering.html" class="surface-card surface-card-interactive p-5 sm:p-6 flex flex-col justify-between gap-2"><span class="font-mono text-[11px] uppercase tracking-[0.14em] text-gold">ภาพรวมแพลตฟอร์ม</span> <span class="font-display font-bold text-lg text-ink flex items-center justify-between gap-2"><span>สถาปัตยกรรม PathOne</span> <span class="font-mono text-teal">→</span></span></a></div>
+      </section>
+    </div>
+  </main>
+
+  <al-site-footer></al-site-footer>
+
+  <script type="module">
+    import { bindZoomTriggers } from '/assets/js/lightbox.js';
+    import '/assets/js/cad-graphics.js?v=20261224c';
+
+    bindZoomTriggers();
+
+    const SHOTS = {
+      home: {
+        badge: 'CAPTURE 01 // PUBLIC HOMEPAGE',
+        src: '/assets/engineering/pathmove-home.webp',
+        title: 'PathMove: Local Development Homepage Capture',
+        caption: 'PathMove public surface capture from local emulator development showing Thailand visa pathway comparison and guided intake.',
+        alt: 'PathMove homepage interface capture from local development',
+      },
+      intake: {
+        badge: 'CAPTURE 02 // PATHFINDER ELIGIBILITY',
+        src: '/assets/engineering/pathmove-intake.webp',
+        title: 'PathMove: Multi-Step PathFinder Capture',
+        caption: 'Local emulator capture of the multi-step PathFinder eligibility flow guiding applicants toward relevant Thailand visa pathways.',
+        alt: 'PathMove PathFinder eligibility interface capture',
+      },
+    };
+
+    const shotButtons = document.querySelectorAll('[data-pm-shot]');
+    const shotImg = document.getElementById('pmShotImg');
+    const shotZoom = document.getElementById('pmShotZoom');
+    const shotBadge = document.getElementById('pmShotBadge');
+    const shotCaption = document.getElementById('pmShotCaption');
+
+    shotButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.pmShot;
+        const item = SHOTS[key];
+        if (!item) return;
+        shotButtons.forEach((b) => {
+          const active = b.dataset.pmShot === key;
+          b.setAttribute('aria-pressed', String(active));
+          b.classList.toggle('bg-[#e11d24]', active);
+          b.classList.toggle('text-white', active);
+          b.classList.toggle('text-[#9aa7b8]', !active);
+        });
+        if (shotImg) {
+          shotImg.src = item.src;
+          shotImg.alt = item.alt;
+        }
+        if (shotZoom) {
+          shotZoom.setAttribute('data-zoom-src', item.src);
+          shotZoom.setAttribute('data-zoom-title', item.title);
+          shotZoom.setAttribute('data-zoom-caption', item.caption);
+        }
+        if (shotBadge) shotBadge.textContent = item.badge;
+        if (shotCaption) shotCaption.textContent = item.caption;
+      });
+    });
+
+    const DOMAINS = {
+      public: {
+        tag: 'SURFACE 01: PUBLIC GUESTS',
+        scope: 'PATHMOVE PUBLIC GUIDANCE',
+        title: 'PathFinder, Visa Library, Newsroom & Partner Map',
+        desc: 'Public visitors browse Thailand visa pathways, complete the multi-step PathFinder assessment with journey draft handoff on sign-in, read published policy updates, and locate vetted agencies on the Google Maps directory with rate-limited guest AI assistance.',
+        points: [
+          { ok: true, text: 'Published visa library, newsroom & PathFinder eligibility flow' },
+          { ok: true, text: 'Google Maps verified partner directory & grounded guest assistant' },
+          { ok: false, text: 'Zero access to applicant PII, agency portals, or PathOps staff workspaces' },
+        ],
+      },
+      applicants: {
+        tag: 'SURFACE 02: APPLICANTS',
+        scope: 'ISOLATED APPLICANT PORTAL',
+        title: 'Self-Service Mobility Cases & Document Gap Checks',
+        desc: 'Verified applicants manage their own profile, isolated private contact details, personal mobility cases, document checklists, and support ticket threads, assisted by human-in-the-loop document gap review and ticket drafting helpers.',
+        points: [
+          { ok: true, text: 'Isolated applicant profile, private contacts, cases & document checklists' },
+          { ok: true, text: 'Server-side grounded document gap review & support ticket helpers' },
+          { ok: false, text: 'Strictly isolated from other applicants, agency portals, and internal staff notes' },
+        ],
+      },
+      agencies: {
+        tag: 'SURFACE 03: VERIFIED AGENCIES',
+        scope: 'ISOLATED AGENCY PARTNER PORTAL',
+        title: 'Partner Onboarding, Directory Profile & Case Collaboration',
+        desc: 'Relocation and visa agencies apply through an onboarding gate, manage their verified partner directory profile, work inside an applicant inquiry inbox and case collaboration workspace, and use a scoped agency AI copilot.',
+        points: [
+          { ok: true, text: 'Onboarding application gate & verified Google Maps partner profile' },
+          { ok: true, text: 'Applicant inquiry inbox, case collaboration & agency AI copilot' },
+          { ok: false, text: 'Blocked from internal PathOps departments, finance ledgers, HR, and privacy domains' },
+        ],
+      },
+      creators: {
+        tag: 'SURFACE 04: EXTERNAL CREATORS',
+        scope: 'ISOLATED INFLUENCER & REFERRAL PORTAL',
+        title: 'Self-Service Creator Onboarding & Aggregate Attribution',
+        desc: 'External creators and influencers apply via self-service onboarding and view an isolated dashboard containing only their own profile, referral codes, aggregate conversion summaries, and commission payout statuses backed by Finance-verified AR invoices.',
+        points: [
+          { ok: true, text: 'Own profile, referral codes, aggregate conversion summaries & payout status' },
+          { ok: true, text: 'Transactional conversion verification tied to authoritative Finance AR invoices' },
+          { ok: false, text: 'Zero access to customer PII, internal staff workspaces, or self-approval of payouts' },
+        ],
+      },
+    };
+
+    const domainBtns = document.querySelectorAll('[data-pm-domain]');
+    const dTag = document.getElementById('pmDomainTag');
+    const dScope = document.getElementById('pmDomainScope');
+    const dTitle = document.getElementById('pmDomainTitle');
+    const dDesc = document.getElementById('pmDomainDesc');
+    const dPoints = document.getElementById('pmDomainPoints');
+
+    domainBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.pmDomain;
+        const item = DOMAINS[key];
+        if (!item) return;
+        domainBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.pmDomain === key)));
+        if (dTag) dTag.textContent = item.tag;
+        if (dScope) dScope.textContent = item.scope;
+        if (dTitle) dTitle.textContent = item.title;
+        if (dDesc) dDesc.textContent = item.desc;
+        if (dPoints) {
+          dPoints.innerHTML = item.points
+            .map((p) => `<li class="flex items-start gap-2"><span class="${p.ok ? 'text-[#5faab5]' : 'text-[#ff3b42]'}">${p.ok ? '+' : '×'}</span><span>${p.text}</span></li>`)
+            .join('');
+        }
+      });
+    });
+  </script>
+
+
+</body></html>

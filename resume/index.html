@@ -45,11 +45,17 @@
   <script>
     try { if (localStorage.getItem('axel_chassis_theme') === 'light') document.documentElement.classList.add('light'); } catch (e) {}
   </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/app.css?v=20261224a" />
-  <script type="module" src="/assets/js/nav.js?v=20261224a"></script>
+  <link rel="stylesheet" href="/assets/app.css?v=20261224c" />
+  <script type="module" src="/assets/js/nav.js?v=20261224c"></script>
+
+  <!-- i18n-hreflang-start -->
+  <link rel="alternate" hreflang="en" href="https://axelsarassamit.github.io/resume/" />
+  <link rel="alternate" hreflang="sv" href="https://axelsarassamit.github.io/sv/resume/" />
+  <link rel="alternate" hreflang="th" href="https://axelsarassamit.github.io/th/resume/" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://axelsarassamit.github.io/zh-hans/resume/" />
+  <link rel="alternate" hreflang="zh-Hant" href="https://axelsarassamit.github.io/zh-hant/resume/" />
+  <link rel="alternate" hreflang="x-default" href="https://axelsarassamit.github.io/resume/" />
+  <!-- i18n-hreflang-end -->
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -428,7 +434,7 @@
   <al-site-footer></al-site-footer>
 
   <script type="module">
-    import '/assets/js/cad-graphics.js?v=20261223d';
+    import '/assets/js/cad-graphics.js?v=20261224c';
     const modeBtns = document.querySelectorAll('#viewModeBar [data-mode]');
     const techEls = document.querySelectorAll('[data-tech-only]');
     let currentMode = 'technical';

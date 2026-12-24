@@ -1,104 +1,889 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://axelsarassamit.github.io/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://axelsarassamit.github.io/" />
+    <xhtml:link rel="alternate" hreflang="sv" href="https://axelsarassamit.github.io/sv/" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://axelsarassamit.github.io/th/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://axelsarassamit.github.io/zh-hans/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://axelsarassamit.github.io/zh-hant/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axelsarassamit.github.io/" />
   </url>
   <url>
-    <loc>https://axelsarassamit.github.io/infrastructure/</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://axelsarassamit.github.io/engineering/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <loc>https://axelsarassamit.github.io/sv/</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://axelsarassamit.github.io/" />
+    <xhtml:link rel="alternate" hreflang="sv" href="https://axelsarassamit.github.io/sv/" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://axelsarassamit.github.io/th/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://axelsarassamit.github.io/zh-hans/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://axelsarassamit.github.io/zh-hant/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axelsarassamit.github.io/" />
   </url>
   <url>
-    <loc>https://axelsarassamit.github.io/resume/</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
+    <loc>https://axelsarassamit.github.io/th/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://axelsarassamit.github.io/" />
+    <xhtml:link rel="alternate" hreflang="sv" href="https://axelsarassamit.github.io/sv/" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://axelsarassamit.github.io/th/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://axelsarassamit.github.io/zh-hans/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://axelsarassamit.github.io/zh-hant/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axelsarassamit.github.io/" />
   </url>
   <url>
-    <loc>https://axelsarassamit.github.io/lab/</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://axelsarassamit.github.io/zh-hans/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://axelsarassamit.github.io/" />
+    <xhtml:link rel="alternate" hreflang="sv" href="https://axelsarassamit.github.io/sv/" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://axelsarassamit.github.io/th/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://axelsarassamit.github.io/zh-hans/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://axelsarassamit.github.io/zh-hant/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axelsarassamit.github.io/" />
   </url>
   <url>
-    <loc>https://axelsarassamit.github.io/pathmove/</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://axelsarassamit.github.io/pathops/</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://axelsarassamit.github.io/pathassure/</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
+    <loc>https://axelsarassamit.github.io/zh-hant/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://axelsarassamit.github.io/" />
+    <xhtml:link rel="alternate" hreflang="sv" href="https://axelsarassamit.github.io/sv/" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://axelsarassamit.github.io/th/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://axelsarassamit.github.io/zh-hans/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://axelsarassamit.github.io/zh-hant/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axelsarassamit.github.io/" />
   </url>
   <url>
     <loc>https://axelsarassamit.github.io/about/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://axelsarassamit.github.io/about/" />
+    <xhtml:link rel="alternate" hreflang="sv" href="https://axelsarassamit.github.io/sv/about/" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://axelsarassamit.github.io/th/about/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://axelsarassamit.github.io/zh-hans/about/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://axelsarassamit.github.io/zh-hant/about/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axelsarassamit.github.io/about/" />
+  </url>
+  <url>
+    <loc>https://axelsarassamit.github.io/sv/about/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://axelsarassamit.github.io/about/" />
+    <xhtml:link rel="alternate" hreflang="sv" href="https://axelsarassamit.github.io/sv/about/" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://axelsarassamit.github.io/th/about/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://axelsarassamit.github.io/zh-hans/about/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://axelsarassamit.github.io/zh-hant/about/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axelsarassamit.github.io/about/" />
+  </url>
+  <url>
+    <loc>https://axelsarassamit.github.io/th/about/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://axelsarassamit.github.io/about/" />
+    <xhtml:link rel="alternate" hreflang="sv" href="https://axelsarassamit.github.io/sv/about/" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://axelsarassamit.github.io/th/about/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://axelsarassamit.github.io/zh-hans/about/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://axelsarassamit.github.io/zh-hant/about/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axelsarassamit.github.io/about/" />
+  </url>
+  <url>
+    <loc>https://axelsarassamit.github.io/zh-hans/about/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://axelsarassamit.github.io/about/" />
+    <xhtml:link rel="alternate" hreflang="sv" href="https://axelsarassamit.github.io/sv/about/" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://axelsarassamit.github.io/th/about/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://axelsarassamit.github.io/zh-hans/about/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://axelsarassamit.github.io/zh-hant/about/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axelsarassamit.github.io/about/" />
+  </url>
+  <url>
+    <loc>https://axelsarassamit.github.io/zh-hant/about/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://axelsarassamit.github.io/about/" />
+    <xhtml:link rel="alternate" hreflang="sv" href="https://axelsarassamit.github.io/sv/about/" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://axelsarassamit.github.io/th/about/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://axelsarassamit.github.io/zh-hans/about/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://axelsarassamit.github.io/zh-hant/about/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axelsarassamit.github.io/about/" />
+  </url>
+  <url>
+    <loc>https://axelsarassamit.github.io/resume/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://axelsarassamit.github.io/resume/" />
+    <xhtml:link rel="alternate" hreflang="sv" href="https://axelsarassamit.github.io/sv/resume/" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://axelsarassamit.github.io/th/resume/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://axelsarassamit.github.io/zh-hans/resume/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://axelsarassamit.github.io/zh-hant/resume/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axelsarassamit.github.io/resume/" />
+  </url>
+  <url>
+    <loc>https://axelsarassamit.github.io/sv/resume/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://axelsarassamit.github.io/resume/" />
+    <xhtml:link rel="alternate" hreflang="sv" href="https://axelsarassamit.github.io/sv/resume/" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://axelsarassamit.github.io/th/resume/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://axelsarassamit.github.io/zh-hans/resume/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://axelsarassamit.github.io/zh-hant/resume/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axelsarassamit.github.io/resume/" />
+  </url>
+  <url>
+    <loc>https://axelsarassamit.github.io/th/resume/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://axelsarassamit.github.io/resume/" />
+    <xhtml:link rel="alternate" hreflang="sv" href="https://axelsarassamit.github.io/sv/resume/" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://axelsarassamit.github.io/th/resume/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://axelsarassamit.github.io/zh-hans/resume/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://axelsarassamit.github.io/zh-hant/resume/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axelsarassamit.github.io/resume/" />
+  </url>
+  <url>
+    <loc>https://axelsarassamit.github.io/zh-hans/resume/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://axelsarassamit.github.io/resume/" />
+    <xhtml:link rel="alternate" hreflang="sv" href="https://axelsarassamit.github.io/sv/resume/" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://axelsarassamit.github.io/th/resume/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://axelsarassamit.github.io/zh-hans/resume/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://axelsarassamit.github.io/zh-hant/resume/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axelsarassamit.github.io/resume/" />
+  </url>
+  <url>
+    <loc>https://axelsarassamit.github.io/zh-hant/resume/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://axelsarassamit.github.io/resume/" />
+    <xhtml:link rel="alternate" hreflang="sv" href="https://axelsarassamit.github.io/sv/resume/" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://axelsarassamit.github.io/th/resume/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://axelsarassamit.github.io/zh-hans/resume/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://axelsarassamit.github.io/zh-hant/resume/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axelsarassamit.github.io/resume/" />
+  </url>
+  <url>
+    <loc>https://axelsarassamit.github.io/infrastructure/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://axelsarassamit.github.io/infrastructure/" />
+    <xhtml:link rel="alternate" hreflang="sv" href="https://axelsarassamit.github.io/sv/infrastructure/" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://axelsarassamit.github.io/th/infrastructure/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://axelsarassamit.github.io/zh-hans/infrastructure/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://axelsarassamit.github.io/zh-hant/infrastructure/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axelsarassamit.github.io/infrastructure/" />
+  </url>
+  <url>
+    <loc>https://axelsarassamit.github.io/sv/infrastructure/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://axelsarassamit.github.io/infrastructure/" />
+    <xhtml:link rel="alternate" hreflang="sv" href="https://axelsarassamit.github.io/sv/infrastructure/" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://axelsarassamit.github.io/th/infrastructure/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://axelsarassamit.github.io/zh-hans/infrastructure/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://axelsarassamit.github.io/zh-hant/infrastructure/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axelsarassamit.github.io/infrastructure/" />
+  </url>
+  <url>
+    <loc>https://axelsarassamit.github.io/th/infrastructure/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://axelsarassamit.github.io/infrastructure/" />
+    <xhtml:link rel="alternate" hreflang="sv" href="https://axelsarassamit.github.io/sv/infrastructure/" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://axelsarassamit.github.io/th/infrastructure/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://axelsarassamit.github.io/zh-hans/infrastructure/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://axelsarassamit.github.io/zh-hant/infrastructure/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axelsarassamit.github.io/infrastructure/" />
+  </url>
+  <url>
+    <loc>https://axelsarassamit.github.io/zh-hans/infrastructure/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://axelsarassamit.github.io/infrastructure/" />
+    <xhtml:link rel="alternate" hreflang="sv" href="https://axelsarassamit.github.io/sv/infrastructure/" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://axelsarassamit.github.io/th/infrastructure/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://axelsarassamit.github.io/zh-hans/infrastructure/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://axelsarassamit.github.io/zh-hant/infrastructure/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axelsarassamit.github.io/infrastructure/" />
+  </url>
+  <url>
+    <loc>https://axelsarassamit.github.io/zh-hant/infrastructure/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://axelsarassamit.github.io/infrastructure/" />
+    <xhtml:link rel="alternate" hreflang="sv" href="https://axelsarassamit.github.io/sv/infrastructure/" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://axelsarassamit.github.io/th/infrastructure/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://axelsarassamit.github.io/zh-hans/infrastructure/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://axelsarassamit.github.io/zh-hant/infrastructure/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axelsarassamit.github.io/infrastructure/" />
+  </url>
+  <url>
+    <loc>https://axelsarassamit.github.io/engineering/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://axelsarassamit.github.io/engineering/" />
+    <xhtml:link rel="alternate" hreflang="sv" href="https://axelsarassamit.github.io/sv/engineering/" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://axelsarassamit.github.io/th/engineering/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://axelsarassamit.github.io/zh-hans/engineering/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://axelsarassamit.github.io/zh-hant/engineering/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axelsarassamit.github.io/engineering/" />
+  </url>
+  <url>
+    <loc>https://axelsarassamit.github.io/sv/engineering/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://axelsarassamit.github.io/engineering/" />
+    <xhtml:link rel="alternate" hreflang="sv" href="https://axelsarassamit.github.io/sv/engineering/" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://axelsarassamit.github.io/th/engineering/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://axelsarassamit.github.io/zh-hans/engineering/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://axelsarassamit.github.io/zh-hant/engineering/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axelsarassamit.github.io/engineering/" />
+  </url>
+  <url>
+    <loc>https://axelsarassamit.github.io/th/engineering/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://axelsarassamit.github.io/engineering/" />
+    <xhtml:link rel="alternate" hreflang="sv" href="https://axelsarassamit.github.io/sv/engineering/" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://axelsarassamit.github.io/th/engineering/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://axelsarassamit.github.io/zh-hans/engineering/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://axelsarassamit.github.io/zh-hant/engineering/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axelsarassamit.github.io/engineering/" />
+  </url>
+  <url>
+    <loc>https://axelsarassamit.github.io/zh-hans/engineering/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://axelsarassamit.github.io/engineering/" />
+    <xhtml:link rel="alternate" hreflang="sv" href="https://axelsarassamit.github.io/sv/engineering/" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://axelsarassamit.github.io/th/engineering/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://axelsarassamit.github.io/zh-hans/engineering/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://axelsarassamit.github.io/zh-hant/engineering/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axelsarassamit.github.io/engineering/" />
+  </url>
+  <url>
+    <loc>https://axelsarassamit.github.io/zh-hant/engineering/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://axelsarassamit.github.io/engineering/" />
+    <xhtml:link rel="alternate" hreflang="sv" href="https://axelsarassamit.github.io/sv/engineering/" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://axelsarassamit.github.io/th/engineering/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://axelsarassamit.github.io/zh-hans/engineering/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://axelsarassamit.github.io/zh-hant/engineering/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axelsarassamit.github.io/engineering/" />
+  </url>
+  <url>
+    <loc>https://axelsarassamit.github.io/lab/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://axelsarassamit.github.io/lab/" />
+    <xhtml:link rel="alternate" hreflang="sv" href="https://axelsarassamit.github.io/sv/lab/" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://axelsarassamit.github.io/th/lab/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://axelsarassamit.github.io/zh-hans/lab/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://axelsarassamit.github.io/zh-hant/lab/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axelsarassamit.github.io/lab/" />
+  </url>
+  <url>
+    <loc>https://axelsarassamit.github.io/sv/lab/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://axelsarassamit.github.io/lab/" />
+    <xhtml:link rel="alternate" hreflang="sv" href="https://axelsarassamit.github.io/sv/lab/" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://axelsarassamit.github.io/th/lab/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://axelsarassamit.github.io/zh-hans/lab/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://axelsarassamit.github.io/zh-hant/lab/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axelsarassamit.github.io/lab/" />
+  </url>
+  <url>
+    <loc>https://axelsarassamit.github.io/th/lab/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://axelsarassamit.github.io/lab/" />
+    <xhtml:link rel="alternate" hreflang="sv" href="https://axelsarassamit.github.io/sv/lab/" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://axelsarassamit.github.io/th/lab/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://axelsarassamit.github.io/zh-hans/lab/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://axelsarassamit.github.io/zh-hant/lab/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axelsarassamit.github.io/lab/" />
+  </url>
+  <url>
+    <loc>https://axelsarassamit.github.io/zh-hans/lab/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://axelsarassamit.github.io/lab/" />
+    <xhtml:link rel="alternate" hreflang="sv" href="https://axelsarassamit.github.io/sv/lab/" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://axelsarassamit.github.io/th/lab/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://axelsarassamit.github.io/zh-hans/lab/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://axelsarassamit.github.io/zh-hant/lab/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axelsarassamit.github.io/lab/" />
+  </url>
+  <url>
+    <loc>https://axelsarassamit.github.io/zh-hant/lab/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://axelsarassamit.github.io/lab/" />
+    <xhtml:link rel="alternate" hreflang="sv" href="https://axelsarassamit.github.io/sv/lab/" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://axelsarassamit.github.io/th/lab/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://axelsarassamit.github.io/zh-hans/lab/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://axelsarassamit.github.io/zh-hant/lab/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axelsarassamit.github.io/lab/" />
   </url>
   <url>
     <loc>https://axelsarassamit.github.io/studio/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://axelsarassamit.github.io/studio/" />
+    <xhtml:link rel="alternate" hreflang="sv" href="https://axelsarassamit.github.io/sv/studio/" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://axelsarassamit.github.io/th/studio/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://axelsarassamit.github.io/zh-hans/studio/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://axelsarassamit.github.io/zh-hant/studio/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axelsarassamit.github.io/studio/" />
   </url>
   <url>
-    <loc>https://axelsarassamit.github.io/sweet-infrastructure.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <loc>https://axelsarassamit.github.io/sv/studio/</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://axelsarassamit.github.io/studio/" />
+    <xhtml:link rel="alternate" hreflang="sv" href="https://axelsarassamit.github.io/sv/studio/" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://axelsarassamit.github.io/th/studio/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://axelsarassamit.github.io/zh-hans/studio/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://axelsarassamit.github.io/zh-hant/studio/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axelsarassamit.github.io/studio/" />
   </url>
   <url>
-    <loc>https://axelsarassamit.github.io/new-wave-infrastructure.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <loc>https://axelsarassamit.github.io/th/studio/</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://axelsarassamit.github.io/studio/" />
+    <xhtml:link rel="alternate" hreflang="sv" href="https://axelsarassamit.github.io/sv/studio/" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://axelsarassamit.github.io/th/studio/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://axelsarassamit.github.io/zh-hans/studio/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://axelsarassamit.github.io/zh-hant/studio/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axelsarassamit.github.io/studio/" />
   </url>
   <url>
-    <loc>https://axelsarassamit.github.io/microsoft365-migration.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <loc>https://axelsarassamit.github.io/zh-hans/studio/</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://axelsarassamit.github.io/studio/" />
+    <xhtml:link rel="alternate" hreflang="sv" href="https://axelsarassamit.github.io/sv/studio/" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://axelsarassamit.github.io/th/studio/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://axelsarassamit.github.io/zh-hans/studio/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://axelsarassamit.github.io/zh-hant/studio/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axelsarassamit.github.io/studio/" />
   </url>
   <url>
-    <loc>https://axelsarassamit.github.io/physical-infrastructure.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <loc>https://axelsarassamit.github.io/zh-hant/studio/</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://axelsarassamit.github.io/studio/" />
+    <xhtml:link rel="alternate" hreflang="sv" href="https://axelsarassamit.github.io/sv/studio/" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://axelsarassamit.github.io/th/studio/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://axelsarassamit.github.io/zh-hans/studio/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://axelsarassamit.github.io/zh-hant/studio/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axelsarassamit.github.io/studio/" />
+  </url>
+  <url>
+    <loc>https://axelsarassamit.github.io/pathops/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://axelsarassamit.github.io/pathops/" />
+    <xhtml:link rel="alternate" hreflang="sv" href="https://axelsarassamit.github.io/sv/pathops/" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://axelsarassamit.github.io/th/pathops/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://axelsarassamit.github.io/zh-hans/pathops/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://axelsarassamit.github.io/zh-hant/pathops/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axelsarassamit.github.io/pathops/" />
+  </url>
+  <url>
+    <loc>https://axelsarassamit.github.io/sv/pathops/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://axelsarassamit.github.io/pathops/" />
+    <xhtml:link rel="alternate" hreflang="sv" href="https://axelsarassamit.github.io/sv/pathops/" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://axelsarassamit.github.io/th/pathops/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://axelsarassamit.github.io/zh-hans/pathops/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://axelsarassamit.github.io/zh-hant/pathops/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axelsarassamit.github.io/pathops/" />
+  </url>
+  <url>
+    <loc>https://axelsarassamit.github.io/th/pathops/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://axelsarassamit.github.io/pathops/" />
+    <xhtml:link rel="alternate" hreflang="sv" href="https://axelsarassamit.github.io/sv/pathops/" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://axelsarassamit.github.io/th/pathops/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://axelsarassamit.github.io/zh-hans/pathops/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://axelsarassamit.github.io/zh-hant/pathops/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axelsarassamit.github.io/pathops/" />
+  </url>
+  <url>
+    <loc>https://axelsarassamit.github.io/zh-hans/pathops/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://axelsarassamit.github.io/pathops/" />
+    <xhtml:link rel="alternate" hreflang="sv" href="https://axelsarassamit.github.io/sv/pathops/" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://axelsarassamit.github.io/th/pathops/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://axelsarassamit.github.io/zh-hans/pathops/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://axelsarassamit.github.io/zh-hant/pathops/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axelsarassamit.github.io/pathops/" />
+  </url>
+  <url>
+    <loc>https://axelsarassamit.github.io/zh-hant/pathops/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://axelsarassamit.github.io/pathops/" />
+    <xhtml:link rel="alternate" hreflang="sv" href="https://axelsarassamit.github.io/sv/pathops/" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://axelsarassamit.github.io/th/pathops/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://axelsarassamit.github.io/zh-hans/pathops/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://axelsarassamit.github.io/zh-hant/pathops/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axelsarassamit.github.io/pathops/" />
+  </url>
+  <url>
+    <loc>https://axelsarassamit.github.io/pathmove/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://axelsarassamit.github.io/pathmove/" />
+    <xhtml:link rel="alternate" hreflang="sv" href="https://axelsarassamit.github.io/sv/pathmove/" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://axelsarassamit.github.io/th/pathmove/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://axelsarassamit.github.io/zh-hans/pathmove/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://axelsarassamit.github.io/zh-hant/pathmove/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axelsarassamit.github.io/pathmove/" />
+  </url>
+  <url>
+    <loc>https://axelsarassamit.github.io/sv/pathmove/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://axelsarassamit.github.io/pathmove/" />
+    <xhtml:link rel="alternate" hreflang="sv" href="https://axelsarassamit.github.io/sv/pathmove/" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://axelsarassamit.github.io/th/pathmove/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://axelsarassamit.github.io/zh-hans/pathmove/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://axelsarassamit.github.io/zh-hant/pathmove/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axelsarassamit.github.io/pathmove/" />
+  </url>
+  <url>
+    <loc>https://axelsarassamit.github.io/th/pathmove/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://axelsarassamit.github.io/pathmove/" />
+    <xhtml:link rel="alternate" hreflang="sv" href="https://axelsarassamit.github.io/sv/pathmove/" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://axelsarassamit.github.io/th/pathmove/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://axelsarassamit.github.io/zh-hans/pathmove/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://axelsarassamit.github.io/zh-hant/pathmove/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axelsarassamit.github.io/pathmove/" />
+  </url>
+  <url>
+    <loc>https://axelsarassamit.github.io/zh-hans/pathmove/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://axelsarassamit.github.io/pathmove/" />
+    <xhtml:link rel="alternate" hreflang="sv" href="https://axelsarassamit.github.io/sv/pathmove/" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://axelsarassamit.github.io/th/pathmove/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://axelsarassamit.github.io/zh-hans/pathmove/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://axelsarassamit.github.io/zh-hant/pathmove/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axelsarassamit.github.io/pathmove/" />
+  </url>
+  <url>
+    <loc>https://axelsarassamit.github.io/zh-hant/pathmove/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://axelsarassamit.github.io/pathmove/" />
+    <xhtml:link rel="alternate" hreflang="sv" href="https://axelsarassamit.github.io/sv/pathmove/" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://axelsarassamit.github.io/th/pathmove/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://axelsarassamit.github.io/zh-hans/pathmove/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://axelsarassamit.github.io/zh-hant/pathmove/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axelsarassamit.github.io/pathmove/" />
+  </url>
+  <url>
+    <loc>https://axelsarassamit.github.io/pathassure/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://axelsarassamit.github.io/pathassure/" />
+    <xhtml:link rel="alternate" hreflang="sv" href="https://axelsarassamit.github.io/sv/pathassure/" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://axelsarassamit.github.io/th/pathassure/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://axelsarassamit.github.io/zh-hans/pathassure/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://axelsarassamit.github.io/zh-hant/pathassure/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axelsarassamit.github.io/pathassure/" />
+  </url>
+  <url>
+    <loc>https://axelsarassamit.github.io/sv/pathassure/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://axelsarassamit.github.io/pathassure/" />
+    <xhtml:link rel="alternate" hreflang="sv" href="https://axelsarassamit.github.io/sv/pathassure/" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://axelsarassamit.github.io/th/pathassure/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://axelsarassamit.github.io/zh-hans/pathassure/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://axelsarassamit.github.io/zh-hant/pathassure/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axelsarassamit.github.io/pathassure/" />
+  </url>
+  <url>
+    <loc>https://axelsarassamit.github.io/th/pathassure/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://axelsarassamit.github.io/pathassure/" />
+    <xhtml:link rel="alternate" hreflang="sv" href="https://axelsarassamit.github.io/sv/pathassure/" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://axelsarassamit.github.io/th/pathassure/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://axelsarassamit.github.io/zh-hans/pathassure/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://axelsarassamit.github.io/zh-hant/pathassure/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axelsarassamit.github.io/pathassure/" />
+  </url>
+  <url>
+    <loc>https://axelsarassamit.github.io/zh-hans/pathassure/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://axelsarassamit.github.io/pathassure/" />
+    <xhtml:link rel="alternate" hreflang="sv" href="https://axelsarassamit.github.io/sv/pathassure/" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://axelsarassamit.github.io/th/pathassure/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://axelsarassamit.github.io/zh-hans/pathassure/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://axelsarassamit.github.io/zh-hant/pathassure/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axelsarassamit.github.io/pathassure/" />
+  </url>
+  <url>
+    <loc>https://axelsarassamit.github.io/zh-hant/pathassure/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://axelsarassamit.github.io/pathassure/" />
+    <xhtml:link rel="alternate" hreflang="sv" href="https://axelsarassamit.github.io/sv/pathassure/" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://axelsarassamit.github.io/th/pathassure/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://axelsarassamit.github.io/zh-hans/pathassure/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://axelsarassamit.github.io/zh-hant/pathassure/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axelsarassamit.github.io/pathassure/" />
   </url>
   <url>
     <loc>https://axelsarassamit.github.io/product-engineering.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://axelsarassamit.github.io/product-engineering.html" />
+    <xhtml:link rel="alternate" hreflang="sv" href="https://axelsarassamit.github.io/sv/product-engineering.html" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://axelsarassamit.github.io/th/product-engineering.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://axelsarassamit.github.io/zh-hans/product-engineering.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://axelsarassamit.github.io/zh-hant/product-engineering.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axelsarassamit.github.io/product-engineering.html" />
+  </url>
+  <url>
+    <loc>https://axelsarassamit.github.io/sv/product-engineering.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://axelsarassamit.github.io/product-engineering.html" />
+    <xhtml:link rel="alternate" hreflang="sv" href="https://axelsarassamit.github.io/sv/product-engineering.html" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://axelsarassamit.github.io/th/product-engineering.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://axelsarassamit.github.io/zh-hans/product-engineering.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://axelsarassamit.github.io/zh-hant/product-engineering.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axelsarassamit.github.io/product-engineering.html" />
+  </url>
+  <url>
+    <loc>https://axelsarassamit.github.io/th/product-engineering.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://axelsarassamit.github.io/product-engineering.html" />
+    <xhtml:link rel="alternate" hreflang="sv" href="https://axelsarassamit.github.io/sv/product-engineering.html" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://axelsarassamit.github.io/th/product-engineering.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://axelsarassamit.github.io/zh-hans/product-engineering.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://axelsarassamit.github.io/zh-hant/product-engineering.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axelsarassamit.github.io/product-engineering.html" />
+  </url>
+  <url>
+    <loc>https://axelsarassamit.github.io/zh-hans/product-engineering.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://axelsarassamit.github.io/product-engineering.html" />
+    <xhtml:link rel="alternate" hreflang="sv" href="https://axelsarassamit.github.io/sv/product-engineering.html" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://axelsarassamit.github.io/th/product-engineering.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://axelsarassamit.github.io/zh-hans/product-engineering.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://axelsarassamit.github.io/zh-hant/product-engineering.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axelsarassamit.github.io/product-engineering.html" />
+  </url>
+  <url>
+    <loc>https://axelsarassamit.github.io/zh-hant/product-engineering.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://axelsarassamit.github.io/product-engineering.html" />
+    <xhtml:link rel="alternate" hreflang="sv" href="https://axelsarassamit.github.io/sv/product-engineering.html" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://axelsarassamit.github.io/th/product-engineering.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://axelsarassamit.github.io/zh-hans/product-engineering.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://axelsarassamit.github.io/zh-hant/product-engineering.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axelsarassamit.github.io/product-engineering.html" />
   </url>
   <url>
     <loc>https://axelsarassamit.github.io/ridedeck-gallery.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://axelsarassamit.github.io/ridedeck-gallery.html" />
+    <xhtml:link rel="alternate" hreflang="sv" href="https://axelsarassamit.github.io/sv/ridedeck-gallery.html" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://axelsarassamit.github.io/th/ridedeck-gallery.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://axelsarassamit.github.io/zh-hans/ridedeck-gallery.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://axelsarassamit.github.io/zh-hant/ridedeck-gallery.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axelsarassamit.github.io/ridedeck-gallery.html" />
+  </url>
+  <url>
+    <loc>https://axelsarassamit.github.io/sv/ridedeck-gallery.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://axelsarassamit.github.io/ridedeck-gallery.html" />
+    <xhtml:link rel="alternate" hreflang="sv" href="https://axelsarassamit.github.io/sv/ridedeck-gallery.html" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://axelsarassamit.github.io/th/ridedeck-gallery.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://axelsarassamit.github.io/zh-hans/ridedeck-gallery.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://axelsarassamit.github.io/zh-hant/ridedeck-gallery.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axelsarassamit.github.io/ridedeck-gallery.html" />
+  </url>
+  <url>
+    <loc>https://axelsarassamit.github.io/th/ridedeck-gallery.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://axelsarassamit.github.io/ridedeck-gallery.html" />
+    <xhtml:link rel="alternate" hreflang="sv" href="https://axelsarassamit.github.io/sv/ridedeck-gallery.html" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://axelsarassamit.github.io/th/ridedeck-gallery.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://axelsarassamit.github.io/zh-hans/ridedeck-gallery.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://axelsarassamit.github.io/zh-hant/ridedeck-gallery.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axelsarassamit.github.io/ridedeck-gallery.html" />
+  </url>
+  <url>
+    <loc>https://axelsarassamit.github.io/zh-hans/ridedeck-gallery.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://axelsarassamit.github.io/ridedeck-gallery.html" />
+    <xhtml:link rel="alternate" hreflang="sv" href="https://axelsarassamit.github.io/sv/ridedeck-gallery.html" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://axelsarassamit.github.io/th/ridedeck-gallery.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://axelsarassamit.github.io/zh-hans/ridedeck-gallery.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://axelsarassamit.github.io/zh-hant/ridedeck-gallery.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axelsarassamit.github.io/ridedeck-gallery.html" />
+  </url>
+  <url>
+    <loc>https://axelsarassamit.github.io/zh-hant/ridedeck-gallery.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://axelsarassamit.github.io/ridedeck-gallery.html" />
+    <xhtml:link rel="alternate" hreflang="sv" href="https://axelsarassamit.github.io/sv/ridedeck-gallery.html" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://axelsarassamit.github.io/th/ridedeck-gallery.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://axelsarassamit.github.io/zh-hans/ridedeck-gallery.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://axelsarassamit.github.io/zh-hant/ridedeck-gallery.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axelsarassamit.github.io/ridedeck-gallery.html" />
+  </url>
+  <url>
+    <loc>https://axelsarassamit.github.io/sweet-infrastructure.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://axelsarassamit.github.io/sweet-infrastructure.html" />
+    <xhtml:link rel="alternate" hreflang="sv" href="https://axelsarassamit.github.io/sv/sweet-infrastructure.html" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://axelsarassamit.github.io/th/sweet-infrastructure.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://axelsarassamit.github.io/zh-hans/sweet-infrastructure.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://axelsarassamit.github.io/zh-hant/sweet-infrastructure.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axelsarassamit.github.io/sweet-infrastructure.html" />
+  </url>
+  <url>
+    <loc>https://axelsarassamit.github.io/sv/sweet-infrastructure.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://axelsarassamit.github.io/sweet-infrastructure.html" />
+    <xhtml:link rel="alternate" hreflang="sv" href="https://axelsarassamit.github.io/sv/sweet-infrastructure.html" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://axelsarassamit.github.io/th/sweet-infrastructure.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://axelsarassamit.github.io/zh-hans/sweet-infrastructure.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://axelsarassamit.github.io/zh-hant/sweet-infrastructure.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axelsarassamit.github.io/sweet-infrastructure.html" />
+  </url>
+  <url>
+    <loc>https://axelsarassamit.github.io/th/sweet-infrastructure.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://axelsarassamit.github.io/sweet-infrastructure.html" />
+    <xhtml:link rel="alternate" hreflang="sv" href="https://axelsarassamit.github.io/sv/sweet-infrastructure.html" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://axelsarassamit.github.io/th/sweet-infrastructure.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://axelsarassamit.github.io/zh-hans/sweet-infrastructure.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://axelsarassamit.github.io/zh-hant/sweet-infrastructure.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axelsarassamit.github.io/sweet-infrastructure.html" />
+  </url>
+  <url>
+    <loc>https://axelsarassamit.github.io/zh-hans/sweet-infrastructure.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://axelsarassamit.github.io/sweet-infrastructure.html" />
+    <xhtml:link rel="alternate" hreflang="sv" href="https://axelsarassamit.github.io/sv/sweet-infrastructure.html" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://axelsarassamit.github.io/th/sweet-infrastructure.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://axelsarassamit.github.io/zh-hans/sweet-infrastructure.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://axelsarassamit.github.io/zh-hant/sweet-infrastructure.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axelsarassamit.github.io/sweet-infrastructure.html" />
+  </url>
+  <url>
+    <loc>https://axelsarassamit.github.io/zh-hant/sweet-infrastructure.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://axelsarassamit.github.io/sweet-infrastructure.html" />
+    <xhtml:link rel="alternate" hreflang="sv" href="https://axelsarassamit.github.io/sv/sweet-infrastructure.html" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://axelsarassamit.github.io/th/sweet-infrastructure.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://axelsarassamit.github.io/zh-hans/sweet-infrastructure.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://axelsarassamit.github.io/zh-hant/sweet-infrastructure.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axelsarassamit.github.io/sweet-infrastructure.html" />
+  </url>
+  <url>
+    <loc>https://axelsarassamit.github.io/new-wave-infrastructure.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://axelsarassamit.github.io/new-wave-infrastructure.html" />
+    <xhtml:link rel="alternate" hreflang="sv" href="https://axelsarassamit.github.io/sv/new-wave-infrastructure.html" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://axelsarassamit.github.io/th/new-wave-infrastructure.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://axelsarassamit.github.io/zh-hans/new-wave-infrastructure.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://axelsarassamit.github.io/zh-hant/new-wave-infrastructure.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axelsarassamit.github.io/new-wave-infrastructure.html" />
+  </url>
+  <url>
+    <loc>https://axelsarassamit.github.io/sv/new-wave-infrastructure.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://axelsarassamit.github.io/new-wave-infrastructure.html" />
+    <xhtml:link rel="alternate" hreflang="sv" href="https://axelsarassamit.github.io/sv/new-wave-infrastructure.html" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://axelsarassamit.github.io/th/new-wave-infrastructure.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://axelsarassamit.github.io/zh-hans/new-wave-infrastructure.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://axelsarassamit.github.io/zh-hant/new-wave-infrastructure.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axelsarassamit.github.io/new-wave-infrastructure.html" />
+  </url>
+  <url>
+    <loc>https://axelsarassamit.github.io/th/new-wave-infrastructure.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://axelsarassamit.github.io/new-wave-infrastructure.html" />
+    <xhtml:link rel="alternate" hreflang="sv" href="https://axelsarassamit.github.io/sv/new-wave-infrastructure.html" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://axelsarassamit.github.io/th/new-wave-infrastructure.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://axelsarassamit.github.io/zh-hans/new-wave-infrastructure.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://axelsarassamit.github.io/zh-hant/new-wave-infrastructure.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axelsarassamit.github.io/new-wave-infrastructure.html" />
+  </url>
+  <url>
+    <loc>https://axelsarassamit.github.io/zh-hans/new-wave-infrastructure.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://axelsarassamit.github.io/new-wave-infrastructure.html" />
+    <xhtml:link rel="alternate" hreflang="sv" href="https://axelsarassamit.github.io/sv/new-wave-infrastructure.html" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://axelsarassamit.github.io/th/new-wave-infrastructure.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://axelsarassamit.github.io/zh-hans/new-wave-infrastructure.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://axelsarassamit.github.io/zh-hant/new-wave-infrastructure.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axelsarassamit.github.io/new-wave-infrastructure.html" />
+  </url>
+  <url>
+    <loc>https://axelsarassamit.github.io/zh-hant/new-wave-infrastructure.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://axelsarassamit.github.io/new-wave-infrastructure.html" />
+    <xhtml:link rel="alternate" hreflang="sv" href="https://axelsarassamit.github.io/sv/new-wave-infrastructure.html" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://axelsarassamit.github.io/th/new-wave-infrastructure.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://axelsarassamit.github.io/zh-hans/new-wave-infrastructure.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://axelsarassamit.github.io/zh-hant/new-wave-infrastructure.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axelsarassamit.github.io/new-wave-infrastructure.html" />
+  </url>
+  <url>
+    <loc>https://axelsarassamit.github.io/microsoft365-migration.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://axelsarassamit.github.io/microsoft365-migration.html" />
+    <xhtml:link rel="alternate" hreflang="sv" href="https://axelsarassamit.github.io/sv/microsoft365-migration.html" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://axelsarassamit.github.io/th/microsoft365-migration.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://axelsarassamit.github.io/zh-hans/microsoft365-migration.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://axelsarassamit.github.io/zh-hant/microsoft365-migration.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axelsarassamit.github.io/microsoft365-migration.html" />
+  </url>
+  <url>
+    <loc>https://axelsarassamit.github.io/sv/microsoft365-migration.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://axelsarassamit.github.io/microsoft365-migration.html" />
+    <xhtml:link rel="alternate" hreflang="sv" href="https://axelsarassamit.github.io/sv/microsoft365-migration.html" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://axelsarassamit.github.io/th/microsoft365-migration.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://axelsarassamit.github.io/zh-hans/microsoft365-migration.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://axelsarassamit.github.io/zh-hant/microsoft365-migration.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axelsarassamit.github.io/microsoft365-migration.html" />
+  </url>
+  <url>
+    <loc>https://axelsarassamit.github.io/th/microsoft365-migration.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://axelsarassamit.github.io/microsoft365-migration.html" />
+    <xhtml:link rel="alternate" hreflang="sv" href="https://axelsarassamit.github.io/sv/microsoft365-migration.html" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://axelsarassamit.github.io/th/microsoft365-migration.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://axelsarassamit.github.io/zh-hans/microsoft365-migration.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://axelsarassamit.github.io/zh-hant/microsoft365-migration.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axelsarassamit.github.io/microsoft365-migration.html" />
+  </url>
+  <url>
+    <loc>https://axelsarassamit.github.io/zh-hans/microsoft365-migration.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://axelsarassamit.github.io/microsoft365-migration.html" />
+    <xhtml:link rel="alternate" hreflang="sv" href="https://axelsarassamit.github.io/sv/microsoft365-migration.html" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://axelsarassamit.github.io/th/microsoft365-migration.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://axelsarassamit.github.io/zh-hans/microsoft365-migration.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://axelsarassamit.github.io/zh-hant/microsoft365-migration.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axelsarassamit.github.io/microsoft365-migration.html" />
+  </url>
+  <url>
+    <loc>https://axelsarassamit.github.io/zh-hant/microsoft365-migration.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://axelsarassamit.github.io/microsoft365-migration.html" />
+    <xhtml:link rel="alternate" hreflang="sv" href="https://axelsarassamit.github.io/sv/microsoft365-migration.html" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://axelsarassamit.github.io/th/microsoft365-migration.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://axelsarassamit.github.io/zh-hans/microsoft365-migration.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://axelsarassamit.github.io/zh-hant/microsoft365-migration.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axelsarassamit.github.io/microsoft365-migration.html" />
+  </url>
+  <url>
+    <loc>https://axelsarassamit.github.io/physical-infrastructure.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://axelsarassamit.github.io/physical-infrastructure.html" />
+    <xhtml:link rel="alternate" hreflang="sv" href="https://axelsarassamit.github.io/sv/physical-infrastructure.html" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://axelsarassamit.github.io/th/physical-infrastructure.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://axelsarassamit.github.io/zh-hans/physical-infrastructure.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://axelsarassamit.github.io/zh-hant/physical-infrastructure.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axelsarassamit.github.io/physical-infrastructure.html" />
+  </url>
+  <url>
+    <loc>https://axelsarassamit.github.io/sv/physical-infrastructure.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://axelsarassamit.github.io/physical-infrastructure.html" />
+    <xhtml:link rel="alternate" hreflang="sv" href="https://axelsarassamit.github.io/sv/physical-infrastructure.html" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://axelsarassamit.github.io/th/physical-infrastructure.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://axelsarassamit.github.io/zh-hans/physical-infrastructure.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://axelsarassamit.github.io/zh-hant/physical-infrastructure.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axelsarassamit.github.io/physical-infrastructure.html" />
+  </url>
+  <url>
+    <loc>https://axelsarassamit.github.io/th/physical-infrastructure.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://axelsarassamit.github.io/physical-infrastructure.html" />
+    <xhtml:link rel="alternate" hreflang="sv" href="https://axelsarassamit.github.io/sv/physical-infrastructure.html" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://axelsarassamit.github.io/th/physical-infrastructure.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://axelsarassamit.github.io/zh-hans/physical-infrastructure.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://axelsarassamit.github.io/zh-hant/physical-infrastructure.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axelsarassamit.github.io/physical-infrastructure.html" />
+  </url>
+  <url>
+    <loc>https://axelsarassamit.github.io/zh-hans/physical-infrastructure.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://axelsarassamit.github.io/physical-infrastructure.html" />
+    <xhtml:link rel="alternate" hreflang="sv" href="https://axelsarassamit.github.io/sv/physical-infrastructure.html" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://axelsarassamit.github.io/th/physical-infrastructure.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://axelsarassamit.github.io/zh-hans/physical-infrastructure.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://axelsarassamit.github.io/zh-hant/physical-infrastructure.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axelsarassamit.github.io/physical-infrastructure.html" />
+  </url>
+  <url>
+    <loc>https://axelsarassamit.github.io/zh-hant/physical-infrastructure.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://axelsarassamit.github.io/physical-infrastructure.html" />
+    <xhtml:link rel="alternate" hreflang="sv" href="https://axelsarassamit.github.io/sv/physical-infrastructure.html" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://axelsarassamit.github.io/th/physical-infrastructure.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://axelsarassamit.github.io/zh-hans/physical-infrastructure.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://axelsarassamit.github.io/zh-hant/physical-infrastructure.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axelsarassamit.github.io/physical-infrastructure.html" />
   </url>
   <url>
     <loc>https://axelsarassamit.github.io/pictalune/</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
   </url>
 </urlset>

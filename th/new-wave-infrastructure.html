@@ -1,0 +1,224 @@
+<!DOCTYPE html><html lang="th" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>โครงสร้างพื้นฐานและไอทีสาขา New Wave | Axel Loosme</title>
+  <meta name="description" content="งานโครงสร้างพื้นฐาน Jamf Pro MacOps (~500 Macs), VMware vSphere ระบบสำรองข้อมูล โรงแรม CRAFT Arena และไอทีโรงงานผลิตที่ New Wave Group และ Orrefors Kosta Boda">
+  <meta name="author" content="Rikard Axel Loosme">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#060a12">
+  <link rel="canonical" href="https://axelsarassamit.github.io/new-wave-infrastructure.html">
+  <meta property="og:site_name" content="Axel Loosme">
+  <meta property="og:locale" content="th_TH">
+  <meta property="og:title" content="โครงสร้างพื้นฐานและไอทีสาขา New Wave | Axel Loosme">
+  <meta property="og:description" content="Jamf Pro MacOps (~500 Macs) ศูนย์ข้อมูล VMware vSphere การเปิดโรงแรมใหม่ การเปิดตัว CRAFT Arena และไอทีส่วนกลางสำหรับผู้ใช้ 5,000+ คน">
+  <meta property="og:image" content="https://axelsarassamit.github.io/assets/og-banner.png">
+  <meta property="og:url" content="https://axelsarassamit.github.io/new-wave-infrastructure.html">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="โครงสร้างพื้นฐานและไอทีสาขา New Wave | Axel Loosme">
+  <meta name="twitter:description" content="Jamf Pro MacOps (~500 Macs) ศูนย์ข้อมูล VMware vSphere การเปิดโรงแรมใหม่ การเปิดตัว CRAFT Arena และไอทีส่วนกลางสำหรับผู้ใช้ 5,000+ คน">
+  <meta name="twitter:image" content="https://axelsarassamit.github.io/assets/og-banner.png">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "New Wave Group & Orrefors Kosta Boda: Enterprise Infrastructure & Jamf Pro MacOps",
+    "url": "https://axelsarassamit.github.io/new-wave-infrastructure.html",
+    "description": "Infrastructure, Jamf Pro MacOps (~500 Macs), VMware vSphere, backups, hospitality, and manufacturing site IT at New Wave Group.",
+    "author": {
+      "@type": "Person",
+      "name": "Rikard Axel Loosme",
+      "url": "https://axelsarassamit.github.io/"
+    }
+  }
+  </script>
+  <script>
+    try { if (localStorage.getItem('axel_chassis_theme') === 'light') document.documentElement.classList.add('light'); } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="/assets/app.css?v=20261224c">
+  <script type="module" src="/assets/app.js?v=20261224c"></script>
+  <script type="module" src="/assets/js/diagrams.js?v=20261224c"></script>
+
+  <!-- i18n-hreflang-start -->
+  <link rel="alternate" hreflang="en" href="https://axelsarassamit.github.io/new-wave-infrastructure.html" />
+  <link rel="alternate" hreflang="sv" href="https://axelsarassamit.github.io/sv/new-wave-infrastructure.html" />
+  <link rel="alternate" hreflang="th" href="https://axelsarassamit.github.io/th/new-wave-infrastructure.html" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://axelsarassamit.github.io/zh-hans/new-wave-infrastructure.html" />
+  <link rel="alternate" hreflang="zh-Hant" href="https://axelsarassamit.github.io/zh-hant/new-wave-infrastructure.html" />
+  <link rel="alternate" hreflang="x-default" href="https://axelsarassamit.github.io/new-wave-infrastructure.html" />
+  <!-- i18n-hreflang-end -->
+</head>
+<body>
+  <a class="skip-link" href="#main">ข้ามไปยังเนื้อหาหลัก</a>
+  <al-site-header></al-site-header>
+
+  <main id="main" class="cad-page">
+    <div class="cad-frame px-4 sm:px-8 lg:px-10 pb-12 pt-10 sm:pt-14 space-y-12">
+    <section class="surface-card p-6 sm:p-10 space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-3 font-mono text-xs text-muted">
+        <div class="flex items-center gap-2"><a href="/th/infrastructure/" class="text-accent hover:underline">โครงสร้างพื้นฐาน</a> <span aria-hidden="true">/</span> <span>New Wave Group</span></div>
+        <span>Orrefors Kosta Boda · ม.ค. 2023 ถึง ก.พ. 2025</span>
+      </div>
+
+      <div class="flex flex-wrap gap-2 font-mono text-[10px] uppercase tracking-[0.12em]"><span class="px-2.5 py-1 border border-[#5faab5]/40 bg-[#5faab5]/10 text-[#5faab5]">วางระบบเอง (Jamf Pro)</span> <span class="px-2.5 py-1 border border-[#dfb044]/40 bg-[#dfb044]/10 text-[#dfb044]">นำทีม (MacOps และสำรองข้อมูล)</span> <span class="px-2.5 py-1 border border-line bg-elevated text-muted">ดูแลสนับสนุน (ไอทีสาขา)</span></div>
+
+      <div class="max-w-4xl space-y-4">
+        <h1 class="text-3xl sm:text-5xl font-bold leading-[1.08] text-ink">โครงสร้างพื้นฐานและไอทีประจำสาขาที่ New Wave</h1>
+        <p class="text-base sm:text-lg text-muted leading-relaxed">งานของผมเชื่อมไอทีส่วนกลางเข้ากับอุปกรณ์ ระบบ และบุคลากรประจำสาขา ครอบคลุมการจัดการเครื่อง Mac การย้ายระบบ เซิร์ฟเวอร์ เครือข่าย การสำรองข้อมูล โรงงานผลิต โรงแรม และสนามกีฬาแห่งใหม่</p>
+        <div class="grid md:grid-cols-2 gap-4 pt-2 text-sm text-muted leading-relaxed">
+          <p>ปฏิบัติงานภายใต้ Orrefors Kosta Boda AB ในทีมไอทีส่วนกลางของ New Wave Group ซึ่งดูแลผู้ใช้ 5,000+ คนในกว่า 25 ประเทศ โดยมีทีมส่วนกลางอยู่ในสวีเดน เบลเยียม และเนเธอร์แลนด์</p>
+          <p>โครงสร้างองค์กรลักษณะนี้หล่อหลอมวิธีทำงานของผม ตั้งแต่การเข้าหน้างานแก้เหตุในห้องเซิร์ฟเวอร์ การประสานงานย้ายระบบกับ PMO กำหนดส่งงานของทีมครีเอทีฟ Mac ไปจนถึงการทำงานร่วมกับผู้ดูแลไอทีท้องถิ่นในบริษัทย่อยต่างๆ</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 pt-4 border-t border-line">
+        <div class="space-y-1">
+          <div class="font-mono text-xs text-accent">ขนาดองค์กร</div>
+          <div class="font-display text-lg font-bold tabular-nums text-ink">ผู้ใช้ 5,000+ คน</div>
+          <div class="text-xs text-muted">สวีเดน เบลเยียม เนเธอร์แลนด์ และทั่วโลก</div>
+        </div>
+        <div class="space-y-1">
+          <div class="font-mono text-xs text-accent">หัวหน้าทีม MacOps</div>
+          <div class="font-display text-lg font-bold tabular-nums text-ink">Mac ~500 เครื่อง</div>
+          <div class="text-xs text-muted">วางระบบ Jamf Pro + ABM แบบไร้การสัมผัส</div>
+        </div>
+        <div class="space-y-1">
+          <div class="font-mono text-xs text-accent">ทีมโครงการ</div>
+          <div class="font-display text-lg font-bold text-ink">M365 และ Intune</div>
+          <div class="text-xs text-muted">ทีม M365 12 คน + ทีม KACE ไป Intune 10 คน</div>
+        </div>
+        <div class="space-y-1">
+          <div class="font-mono text-xs text-accent">งานส่งมอบหน้างาน</div>
+          <div class="font-display text-lg font-bold text-ink">โรงแรมและสนามกีฬา</div>
+          <div class="text-xs text-muted">Kosta Boda Art Hotel, CRAFT Arena และโรงงาน</div>
+        </div>
+      </div>
+    </section>
+
+    <al-case-newwave></al-case-newwave>
+
+    <section class="grid lg:grid-cols-12 gap-8 items-start">
+      <aside class="lg:col-span-3 lg:sticky lg:top-24 space-y-5 no-print">
+        <div class="surface-card p-4 space-y-3">
+          <div class="font-mono text-xs text-accent">เนื้อหาในหน้านี้</div>
+          <nav aria-label="หัวข้อในหน้า" class="flex flex-col gap-0.5"><a class="toc-link" href="#macops">01. การสร้าง MacOps</a> <a class="toc-link" href="#migrations">02. การย้ายระบบและทีมงาน</a> <a class="toc-link" href="#infrastructure">03. เซิร์ฟเวอร์และเครือข่าย</a> <a class="toc-link" href="#recovery">04. การสำรองข้อมูลและเหตุฉุกเฉิน</a> <a class="toc-link" href="#sites">05. โรงแรมและสนามกีฬา</a> <a class="toc-link" href="#manufacturing">06. โรงงานผลิต</a> <a class="toc-link" href="#teams">07. บุคลากรและการส่งมอบ</a></nav>
+        </div>
+        <div class="surface-card p-4 space-y-2.5 text-xs">
+          <div class="font-mono text-accent">เทคโนโลยีหลัก</div>
+          <p class="font-mono text-muted leading-relaxed">Jamf Pro · ABM · VMware ESXi · Entra ID · Intune · Palo Alto · Arcserve · SysAid</p>
+        </div>
+      </aside>
+
+      <div class="lg:col-span-9 space-y-6 tech-prose">
+          <section id="macops" class="tech-section">
+            <div class="tech-eyebrow">01. การสร้างทีมและระบบ MacOps</div>
+            <h2>ผมสร้างระบบ Jamf และจัดตั้งทีมขึ้นมาดูแลควบคู่กัน</h2>
+            <p>ผมวางระบบ Jamf Pro ของกลุ่มบริษัทตั้งแต่เริ่มต้น เชื่อมต่อ Apple Business Manager และตั้งค่าการลงทะเบียนแบบไร้การสัมผัส ผมดูแลและประสานงานสายงานอุปกรณ์ Apple ทั้งหมด รวมถึงจัดตั้งทีมเพื่อส่งมอบและดูแล MacOps</p>
+            <p>ทีม MacOps มีสมาชิก 2 ถึง 3 คน และดูแลผู้ใช้และเครื่อง Mac ประมาณ 500 เครื่องทั่วทั้งกลุ่มบริษัท ซึ่งรวมถึงกลุ่มครีเอทีฟที่ต้องพึ่งเครื่องทำงานให้ทันกำหนดส่งที่แน่นอน</p>
+            <h3>เข้าใจสิ่งที่ผู้ใช้จำเป็นต้องทำจริง</h3>
+            <p>การลงทะเบียนเครื่องเข้าระบบกับการทำให้เครื่องทำงานได้ดีจริงสำหรับผู้ใช้เป็นคนละเรื่องกัน ทีมครีเอทีฟมีกำหนดส่งแคตตาล็อกและเดดไลน์สำคัญ ปัญหาการพิมพ์ ปัญหาแอป หรือการเปลี่ยนตำแหน่งเก็บไฟล์งานอาจกลายเป็นเรื่องเร่งด่วนได้ทันที</p>
+            <p>ผมต้องเข้าใจแรงกดดันนั้นในขณะที่แก้ปัญหาทางเทคนิค การดูแล MacOps จึงหมายถึงทั้งการสร้างระบบจัดการและความสัมพันธ์กับทีมผู้ใช้เพื่อให้ทุกคนทำงานต่อได้ไม่สะดุด</p>
+            <p>งานนี้ต้องเดินต่อได้ผ่านทีม ระบบไม่ควรพึ่งพาให้ผมมานั่งตั้งค่าหรือซ่อมทุกเครื่องด้วยตัวเอง การสร้างทีม การประสานงาน และเอกสารประกอบจึงเป็นความรับผิดชอบหลักควบคู่กัน</p>
+          </section>
+
+          <section id="migrations" class="tech-section">
+            <div class="tech-eyebrow">02. การย้ายระบบและทีมโครงการ</div>
+            <h2>แต่ละโครงการมีทีมรับผิดชอบแยกจากกัน</h2>
+            <p>ผมนำทีมโครงการ 12 คนในการย้ายจาก Active Directory ภายในองค์กรไปสู่ Microsoft 365 และ Entra ID รวมถึง OneDrive โดยทำงานร่วมกับ PM ตั้งแต่การศึกษาเบื้องต้น การวางแนวทาง ลำดับความสำคัญ ไปจนถึงการปฏิบัติงานจริง ผมศึกษาเครื่องมือและขั้นตอนการย้าย จัดโครงสร้างไฟล์ และเตรียมความพร้อมทางเทคนิคสำหรับไฟล์สำคัญทางธุรกิจ เพื่อให้ผู้ใช้หาไฟล์และทำงานต่อบน SharePoint และ OneDrive ได้อย่างราบรื่นหลังย้ายเสร็จ</p>
+            <p>การย้ายไฟล์เป็นหนึ่งในส่วนที่ท้าทายที่สุดของงานนี้ ปริมาณข้อมูลและพฤติกรรมการใช้งานจริงไม่ได้ปรากฏชัดเจนจากรายการเซิร์ฟเวอร์ตั้งต้น ทั้งกำหนดส่งรายงานการเงิน เดดไลน์แคตตาล็อก และสภาพของเซิร์ฟเวอร์เก่า ล้วนส่งผลต่อลำดับการย้ายทั้งหมด</p>
+            <p>ผมยังนำทีมแยกอีก 10 คนในฐานะผู้เชี่ยวชาญ MDM เพื่อย้ายระบบจัดการเครื่อง Windows จาก KACE ไป Intune ซึ่งเป็นโครงการติดตั้งและบริหารจัดการอุปกรณ์ที่แยกออกจากการย้ายไฟล์และระบบยืนยันตัวตน</p>
+            <h3>สายงานอื่นที่รับผิดชอบ</h3>
+            <p>ความรับผิดชอบของผมยังรวมถึงทีมสำรองข้อมูล 2 คน ทีมระบบพิมพ์ 3 คน และทีมอีเมล Exchange 4 คน โดยทำงานร่วมกับ PMO และผู้ประสานงานโครงการต่างๆ ทั้งหมดนี้เป็นกลุ่มงานแยกตามหน้าที่ ไม่ใช่ทีมประจำชุดเดียวที่นำจำนวนมารวมกัน</p>
+            <p>ผมต้องประสานงานข้ามสายงานเหล่านี้และสื่อสารกับผู้เกี่ยวข้องอย่างสม่ำเสมอ รวมถึงการอธิบายตรงๆ เมื่อตารางงานที่เสนอไม่สอดคล้องกับกำหนดส่งทางธุรกิจ หรือเมื่อพบปัญหาทางเทคนิคที่ทำให้ต้องปรับแผน</p>
+            <p><a class="inline-case-link" href="/th/microsoft365-migration.html"><span>การตัดสินใจ ปัญหา และการส่งมอบงานย้ายระบบ</span> <span class="font-mono">→</span></a></p>
+          </section>
+
+          <section id="infrastructure" class="tech-section">
+            <div class="tech-eyebrow">03. เซิร์ฟเวอร์ เครือข่าย และบริการพื้นที่ทำงาน</div>
+            <h2>ผมทำงานกับทั้งอุปกรณ์จริงและบริการที่รันอยู่บนเครื่อง</h2>
+            <p>งานโครงสร้างพื้นฐานของผมครอบคลุม VMware vSphere/ESXi, Windows Server, Active Directory และ Microsoft Azure ควบคู่กับการดูแล Microsoft 365 และอุปกรณ์ปลายทาง ส่วนที่ Kosta ผมลงมือดูแลอุปกรณ์ในห้องเซิร์ฟเวอร์โดยตรงด้วย</p>
+            <p>สภาพแวดล้อมจริงประกอบด้วยเซิร์ฟเวอร์ Dell PowerEdge ระบบจัดเก็บข้อมูล NAS/SAN ตู้แร็ค สายสัญญาณ และอุปกรณ์ UPS การติดตั้งหรือปรับเปลี่ยนจึงหมายถึงการจัดการทั้งฮาร์ดแวร์หน้างานและบริการที่พึ่งพาอุปกรณ์นั้น</p>
+            <p>งานฝั่ง Windows และไดเรกทอรีครอบคลุมการจัดการผู้ใช้, Group Policy, DNS และ DHCP ในฝั่ง Microsoft 365 ผมดูแล Exchange Online, Teams, SharePoint, OneDrive และ Entra ID ร่วมกับ Intune ซึ่งเป็นส่วนหนึ่งของสภาพแวดล้อมองค์กรขนาดใหญ่ที่มีเครื่องเดสก์ท็อปประมาณ 3,500 เครื่อง</p>
+            <h3>เครือข่ายและความปลอดภัย</h3>
+            <p>ผมทำงานกับเครือข่าย Aruba และ Meraki รวมถึงระบบ Palo Alto อย่าง GlobalProtect VPN และ Cortex XDR ในภาพรวมด้านความปลอดภัย ควบคู่ไปกับบริการ Windows การช่วยเหลือผู้ใช้ และเครือข่ายสาขาที่พนักงานใช้งานทุกวัน</p>
+            <p>งานเดินสายเป็นส่วนสำคัญของงานหน้างาน ผมทดสอบและเปลี่ยนสายสัญญาณโดยใช้เครื่องมือ Fluke และ SignalTEK ผมต้องการบันทึกการเชื่อมต่อที่ชัดเจน ไม่ใช่ตู้แร็คที่ต้องมานั่งไล่สายใหม่ทุกครั้งที่มีคนเปิดตู้</p>
+            <p>ขณะทำงานหน้างานผมจดชื่อสาย สวิตช์ และพอร์ตลง Excel จากนั้นนำข้อมูลเข้า NetBox ไล่ตรวจสอบการเชื่อมต่อ และกลับไปเช็กซ้ำในจุดที่ดูผิดปกติ</p>
+            <h3>การบันทึกเหตุขัดข้องและการเปลี่ยนแปลง</h3>
+            <p>ผมใช้ SysAid สำหรับจัดการเหตุขัดข้อง บันทึกการเปลี่ยนแปลง และติดตาม SLA โดยข้อมูลต้องเชื่อมโยงสิ่งที่ผู้ใช้แจ้งเข้ากับงานที่ทำจริงและผู้เกี่ยวข้อง ซึ่งเป็นส่วนหนึ่งของการบริหารการปฏิบัติการข้ามสาขาและข้ามทีม</p>
+          </section>
+
+          <section id="recovery" class="tech-section">
+            <div class="tech-eyebrow">04. การสำรองข้อมูลและเหตุขัดข้องวิกฤต</div>
+            <h2>การกู้คืนระบบต้องใช้งานได้จริง</h2>
+            <p>ผมนำทีมสำรองข้อมูล 2 คน ดูแลระบบสำรองข้อมูล Arcserve อุปกรณ์เทป Dell การซ้อมกู้คืนข้อมูล และการตรวจสอบเป้าหมายการกู้คืน รวมถึงการปรับเปลี่ยนอุปกรณ์สำรองข้อมูลและงานดูแลต่อเนื่อง</p>
+            <p>งานสำรองข้อมูลเชื่อมโยงทั้งอุปกรณ์ ข้อมูล และความสามารถในการกู้คืนจริง การซ้อมกู้คืนจึงสำคัญมากเพราะทีมต้องเข้าใจขั้นตอนการกู้ข้อมูล ไม่ใช่แค่รู้ว่าระบบสำรองข้อมูลวางอยู่ตรงไหน</p>
+            <h3>เหตุการณ์ระบบทำความเย็นขัดข้อง</h3>
+            <p>เราเจอเหตุเครื่องปรับอากาศในห้องเซิร์ฟเวอร์ขัดข้องซึ่งต้องรีบตอบสนองอย่างรวดเร็ว หลังจากนั้นเราปรับปรุงขั้นตอนรับมือเหตุฉุกเฉินด้านความเย็นและติดตั้งระบบติดตามสภาพห้องเพิ่มเติม</p>
+            <p>เป้าหมายหลังจากนั้นคือทำให้ทุกคนเข้าใจและเตรียมพร้อมสำหรับครั้งต่อไป ไม่ต้องรอให้คนชุดเดิมอยู่หน้างานและอาศัยความจำว่าครั้งก่อนแก้กันอย่างไร</p>
+            <p>ผมเป็นหนึ่งในทีมฉุกเฉินของ New Wave สำหรับรับมือเหตุขัดข้องด้านไอทีและโครงสร้างพื้นฐานวิกฤต ซึ่งรวมทั้งอุปกรณ์กายภาพ ระบบติดตาม เอกสาร และการประสานทีมที่พร้อมลงมือแก้ไข</p>
+          </section>
+
+          <section id="sites" class="tech-section">
+            <div class="tech-eyebrow">05. ไอทีสำหรับธุรกิจโรงแรมและสถานที่จัดงาน</div>
+            <h2>การเปิดโรงแรมใหม่กับสนามกีฬาเป็นโครงการที่แยกกัน</h2>
+            <h3>Kosta Boda Art Hotel</h3>
+            <p>ผมสนับสนุนด้านไอทีสำหรับการเปิดให้บริการใหม่ของ Kosta Boda Art Hotel ครอบคลุมเครือข่ายและระบบทั่วโรงแรม ทั้ง Hotsoft PMS, ระบบ POS และเครื่องรูดบัตร การเชื่อมต่อในห้องพัก ระบบคีย์การ์ดเข้าออก การพิมพ์ และระบบภาพเสียงห้องประชุม</p>
+            <p>ระบบของโรงแรมยังรวมถึงระบบร้านอาหารและจอแสดงออเดอร์ในครัว การเชื่อมต่อระบบสปา และเครือข่ายระหว่างส่วนลูกค้ากับพนักงาน โดยแยก Wi-Fi ของแขกออกจากเครือข่ายพนักงานอย่างชัดเจนตั้งแต่การออกแบบ</p>
+            <p>งานหน้างานจึงกว้างกว่าคอมพิวเตอร์สำนักงานมาก ทั้งแผนกต้อนรับ ร้านอาหาร สปา ห้องประชุม และห้องพักต่างต้องพึ่งพาโครงสร้างพื้นฐาน โดยแต่ละส่วนมีขั้นตอนการทำงานและผู้รับผิดชอบที่ต้องประสานงานแยกกัน</p>
+            <h3>CRAFT Arena แห่งใหม่</h3>
+            <p>CRAFT Arena เป็นสถานที่จัดงานที่สร้างขึ้นใหม่ งานของผมครอบคลุมโครงสร้างพื้นฐานเครือข่าย Wi-Fi และระบบ POS สำหรับผู้เข้าชม แยกจากโครงการเปิดโรงแรมใหม่และมีบริบทการติดตั้งและการทำงานของตัวเอง</p>
+            <p>ผมดูแลระบบไอทีที่รองรับสถานที่จัดงาน โดยยึดหลักเดียวกับทุกที่คือการเชื่อมต่อ อุปกรณ์ และคนใช้งานต้องสอดคล้องกัน สถานที่ต้องมีโครงสร้างพื้นฐานที่ใช้งานได้จริง ไม่ใช่แค่รายการอุปกรณ์ที่ติดตั้งครบ</p>
+            <h3>ร้านค้าและพื้นที่ต้อนรับผู้เข้าชม</h3>
+            <p>ผมยังดูแลงานไอทีหน้าร้านและพื้นที่ผู้เข้าชมรอบ Kosta รวมถึงเอาท์เล็ต ร้านโรงงาน และพื้นที่เกี่ยวข้อง ทั้งเครื่อง POS เครื่องอ่านบัตร เครื่องพิมพ์ใบเสร็จ เครื่องสแกนบาร์โค้ด และเครือข่ายเบื้องหลัง</p>
+          </section>
+
+          <section id="manufacturing" class="tech-section">
+            <div class="tech-eyebrow">06. ภาคการผลิตและโลจิสติกส์</div>
+            <h2>สนับสนุนระบบเบื้องหลังการทำงานจริง</h2>
+            <p>ความรับผิดชอบประจำสาขาครอบคลุมโรงงานผลิตแก้ว สำนักงาน และโครงสร้างพื้นฐานคลังสินค้า/โลจิสติกส์ ซึ่งผู้ใช้ต้องพึ่งพาการเชื่อมต่อ อุปกรณ์ และระบบพิมพ์แตกต่างจากพนักงานออฟฟิศทั่วไป</p>
+            <p>งานคลังสินค้ารวมถึงเครือข่ายและการดูแลอุปกรณ์บาร์โค้ดและฉลาก ทั้งคอมพิวเตอร์พกพาและสแกนเนอร์ Zebra เครื่องพิมพ์ฉลาก รวมถึงบริการ Windows เซิร์ฟเวอร์ และระบบพิมพ์ที่รองรับอยู่เบื้องหลัง</p>
+            <p>ผมดูแลในชั้นโครงสร้างพื้นฐานและประสานงานกับเจ้าของแอปพลิเคชัน ผู้ขาย และไอทีท้องถิ่นเมื่อเกี่ยวกับแอปธุรกิจ ทีมที่ดูแลแอปคลังสินค้ายังคงเป็นเจ้าของแอปนั้น ส่วนงานของผมคือทำให้ระบบและอุปกรณ์ที่แอปพึ่งพาทำงานได้อย่างเสถียร</p>
+            <h3>ระบบพิมพ์เป็นสายงานเฉพาะที่ต้องดูแลจริงจัง</h3>
+            <p>ผมยังนำทีมสายงานระบบพิมพ์ ครอบคลุมการจัดการระบบพิมพ์ส่วนกลางและบนคลาวด์ โดยมีอุปกรณ์ Xerox และ HP ใช้งานทั่วทั้งสำนักงาน ร้านค้า และโรงแรม งานนี้เชื่อมโยงตั้งแต่การตั้งค่าเครื่อง สภาพแวดล้อมการพิมพ์ ไปจนถึงพนักงานที่ต้องการพิมพ์เอกสารหรือฉลากจริง</p>
+            <p>นี่คือเหตุผลหนึ่งที่ผมไม่เรียกบทบาทนี้ว่าแค่คนดูแล Mac หรือแค่คนดูแลเซิร์ฟเวอร์ เพราะงานโครงสร้างพื้นฐานเชื่อมกับธุรกิจในหลายจุดมาก และผมต้องเข้าใจว่าผู้ใช้กำลังพยายามทำงานอะไรอยู่</p>
+          </section>
+
+          <section id="teams" class="tech-section">
+            <div class="tech-eyebrow">07. ผู้คน การจัดซื้อ และการส่งมอบงาน</div>
+            <h2>ผมไม่สามารถพึ่งอำนาจสั่งการโดยตรงกับผู้ติดต่อท้องถิ่นทุกคนได้</h2>
+            <p>องค์กรไอทีส่วนกลางตั้งอยู่ในสวีเดน เบลเยียม และเนเธอร์แลนด์ ขณะที่บริษัทและสาขาแต่ละแห่งมีทีมไอทีท้องถิ่นของตัวเอง ผมทำงานข้ามโครงสร้างนี้และเดินทางไปเบลเยียมกับเนเธอร์แลนด์เพื่องานติดตั้งและวางมาตรฐานระบบ</p>
+            <p>การผลักดันการเปลี่ยนแปลงให้สำเร็จต้องอาศัยความอดทน การเจรจา และความเข้าใจบริบทของแต่ละพื้นที่ ผมต้องทำงานร่วมกับคนที่มีภาระงานและลำดับความสำคัญของตัวเอง แทนที่จะสั่งให้ทุกคนทำตามอย่างเดียว</p>
+            <h3>PMO และการทำงานทางเทคนิค</h3>
+            <p>ผมทำงานใกล้ชิดกับ PMO และผู้ประสานงานทีม บทเรียนหนึ่งจากการย้ายระบบคือทีมเทคนิคควรได้เข้ามามีส่วนร่วมตั้งแต่เนิ่นๆ เพราะ PM และผู้บริหารไม่สามารถรู้ได้เองทั้งหมดว่ามีข้อมูลมากแค่ไหน อุปกรณ์เก่าอยู่ในสภาพใด หรือมีกำหนดส่งทางธุรกิจอะไรที่กระทบกับแผนงาน</p>
+            <p>ผมช่วยเติมช่องว่างเหล่านั้นและแปลงเป็นแผนที่ทีมลงมือทำได้จริง พร้อมบันทึกวิธีการทำงานเพื่อให้เพื่อนร่วมงานทำต่อได้โดยไม่ผูกติดกับผมคนเดียว</p>
+            <h3>การจัดซื้อและซัพพลายเออร์</h3>
+            <p>ผมนำประสบการณ์จัดซื้อและดีลกับซัพพลายเออร์จากงานก่อนหน้ามาใช้ ที่ New Wave ผมช่วยหาช่องทางจัดซื้อและราคาที่ดีกว่าสำหรับอะไหล่ไอที สายสัญญาณ และวัสดุต่างๆ เพื่อให้ได้อุปกรณ์ที่เหมาะกับงานและได้กำหนดส่งมอบที่ทีมวางแผนต่อได้</p>
+            <p>แนวทางของผมคือสื่อสารชัดเจน ขอยืนยันกำหนดการเป็นลายลักษณ์อักษร และหาทางออกที่ปฏิบัติได้จริงเมื่อเกิดความล่าช้า ซึ่งเป็นหลักการเดียวกันไม่ว่าจะคุยกับสาขา ทีมอื่น หรือซัพพลายเออร์</p>
+          </section>
+
+          <section id="decisions" class="tech-section space-y-4">
+            <div class="tech-eyebrow">การตัดสินใจเชิงวิศวกรรม</div>
+            <h2>เหตุผลที่ออกแบบแบบนี้</h2>
+            <article class="surface-card p-5 space-y-2 border-t-2 border-t-(--gold)">
+              <div class="font-mono text-[10px] uppercase tracking-[0.12em] text-gold">การเตรียมอุปกรณ์ปลายทาง</div>
+              <h3 class="font-display text-base font-bold text-ink">Jamf Pro, Apple Business Manager และระบบอัตโนมัติที่ทำซ้ำได้</h3>
+              <p class="text-xs text-muted leading-relaxed"><strong class="text-ink">ปัญหา:</strong> การตั้งค่าด้วยมือไม่ทันต่อการรองรับเครื่อง Mac ~500 เครื่องของทีมครีเอทีฟที่มีเดดไลน์กระชั้นชิด</p>
+              <p class="text-xs text-muted leading-relaxed"><strong class="text-ink">แนวทางที่เลือก:</strong> วางระบบลงทะเบียนไร้การสัมผัสด้วย Jamf Pro และ Apple Business Manager พร้อมจัดตั้งทีม MacOps 2 ถึง 3 คน</p>
+              <p class="text-xs text-muted leading-relaxed"><strong class="text-ink">ข้อแลกเปลี่ยน:</strong> ใช้เวลาออกแบบและทำเอกสารช่วงเริ่มต้นมากขึ้น แต่แลกมาด้วยการติดตั้งซ้ำได้ที่แม่นยำและไม่ต้องพึ่งพาคนคนเดียว</p>
+            </article>
+          </section>
+
+          <p class="source-note">ผมไม่สามารถเผยแพร่ข้อมูลการทำงานทั้งหมดได้เนื่องจากข้อตกลงรักษาความลับ (NDA) ความลับของลูกค้า และข้อจำกัดอื่นๆ</p>
+
+          <!-- Related Navigation -->
+          <div class="grid sm:grid-cols-2 gap-4 pt-2 no-print"><a href="/th/sweet-infrastructure.html" class="surface-card surface-card-interactive p-5 flex flex-col justify-between gap-2"><span class="font-mono text-xs text-muted">กรณีศึกษาก่อนหน้า</span> <span class="font-display font-bold text-base text-ink flex items-center gap-2"><span class="font-mono text-accent">←</span><span>โครงสร้างพื้นฐาน Sweet Communication</span></span></a> <a href="/th/microsoft365-migration.html" class="surface-card surface-card-interactive p-5 flex flex-col justify-between gap-2 sm:text-right"><span class="font-mono text-xs text-accent">กรณีศึกษาถัดไป</span> <span class="font-display font-bold text-base text-ink flex items-center sm:justify-end gap-2"><span>การย้ายระบบ Microsoft 365</span><span class="font-mono text-accent">→</span></span></a></div>
+      </div>
+    </section>
+    </div>
+  </main>
+
+  <al-site-footer></al-site-footer>
+
+
+</body></html>

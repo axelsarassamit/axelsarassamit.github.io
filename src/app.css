@@ -9,7 +9,117 @@
 @source "../pathmove/*.html";
 @source "../pathops/*.html";
 @source "../pathassure/*.html";
+@source "../sv/**/*.html";
+@source "../th/**/*.html";
+@source "../zh-hans/**/*.html";
+@source "../zh-hant/**/*.html";
 @source "../assets/js/*.js";
+
+/* Self-hosted variable WOFF2 fonts (latin + latin-ext; zero Google Fonts CDN hang in Mainland China) */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('/assets/fonts/inter-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('/assets/fonts/inter-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('/assets/fonts/jetbrains-mono-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('/assets/fonts/jetbrains-mono-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 600 700;
+  font-display: swap;
+  src: url('/assets/fonts/space-grotesk-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 600 700;
+  font-display: swap;
+  src: url('/assets/fonts/space-grotesk-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Script-specific typography for Thai, Simplified Chinese, Traditional Chinese, and Swedish */
+html:lang(th) {
+  --font-sans: "Inter", "Noto Sans Thai", "Leelawadee UI", "Thonburi", "Sukhumvit Set", system-ui, sans-serif;
+  --font-display: "Space Grotesk", "Noto Sans Thai", "Leelawadee UI", "Thonburi", system-ui, sans-serif;
+}
+html:lang(th) :is(h1, h2, h3, h4, .font-display) {
+  line-height: 1.38 !important;
+  letter-spacing: 0 !important;
+}
+html:lang(th) :is(p, li, dd, blockquote) {
+  line-height: 1.75;
+}
+html:lang(th) :is(.font-mono, [class*="tracking-"], .eyebrow-box, .seg-btn, .al-diag-btn, .al-helper-launcher, .al-helper-chip, .al-helper-pill) {
+  letter-spacing: 0 !important;
+  text-transform: none;
+}
+
+html:lang(zh-Hans) {
+  --font-sans: "Inter", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", system-ui, sans-serif;
+  --font-display: "Space Grotesk", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif;
+  line-break: strict;
+  font-synthesis-style: none;
+}
+html:lang(zh-Hans) :is(h1, h2, h3, .font-display) {
+  line-height: 1.28;
+}
+html:lang(zh-Hans) :is(p, li, dd, blockquote) {
+  line-height: 1.72;
+}
+html:lang(zh-Hans) :is([class*="tracking-"], .eyebrow-box, .seg-btn, .al-diag-btn) {
+  letter-spacing: 0.02em;
+}
+
+html:lang(zh-Hant) {
+  --font-sans: "Inter", "PingFang TC", "Heiti TC", "Microsoft JhengHei", "Noto Sans CJK TC", "Source Han Sans TC", system-ui, sans-serif;
+  --font-display: "Space Grotesk", "PingFang TC", "Heiti TC", "Microsoft JhengHei", "Noto Sans CJK TC", system-ui, sans-serif;
+  line-break: strict;
+  font-synthesis-style: none;
+}
+html:lang(zh-Hant) :is(h1, h2, h3, .font-display) {
+  line-height: 1.28;
+}
+html:lang(zh-Hant) :is(p, li, dd, blockquote) {
+  line-height: 1.72;
+}
+html:lang(zh-Hant) :is([class*="tracking-"], .eyebrow-box, .seg-btn, .al-diag-btn) {
+  letter-spacing: 0.02em;
+}
+
+@media (max-width: 640px) {
+  html:lang(sv) :is(h1, h2, h3, .font-display) {
+    overflow-wrap: anywhere;
+    hyphens: auto;
+  }
+}
 
 @theme {
   --font-sans: "Inter", system-ui, -apple-system, sans-serif;

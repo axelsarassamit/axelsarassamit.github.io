@@ -1,0 +1,244 @@
+<!DOCTYPE html><html lang="th" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ตู้แร็ค การเดินสายสัญญาณ และการส่งมอบงาน | Axel Loosme</title>
+  <meta name="description" content="วิธีที่ผมวางแผน เดินสาย ทดสอบ และจัดทำเอกสารสำหรับตู้แร็คเซิร์ฟเวอร์ การเดินสายสัญญาณแบบมีโครงสร้าง ระบบ Control4 และบันทึก NetBox เพื่อการส่งมอบงานที่เรียบร้อย">
+  <meta name="author" content="Rikard Axel Loosme">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#060a12">
+  <link rel="canonical" href="https://axelsarassamit.github.io/physical-infrastructure.html">
+  <meta property="og:site_name" content="Axel Loosme">
+  <meta property="og:locale" content="th_TH">
+  <meta property="og:title" content="ตู้แร็ค การเดินสายสัญญาณ และการส่งมอบงาน | Axel Loosme">
+  <meta property="og:description" content="การเดินสายสัญญาณแบบมีโครงสร้าง การทดสอบ Fluke/SignalTEK การติดตั้ง Control4 บันทึกพอร์ต NetBox และภาพเปรียบเทียบตู้แร็คก่อนและหลัง">
+  <meta property="og:image" content="https://axelsarassamit.github.io/assets/rack-build-02.jpg">
+  <meta property="og:url" content="https://axelsarassamit.github.io/physical-infrastructure.html">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ตู้แร็ค การเดินสายสัญญาณ และการส่งมอบงาน | Axel Loosme">
+  <meta name="twitter:description" content="การเดินสายสัญญาณแบบมีโครงสร้าง การทดสอบ Fluke/SignalTEK การติดตั้ง Control4 บันทึก NetBox และภาพเปรียบเทียบตู้แร็คก่อนและหลัง">
+  <meta name="twitter:image" content="https://axelsarassamit.github.io/assets/rack-build-02.jpg">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Racks, Structured Cabling & Operational Handover",
+    "url": "https://axelsarassamit.github.io/physical-infrastructure.html",
+    "description": "Practical site planning, cable testing, Control4 programming, NetBox records, and server-room handover by Rikard Axel Loosme.",
+    "author": {
+      "@type": "Person",
+      "name": "Rikard Axel Loosme",
+      "url": "https://axelsarassamit.github.io/"
+    }
+  }
+  </script>
+  <script>
+    try { if (localStorage.getItem('axel_chassis_theme') === 'light') document.documentElement.classList.add('light'); } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="/assets/app.css?v=20261224c">
+  <script type="module" src="/assets/app.js?v=20261224c"></script>
+
+  <!-- i18n-hreflang-start -->
+  <link rel="alternate" hreflang="en" href="https://axelsarassamit.github.io/physical-infrastructure.html" />
+  <link rel="alternate" hreflang="sv" href="https://axelsarassamit.github.io/sv/physical-infrastructure.html" />
+  <link rel="alternate" hreflang="th" href="https://axelsarassamit.github.io/th/physical-infrastructure.html" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://axelsarassamit.github.io/zh-hans/physical-infrastructure.html" />
+  <link rel="alternate" hreflang="zh-Hant" href="https://axelsarassamit.github.io/zh-hant/physical-infrastructure.html" />
+  <link rel="alternate" hreflang="x-default" href="https://axelsarassamit.github.io/physical-infrastructure.html" />
+  <!-- i18n-hreflang-end -->
+</head>
+<body>
+  <a class="skip-link" href="#main">ข้ามไปยังเนื้อหาหลัก</a>
+  <al-site-header></al-site-header>
+
+  <main id="main" class="cad-page">
+    <div class="cad-frame px-4 sm:px-8 lg:px-10 pb-12 pt-10 sm:pt-14 space-y-12">
+    <section class="surface-card p-6 sm:p-10 space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-3 text-xs font-mono text-muted">
+        <div class="flex items-center gap-2"><a href="/th/infrastructure/" class="text-accent hover:underline">โครงสร้างพื้นฐาน</a> <span aria-hidden="true">/</span> <span>ชั้นกายภาพและการส่งมอบงาน</span></div>
+        <span>LOBIC Solutions และ New Wave Group</span>
+      </div>
+
+      <div class="flex flex-wrap gap-2 font-mono text-[10px] uppercase tracking-[0.12em]"><span class="px-2.5 py-1 border border-[#5faab5]/40 bg-[#5faab5]/10 text-[#5faab5]">ลงมือดำเนินการเอง</span> <span class="px-2.5 py-1 border border-[#dfb044]/40 bg-[#dfb044]/10 text-[#dfb044]">นำช่างเทคนิคภาคสนาม</span> <span class="px-2.5 py-1 border border-line bg-elevated text-muted">ประสานงานซัพพลายเออร์</span></div>
+
+      <div class="max-w-4xl space-y-4">
+        <h1 class="text-3xl sm:text-5xl font-bold leading-[1.08] text-ink">ผมต้องรู้ให้ได้ว่าสายแต่ละเส้นวิ่งไปที่ไหน</h1>
+        <p class="text-base sm:text-lg text-muted leading-relaxed">เวลาเกิดปัญหา ผมต้องหาจุดเชื่อมต่อเจอและเข้าใจหน้าที่ของมัน ซึ่งเริ่มตั้งแต่ก่อนติดตั้งด้วยการวางแผน ต่อเนื่องไปถึงการเดินสาย การตั้งค่า การทดสอบ และเอกสารประกอบ</p>
+        <div class="grid md:grid-cols-2 gap-4 pt-2 text-sm text-muted leading-relaxed">
+          <p>ที่ LOBIC ผมเป็นผู้จัดการโครงการและวิศวกรหลักสำหรับงานติดตั้งของลูกค้า รับผิดชอบตั้งแต่สำรวจหน้างาน ออกแบบ คำนวณต้นทุน ทำใบเสนอราคา จัดซื้อ ไปจนถึงติดตั้ง ตั้งค่า และส่งมอบระบบ</p>
+          <p>ที่ New Wave ผมนำความใส่ใจเรื่องสายสัญญาณ บันทึก และสิทธิ์การเข้าถึงแบบเดียวกันมาใช้กับห้องเซิร์ฟเวอร์และโครงสร้างพื้นฐานสาขา เพื่อให้มั่นใจว่าเมื่อต้องแก้ไขด่วน เราจะหาจุดเจอ เข้าใจ และลงมือทำได้ทันที</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 pt-4 border-t border-line">
+        <div class="space-y-1">
+          <div class="font-mono text-xs text-accent">ความรับผิดชอบ</div>
+          <div class="font-display text-lg font-bold text-ink">สำรวจหน้างาน → ส่งมอบ</div>
+          <div class="text-xs text-muted">ออกแบบ คำนวณต้นทุน จัดซื้อ ส่งมอบระบบ</div>
+        </div>
+        <div class="space-y-1">
+          <div class="font-mono text-xs text-accent">การตรวจสอบคุณภาพ</div>
+          <div class="font-display text-lg font-bold text-ink">Fluke และ SignalTEK</div>
+          <div class="text-xs text-muted">เข้าหัวสายทองแดง ไฟเบอร์ และบันทึกผลทดสอบ</div>
+        </div>
+        <div class="space-y-1">
+          <div class="font-mono text-xs text-accent">การเชื่อมต่อระบบ</div>
+          <div class="font-display text-lg font-bold text-ink">Control4 และ VLAN</div>
+          <div class="text-xs text-muted">ใบรับรอง Control4 Tech 1 ระบบไฟและ AV</div>
+        </div>
+        <div class="space-y-1">
+          <div class="font-mono text-xs text-accent">เอกสารประกอบ</div>
+          <div class="font-display text-lg font-bold text-ink">Excel → NetBox</div>
+          <div class="text-xs text-muted">ป้ายสายสัญญาณตรงกับบันทึกสวิตช์และพอร์ต</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Draggable Before / After Rack & Cabling Slider -->
+    <section class="surface-card p-6 sm:p-8 space-y-5">
+      <div class="space-y-1.5">
+        <p class="font-mono text-xs text-accent">การตรวจสอบแบบโต้ตอบ</p>
+        <h2 class="text-2xl font-bold text-ink">เปรียบเทียบงานตู้แร็คและการเดินสายก่อนและหลัง</h2>
+        <p class="text-sm text-muted">ลากเส้นแบ่งหรือสลับขั้นตอนเพื่อเปรียบเทียบงานเดินสายเบื้องต้นและแบบแปลนกระดาษกับตู้แร็คที่ติดตั้งส่งมอบเสร็จแล้ว</p>
+      </div>
+      <div id="rackCompareSlider"></div>
+    </section>
+
+    <!-- Main Reading Shell + Clickable Stack Spec Drawer -->
+    <section class="grid lg:grid-cols-12 gap-8 items-start">
+      <aside class="lg:col-span-3 lg:sticky lg:top-24 space-y-5 no-print">
+        <div class="surface-card p-4 space-y-3">
+          <div class="font-mono text-xs text-accent">เนื้อหาในหน้านี้</div>
+          <nav aria-label="หัวข้อในหน้า" class="flex flex-col gap-0.5"><a class="toc-link" href="#planning">01. สำรวจและวางแผน</a> <a class="toc-link" href="#rack-build">02. ตู้แร็คและอุปกรณ์</a> <a class="toc-link" href="#cabling">03. การเดินสายและทดสอบ</a> <a class="toc-link" href="#control4">04. Control4 และ AV</a> <a class="toc-link" href="#records">05. ป้ายสายและ NetBox</a> <a class="toc-link" href="#operations">06. งานห้องเซิร์ฟเวอร์</a> <a class="toc-link" href="#network-configuration">07. เครือข่ายหลัก</a> <a class="toc-link" href="#vendors">08. ซัพพลายเออร์</a> <a class="toc-link" href="#evidence">09. การส่งมอบ</a></nav>
+        </div>
+
+        <div class="surface-card p-4 space-y-3">
+          <div class="font-mono text-xs text-accent">ข้อมูลเทคโนโลยี (คลิกเพื่อเปิด)</div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" data-spec="proxmox" class="spec-trigger">Proxmox</button>
+            <button type="button" data-spec="zfs" class="spec-trigger">ZFS / สำรองข้อมูล</button>
+            <button type="button" data-spec="wireguard" class="spec-trigger">WireGuard</button>
+            <button type="button" data-spec="freeipa" class="spec-trigger">FreeIPA</button>
+            <button type="button" data-spec="netbox" class="spec-trigger">NetBox</button>
+            <button type="button" data-spec="ansible" class="spec-trigger">Ansible</button>
+            <button type="button" data-spec="control4" class="spec-trigger">Control4</button>
+          </div>
+        </div>
+      </aside>
+
+      <div class="lg:col-span-9 space-y-6 tech-prose">
+        <section id="planning" class="tech-section">
+          <div class="tech-eyebrow">01. การสำรวจหน้างานและการออกแบบ</div>
+          <h2>ผมวางแผนบนกระดาษก่อนเสมอ</h2>
+          <p>ผมเริ่มจากสิ่งที่ลูกค้าต้องการให้ระบบทำงานได้จริง ลงพื้นที่ดูห้องและอุปกรณ์ แล้วแปลงเป็นแผนทางเทคนิค ทั้งเครือข่าย Wi-Fi ลำโพง จอแสดงผล กล้อง และระบบควบคุมต้องออกแบบให้สอดคล้องกันทั้งโครงการ</p>
+          <p>การวางแผนรวมถึงเส้นทางเดินสาย การจัดวางตู้แร็ค พื้นที่ครอบคลุมของ AP และตำแหน่งลำโพง ผมลงตำแหน่งอุปกรณ์และการเชื่อมต่อบนแบบแปลนก่อนจับสายจริง ทำให้คำนวณวัสดุ เสนอราคา และสั่งซื้ออุปกรณ์ได้แม่นยำ</p>
+          <h3>แบบแปลนคือเอกสารที่ใช้ทำงานจริงหน้างาน</h3>
+          <p>แบบพิมพ์ที่แสดงไว้นี้มีโน้ต หมายเลขสาย และตำแหน่งอุปกรณ์ของผมจริง เพื่อเชื่อมแปลนห้องเข้ากับงานติดตั้ง เพราะจุดติดตั้ง Access Point หนึ่งจุดบนแบบต้องมีทั้งสายสัญญาณ ช่องต่อเครือข่าย และอุปกรณ์รองรับเบื้องหลัง</p>
+          <div class="image-pair">
+            <figure class="tech-figure">
+              <a href="/assets/installation-planning-detail.webp"><img src="/assets/installation-planning-detail.webp" loading="lazy" referrerpolicy="no-referrer" alt="แบบแปลนการติดตั้งพร้อมบันทึกกำกับ"></a>
+              <figcaption>ตำแหน่งอุปกรณ์และหมายเลขสายสัญญาณ คลิกเพื่อขยายดูขนาดเต็ม</figcaption>
+            </figure>
+            <figure class="tech-figure">
+              <a href="/assets/installation-planning-onsite.webp"><img src="/assets/installation-planning-onsite.webp" loading="lazy" referrerpolicy="no-referrer" alt="สำเนาแบบแปลนที่ใช้ทำงานจริงหน้างาน"></a>
+              <figcaption>แบบแปลนหน้างานพร้อมบันทึกและคำอธิบายสัญลักษณ์อุปกรณ์</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section id="rack-build" class="tech-section">
+          <div class="tech-eyebrow">02. ตู้แร็คและอุปกรณ์เครือข่าย</div>
+          <h2>อุปกรณ์ต้องดูแลและซ่อมบำรุงต่อได้จริงในอนาคต</h2>
+          <p>ผมออกแบบและประกอบตู้แร็คสำหรับระบบเครือข่าย AV และสมาร์ตโฮม ตั้งแต่วางตำแหน่งอุปกรณ์ เส้นทางสาย ไปจนถึงการเข้าถึงเครื่องเมื่อต้องซ่อมบำรุงหรือเปลี่ยนอะไหล่</p>
+          <p>ผมไม่อยากให้ตู้แร็คเป็นสิ่งที่คนประกอบเข้าใจอยู่คนเดียว สายที่จัดเป็นระเบียบและเอกสารที่ชัดเจนสำคัญมากเวลาต้องไล่สัญญาณ เปลี่ยนสวิตช์ หรือเปลี่ยนสายที่เสีย</p>
+          <h3>การติดตั้งฮาร์ดแวร์เป็นเพียงส่วนหนึ่งของงาน</h3>
+          <p>ผมตั้งค่าและส่งมอบไฟร์วอลล์ สวิตช์ จุดกระจายสัญญาณไร้สาย และ VPN รวมถึงอุปกรณ์ Araknis, EnGenius, Pakedge และ Ubiquiti ที่ LOBIC ผมดูแลการจัดซื้อและต้นทุนโครงการด้วยเพื่อให้การตัดสินใจเชิงพาณิชย์สอดคล้องกับความจริงทางเทคนิค</p>
+          <p><a class="inline-case-link" href="/th/lab/#gallery">ดูภาพถ่ายตู้แร็คและงานติดตั้งจริง →</a></p>
+        </section>
+
+        <section id="cabling" class="tech-section">
+          <div class="tech-eyebrow">03. งานเดินสายและการทดสอบ</div>
+          <h2>เครื่องทดสอบสายคือเครื่องมือสำคัญที่สุดอย่างหนึ่งของผม</h2>
+          <p>ผมเข้าหัวและติดตั้งสาย Cat5e/Cat6 ทั้งการย้ำหัวและเข้าแผงแพตช์ เดินสายสัญญาณแบบมีโครงสร้างให้โครงการลูกค้า รวมถึงการเข้าหัว เปลี่ยน และทดสอบสายไฟเบอร์</p>
+          <p>ผมใช้เครื่องมือ Fluke และ SignalTEK ระหว่างการติดตั้ง ไม่ใช่รอตรวจตอนต่อทุกอย่างเสร็จแล้ว ต่อให้มีคนบอกว่าสายเส้นนี้เทสแล้ว ผมก็ยังอยากเห็นผลบันทึกจริง</p>
+          <h3>หวีจัดสายพิมพ์สามมิติที่ผมออกแบบใหม่</h3>
+          <p>ผมออกแบบหวีจัดสายใหม่และให้เพื่อนพิมพ์สามมิติให้ โดยชั้นนอกสามารถบิดเปิดได้เพื่อให้ยังเข้าถึงสายแต่ละเส้น ช่วยให้จัดมัดสายได้เรียบร้อยแต่ยังไล่สายหรือดึงสายที่เสียออกเปลี่ยนภายหลังได้ง่าย</p>
+          <div class="image-pair">
+            <figure class="tech-figure">
+              <img src="/assets/cable-comb-closeup.webp" loading="lazy" referrerpolicy="no-referrer" alt="ภาพระยะใกล้ของหวีจัดสายพิมพ์สามมิติที่ออกแบบใหม่">
+              <figcaption>หวีจัดสายที่ผมออกแบบใหม่และพิมพ์สามมิติเพื่อจัดมัดสายหลักให้เรียบร้อย</figcaption>
+            </figure>
+            <figure class="tech-figure">
+              <img src="/assets/cable-routing-construction-01-masked.webp" loading="lazy" referrerpolicy="no-referrer" alt="การใช้งานหวีจัดสายกับมัดสายสัญญาณจริง">
+              <figcaption>การใช้งานจริงระหว่างติดตั้ง (ปิดบังข้อมูลระบุตัวตนบนป้ายสายไว้)</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section id="control4" class="tech-section">
+          <div class="tech-eyebrow">04. ระบบ Control4 แสงสว่าง และ AV</div>
+          <h2>ผมทั้งติดตั้งและเขียนโปรแกรมควบคุมระบบเอง</h2>
+          <p>งาน Control4 ของผมครอบคลุมระบบไฟ การส่งสัญญาณภาพเสียง ระบบเสียงหลายห้อง และการเชื่อมต่อสมาร์ตโฮม ผมสอบผ่านใบรับรอง Control4 Tech 1 ในปี 2019 และดูแลทุกขั้นตอนตั้งแต่ผังวงจร การตั้งโปรแกรม จนถึงการสอนลูกค้าใช้งาน</p>
+          <div class="image-pair">
+            <figure class="tech-figure">
+              <a href="/assets/control4-lighting-plan.webp"><img src="/assets/control4-lighting-plan.webp" loading="lazy" referrerpolicy="no-referrer" alt="แบบแปลนระบบไฟดิจิทัลแสดงปุ่มกด ดิมเมอร์ และโซน"></a>
+              <figcaption>แบบแปลนระบบไฟดิจิทัลแยกโซนภายใน/ภายนอกและดิมเมอร์แบบ 8 ช่อง</figcaption>
+            </figure>
+            <figure class="tech-figure">
+              <a href="/assets/control4-network-plan.webp"><img src="/assets/control4-network-plan.webp" loading="lazy" referrerpolicy="no-referrer" alt="แบบแปลนเครือข่ายและ AV ดิจิทัลแสดงตำแหน่ง AP กล้อง และช่องต่อ Cat6"></a>
+              <figcaption>แบบแปลนเครือข่ายและ AV ระบุตำแหน่ง AP กล้อง จอภาพ และจุดเต้ารับ Cat6 แบบคู่</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section id="records" class="tech-section">
+          <div class="tech-eyebrow">05. ป้ายสายและบันทึกข้อมูล</div>
+          <h2>ใช้ Excel เก็บข้อมูลหน้างาน แล้วนำเข้า NetBox</h2>
+          <p>ที่ New Wave ผมใช้ Excel จดชื่อสาย สวิตช์ และพอร์ตอย่างรวดเร็วขณะทำงานในตู้แร็ค จากนั้นนำเข้าและตรวจสอบใน NetBox ทำให้ป้ายสายทุกเส้นเชื่อมโยงตรงกับบันทึกพอร์ตสวิตช์และอุปกรณ์</p>
+        </section>
+
+        <section id="operations" class="tech-section">
+          <div class="tech-eyebrow">06. งานห้องเซิร์ฟเวอร์ที่ New Wave</div>
+          <h2>อุปกรณ์ การสำรองข้อมูล และขั้นตอนฉุกเฉิน</h2>
+          <p>ที่ New Wave ผมติดตั้งและดูแลเซิร์ฟเวอร์ สตอเรจ ตู้แร็ค และ UPS ร่วมรับผิดชอบการซ้อมกู้คืน Arcserve และเทป Dell และเป็นสมาชิกทีมรับมือเหตุขัดข้องวิกฤต หลังเหตุเครื่องปรับอากาศขัดข้องเราได้ปรับปรุงขั้นตอนฉุกเฉินด้านความเย็นและเพิ่มระบบติดตามสภาพห้อง</p>
+          <p><a class="inline-case-link" href="/th/new-wave-infrastructure.html">อ่านเพิ่มเติมเกี่ยวกับงานโครงสร้างพื้นฐานและสาขาที่ New Wave →</a></p>
+        </section>
+
+        <section id="network-configuration" class="tech-section">
+          <div class="tech-eyebrow">07. การตั้งค่าเครือข่ายและการจัดการระยะไกล</div>
+          <h2>เครือข่ายหลักและการดูแลตลอดอายุการใช้งาน</h2>
+          <p>ตั้งค่าสวิตช์ ไฟร์วอลล์ AP, VLAN และ VPN บนอุปกรณ์ Araknis, EnGenius, Pakedge และ Ubiquiti ควบคู่กับการใช้ OvrC และการทดลองจัดการระยะไกลผ่าน AWS EC2 เพื่อรองรับการอัปเกรดและแก้ไขปัญหาหลังส่งมอบงาน</p>
+        </section>
+
+        <section id="vendors" class="tech-section">
+          <div class="tech-eyebrow">08. การจัดซื้อและซัพพลายเออร์</div>
+          <h2>ยึดคำมั่นที่เป็นลายลักษณ์อักษรแทนการโทษกันไปมา</h2>
+          <p>ดูแลใบเสนอราคา การจัดซื้อ และการติดตามซัพพลายเออร์ที่ LOBIC และช่วย New Wave หาช่องทางจัดซื้ออะไหล่และสายสัญญาณที่ดีขึ้น เมื่อของส่งช้าผมจะขอกำหนดส่งเป็นลายลักษณ์อักษร หาทางออกชั่วคราว และยกระดับการติดตามอย่างใจเย็นหากไม่เป็นไปตามนัด</p>
+        </section>
+
+        <section id="evidence" class="tech-section">
+          <div class="tech-eyebrow">09. การส่งมอบและดูแลต่อเนื่อง</div>
+          <h2>วันพรุ่งนี้อาจมีคนต้องมารับงานต่อ</h2>
+          <p>ผมหมั่นอัปเดตเอกสารและป้ายสายให้เป็นปัจจุบัน พร้อมสอนงานเพื่อนร่วมงานและลูกค้าโดยตรง ในฐานะคนที่เคยทำธุรกิจเองผมรู้ดีว่าการพึ่งพาคนคนเดียวส่งผลเสียทั้งต่อตัววิศวกรและบริษัท</p>
+        </section>
+
+        <p class="source-note">ผมไม่สามารถเผยแพร่ข้อมูลทั้งหมดได้เนื่องจากข้อตกลงรักษาความลับ (NDA) ความลับของลูกค้า และข้อจำกัดอื่นๆ ตัวอย่างที่แสดงเป็นส่วนที่ได้รับอนุญาตให้เปิดเผยได้</p>
+
+        <div class="grid sm:grid-cols-2 gap-4 pt-2 no-print"><a href="/th/microsoft365-migration.html" class="surface-card surface-card-interactive p-5 flex flex-col justify-between gap-2"><span class="font-mono text-xs text-muted">กรณีศึกษาก่อนหน้า</span> <span class="font-display font-bold text-base text-ink">← การย้ายระบบ Microsoft 365</span></a> <a href="/th/engineering/" class="surface-card surface-card-interactive p-5 flex flex-col justify-between gap-2 sm:text-right"><span class="font-mono text-xs text-accent">ส่วนถัดไป</span> <span class="font-display font-bold text-base text-ink">ผลิตภัณฑ์และระบบ AI →</span></a></div>
+      </div>
+    </section>
+    </div>
+  </main>
+
+  <al-site-footer></al-site-footer>
+
+  <script type="module">
+    import { initCompareSlider } from '/assets/js/compare-slider.js';
+    import { initSpecDrawers } from '/assets/js/spec-drawer.js';
+    initCompareSlider('rackCompareSlider');
+    initSpecDrawers();
+  </script>
+
+
+</body></html>

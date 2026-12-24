@@ -1,0 +1,265 @@
+<!DOCTYPE html><html lang="zh-Hant" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sweet Communication 基礎設施 | Axel Loosme</title>
+  <meta name="description" content="我如何以 Proxmox VE、FreeIPA、Ansible、Zabbix 與 WireGuard 在曼谷與華欣打造 Sweet Communication 的雙城開源基礎設施。">
+  <meta name="author" content="Rikard Axel Loosme">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#060a12">
+  <link rel="canonical" href="https://axelsarassamit.github.io/sweet-infrastructure.html">
+  <meta property="og:site_name" content="Axel Loosme">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:title" content="Sweet Communication 基礎設施 | Axel Loosme">
+  <meta property="og:description" content="基於 Proxmox VE 的雙城開源基礎設施，支援曼谷與華欣共 77 台用戶端電腦。">
+  <meta property="og:image" content="https://axelsarassamit.github.io/assets/og-banner.png">
+  <meta property="og:url" content="https://axelsarassamit.github.io/sweet-infrastructure.html">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Sweet Communication 基礎設施 | Axel Loosme">
+  <meta name="twitter:description" content="基於 Proxmox VE 的雙城開源基礎設施，支援曼谷與華欣共 77 台用戶端電腦。">
+  <meta name="twitter:image" content="https://axelsarassamit.github.io/assets/og-banner.png">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Sweet Communication Infrastructure: Two-City Proxmox VE & FreeIPA Build",
+    "url": "https://axelsarassamit.github.io/sweet-infrastructure.html",
+    "description": "Technical write-up of building and supporting a two-city Proxmox VE, FreeIPA, Ansible, Zabbix, and WireGuard environment across Bangkok and Hua Hin.",
+    "author": {
+      "@type": "Person",
+      "name": "Rikard Axel Loosme",
+      "url": "https://axelsarassamit.github.io/"
+    }
+  }
+  </script>
+  <script>
+    try { if (localStorage.getItem('axel_chassis_theme') === 'light') document.documentElement.classList.add('light'); } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="/assets/app.css?v=20261224c">
+  <script type="module" src="/assets/app.js?v=20261224c"></script>
+  <script type="module" src="/assets/js/diagrams.js?v=20261224c"></script>
+
+  <!-- i18n-hreflang-start -->
+  <link rel="alternate" hreflang="en" href="https://axelsarassamit.github.io/sweet-infrastructure.html" />
+  <link rel="alternate" hreflang="sv" href="https://axelsarassamit.github.io/sv/sweet-infrastructure.html" />
+  <link rel="alternate" hreflang="th" href="https://axelsarassamit.github.io/th/sweet-infrastructure.html" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://axelsarassamit.github.io/zh-hans/sweet-infrastructure.html" />
+  <link rel="alternate" hreflang="zh-Hant" href="https://axelsarassamit.github.io/zh-hant/sweet-infrastructure.html" />
+  <link rel="alternate" hreflang="x-default" href="https://axelsarassamit.github.io/sweet-infrastructure.html" />
+  <!-- i18n-hreflang-end -->
+</head>
+<body>
+  <a class="skip-link" href="#main">跳至主要內容</a>
+  <al-site-header></al-site-header>
+
+  <main id="main" class="cad-page">
+    <div class="cad-frame px-4 sm:px-8 lg:px-10 pb-12 pt-10 sm:pt-14 space-y-12">
+    <section class="surface-card p-6 sm:p-10 space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-3 font-mono text-xs text-muted">
+        <div class="flex items-center gap-2"><a href="/zh-hant/infrastructure/" class="text-accent hover:underline">基礎設施</a> <span aria-hidden="true">/</span> <span>Sweet Communication</span></div>
+        <span>曼谷與華欣 · 2025 年 9 月至 2026 年 2 月</span>
+      </div>
+
+      <div class="flex flex-wrap gap-2 font-mono text-[10px] uppercase tracking-[0.12em]"><span class="px-2.5 py-1 border border-[#5faab5]/40 bg-[#5faab5]/10 text-[#5faab5]">親自建置</span></div>
+
+      <div class="max-w-4xl space-y-4">
+        <h1 class="text-3xl sm:text-5xl font-bold leading-[1.08] text-ink">我親自建置並持續維運這套基礎設施。</h1>
+        <p class="text-base sm:text-lg text-muted leading-relaxed">我將兩台既有電腦改裝成 Proxmox 伺服器，並圍繞公司的日常作業需求建置開源環境；後續亦持續負責電腦、帳號、技術支援與技術文件。</p>
+        <div class="grid md:grid-cols-2 gap-4 pt-2 text-sm text-muted leading-relaxed">
+          <p>這套環境支援兩個據點共 77 台用戶端電腦：曼谷 61 台、華欣 16 台。當時預算有限，不可能全面汰換設備，我必須善用手邊既有硬體，讓環境變得易於管理，並避免重複的小問題消耗掉一整天的時間。</p>
+          <p>這是一間客服中心環境。電腦能開機只是員工能順利工作的其中一環，瀏覽器、耳機麥克風、網路連線、業務工具與使用者權限全都必須兼顧。</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 pt-4 border-t border-line">
+        <div class="space-y-1">
+          <div class="font-mono text-xs text-accent">環境規模</div>
+          <div class="font-display text-lg font-bold tabular-nums text-ink">77 台端點</div>
+          <div class="text-xs text-muted">曼谷 61 台 + 華欣 16 台</div>
+        </div>
+        <div class="space-y-1">
+          <div class="font-mono text-xs text-accent">運算架構</div>
+          <div class="font-display text-lg font-bold text-ink">2 台 Proxmox VE</div>
+          <div class="text-xs text-muted">既有硬體改裝、VM 與 LXC</div>
+        </div>
+        <div class="space-y-1">
+          <div class="font-mono text-xs text-accent">身分驗證與 VPN</div>
+          <div class="font-display text-lg font-bold text-ink">FreeIPA + WireGuard</div>
+          <div class="text-xs text-muted">華欣本地容錯移轉複本</div>
+        </div>
+        <div class="space-y-1">
+          <div class="font-mono text-xs text-accent">自動化</div>
+          <div class="font-display text-lg font-bold text-ink">Ansible 與 Atomator</div>
+          <div class="text-xs text-muted">Semaphore、Terraform、Jenkins、Zabbix</div>
+        </div>
+      </div>
+    </section>
+
+    <al-case-sweet></al-case-sweet>
+
+    <section class="grid lg:grid-cols-12 gap-8 items-start">
+      <aside class="lg:col-span-3 lg:sticky lg:top-24 space-y-5 no-print">
+        <div class="surface-card p-4 space-y-3">
+          <div class="font-mono text-xs text-accent">本頁目錄</div>
+          <nav aria-label="頁面章節" class="flex flex-col gap-0.5"><a class="toc-link" href="#architecture">01. 伺服器與服務</a> <a class="toc-link" href="#identity">02. 身分與據點</a> <a class="toc-link" href="#workstations">03. 工作站</a> <a class="toc-link" href="#operations">04. 自動化與開發</a> <a class="toc-link" href="#monitoring">05. 監控</a> <a class="toc-link" href="#access">06. 入離職與權限</a> <a class="toc-link" href="#documentation">07. 技術文件</a> <a class="toc-link" href="#experiments">08. AI 實驗</a></nav>
+        </div>
+        <div class="surface-card p-4 space-y-2.5 text-xs">
+          <div class="font-mono text-accent">核心技術堆疊</div>
+          <p class="font-mono text-muted leading-relaxed">Proxmox VE · FreeIPA · WireGuard · Ansible · Terraform · Zabbix · NetBox · BookStack</p>
+        </div>
+      </aside>
+
+      <div class="lg:col-span-9 space-y-6 tech-prose">
+          <section id="architecture" class="tech-section">
+            <div class="tech-eyebrow">01. 建置基礎環境</div>
+            <h2>兩台 Proxmox 伺服器及其周邊服務</h2>
+            <p>所有託管服務皆運行在兩台 Proxmox 伺服器的虛擬機器中。我依據職責將服務分開部署：身分驗證、組態管理、監控、遠端存取、資產盤點、技術文件與自動化。</p>
+            <p>這樣的服務隔離讓整體架構更清晰易懂。無論問題出在使用者帳號、工作站設定或網路連線，我都能直接從對應的服務與文件切入，不必把整套系統當成一團未知黑箱。</p>
+
+            <div class="architecture-stack">
+              <h3>我採用的主要服務</h3>
+              <div class="service-grid">
+                <div><strong>FreeIPA / SSSD</strong><span>集中式身分驗證與工作站整合</span></div>
+                <div><strong>Ansible / Semaphore</strong><span>組態管理與自動化佈建</span></div>
+                <div><strong>Zabbix</strong><span>基礎設施與工作站監控</span></div>
+                <div><strong>WireGuard</strong><span>遠端存取與跨據點 VPN</span></div>
+                <div><strong>NetBox / BookStack</strong><span>資產盤點與知識庫</span></div>
+                <div><strong>Jenkins</strong><span>自動化作業與 CI/CD</span></div>
+              </div>
+            </div>
+
+            <p>我在建置同時維護了服務清單與基礎設施架構圖，清楚標示每項服務的用途及其與其他元件的關係，方便日常管理，也確保未來他人能順利接手。</p>
+            <p>雙伺服器架構是善用既有硬體、滿足企業日常營運需求的務實方案。我以開源 Linux 系統整合 Google Workspace，在盡可能壓低成本的同時，於現有資源下優先落實最高強度的資訊安全設計。</p>
+          </section>
+
+          <section id="identity" class="tech-section">
+            <div class="tech-eyebrow">02. 身分驗證與使用者環境</div>
+            <h2>我希望透過集中管理取代各自為政的電腦。</h2>
+            <p>我採用 FreeIPA 建立集中式身分驗證，並透過 SSSD 將 Linux 工作站加入網域；環境中亦部署了目錄複本，讓我能以一致的方式管理所有電腦的身分與存取權限。</p>
+            <p>根據 2025 年 12 月的曼谷工作站紀錄，共有 57 台 Xubuntu 24.04 LTS 電腦與 4 台 Windows 端點。我的基礎設施工作主要聚焦於 Linux，同時亦負責管理公司的 Google Workspace。</p>
+            <h3>集中式家目錄</h3>
+            <p>我著手建置整合 FreeIPA 的 NFS 家目錄，目標是將使用者環境與集中式身分系統連結起來，避免每位同仁的工作資料只綁死在單一台獨立管理的電腦上。</p>
+            <p>該項部署當時仍在持續推進中，與工作站佈建屬於同一項目標：讓人員入職、異動或離職時的電腦環境設定更容易複製、管理與支援。</p>
+            <h3>雙據點互連與華欣備援機制</h3>
+            <p>我透過 WireGuard VPN 通道連接曼谷與華欣兩個據點。除了曼谷的 61 台電腦外，華欣另有 16 台用戶端電腦。我在華欣建置了本地備援系統，確保 VPN 連線中斷時身分驗證及其他核心服務仍可持續運作。</p>
+            <p>跨據點連線與本地容錯移轉是這套架構中彼此獨立的兩個環節。把據點連起來並不代表可以忽略斷線風險，兩個地點都必須確保身分驗證與關鍵服務隨時可用。</p>
+            <h3>網路隔離與遠端存取</h3>
+            <p>我執行了網路網段隔離與 WireGuard 遠端存取設定，讓基礎設施同時支援辦公室電腦與遠端維運連線，並將完整設定記錄於文件中，避免只有我自己知道如何連線。</p>
+          </section>
+
+          <section id="workstations" class="tech-section">
+            <div class="tech-eyebrow">03. 員工實際使用的電腦</div>
+            <h2>一台就緒的工作站，必須連耳機與網路都確認無誤。</h2>
+            <p>我負責工作站佈建、設定、修補更新與故障排除。在客服中心環境中，這也意味著必須確認通話設備與瀏覽器端業務工具是否皆正常運作。</p>
+            <p>入職檢查表包含確認指定座位上的電腦、耳機與網路連線皆已備妥。這聽起來很基本，但很多時候帳號明明建好了，新人卻因為缺少其中一項硬體或連線而無法開始工作。</p>
+            <h3>從使用者眼前的問題開始排查。</h3>
+            <p>快速排查指南涵蓋瀏覽器異常、沒有聲音、電腦卡頓與斷線等情況，並從最務實的步驟開始：重新啟動瀏覽器、檢查網路線與 USB 連接，必要時重新啟動電腦。</p>
+            <p>撰寫這些步驟是為了讓使用者能先完成初步檢查並回報結果。問題最終仍由我處理，但一份清楚寫明哪台電腦受影響、已經試過哪些檢查的回報，遠比只說「不能用」更有幫助。</p>
+            <p>我也負責端點防護與存取權限管理。這些工作與伺服器維運並重，共同確保工作站環境能長期穩定使用。</p>
+          </section>
+
+          <section id="operations" class="tech-section">
+            <div class="tech-eyebrow">04. 自動化與系統開發</div>
+            <h2>我不能整天到處跑著修同一批電腦。</h2>
+            <p>我推動自動化的理由非常務實：如果把所有時間都花在重複同樣的安裝與維護步驟上，就沒時間改善基礎設施、補齊文件或找出下一個問題的根本原因。</p>
+            <p>我開發 Bash 與 Perl 指令碼用於工作站部署與管理，並使用 Ansible 與 Semaphore 處理組態管理與佈建、以 Terraform 執行基礎設施自動化，並以 Jenkins 管理自動化作業與 CI/CD。</p>
+            <h3>讓所有作業都能一致重複。</h3>
+            <p>透過指令碼與組態管理工具，我將常見任務整理成可重複執行的標準流程。工作站設定不該依賴「記得上一台改了什麼」，多台主機的例行維護也是如此。</p>
+            <p>Semaphore 提供自動化任務的操作介面，Jenkins 則負責作業排程與開發相關流程。我讓這些工具與指令碼各司其職，而非寄望單一工具解決所有管理需求。</p>
+            <h3>Atomator 的起點</h3>
+            <p>Atomator 最初是針對這套工作站環境所寫的內部 Bash 指令碼，後來發展成公開的 Linux 管理專案與 Android 輔助應用程式，將主機與群組選取、SSH 連線與維護控制帶到手機上。</p>
+            <p>在 Sweet 期間我也使用 Laravel 開發 PHP 應用程式。開發、自動化與基礎設施支援在這份工作中彼此緊密結合，而非拆成互不相關的部門來回交接。</p>
+          </section>
+
+          <section id="monitoring" class="tech-section">
+            <div class="tech-eyebrow">05. 監控與故障排除</div>
+            <h2>我必須第一時間判斷是單台電腦異常還是整個辦公室斷線。</h2>
+            <p>我部署 Zabbix 進行基礎設施監控與工作站代理程式回報。監控系統搭配使用者回報與設備紀錄，讓我能從多個角度快速釐清狀況。</p>
+            <p>快速指南明確區分「單台電腦異常」與「多台電腦同時異常」。若有多人同時失去同一項功能，我需要及早掌握。回報範本會詢問約略受影響人數與所在區域。</p>
+            <p>對於單台電腦報修，指南會要求提供電腦編號、座位、問題描述以及已嘗試過的檢查項目，將使用者回報與背後的工作站及基礎設施快速對應起來。</p>
+            <h3>監控與支援處置密不可分。</h3>
+            <p>單看監控畫面並不等於完成工作。我仍須判斷告警對使用者的實際影響，並決定該從端點電腦、網路連線、內部服務還是上游供應商著手。</p>
+            <p>我也撰寫監控與 IT 政策文件，將預期的處理流程與使用規範清楚寫下，讓技術架構與團隊使用習慣能同步遵循。</p>
+          </section>
+
+          <section id="access" class="tech-section">
+            <div class="tech-eyebrow">06. 入職與離職流程</div>
+            <h2>每個帳號都有明確的開通起點與停用終點。</h2>
+            <p>我依據新人的到職日整理入職步驟，涵蓋所需的業務工具帳號、對應群組或角色以及即將使用的工作站；需要公司信箱時，Google Workspace 亦納入同一套流程。</p>
+            <p>這套流程將 IT 與團隊及辦公室協調人員串聯起來。新進人員需要的是正確權限與準備就緒的工作站，而不只是在某個系統裡多一筆名字。</p>
+            <h3>離職同樣需要完整檢查表。</h3>
+            <p>離職程序涵蓋移除或停用所有相關系統權限、清查特殊授權與更新紀錄；若帳號資料需要保留或移轉，也會一併納入流程。</p>
+            <p>檢查表最後以驗證與通報收尾：確認權限已妥善處理、文件已更新且相關負責人已收到通知。我希望流程終點清晰明確，而不是假設改完單一帳號就算完成。</p>
+          </section>
+
+          <section id="documentation" class="tech-section">
+            <div class="tech-eyebrow">07. 技術文件與支援</div>
+            <h2>必須讓其他人能夠順利接手。</h2>
+            <p>我撰寫了基礎設施架構圖、服務清單、安裝說明、入離職檢查表、故障排除指南與 IT 政策文件，並同時維護英語與瑞典語使用者指南，確保當地同仁都能實際派上用場。</p>
+            <p>BookStack 存放知識庫，NetBox 存放網路與設備紀錄。兩者資訊類型不同，但共同服務同一個支援目標：識別設備、理解服務並依照正確程序操作。</p>
+            <p>我不希望文件只停留在建置當下的紀錄，它必須能實際支援新人到職、機器故障、權限異動或下一位接手的管理員。</p>
+            <p>我的日常工作也包含供應商與網路業者協調、例行維護、系統修補與技術支援。建置環境與後續維運本就是相連的責任。</p>
+          </section>
+
+          <section id="experiments" class="tech-section">
+            <div class="tech-eyebrow">08. 展開的新探索</div>
+            <h2>能不能更早察覺連線異常？</h2>
+            <p>早在此專案之前，我就對自我修復網路抱有構想。在 Sweet 期間，我開始探索如何運用 AI 協助理解連線問題，並讓電腦提前做好因應。</p>
+            <p>我無法更換所有上游設備，但可以從用戶端電腦與它們存取服務的方式著手。我嘗試在連線不穩時進行 AI 輔助排查，並測試調整用戶端 DNS 設定。</p>
+            <p>這是一個學習探索專案，並非經過驗證的預測系統。它讓我更感興趣如何將現有的監控、指令碼與基礎設施資料結合運用，希望能在員工無法工作前更早介入，而非等問題發生後才被動反應。</p>
+            <p>這份興趣也延續到我後續的軟體專案中。我希望徹底弄清楚自動化動作實際做了什麼、依據哪些資訊，以及在哪些環節仍必須由人類做出決策。</p>
+            <span id="evidence"></span>
+          </section>
+
+          <section id="decisions" class="tech-section space-y-4">
+            <div class="tech-eyebrow">工程決策</div>
+            <h2>為什麼我這樣設計。</h2>
+            <div class="grid md:grid-cols-2 gap-4">
+              <article class="surface-card p-5 space-y-2 border-t-2 border-t-(--teal)">
+                <div class="font-mono text-[10px] uppercase tracking-[0.12em] text-teal">01 // 有限預算虛擬化</div>
+                <h3 class="font-display text-base font-bold text-ink">在既有硬體上運行 Proxmox VE</h3>
+                <p class="text-xs text-muted leading-relaxed"><strong class="text-ink">問題：</strong>需要在不支付商業虛擬化授權費用的情況下建立核心服務。</p>
+                <p class="text-xs text-muted leading-relaxed"><strong class="text-ink">選擇：</strong>將兩台既有主機改裝為宿主機，運行各自隔離的 VM 與 LXC 容器。</p>
+                <p class="text-xs text-muted leading-relaxed"><strong class="text-ink">取捨：</strong>沒有原廠保固或 SAN 叢集，透過清晰文件與操作手冊降低風險。</p>
+              </article>
+
+              <article class="surface-card p-5 space-y-2 border-t-2 border-t-(--teal)">
+                <div class="font-mono text-[10px] uppercase tracking-[0.12em] text-teal">02 // 據點連線</div>
+                <h3 class="font-display text-base font-bold text-ink">WireGuard 互連與華欣容錯移轉</h3>
+                <p class="text-xs text-muted leading-relaxed"><strong class="text-ink">問題：</strong>若曼谷 ISP 斷線，華欣的 16 位同仁可能失去登入與服務存取能力。</p>
+                <p class="text-xs text-muted leading-relaxed"><strong class="text-ink">選擇：</strong>建置 WireGuard 站對站通道，並搭配華欣本地身分驗證複本。</p>
+                <p class="text-xs text-muted leading-relaxed"><strong class="text-ink">取捨：</strong>需額外維護複本同步，但在主連線中斷時立刻展現價值。</p>
+              </article>
+
+              <article class="surface-card p-5 space-y-2 border-t-2 border-t-(--teal)">
+                <div class="font-mono text-[10px] uppercase tracking-[0.12em] text-teal">03 // Linux 身分驗證</div>
+                <h3 class="font-display text-base font-bold text-ink">FreeIPA &amp; SSSD</h3>
+                <p class="text-xs text-muted leading-relaxed"><strong class="text-ink">問題：</strong>需要在不負擔 Windows CAL 授權費用的情況下實現集中式 Linux 登入與 NFS 家目錄。</p>
+                <p class="text-xs text-muted leading-relaxed"><strong class="text-ink">選擇：</strong>部署具備 SSSD 快取機制的 FreeIPA 目錄，並與 Google Workspace 同步流程。</p>
+                <p class="text-xs text-muted leading-relaxed"><strong class="text-ink">取捨：</strong>管理學習曲線較 AD 陡峭，透過雙語 BookStack 指南彌補。</p>
+              </article>
+
+              <article class="surface-card p-5 space-y-2 border-t-2 border-t-(--gold)">
+                <div class="font-mono text-[10px] uppercase tracking-[0.12em] text-gold">04 // 維運可視性</div>
+                <h3 class="font-display text-base font-bold text-ink">Zabbix、NetBox 與 BookStack</h3>
+                <p class="text-xs text-muted leading-relaxed"><strong class="text-ink">問題：</strong>試算表紀錄容易過時，且異常往往要等使用者報修才發現。</p>
+                <p class="text-xs text-muted leading-relaxed"><strong class="text-ink">選擇：</strong>部署 Zabbix 代理程式負責告警、以 NetBox IPAM 作為唯一真實來源，並以 BookStack 維護手冊。</p>
+                <p class="text-xs text-muted leading-relaxed"><strong class="text-ink">取捨：</strong>每次變更後需維持更新紀律；相較使用者報修提早約 50% 偵測異常。</p>
+              </article>
+            </div>
+          </section>
+
+          <p class="source-note">基於保密協議 (NDA)、客戶機密與其他限制，我無法公開所有工作內容。</p>
+
+          <!-- Related Navigation -->
+          <div class="grid sm:grid-cols-2 gap-4 pt-2 no-print"><a href="/zh-hant/infrastructure/" class="surface-card surface-card-interactive p-5 flex flex-col justify-between gap-2"><span class="font-mono text-xs text-muted">返回索引</span> <span class="font-display font-bold text-base text-ink flex items-center gap-2"><span class="font-mono text-accent">←</span><span>企業基礎設施</span></span></a> <a href="/zh-hant/new-wave-infrastructure.html" class="surface-card surface-card-interactive p-5 flex flex-col justify-between gap-2 sm:text-right"><span class="font-mono text-xs text-accent">下一個案例研究</span> <span class="font-display font-bold text-base text-ink flex items-center sm:justify-end gap-2"><span>New Wave 基礎設施與據點 IT</span><span class="font-mono text-accent">→</span></span></a></div>
+      </div>
+    </section>
+    </div>
+  </main>
+
+  <al-site-footer></al-site-footer>
+
+
+</body></html>

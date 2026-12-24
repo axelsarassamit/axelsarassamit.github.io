@@ -1,0 +1,179 @@
+<!DOCTYPE html><html lang="sv" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RideDeck interaktiv enhetsväljare | Axel Loosme</title>
+  <meta name="description" content="Interaktiv förhandsvisning av de tre Android-apparna jag byggt för motorcykel: RideDeck, RideDeck for Yamaha och RideDeck Dash i ljust/mörkt tema och stående/liggande läge.">
+  <meta name="author" content="Rikard Axel Loosme">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#060a12">
+  <link rel="canonical" href="https://axelsarassamit.github.io/ridedeck-gallery.html">
+  <meta property="og:site_name" content="Axel Loosme">
+  <meta property="og:locale" content="sv_SE">
+  <meta property="og:title" content="RideDeck interaktiv enhetsväljare | Axel Loosme">
+  <meta property="og:description" content="Växla direkt mellan RideDeck, RideDeck for Yamaha och RideDeck Dash i mörkt/ljust tema och stående/liggande ramar.">
+  <meta property="og:image" content="https://axelsarassamit.github.io/assets/ridedeck/yamaha-dark-landscape.webp">
+  <meta property="og:url" content="https://axelsarassamit.github.io/ridedeck-gallery.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="RideDeck interaktiv enhetsväljare | Axel Loosme">
+  <meta name="twitter:description" content="Tre Android-appar för motorcykel av Axel Loosme testade i mörkt/ljust tema och stående/liggande orientering.">
+  <meta name="twitter:image" content="https://axelsarassamit.github.io/assets/ridedeck/yamaha-dark-landscape.webp">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "RideDeck Suite (RideDeck, RideDeck for Yamaha, RideDeck Dash)",
+    "applicationCategory": "NavigationApplication",
+    "operatingSystem": "Android",
+    "url": "https://axelsarassamit.github.io/ridedeck-gallery.html",
+    "description": "Android motorcycle dashboard suite built by Rikard Axel Loosme with BLE and Y-Connect HCI telemetry research.",
+    "author": {
+      "@type": "Person",
+      "name": "Rikard Axel Loosme",
+      "url": "https://axelsarassamit.github.io/"
+    }
+  }
+  </script>
+  <script>
+    try { if (localStorage.getItem('axel_chassis_theme') === 'light') document.documentElement.classList.add('light'); } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="/assets/app.css?v=20261224c">
+  <script type="module" src="/assets/js/nav.js?v=20261224c"></script>
+
+  <!-- i18n-hreflang-start -->
+  <link rel="alternate" hreflang="en" href="https://axelsarassamit.github.io/ridedeck-gallery.html" />
+  <link rel="alternate" hreflang="sv" href="https://axelsarassamit.github.io/sv/ridedeck-gallery.html" />
+  <link rel="alternate" hreflang="th" href="https://axelsarassamit.github.io/th/ridedeck-gallery.html" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://axelsarassamit.github.io/zh-hans/ridedeck-gallery.html" />
+  <link rel="alternate" hreflang="zh-Hant" href="https://axelsarassamit.github.io/zh-hant/ridedeck-gallery.html" />
+  <link rel="alternate" hreflang="x-default" href="https://axelsarassamit.github.io/ridedeck-gallery.html" />
+  <!-- i18n-hreflang-end -->
+</head>
+<body>
+  <a class="skip-link" href="#main">Hoppa till innehållet</a>
+  <al-site-header></al-site-header>
+
+  <main id="main" class="cad-page">
+    <div class="cad-frame px-4 sm:px-8 lg:px-10 pb-12 pt-10 sm:pt-14 space-y-12">
+    <header class="space-y-4 max-w-3xl">
+      <div class="flex items-center gap-2 text-xs font-mono text-muted"><a href="/sv/lab/" class="text-accent hover:underline">Open source-labb</a> <span aria-hidden="true">/</span> <span>RideDeck enhetsväljare</span></div>
+      <h1 class="text-3xl sm:text-5xl font-bold text-ink leading-[1.08]">RideDeck interaktiv förhandsvisning</h1>
+      <p class="text-base text-muted leading-relaxed">Tre separata Android-appar (RideDeck, RideDeck for Yamaha och RideDeck Dash) testade i mörkt/ljust tema och stående/liggande layout. Växla utgåva, tema, orientering och skärm direkt i enhetsramen nedan.</p>
+      <div class="flex flex-wrap items-center gap-2.5 pt-1 text-xs font-mono text-muted"><span>3 Android-appar</span> <span aria-hidden="true">·</span> <span>33 WebP-bilder</span> <span aria-hidden="true">·</span> <span>75+ automatiserade tester</span> <span aria-hidden="true">·</span> <span>BLE- och Y-Connect HCI-research</span></div>
+    </header>
+
+    <!-- Live Interactive Phone-Frame Switcher -->
+    <section class="surface-card p-6 sm:p-8">
+      <div id="ridedeckSwitcher"></div>
+    </section>
+
+    <!-- Scope Note -->
+    <section class="status-callout"><strong>Testomfattning och exempeldata</strong> Bilderna kommer direkt från installerade byggen för att verifiera reglage, inställningar och layout i stående, liggande, ljust och mörkt läge. Trafikscener, telemetri, samtal, mejl och kartor använder exempeldata. Motorcykelns displayhårdvara, samtalsljud i realtid, GPS-precision och lång inspelning med släckt skärm verifieras separat.</section>
+
+    <!-- Collapsible Full 33-Screen Reference Index -->
+    <section class="space-y-6">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div class="space-y-1">
+          <p class="font-mono text-xs text-accent">Komplett bildarkiv</p>
+          <h2 class="text-2xl font-bold text-ink">Alla 33 skärmdumpar från installerade appar</h2>
+          <p class="text-sm text-muted">Klicka på valfri bild för att se den i full upplösning.</p>
+        </div>
+        <div id="archiveFilter" class="segmented-bar" role="group" aria-label="Filtrera arkivet efter utgåva">
+          <button type="button" data-ed="all" aria-pressed="true" class="seg-btn cursor-pointer">Alla (33)</button>
+          <button type="button" data-ed="standard" aria-pressed="false" class="seg-btn cursor-pointer">Standard (6)</button>
+          <button type="button" data-ed="yamaha" aria-pressed="false" class="seg-btn cursor-pointer">Yamaha (13)</button>
+          <button type="button" data-ed="dash" aria-pressed="false" class="seg-btn cursor-pointer">Dash (14)</button>
+        </div>
+      </div>
+
+      <div id="archiveGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <div class="grid sm:grid-cols-2 gap-4 pt-2 no-print"><a href="/sv/lab/" class="surface-card surface-card-interactive p-5 flex flex-col justify-between gap-2"><span class="font-mono text-xs text-muted">Tillbaka till Lab</span> <span class="font-display font-bold text-base text-ink">← Open source och fältverktyg</span></a> <a href="/sv/engineering/" class="surface-card surface-card-interactive p-5 flex flex-col justify-between gap-2 sm:text-right"><span class="font-mono text-xs text-accent">Nästa sektion</span> <span class="font-display font-bold text-base text-ink">Produkter och AI-system →</span></a></div>
+    </div>
+  </main>
+
+  <al-site-footer></al-site-footer>
+
+  <script type="module">
+    import { initRideDeckSwitcher } from '/assets/js/ridedeck-switcher.js';
+    import { openLightbox } from '/assets/js/lightbox.js';
+
+    initRideDeckSwitcher('ridedeckSwitcher');
+
+    const ALL_SHOTS = [
+      { ed: 'standard', cat: 'RideDeck', title: 'Standard Main · Dark Landscape', src: '/assets/ridedeck/standard-dark-landscape.webp' },
+      { ed: 'standard', cat: 'RideDeck', title: 'Standard Main · Dark Portrait', src: '/assets/ridedeck/standard-dark-portrait.webp' },
+      { ed: 'standard', cat: 'RideDeck', title: 'Standard Main · Light Landscape', src: '/assets/ridedeck/standard-light-landscape.webp' },
+      { ed: 'standard', cat: 'RideDeck', title: 'Standard Main · Light Portrait', src: '/assets/ridedeck/standard-light-portrait.webp' },
+      { ed: 'standard', cat: 'RideDeck', title: 'Standard Appearance · Dark', src: '/assets/ridedeck/standard-appearance-dark-portrait.webp' },
+      { ed: 'standard', cat: 'RideDeck', title: 'Standard Setup · Dark', src: '/assets/ridedeck/standard-setup-dark-portrait.webp' },
+      { ed: 'yamaha', cat: 'Yamaha Edition', title: 'Yamaha Main · Dark Landscape', src: '/assets/ridedeck/yamaha-dark-landscape.webp' },
+      { ed: 'yamaha', cat: 'Yamaha Edition', title: 'Yamaha Main · Dark Portrait', src: '/assets/ridedeck/yamaha-dark-portrait.webp' },
+      { ed: 'yamaha', cat: 'Yamaha Edition', title: 'Yamaha Main · Light Landscape', src: '/assets/ridedeck/yamaha-light-landscape.webp' },
+      { ed: 'yamaha', cat: 'Yamaha Edition', title: 'Yamaha Main · Light Portrait', src: '/assets/ridedeck/yamaha-light-portrait.webp' },
+      { ed: 'yamaha', cat: 'Yamaha Edition', title: 'Bike Display Route Preview', src: '/assets/ridedeck/yamaha-bike-preview-demo.webp' },
+      { ed: 'yamaha', cat: 'Yamaha Edition', title: 'Fixed Turn Guidance · Portrait', src: '/assets/ridedeck/yamaha-fixed-guidance-dark-portrait.webp' },
+      { ed: 'yamaha', cat: 'Yamaha Edition', title: 'Fixed Turn Guidance · Landscape', src: '/assets/ridedeck/yamaha-fixed-guidance-dark-landscape-detail.webp' },
+      { ed: 'yamaha', cat: 'Yamaha Edition', title: 'Landscape Music Panel Demo', src: '/assets/ridedeck/yamaha-dark-landscape-music-demo.webp' },
+      { ed: 'yamaha', cat: 'Yamaha Edition', title: 'Incoming Call Presentation', src: '/assets/ridedeck/yamaha-call-demo-dark-portrait.webp' },
+      { ed: 'yamaha', cat: 'Yamaha Edition', title: 'Read-Only Email Reader', src: '/assets/ridedeck/yamaha-email-demo-dark-portrait.webp' },
+      { ed: 'yamaha', cat: 'Yamaha Edition', title: 'Flattened Bike & Map Settings', src: '/assets/ridedeck/yamaha-flat-map-settings-dark-portrait.webp' },
+      { ed: 'yamaha', cat: 'Yamaha Edition', title: 'Yamaha Common Setup', src: '/assets/ridedeck/yamaha-setup-dark-portrait.webp' },
+      { ed: 'yamaha', cat: 'Yamaha Edition', title: 'Yamaha-Specific Settings Tab', src: '/assets/ridedeck/yamaha-specific-settings-dark-portrait.webp' },
+      { ed: 'dash', cat: 'RideDeck Dash', title: 'Dash Camera · Dark Landscape', src: '/assets/ridedeck/dash-dark-landscape.webp' },
+      { ed: 'dash', cat: 'RideDeck Dash', title: 'Dash Camera · Dark Portrait', src: '/assets/ridedeck/dash-dark-portrait.webp' },
+      { ed: 'dash', cat: 'RideDeck Dash', title: 'Dash Camera · Light Landscape', src: '/assets/ridedeck/dash-light-landscape.webp' },
+      { ed: 'dash', cat: 'RideDeck Dash', title: 'Dash Camera · Light Portrait', src: '/assets/ridedeck/dash-light-portrait.webp' },
+      { ed: 'dash', cat: 'RideDeck Dash', title: 'Video Editor · Dark Landscape', src: '/assets/ridedeck/dash-editor-dark-landscape.webp' },
+      { ed: 'dash', cat: 'RideDeck Dash', title: 'Video Editor · Dark Portrait', src: '/assets/ridedeck/dash-editor-dark-portrait.webp' },
+      { ed: 'dash', cat: 'RideDeck Dash', title: 'Video Editor · Light Landscape', src: '/assets/ridedeck/dash-editor-light-landscape.webp' },
+      { ed: 'dash', cat: 'RideDeck Dash', title: 'Video Editor · Light Portrait', src: '/assets/ridedeck/dash-editor-light-portrait.webp' },
+      { ed: 'dash', cat: 'RideDeck Dash', title: 'Saved Clips · Dark', src: '/assets/ridedeck/dash-recordings-dark-portrait.webp' },
+      { ed: 'dash', cat: 'RideDeck Dash', title: 'Saved Clips · Light', src: '/assets/ridedeck/dash-recordings-light-portrait.webp' },
+      { ed: 'dash', cat: 'RideDeck Dash', title: 'Dash Appearance · Dark', src: '/assets/ridedeck/dash-appearance-dark-portrait.webp' },
+      { ed: 'dash', cat: 'RideDeck Dash', title: 'Dash Appearance · Light', src: '/assets/ridedeck/dash-appearance-light-portrait.webp' },
+      { ed: 'dash', cat: 'RideDeck Dash', title: 'Dash Setup · Dark', src: '/assets/ridedeck/dash-setup-dark-portrait.webp' },
+      { ed: 'dash', cat: 'RideDeck Dash', title: 'Dash Setup · Light', src: '/assets/ridedeck/dash-setup-light-portrait.webp' }
+    ];
+
+    let activeEd = 'all';
+    const grid = document.getElementById('archiveGrid');
+    const btns = document.querySelectorAll('#archiveFilter [data-ed]');
+
+    function renderArchive() {
+      const list = activeEd === 'all' ? ALL_SHOTS : ALL_SHOTS.filter((s) => s.ed === activeEd);
+      grid.innerHTML = list
+        .map(
+          (item, idx) => `
+          <button type="button" data-idx="${idx}" class="surface-card surface-card-interactive overflow-hidden text-left flex flex-col cursor-pointer">
+            <div class="aspect-[16/10] bg-slate-950 flex items-center justify-center p-3 border-b border-line">
+              <img src="${item.src}" alt="${item.title}" loading="lazy" referrerPolicy="no-referrer" class="max-h-full max-w-full object-contain" />
+            </div>
+            <div class="px-4 py-3 flex items-center justify-between gap-2">
+              <span class="text-xs font-medium text-ink truncate">${item.title}</span>
+              <span class="font-mono text-[11px] text-dim shrink-0">${item.cat}</span>
+            </div>
+          </button>`
+        )
+        .join('');
+
+      grid.querySelectorAll('[data-idx]').forEach((b) =>
+        b.addEventListener('click', () => openLightbox(list, Number(b.dataset.idx)))
+      );
+    }
+
+    btns.forEach((btn) =>
+      btn.addEventListener('click', () => {
+        activeEd = btn.dataset.ed;
+        btns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        renderArchive();
+      })
+    );
+
+    renderArchive();
+  </script>
+
+
+</body></html>

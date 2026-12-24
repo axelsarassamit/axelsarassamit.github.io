@@ -1,0 +1,408 @@
+<!DOCTYPE html><html lang="zh-Hans" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PathMove：公众与合作伙伴流动服务平台端 | Axel Loosme</title>
+  <meta name="description" content="PathMove（PathOne Technologies）是 PathMove &amp; PathOps 统一平台的外部流动服务界面：提供泰国签证路径对比、多步 PathFinder 资格评估流程、结构化签证资料库、Google Maps 认证合作伙伴目录，以及隔离的申请人、代理机构与创作者门户。">
+  <meta name="author" content="Rikard Axel Loosme">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://axelsarassamit.github.io/pathmove/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Axel Loosme">
+  <meta property="og:url" content="https://axelsarassamit.github.io/pathmove/">
+  <meta property="og:title" content="PathMove：公众与合作伙伴流动服务平台端 | Axel Loosme">
+  <meta property="og:description" content="泰国签证路径对比、多步 PathFinder 资格评估向导、结构化签证资料库、Google Maps 认证代理目录与隔离门户，已在本地通过 29 个自动化测试套件（232 项测试）。">
+  <meta property="og:image" content="https://axelsarassamit.github.io/assets/engineering/pathmove-home.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="PathMove：公众与合作伙伴流动服务平台端 | Axel Loosme">
+  <meta name="twitter:description" content="PathOne Technologies 旗下 PathMove &amp; PathOps 的公众与合作伙伴流动服务界面（本地/模拟器开发环境中通过 29 个自动化测试套件 / 232 项测试）。">
+  <meta name="twitter:image" content="https://axelsarassamit.github.io/assets/engineering/pathmove-home.webp">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "PathMove (PathOne Technologies)",
+    "url": "https://axelsarassamit.github.io/pathmove/",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web",
+    "description": "Public and partner surface of the unified PathMove & PathOps platform built in React 19, TypeScript, Vite, Tailwind CSS, Express, and Firebase. Includes Thailand visa pathway comparison, interactive PathFinder eligibility wizard, structured visa library, verified agency directory with Google Maps, and isolated applicant, verified agency, and external creator portals. Verified locally across 29 automated test suites (232 passing tests) with no production deployment yet.",
+    "author": {
+      "@type": "Person",
+      "name": "Rikard Axel Loosme",
+      "alternateName": "Axel Loosme",
+      "url": "https://axelsarassamit.github.io/"
+    }
+  }
+  </script>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <script>
+    try { if (localStorage.getItem('axel_chassis_theme') === 'light') document.documentElement.classList.add('light'); } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="/assets/app.css?v=20261224c">
+  <script type="module" src="/assets/js/nav.js?v=20261224c"></script>
+
+  <!-- i18n-hreflang-start -->
+  <link rel="alternate" hreflang="en" href="https://axelsarassamit.github.io/pathmove/" />
+  <link rel="alternate" hreflang="sv" href="https://axelsarassamit.github.io/sv/pathmove/" />
+  <link rel="alternate" hreflang="th" href="https://axelsarassamit.github.io/th/pathmove/" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://axelsarassamit.github.io/zh-hans/pathmove/" />
+  <link rel="alternate" hreflang="zh-Hant" href="https://axelsarassamit.github.io/zh-hant/pathmove/" />
+  <link rel="alternate" hreflang="x-default" href="https://axelsarassamit.github.io/pathmove/" />
+  <!-- i18n-hreflang-end -->
+</head>
+<body>
+  <a class="skip-link" href="#main">跳至正文</a>
+  <al-site-header></al-site-header>
+
+  <main id="main" class="cad-page">
+    <div class="cad-frame">
+      <!-- HERO // PATHMOVE PUBLIC & PARTNER SURFACE -->
+      <section class="relative overflow-hidden bg-[#060a12] text-[#f5f2eb] cad-corners">
+        <al-hero-canvas class="absolute inset-0 pointer-events-none opacity-75"></al-hero-canvas>
+        <div class="relative z-10 px-4 sm:px-10 lg:px-14 py-10 sm:py-16 space-y-8">
+          <div class="flex flex-wrap items-center justify-between gap-3 font-mono text-xs text-[#9aa7b8]">
+            <div class="flex items-center gap-2"><a href="/zh-hans/" class="text-[#5faab5] hover:underline">总览</a> <span aria-hidden="true">/</span> <a href="/zh-hans/engineering/" class="text-[#5faab5] hover:underline">工程与 AI</a> <span aria-hidden="true">/</span> <span class="text-[#f5f2eb]">PathMove</span></div>
+            <span class="inline-flex items-center gap-2 px-2.5 py-1 bg-[#0b1220] border border-[#5faab5]/35 text-[10px] uppercase tracking-[0.14em] text-[#dfb044]">
+              <span class="status-dot"></span>
+              <span>本地 / 模拟器开发 // PATHONE TECHNOLOGIES</span>
+            </span>
+          </div>
+
+          <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+            <div class="lg:col-span-7 space-y-6">
+              <div class="product-logo-frame !mt-0 !mb-5">
+                <img src="/assets/brands/pathmove-official.png" alt="PathOne Technologies 旗下 PathMove" width="240" height="80" class="!h-9 w-auto">
+              </div>
+
+              <h1 class="font-display text-3xl sm:text-5xl lg:text-[54px] font-bold leading-[1.04] tracking-[-0.03em] text-[#f5f2eb]">泰国流动与签证门户，<br> <span class="text-[#5faab5]">构建于同一套双端统一平台内。</span></h1>
+
+              <p class="text-sm sm:text-base text-[#9aa7b8] leading-relaxed max-w-2xl">国际申请人和搬迁代理机构在办理泰国签证时，常面临资格规则零散、政策更新频繁、人工核查材料繁琐与沟通渠道分散等问题。PathMove 是 <strong class="text-[#f5f2eb]">PathMove &amp; PathOps</strong>（PathOne Technologies）的外部 Web 界面，构建于统一的 React 19、TypeScript、Vite、Tailwind CSS、Express 与 Firebase 代码库。</p>
+
+              <div class="flex flex-wrap items-center gap-3 pt-1"><a href="/zh-hans/pathops/" class="btn-red font-mono text-xs uppercase tracking-wider"><span>查看 PathOps 控制台</span> <span aria-hidden="true">→</span></a> <a href="/zh-hans/product-engineering.html#pathmove-engineering" class="px-4 py-3 border border-white/20 bg-[#0b1220] hover:border-[#5faab5] text-[#f5f2eb] font-mono text-xs uppercase tracking-wider transition"><span>架构总览</span></a> <a href="/zh-hans/engineering/" class="px-4 py-3 border border-white/15 bg-transparent hover:border-[#dfb044] text-[#9aa7b8] hover:text-[#f5f2eb] font-mono text-xs uppercase tracking-wider transition"><span>全部产品</span></a></div>
+
+              <div class="border border-white/12 bg-[#0b1220]/85 px-4 py-3 font-mono text-[11px] text-[#9aa7b8] leading-relaxed"><span class="text-[#dfb044]">当前状态：</span>已在本地通过 29 个自动化测试套件（单元测试、Firestore Rules 模拟器及鉴权 API 模拟器，共 232 项通过），并通过严格的 TypeScript 与安全规则检查。目前处于本地/模拟器开发阶段，尚未部署生产环境。</div>
+            </div>
+
+            <!-- Interactive Capture Stage (Local Development Captures) -->
+            <div class="lg:col-span-5 space-y-3">
+              <div class="border border-[#5faab5]/35 bg-[#070d17] overflow-hidden">
+                <div class="px-3.5 py-2.5 border-b border-white/10 bg-[#0b1220] flex flex-wrap items-center justify-between gap-2">
+                  <span id="pmShotBadge" class="font-mono text-[10px] uppercase tracking-[0.14em] text-[#5faab5]">截图 01 // 公开首页</span>
+                  <div class="inline-flex border border-white/15 bg-[#060a12]" role="group" aria-label="切换 PathMove 截图">
+                    <button type="button" data-pm-shot="home" aria-pressed="true" class="px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider bg-[#e11d24] text-white cursor-pointer transition">首页</button>
+                    <button type="button" data-pm-shot="intake" aria-pressed="false" class="px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-[#9aa7b8] hover:text-white cursor-pointer transition">PathFinder</button>
+                  </div>
+                </div>
+                <button type="button" id="pmShotZoom" data-zoom-src="/assets/engineering/pathmove-home.webp" data-zoom-title="PathMove：本地开发首页截图" data-zoom-caption="来自本地模拟器开发的 PathMove 公开端截图，展示泰国签证路径对比与引导式评估。" class="w-full aspect-[16/11] bg-[#04070d] p-2.5 flex items-center justify-center cursor-zoom-in">
+                  <img id="pmShotImg" src="/assets/engineering/pathmove-home.webp" alt="本地开发环境的 PathMove 首页界面截图" class="max-w-full max-h-full w-auto h-auto object-contain rounded-[2px]">
+                </button>
+                <div class="px-3.5 py-2.5 border-t border-white/10 bg-[#0b1220] flex items-center justify-between gap-3"><span id="pmShotCaption" class="font-mono text-[10px] text-[#9aa7b8] truncate">本地模拟器截图 · 点击图片放大查看</span> <span class="font-mono text-[10px] text-[#dfb044] shrink-0">放大 +</span></div>
+              </div>
+              <p class="font-mono text-[10px] text-[#67778c] leading-relaxed">本地模拟器合成截图。当前刻意保持在零成本本地/模拟器开发阶段，尚未部署至生产环境。</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4-Column Operational Telemetry Strip -->
+        <div class="relative z-10 border-t border-white/12 bg-white/12 grid grid-cols-2 lg:grid-cols-4 gap-px">
+          <div class="bg-[#0b1220] px-4 sm:px-6 py-4 space-y-1">
+            <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-[#5faab5]">统一代码库</div>
+            <div class="font-display font-bold text-base sm:text-lg text-[#f5f2eb]">React 19 · TS · Express</div>
+            <div class="text-xs text-[#9aa7b8]">Vite、Tailwind CSS 4 与 Firebase</div>
+          </div>
+          <div class="bg-[#0b1220] px-4 sm:px-6 py-4 space-y-1">
+            <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-[#5faab5]">合作伙伴发现</div>
+            <div class="font-display font-bold text-base sm:text-lg text-[#f5f2eb]">Google Maps 目录</div>
+            <div class="text-xs text-[#9aa7b8]">认证代理合作伙伴地图展示</div>
+          </div>
+          <div class="bg-[#0b1220] px-4 sm:px-6 py-4 space-y-1">
+            <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-[#dfb044]">外部入口</div>
+            <div class="font-display font-bold text-base sm:text-lg text-[#f5f2eb]">4 个隔离门户</div>
+            <div class="text-xs text-[#9aa7b8]">公众、申请人、代理、创作者</div>
+          </div>
+          <div class="bg-[#0b1220] px-4 sm:px-6 py-4 space-y-1">
+            <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-[#ff3b42]">回归验证</div>
+            <div class="font-display font-bold text-base sm:text-lg text-[#f5f2eb]">232 项测试通过</div>
+            <div class="text-xs text-[#9aa7b8]">29 个单元、Rules 与 API 模拟器套件</div>
+          </div>
+        </div>
+      </section>
+
+      <al-cad-ruler code="PM-01" label="PATHMOVE // PUBLIC GUIDANCE, PATHFINDER &amp; ISOLATED PORTALS" coords="VISA LIBRARY · PATHFINDER · PARTNER MAP · 4 PORTALS"></al-cad-ruler>
+
+      <!-- 01 // CORE PUBLIC & PARTNER CAPABILITIES -->
+      <section class="cad-rule px-4 sm:px-10 lg:px-12 py-12 sm:py-16 space-y-10 bg-canvas">
+        <div class="grid lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-5 space-y-4">
+            <span class="eyebrow-box">01 // 公众与合作伙伴端</span>
+            <h2 class="font-display text-2xl sm:text-4xl font-bold text-ink leading-[1.08] tracking-tight">结构化泰国签证指引与认证合作伙伴协作。</h2>
+            <p class="text-sm sm:text-base text-muted leading-relaxed">PathMove 汇聚了泰国签证路径对比、登录后自动保留草稿的多步 PathFinder 资格评估、已发布的签证资料库与政策动态资讯站，以及基于 Google Maps 呈现的认证代理目录。</p>
+            <div class="status-callout"><strong>零成本开发模式</strong> PathMove 与 PathOps 均使用 Vitest、Supertest 及 Firebase Auth + Firestore Emulator Suite 在本地开发和验证，尚未启用生产部署。</div>
+          </div>
+
+          <div class="lg:col-span-7 space-y-4">
+            <div class="grid sm:grid-cols-2 gap-px bg-(--line) border border-line">
+              <div class="bg-surface p-5 space-y-2.5">
+                <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-teal">能力 01</div>
+                <h3 class="font-display font-bold text-lg text-ink">签证路径对比与资料库</h3>
+                <p class="text-xs text-muted leading-relaxed">已发布的泰国签证路径目录、横向路径对比，以及来自审核后内部目录的结构化政策动态更新。</p>
+              </div>
+              <div class="bg-surface p-5 space-y-2.5">
+                <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-gold">能力 02</div>
+                <h3 class="font-display font-bold text-lg text-ink">多步 PathFinder 向导</h3>
+                <p class="text-xs text-muted leading-relaxed">分步缩小签证范围的交互式资格评估，并在用户登录进入申请人门户时完整保留评估草稿。</p>
+              </div>
+              <div class="bg-surface p-5 space-y-2.5">
+                <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-red-brand">能力 03</div>
+                <h3 class="font-display font-bold text-lg text-ink">认证合作伙伴地图</h3>
+                <p class="text-xs text-muted leading-relaxed">集成 Google Maps 的认证搬迁与签证代理目录，让申请人按地理位置浏览经核验的合作伙伴资料。</p>
+              </div>
+              <div class="bg-surface p-5 space-y-2.5">
+                <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-teal">能力 04</div>
+                <h3 class="font-display font-bold text-lg text-ink">人机协同助手</h3>
+                <p class="text-xs text-muted leading-relaxed">严格基于已发布目录数据的服务端 Gemini 助手，支持访客引导、材料缺失检查、工单起草与认证代理协作副驾驶。</p>
+              </div>
+            </div>
+
+            <!-- 4 Isolated Portals -->
+            <div class="border border-line bg-surface p-5 sm:p-6 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2"><span class="font-mono text-[11px] uppercase tracking-[0.14em] text-teal">四个隔离的外部入口</span> <span class="font-mono text-[10px] text-dim">内部员工隔离在 PathOps 中</span></div>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+                <div class="border border-line bg-canvas p-3 space-y-1">
+                  <div class="font-display font-bold text-ink">公开指引</div>
+                  <div class="text-muted leading-snug">PathFinder 向导、签证资料库、政策资讯与 Google Maps 目录</div>
+                </div>
+                <div class="border border-line bg-canvas p-3 space-y-1">
+                  <div class="font-display font-bold text-ink">申请人门户</div>
+                  <div class="text-muted leading-snug">私密联系方式、办理案件、清单与材料缺失核查</div>
+                </div>
+                <div class="border border-line bg-canvas p-3 space-y-1">
+                  <div class="font-display font-bold text-ink">认证代理机构</div>
+                  <div class="text-muted leading-snug">入驻审核闸门、合作伙伴主页、咨询收件箱与代理 AI 助手</div>
+                </div>
+                <div class="border border-line bg-canvas p-3 space-y-1">
+                  <div class="font-display font-bold text-ink">创作者与达人</div>
+                  <div class="text-muted leading-snug">自助入驻、推荐码、汇总转化统计与结算状态</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="cad-hatch"></div>
+
+      <!-- 02 // SECURITY, GOVERNANCE & HUMAN-IN-THE-LOOP AI -->
+      <section class="cad-rule px-4 sm:px-10 lg:px-12 py-12 sm:py-16 space-y-8 bg-surface/50">
+        <div class="space-y-2.5 max-w-3xl">
+          <span class="eyebrow-box">02 // 域隔离与受控 AI</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-ink tracking-tight">严格的身份分离，零生产自主执行。</h2>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6">
+          <article class="surface-card p-6 border-t-2 border-t-(--teal) space-y-3">
+            <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-teal">多域隔离</div>
+            <h3 class="font-display font-bold text-lg text-ink">外部与内部的硬边界</h3>
+            <p class="text-sm text-muted leading-relaxed">公开访客、已验证申请人、认证代理伙伴、外部创作者/达人与 18 个标准内部员工角色在服务端权威 API 和数据库安全规则双层隔离。外部账号被禁止访问内部员工操作及其他用户的个人敏感信息。</p>
+          </article>
+
+          <article class="surface-card p-6 border-t-2 border-t-(--gold) space-y-3">
+            <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-gold">事务一致性</div>
+            <h3 class="font-display font-bold text-lg text-ink">经财务核验的推荐转化</h3>
+            <p class="text-sm text-muted leading-relaxed">创作者推荐转化通过事务方式与权威财务应收账款（AR）发票比对核验，配备订单级防重锁及仅限财务的结算审批，杜绝客户端伪造转化数据。</p>
+          </article>
+
+          <article class="surface-card p-6 border-t-2 border-t-(--red) space-y-3">
+            <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-red-brand">应用 AI 护栏</div>
+            <h3 class="font-display font-bold text-lg text-ink">服务端受控 Gemini</h3>
+            <p class="text-sm text-muted leading-relaxed">所有 Gemini 助手严格在后端服务器执行，配备 6 级权限分类、全局与分界面紧急停止开关、可配置预算上限、分布式访客限流，以及零生产自主执行。</p>
+          </article>
+        </div>
+      </section>
+
+      <al-cad-ruler code="PM-02" label="INTERACTIVE DOMAIN EXPLORER &amp; EMULATOR VERIFICATION" coords="29 AUTOMATED SUITES // 232 PASSING TESTS"></al-cad-ruler>
+
+      <!-- 03 // INTERACTIVE SURFACE & DOMAIN ISOLATION EXPLORER -->
+      <section class="cad-rule px-4 sm:px-10 lg:px-12 py-12 sm:py-16 space-y-8 bg-canvas">
+        <div class="space-y-2.5 max-w-3xl">
+          <span class="eyebrow-box">03 // 外部入口浏览器</span>
+          <h2 class="font-display text-2xl sm:text-4xl font-bold text-ink tracking-tight">一套统一代码库，五个严格界定范围的应用端。</h2>
+          <p class="text-sm sm:text-base text-muted leading-relaxed">查看 PathMove 的每个外部入口如何将其工作流与内部 PathOps 员工部门及其他外部账号彻底隔离。</p>
+        </div>
+
+        <div class="border border-line bg-surface">
+          <div class="px-4 sm:px-6 py-4 border-b border-line flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-teal">公众与合作伙伴域边界</div>
+              <div class="font-display font-bold text-base text-ink">选择一个外部入口以查看作用域</div>
+            </div>
+            <div class="segmented-bar" id="pmDomainTabs" role="group" aria-label="PathMove 外部入口">
+              <button type="button" class="seg-btn" data-pm-domain="public" aria-pressed="true">公开访客</button>
+              <button type="button" class="seg-btn" data-pm-domain="applicants" aria-pressed="false">申请人</button>
+              <button type="button" class="seg-btn" data-pm-domain="agencies" aria-pressed="false">认证代理机构</button>
+              <button type="button" class="seg-btn" data-pm-domain="creators" aria-pressed="false">创作者</button>
+            </div>
+          </div>
+
+          <div class="grid lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-(--line)">
+            <div class="lg:col-span-7 p-5 sm:p-6 space-y-3">
+              <div class="flex items-center gap-2.5"><span id="pmDomainTag" class="px-2 py-0.5 bg-[#5faab5]/20 border border-[#5faab5]/40 font-mono text-[10px] uppercase tracking-wider text-teal">入口 01：公开访客</span> <span id="pmDomainScope" class="font-mono text-[11px] text-dim">PATHMOVE 公开指引</span></div>
+              <h3 id="pmDomainTitle" class="font-display font-bold text-xl text-ink">PathFinder、签证资料库、政策资讯与合作伙伴地图</h3>
+              <p id="pmDomainDesc" class="text-sm text-muted leading-relaxed">公开访客可浏览泰国签证路径、完成登录后保留草稿的多步 PathFinder 评估、阅读已发布的政策更新，并在 Google Maps 目录中查找经过审核的代理机构，同时使用带限流保护的访客 AI 助手。</p>
+            </div>
+            <div class="lg:col-span-5 bg-[#060a12] p-5 sm:p-6 font-mono text-xs text-[#f5f2eb] space-y-2.5">
+              <div class="text-[10px] uppercase tracking-[0.14em] text-[#dfb044]">边界摘要</div>
+              <ul id="pmDomainPoints" class="space-y-2 text-[#9aa7b8] leading-relaxed">
+                <li class="flex items-start gap-2"><span class="text-[#5faab5]">+</span><span>已发布的签证资料库、政策资讯与 PathFinder 资格评估流程</span></li>
+                <li class="flex items-start gap-2"><span class="text-[#5faab5]">+</span><span>Google Maps 认证合作伙伴目录与基于目录数据的访客助手</span></li>
+                <li class="flex items-start gap-2"><span class="text-[#ff3b42]">×</span><span>无法访问申请人个人敏感信息、代理门户或 PathOps 员工工作区</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Verification Summary & Cross-Navigation -->
+        <div class="border border-line bg-surface p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="space-y-1">
+            <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-gold">本地与模拟器回归验证</div>
+            <p class="text-sm text-muted leading-relaxed max-w-3xl">已在本地通过 <strong class="text-ink">29 个自动化测试套件（单元测试、Firestore Rules 模拟器与鉴权 API 模拟器，共 232 项通过）</strong>，并通过严格的 TypeScript 与安全规则检查。目前处于本地/模拟器开发阶段，尚未部署生产环境。</p>
+          </div>
+          <a href="/zh-hans/pathops/" class="btn-ghost text-xs font-mono uppercase tracking-wider shrink-0">查看 PathOps →</a>
+        </div>
+
+        <div class="grid sm:grid-cols-3 gap-4 pt-2"><a href="/zh-hans/pathops/" class="surface-card surface-card-interactive p-5 sm:p-6 flex flex-col justify-between gap-2"><span class="font-mono text-[11px] uppercase tracking-[0.14em] text-red-brand">内部运营控制台</span> <span class="font-display font-bold text-lg text-ink flex items-center justify-between gap-2"><span>浏览 PathOps</span> <span class="font-mono text-teal">→</span></span></a> <a href="/zh-hans/pathassure/" class="surface-card surface-card-interactive p-5 sm:p-6 flex flex-col justify-between gap-2"><span class="font-mono text-[11px] uppercase tracking-[0.14em] text-teal">运营保障</span> <span class="font-display font-bold text-lg text-ink flex items-center justify-between gap-2"><span>浏览 PathAssure</span> <span class="font-mono text-teal">→</span></span></a> <a href="/zh-hans/product-engineering.html" class="surface-card surface-card-interactive p-5 sm:p-6 flex flex-col justify-between gap-2"><span class="font-mono text-[11px] uppercase tracking-[0.14em] text-gold">平台总览</span> <span class="font-display font-bold text-lg text-ink flex items-center justify-between gap-2"><span>PathOne 架构</span> <span class="font-mono text-teal">→</span></span></a></div>
+      </section>
+    </div>
+  </main>
+
+  <al-site-footer></al-site-footer>
+
+  <script type="module">
+    import { bindZoomTriggers } from '/assets/js/lightbox.js';
+    import '/assets/js/cad-graphics.js?v=20261224c';
+
+    bindZoomTriggers();
+
+    const SHOTS = {
+      home: {
+        badge: 'CAPTURE 01 // PUBLIC HOMEPAGE',
+        src: '/assets/engineering/pathmove-home.webp',
+        title: 'PathMove: Local Development Homepage Capture',
+        caption: 'PathMove public surface capture from local emulator development showing Thailand visa pathway comparison and guided intake.',
+        alt: 'PathMove homepage interface capture from local development',
+      },
+      intake: {
+        badge: 'CAPTURE 02 // PATHFINDER ELIGIBILITY',
+        src: '/assets/engineering/pathmove-intake.webp',
+        title: 'PathMove: Multi-Step PathFinder Capture',
+        caption: 'Local emulator capture of the multi-step PathFinder eligibility flow guiding applicants toward relevant Thailand visa pathways.',
+        alt: 'PathMove PathFinder eligibility interface capture',
+      },
+    };
+
+    const shotButtons = document.querySelectorAll('[data-pm-shot]');
+    const shotImg = document.getElementById('pmShotImg');
+    const shotZoom = document.getElementById('pmShotZoom');
+    const shotBadge = document.getElementById('pmShotBadge');
+    const shotCaption = document.getElementById('pmShotCaption');
+
+    shotButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.pmShot;
+        const item = SHOTS[key];
+        if (!item) return;
+        shotButtons.forEach((b) => {
+          const active = b.dataset.pmShot === key;
+          b.setAttribute('aria-pressed', String(active));
+          b.classList.toggle('bg-[#e11d24]', active);
+          b.classList.toggle('text-white', active);
+          b.classList.toggle('text-[#9aa7b8]', !active);
+        });
+        if (shotImg) {
+          shotImg.src = item.src;
+          shotImg.alt = item.alt;
+        }
+        if (shotZoom) {
+          shotZoom.setAttribute('data-zoom-src', item.src);
+          shotZoom.setAttribute('data-zoom-title', item.title);
+          shotZoom.setAttribute('data-zoom-caption', item.caption);
+        }
+        if (shotBadge) shotBadge.textContent = item.badge;
+        if (shotCaption) shotCaption.textContent = item.caption;
+      });
+    });
+
+    const DOMAINS = {
+      public: {
+        tag: 'SURFACE 01: PUBLIC GUESTS',
+        scope: 'PATHMOVE PUBLIC GUIDANCE',
+        title: 'PathFinder, Visa Library, Newsroom & Partner Map',
+        desc: 'Public visitors browse Thailand visa pathways, complete the multi-step PathFinder assessment with journey draft handoff on sign-in, read published policy updates, and locate vetted agencies on the Google Maps directory with rate-limited guest AI assistance.',
+        points: [
+          { ok: true, text: 'Published visa library, newsroom & PathFinder eligibility flow' },
+          { ok: true, text: 'Google Maps verified partner directory & grounded guest assistant' },
+          { ok: false, text: 'Zero access to applicant PII, agency portals, or PathOps staff workspaces' },
+        ],
+      },
+      applicants: {
+        tag: 'SURFACE 02: APPLICANTS',
+        scope: 'ISOLATED APPLICANT PORTAL',
+        title: 'Self-Service Mobility Cases & Document Gap Checks',
+        desc: 'Verified applicants manage their own profile, isolated private contact details, personal mobility cases, document checklists, and support ticket threads, assisted by human-in-the-loop document gap review and ticket drafting helpers.',
+        points: [
+          { ok: true, text: 'Isolated applicant profile, private contacts, cases & document checklists' },
+          { ok: true, text: 'Server-side grounded document gap review & support ticket helpers' },
+          { ok: false, text: 'Strictly isolated from other applicants, agency portals, and internal staff notes' },
+        ],
+      },
+      agencies: {
+        tag: 'SURFACE 03: VERIFIED AGENCIES',
+        scope: 'ISOLATED AGENCY PARTNER PORTAL',
+        title: 'Partner Onboarding, Directory Profile & Case Collaboration',
+        desc: 'Relocation and visa agencies apply through an onboarding gate, manage their verified partner directory profile, work inside an applicant inquiry inbox and case collaboration workspace, and use a scoped agency AI copilot.',
+        points: [
+          { ok: true, text: 'Onboarding application gate & verified Google Maps partner profile' },
+          { ok: true, text: 'Applicant inquiry inbox, case collaboration & agency AI copilot' },
+          { ok: false, text: 'Blocked from internal PathOps departments, finance ledgers, HR, and privacy domains' },
+        ],
+      },
+      creators: {
+        tag: 'SURFACE 04: EXTERNAL CREATORS',
+        scope: 'ISOLATED INFLUENCER & REFERRAL PORTAL',
+        title: 'Self-Service Creator Onboarding & Aggregate Attribution',
+        desc: 'External creators and influencers apply via self-service onboarding and view an isolated dashboard containing only their own profile, referral codes, aggregate conversion summaries, and commission payout statuses backed by Finance-verified AR invoices.',
+        points: [
+          { ok: true, text: 'Own profile, referral codes, aggregate conversion summaries & payout status' },
+          { ok: true, text: 'Transactional conversion verification tied to authoritative Finance AR invoices' },
+          { ok: false, text: 'Zero access to customer PII, internal staff workspaces, or self-approval of payouts' },
+        ],
+      },
+    };
+
+    const domainBtns = document.querySelectorAll('[data-pm-domain]');
+    const dTag = document.getElementById('pmDomainTag');
+    const dScope = document.getElementById('pmDomainScope');
+    const dTitle = document.getElementById('pmDomainTitle');
+    const dDesc = document.getElementById('pmDomainDesc');
+    const dPoints = document.getElementById('pmDomainPoints');
+
+    domainBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.pmDomain;
+        const item = DOMAINS[key];
+        if (!item) return;
+        domainBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.pmDomain === key)));
+        if (dTag) dTag.textContent = item.tag;
+        if (dScope) dScope.textContent = item.scope;
+        if (dTitle) dTitle.textContent = item.title;
+        if (dDesc) dDesc.textContent = item.desc;
+        if (dPoints) {
+          dPoints.innerHTML = item.points
+            .map((p) => `<li class="flex items-start gap-2"><span class="${p.ok ? 'text-[#5faab5]' : 'text-[#ff3b42]'}">${p.ok ? '+' : '×'}</span><span>${p.text}</span></li>`)
+            .join('');
+        }
+      });
+    });
+  </script>
+
+
+</body></html>

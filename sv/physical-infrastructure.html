@@ -1,0 +1,244 @@
+<!DOCTYPE html><html lang="sv" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rack, kablage och överlämning | Axel Loosme</title>
+  <meta name="description" content="Hur jag planerar, kopplar, testar och dokumenterar fysiska serverrack, strukturerad kabeldragning, Control4-system och NetBox-register för en ren överlämning.">
+  <meta name="author" content="Rikard Axel Loosme">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#060a12">
+  <link rel="canonical" href="https://axelsarassamit.github.io/physical-infrastructure.html">
+  <meta property="og:site_name" content="Axel Loosme">
+  <meta property="og:locale" content="sv_SE">
+  <meta property="og:title" content="Rack, kablage och överlämning | Axel Loosme">
+  <meta property="og:description" content="Strukturerad kabeldragning, Fluke/SignalTEK-tester, Control4-installationer, NetBox-portregister och före/efter-bilder av rackbyggen.">
+  <meta property="og:image" content="https://axelsarassamit.github.io/assets/rack-build-02.jpg">
+  <meta property="og:url" content="https://axelsarassamit.github.io/physical-infrastructure.html">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Rack, kablage och överlämning | Axel Loosme">
+  <meta name="twitter:description" content="Strukturerad kabeldragning, Fluke/SignalTEK-tester, Control4-installationer, NetBox-register och före/efter-bilder av rackbyggen.">
+  <meta name="twitter:image" content="https://axelsarassamit.github.io/assets/rack-build-02.jpg">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Racks, Structured Cabling & Operational Handover",
+    "url": "https://axelsarassamit.github.io/physical-infrastructure.html",
+    "description": "Practical site planning, cable testing, Control4 programming, NetBox records, and server-room handover by Rikard Axel Loosme.",
+    "author": {
+      "@type": "Person",
+      "name": "Rikard Axel Loosme",
+      "url": "https://axelsarassamit.github.io/"
+    }
+  }
+  </script>
+  <script>
+    try { if (localStorage.getItem('axel_chassis_theme') === 'light') document.documentElement.classList.add('light'); } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="/assets/app.css?v=20261224c">
+  <script type="module" src="/assets/app.js?v=20261224c"></script>
+
+  <!-- i18n-hreflang-start -->
+  <link rel="alternate" hreflang="en" href="https://axelsarassamit.github.io/physical-infrastructure.html" />
+  <link rel="alternate" hreflang="sv" href="https://axelsarassamit.github.io/sv/physical-infrastructure.html" />
+  <link rel="alternate" hreflang="th" href="https://axelsarassamit.github.io/th/physical-infrastructure.html" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://axelsarassamit.github.io/zh-hans/physical-infrastructure.html" />
+  <link rel="alternate" hreflang="zh-Hant" href="https://axelsarassamit.github.io/zh-hant/physical-infrastructure.html" />
+  <link rel="alternate" hreflang="x-default" href="https://axelsarassamit.github.io/physical-infrastructure.html" />
+  <!-- i18n-hreflang-end -->
+</head>
+<body>
+  <a class="skip-link" href="#main">Hoppa till innehållet</a>
+  <al-site-header></al-site-header>
+
+  <main id="main" class="cad-page">
+    <div class="cad-frame px-4 sm:px-8 lg:px-10 pb-12 pt-10 sm:pt-14 space-y-12">
+    <section class="surface-card p-6 sm:p-10 space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-3 text-xs font-mono text-muted">
+        <div class="flex items-center gap-2"><a href="/sv/infrastructure/" class="text-accent hover:underline">Infrastruktur</a> <span aria-hidden="true">/</span> <span>Fysiskt lager och överlämning</span></div>
+        <span>LOBIC Solutions och New Wave Group</span>
+      </div>
+
+      <div class="flex flex-wrap gap-2 font-mono text-[10px] uppercase tracking-[0.12em]"><span class="px-2.5 py-1 border border-[#5faab5]/40 bg-[#5faab5]/10 text-[#5faab5]">Egenhändigt genomfört</span> <span class="px-2.5 py-1 border border-[#dfb044]/40 bg-[#dfb044]/10 text-[#dfb044]">Ledde fälttekniker</span> <span class="px-2.5 py-1 border border-line bg-elevated text-muted">Samordnade leverantörer</span></div>
+
+      <div class="max-w-4xl space-y-4">
+        <h1 class="text-3xl sm:text-5xl font-bold leading-[1.08] text-ink">Jag behöver veta vart kabeln går.</h1>
+        <p class="text-base sm:text-lg text-muted leading-relaxed">När något går sönder måste jag kunna hitta förbindelsen och förstå vad den gör. Det börjar redan före installationen med ritningen och fortsätter genom kabeldragning, konfiguration, mätning och dokumentation.</p>
+        <div class="grid md:grid-cols-2 gap-4 pt-2 text-sm text-muted leading-relaxed">
+          <p>På LOBIC var jag projektledare och ansvarig tekniker för mina kundinstallationer. Jag gjorde platsbesök, design, kalkyl, offert och inköp, och byggde, konfigurerade och driftsatte sedan systemet.</p>
+          <p>På New Wave använde jag samma noggrannhet med kablar, register och åtkomst i serverrummen. Om något måste ändras snabbt: kan jag hitta det, förstå det och göra jobbet?</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 pt-4 border-t border-line">
+        <div class="space-y-1">
+          <div class="font-mono text-xs text-accent">Ansvar</div>
+          <div class="font-display text-lg font-bold text-ink">Platsbesök → Överlämning</div>
+          <div class="text-xs text-muted">Design, kalkyl, inköp och driftsättning</div>
+        </div>
+        <div class="space-y-1">
+          <div class="font-mono text-xs text-accent">Verifiering</div>
+          <div class="font-display text-lg font-bold text-ink">Fluke och SignalTEK</div>
+          <div class="text-xs text-muted">Koppar, fiberterminering och mätprotokoll</div>
+        </div>
+        <div class="space-y-1">
+          <div class="font-mono text-xs text-accent">Integration</div>
+          <div class="font-display text-lg font-bold text-ink">Control4 och VLAN</div>
+          <div class="text-xs text-muted">Certifierad Control4 Tech 1, belysning och AV</div>
+        </div>
+        <div class="space-y-1">
+          <div class="font-mono text-xs text-accent">Dokumentation</div>
+          <div class="font-display text-lg font-bold text-ink">Excel → NetBox</div>
+          <div class="text-xs text-muted">Kabelmärkning matchad mot switch- och portregister</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Draggable Before / After Rack & Cabling Slider -->
+    <section class="surface-card p-6 sm:p-8 space-y-5">
+      <div class="space-y-1.5">
+        <p class="font-mono text-xs text-accent">Interaktiv granskning</p>
+        <h2 class="text-2xl font-bold text-ink">Före och efter: rack och kabeldragning</h2>
+        <p class="text-sm text-muted">Dra i reglaget eller byt steg för att jämföra rå förinstallation och planritningar mot färdiga driftsatta rack.</p>
+      </div>
+      <div id="rackCompareSlider"></div>
+    </section>
+
+    <!-- Main Reading Shell + Clickable Stack Spec Drawer -->
+    <section class="grid lg:grid-cols-12 gap-8 items-start">
+      <aside class="lg:col-span-3 lg:sticky lg:top-24 space-y-5 no-print">
+        <div class="surface-card p-4 space-y-3">
+          <div class="font-mono text-xs text-accent">På den här sidan</div>
+          <nav aria-label="Sidsektioner" class="flex flex-col gap-0.5"><a class="toc-link" href="#planning">01. Platsbesök och plan</a> <a class="toc-link" href="#rack-build">02. Rack och utrustning</a> <a class="toc-link" href="#cabling">03. Kablage och test</a> <a class="toc-link" href="#control4">04. Control4 och AV</a> <a class="toc-link" href="#records">05. Märkning och NetBox</a> <a class="toc-link" href="#operations">06. Serverrumsarbete</a> <a class="toc-link" href="#network-configuration">07. Aktivt nätverk</a> <a class="toc-link" href="#vendors">08. Leverantörer</a> <a class="toc-link" href="#evidence">09. Överlämning</a></nav>
+        </div>
+
+        <div class="surface-card p-4 space-y-3">
+          <div class="font-mono text-xs text-accent">Teknikspecifikationer (klicka för att öppna)</div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" data-spec="proxmox" class="spec-trigger">Proxmox</button>
+            <button type="button" data-spec="zfs" class="spec-trigger">ZFS / backup</button>
+            <button type="button" data-spec="wireguard" class="spec-trigger">WireGuard</button>
+            <button type="button" data-spec="freeipa" class="spec-trigger">FreeIPA</button>
+            <button type="button" data-spec="netbox" class="spec-trigger">NetBox</button>
+            <button type="button" data-spec="ansible" class="spec-trigger">Ansible</button>
+            <button type="button" data-spec="control4" class="spec-trigger">Control4</button>
+          </div>
+        </div>
+      </aside>
+
+      <div class="lg:col-span-9 space-y-6 tech-prose">
+        <section id="planning" class="tech-section">
+          <div class="tech-eyebrow">01. Platsbesök och design</div>
+          <h2>Jag planerar på papper först.</h2>
+          <p>Jag börjar med vad kunden behöver att installationen ska klara. Jag besöker platsen, tittar på rummen och gör om det till en teknisk plan där nätverk, Wi-Fi, högtalare, skärmar, kameror och styrsystem passar ihop.</p>
+          <p>Planeringen täcker kabelvägar, racklayout, Wi-Fi-täckning och högtalarplacering. Positioner och kopplingar hamnar på ritningen innan jag rör en kabel, vilket också ger ett exakt underlag för kalkyl, offert och beställning.</p>
+          <h3>Ritningarna är arbetsdokument.</h3>
+          <p>Utskrifterna som visas här har mina anteckningar, numrerade anslutningar och utrustningsplaceringar. En accesspunkt på ritningen behöver också en kabel, en nätverksport och utrustning bakom sig.</p>
+          <div class="image-pair">
+            <figure class="tech-figure">
+              <a href="/assets/installation-planning-detail.webp"><img src="/assets/installation-planning-detail.webp" loading="lazy" referrerpolicy="no-referrer" alt="Markerad installationsplanritning"></a>
+              <figcaption>Utrustningsplaceringar och numrerade anslutningar. Klicka för full storlek.</figcaption>
+            </figure>
+            <figure class="tech-figure">
+              <a href="/assets/installation-planning-onsite.webp"><img src="/assets/installation-planning-onsite.webp" loading="lazy" referrerpolicy="no-referrer" alt="Arbetskopia av installationsplanen på plats"></a>
+              <figcaption>Ritningen använd på plats med anteckningar och utrustningsförklaring.</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section id="rack-build" class="tech-section">
+          <div class="tech-eyebrow">02. Rack och nätverksutrustning</div>
+          <h2>Utrustningen måste gå att arbeta med efteråt.</h2>
+          <p>Jag ritade och byggde rack för nätverk, AV och smarta hem: placering av utrustning, kabeldragning och åtkomst för framtida service och utbyten.</p>
+          <p>Jag vill inte ha ett rack där bara byggaren förstår kopplingarna. Ordning på kablar och tydliga register spelar roll när någon ska följa en signal, byta switch eller dra om en trasig kabel.</p>
+          <h3>Att montera hårdvaran var bara en del av jobbet.</h3>
+          <p>Jag konfigurerade och driftsatte brandväggar, switchar, accesspunkter och VPN med bland annat Araknis, EnGenius, Pakedge och Ubiquiti. På LOBIC skötte jag också inköp och projektkostnader så att affären höll ihop med tekniken.</p>
+          <p><a class="inline-case-link" href="/sv/lab/#gallery">Se mina rack- och installationsbilder →</a></p>
+        </section>
+
+        <section id="cabling" class="tech-section">
+          <div class="tech-eyebrow">03. Kabelarbete och testning</div>
+          <h2>En kabeltestare är ett av mina viktigaste verktyg.</h2>
+          <p>Jag terminerade och testade Cat5e/Cat6-kablage, inklusive kontaktering och plintning, och installerade strukturerad kabeldragning tillsammans med fiberterminering, byten och mätning.</p>
+          <p>Jag använder Fluke och SignalTEK redan under installationen, inte bara när allt sitter uppe. Även om någon säger att en kabel redan är testad vill jag ha protokollet.</p>
+          <h3>Min 3D-printade kabelkam</h3>
+          <p>Jag ritade om en kabelkam och lät en vän 3D-printa den så att det yttre lagret kan vridas medan enskilda kablar ändå är åtkomliga. Då får man en snygg bunt utan att förlora möjligheten att dra ur en trasig kabel senare.</p>
+          <div class="image-pair">
+            <figure class="tech-figure">
+              <img src="/assets/cable-comb-closeup.webp" loading="lazy" referrerpolicy="no-referrer" alt="Närbild på den omdesignade 3D-printade kabelkammen">
+              <figcaption>Min omdesignade kabelkam, 3D-printad för prydlig buntning.</figcaption>
+            </figure>
+            <figure class="tech-figure">
+              <img src="/assets/cable-routing-construction-01-masked.webp" loading="lazy" referrerpolicy="no-referrer" alt="Kabelkammen i bruk runt en kabelbunt">
+              <figcaption>Kammen i bruk under installation. Identifierande kabelmärkningar är maskerade.</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section id="control4" class="tech-section">
+          <div class="tech-eyebrow">04. Control4, belysning och AV</div>
+          <h2>Jag både installerade och programmerade systemet.</h2>
+          <p>Mitt Control4-arbete omfattade belysning, AV-styrning, flerrumsljud och smarta hem. Jag tog Control4 Tech 1-certifieringen 2019 och skötte alla steg från ritning till programmering och kundgenomgång.</p>
+          <div class="image-pair">
+            <figure class="tech-figure">
+              <a href="/assets/control4-lighting-plan.webp"><img src="/assets/control4-lighting-plan.webp" loading="lazy" referrerpolicy="no-referrer" alt="Digital belysningsplan med knappsatser, dimrar och zoner"></a>
+              <figcaption>Digital belysningsplan som skiljer på inne-/utezoner och 8-kanaliga adaptiva dimrar.</figcaption>
+            </figure>
+            <figure class="tech-figure">
+              <a href="/assets/control4-network-plan.webp"><img src="/assets/control4-network-plan.webp" loading="lazy" referrerpolicy="no-referrer" alt="Digital nätverks- och AV-plan med accesspunkter, kameror och Cat6-uttag"></a>
+              <figcaption>Digital nätverks- och AV-planritning med accesspunkter, kameror, skärmar och dubbla Cat6-uttag.</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section id="records" class="tech-section">
+          <div class="tech-eyebrow">05. Märkning och register</div>
+          <h2>Jag använder Excel på plats, sedan NetBox.</h2>
+          <p>På New Wave noterade jag kabelnamn, switchar och portar snabbt i Excel under själva rackarbetet, och importerade och granskade sedan posterna i NetBox. Varje etikett leder direkt till en dokumenterad switchport och enhet.</p>
+        </section>
+
+        <section id="operations" class="tech-section">
+          <div class="tech-eyebrow">06. Serverrumsarbete på New Wave</div>
+          <h2>Utrustning, backup och nödrutiner.</h2>
+          <p>På New Wave driftsatte och underhöll jag servrar, lagring, rack och UPS, delade ansvaret för återställningsövningar med Arcserve och Dell-band och ingick i kristeamet för kritiska IT-incidenter. Efter ett kylfel reviderade vi nödrutinerna och lade till rumsövervakning.</p>
+          <p><a class="inline-case-link" href="/sv/new-wave-infrastructure.html">Mer om mitt infrastruktur- och platsarbete på New Wave →</a></p>
+        </section>
+
+        <section id="network-configuration" class="tech-section">
+          <div class="tech-eyebrow">07. Nätverkskonfiguration och fjärrhantering</div>
+          <h2>Aktivt nätverk och löpande livscykelstöd.</h2>
+          <p>Konfigurerade switchar, brandväggar, accesspunkter, VLAN och VPN med Araknis, EnGenius, Pakedge och Ubiquiti, kombinerat med tester av fjärrhantering via OvrC och AWS EC2 för uppgraderingar och felsökning efter överlämning.</p>
+        </section>
+
+        <section id="vendors" class="tech-section">
+          <div class="tech-eyebrow">08. Inköp och leverantörer</div>
+          <h2>Tydliga skriftliga besked istället för skuldbeläggande.</h2>
+          <p>Skötte offerter, inköp och leverantörseskalering på LOBIC och hjälpte New Wave säkra bättre inköpskanaler för IT-delar och kablage. När leveranser drar ut på tiden ber jag om ett skriftligt datum, ordnar en tillfällig lösning och eskalerar lugnt om löften inte hålls.</p>
+        </section>
+
+        <section id="evidence" class="tech-section">
+          <div class="tech-eyebrow">09. Överlämning och fortsatt support</div>
+          <h2>Någon kan behöva ta över imorgon.</h2>
+          <p>Jag håller dokumentation och märkning uppdaterad och lär upp kollegor och kunder direkt. Efter att själv ha drivit bolag vet jag att personberoende skadar både teknikern och företaget.</p>
+        </section>
+
+        <p class="source-note">Jag kan inte publicera allt mitt arbete på grund av sekretessavtal, kundhänsyn och andra begränsningar. Exemplen här är valda ur det material jag får visa.</p>
+
+        <div class="grid sm:grid-cols-2 gap-4 pt-2 no-print"><a href="/sv/microsoft365-migration.html" class="surface-card surface-card-interactive p-5 flex flex-col justify-between gap-2"><span class="font-mono text-xs text-muted">Föregående fallstudie</span> <span class="font-display font-bold text-base text-ink">← Microsoft 365-migrering</span></a> <a href="/sv/engineering/" class="surface-card surface-card-interactive p-5 flex flex-col justify-between gap-2 sm:text-right"><span class="font-mono text-xs text-accent">Nästa sektion</span> <span class="font-display font-bold text-base text-ink">Produkter och AI-system →</span></a></div>
+      </div>
+    </section>
+    </div>
+  </main>
+
+  <al-site-footer></al-site-footer>
+
+  <script type="module">
+    import { initCompareSlider } from '/assets/js/compare-slider.js';
+    import { initSpecDrawers } from '/assets/js/spec-drawer.js';
+    initCompareSlider('rackCompareSlider');
+    initSpecDrawers();
+  </script>
+
+
+</body></html>

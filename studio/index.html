@@ -38,11 +38,17 @@
   <script>
     try { if (localStorage.getItem('axel_chassis_theme') === 'light') document.documentElement.classList.add('light'); } catch (e) {}
   </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/app.css?v=20261224a" />
-  <script type="module" src="/assets/js/nav.js?v=20261224a"></script>
+  <link rel="stylesheet" href="/assets/app.css?v=20261224c" />
+  <script type="module" src="/assets/js/nav.js?v=20261224c"></script>
+
+  <!-- i18n-hreflang-start -->
+  <link rel="alternate" hreflang="en" href="https://axelsarassamit.github.io/studio/" />
+  <link rel="alternate" hreflang="sv" href="https://axelsarassamit.github.io/sv/studio/" />
+  <link rel="alternate" hreflang="th" href="https://axelsarassamit.github.io/th/studio/" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://axelsarassamit.github.io/zh-hans/studio/" />
+  <link rel="alternate" hreflang="zh-Hant" href="https://axelsarassamit.github.io/zh-hant/studio/" />
+  <link rel="alternate" hreflang="x-default" href="https://axelsarassamit.github.io/studio/" />
+  <!-- i18n-hreflang-end -->
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -75,17 +81,16 @@
         <a href="https://soundcloud.com/axeloosme" target="_blank" rel="noopener noreferrer" class="btn-secondary text-xs">Open on SoundCloud ↗</a>
       </div>
 
-      <div class="border border-line bg-[#060a12] overflow-hidden">
-        <iframe
-          title="Axel Loosme on SoundCloud"
-          width="100%"
-          height="450"
-          scrolling="no"
-          frameborder="no"
-          allow="autoplay"
-          loading="lazy"
-          src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/axeloosme&color=%235faab5&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false"
-        ></iframe>
+      <div id="scPlayerSlot" class="border border-line bg-[#060a12] overflow-hidden min-h-[240px] flex flex-col items-center justify-center p-8 text-center gap-4">
+        <div class="font-mono text-xs uppercase tracking-[0.14em] text-teal">SoundCloud · Opt-In Embed</div>
+        <div class="font-display text-xl font-bold text-[#f5f2eb]">AxeLoo (axeloosme)</div>
+        <p class="text-sm text-[#9aa7b8] max-w-md leading-relaxed">
+          Click below to load the SoundCloud player on demand. Nothing connects to SoundCloud until you choose to play.
+        </p>
+        <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
+          <button type="button" id="loadScPlayerBtn" class="btn-primary text-xs cursor-pointer">Load SoundCloud Player</button>
+          <a href="https://soundcloud.com/axeloosme" target="_blank" rel="noopener noreferrer" class="btn-secondary text-xs">Open on SoundCloud ↗</a>
+        </div>
       </div>
     </section>
 
@@ -140,6 +145,23 @@
   <script type="module">
     import { bindZoomTriggers } from '/assets/js/lightbox.js';
     bindZoomTriggers();
+
+    const loadBtn = document.getElementById('loadScPlayerBtn');
+    const slot = document.getElementById('scPlayerSlot');
+    loadBtn?.addEventListener('click', () => {
+      if (!slot) return;
+      slot.className = 'border border-line bg-[#060a12] overflow-hidden';
+      slot.innerHTML = '';
+      const iframe = document.createElement('iframe');
+      iframe.title = 'Axel Loosme on SoundCloud';
+      iframe.width = '100%';
+      iframe.height = '450';
+      iframe.scrolling = 'no';
+      iframe.frameBorder = '0';
+      iframe.allow = 'autoplay';
+      iframe.src = 'https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/axeloosme&color=%235faab5&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false';
+      slot.appendChild(iframe);
+    });
   </script>
 </body>
 </html>

@@ -1,4 +1,5 @@
 import { EMAIL, copyText, isDarkMode, toggleTheme } from './theme.js';
+import { localizeHref } from './i18n.js?v=20261224c';
 
 const COMMAND_ITEMS = [
   { title: 'Executive Hub', sub: 'Overview, operational metrics & section portals', url: '/', group: 'Pages', keywords: 'home hub bento overview' },
@@ -88,7 +89,7 @@ function ensurePalette() {
       a.rel = 'noopener noreferrer';
       a.click();
     } else if (item.url) {
-      window.location.href = item.url;
+      window.location.href = localizeHref(item.url);
     }
   };
 

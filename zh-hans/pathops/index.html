@@ -1,0 +1,333 @@
+<!DOCTYPE html><html lang="zh-Hans" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PathOps：内部运营控制台 | Axel Loosme</title>
+  <meta name="description" content="PathOps（PathOne Technologies）是 PathMove &amp; PathOps 统一平台的内部运营控制台：14 个部门、18 个标准员工角色、职责分离、双人复核审批、13 个审计域与受控 Gemini AI。">
+  <meta name="author" content="Rikard Axel Loosme">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://axelsarassamit.github.io/pathops/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Axel Loosme">
+  <meta property="og:url" content="https://axelsarassamit.github.io/pathops/">
+  <meta property="og:title" content="PathOps：内部运营控制台 | Axel Loosme">
+  <meta property="og:description" content="14 个部门、18 个标准员工角色、职责分离、双人复核审批、13 个审计域以及 29 个自动化测试套件（232 项通过）。">
+  <meta property="og:image" content="https://axelsarassamit.github.io/assets/engineering/pathops-approvals.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="PathOps：内部运营控制台 | Axel Loosme">
+  <meta name="twitter:description" content="14 个部门、18 个标准员工角色、职责分离、双人复核审批以及 232 项本地/模拟器通过测试。">
+  <meta name="twitter:image" content="https://axelsarassamit.github.io/assets/engineering/pathops-approvals.webp">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "PathOps (PathOne Technologies)",
+    "url": "https://axelsarassamit.github.io/pathops/",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web",
+    "description": "Internal operations console of the unified PathMove & PathOps platform built in React 19, TypeScript, Vite, Tailwind CSS, Express, and Firebase. Centralizes 14 departments behind 18 canonical staff roles, separation of duties, maker-checker dual approvals, immutable audit logging across 13 audit domains, and server-side human-in-the-loop Gemini AI.",
+    "author": {
+      "@type": "Person",
+      "name": "Rikard Axel Loosme",
+      "alternateName": "Axel Loosme",
+      "url": "https://axelsarassamit.github.io/"
+    }
+  }
+  </script>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <script>
+    try { if (localStorage.getItem('axel_chassis_theme') === 'light') document.documentElement.classList.add('light'); } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="/assets/app.css?v=20261224c">
+  <script type="module" src="/assets/js/nav.js?v=20261224c"></script>
+
+  <!-- i18n-hreflang-start -->
+  <link rel="alternate" hreflang="en" href="https://axelsarassamit.github.io/pathops/" />
+  <link rel="alternate" hreflang="sv" href="https://axelsarassamit.github.io/sv/pathops/" />
+  <link rel="alternate" hreflang="th" href="https://axelsarassamit.github.io/th/pathops/" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://axelsarassamit.github.io/zh-hans/pathops/" />
+  <link rel="alternate" hreflang="zh-Hant" href="https://axelsarassamit.github.io/zh-hant/pathops/" />
+  <link rel="alternate" hreflang="x-default" href="https://axelsarassamit.github.io/pathops/" />
+  <!-- i18n-hreflang-end -->
+</head>
+<body>
+  <a class="skip-link" href="#main">跳至正文</a>
+  <al-site-header></al-site-header>
+
+  <main id="main" class="cad-page">
+    <div class="cad-frame">
+      <!-- HERO // PATHOPS INTERNAL OPERATIONS CONSOLE -->
+      <section class="relative overflow-hidden bg-[#060a12] text-[#f5f2eb] cad-corners">
+        <al-hero-canvas class="absolute inset-0 pointer-events-none opacity-75"></al-hero-canvas>
+        <div class="relative z-10 px-4 sm:px-10 lg:px-14 py-10 sm:py-16 space-y-8">
+          <div class="flex flex-wrap items-center justify-between gap-3 font-mono text-xs text-[#9aa7b8]">
+            <div class="flex items-center gap-2"><a href="/zh-hans/" class="text-[#5faab5] hover:underline">总览</a> <span aria-hidden="true">/</span> <a href="/zh-hans/engineering/" class="text-[#5faab5] hover:underline">工程与 AI</a> <span aria-hidden="true">/</span> <span class="text-[#f5f2eb]">PathOps</span></div>
+            <span class="inline-flex items-center gap-2 px-2.5 py-1 bg-[#0b1220] border border-[#dfb044]/45 text-[10px] uppercase tracking-[0.14em] text-[#dfb044]">
+              <span class="status-dot"></span>
+              <span>PATHONE TECHNOLOGIES // 本地与模拟器开发</span>
+            </span>
+          </div>
+
+          <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+            <div class="lg:col-span-7 space-y-6">
+              <div class="product-logo-frame !mt-0 !mb-5">
+                <img src="/assets/brands/pathops-official.png" alt="PathOne Technologies 旗下 PathOps" width="240" height="82" class="!h-9 w-auto">
+              </div>
+
+              <h1 class="font-display text-3xl sm:text-5xl lg:text-[52px] font-bold leading-[1.05] tracking-[-0.03em] text-[#f5f2eb]">PathOps。<br> <span class="text-[#dfb044]">基于严格角色隔离的 14 个部门。</span></h1>
+
+              <p class="text-sm sm:text-base text-[#9aa7b8] leading-relaxed max-w-2xl">PathMove &amp; PathOps（母品牌：PathOne Technologies）是一款构建在统一 React 19、TypeScript、Vite、Tailwind CSS、Express 与 Firebase 代码库上的双端流动与企业运营平台。PathOps 将 CRM、销售、市场、HR、财务、采购、法务、隐私、治理与 IT 运维统一收敛于 18 个标准员工角色、双人复核审批和 13 个不可变审计域之后。</p>
+
+              <div class="flex flex-wrap items-center gap-3 pt-1"><a href="/zh-hans/pathmove/" class="btn-red font-mono text-xs uppercase tracking-wider"><span>查看 PathMove 客户端</span> <span aria-hidden="true">→</span></a> <a href="#architecture" class="px-4 py-3 border border-white/20 bg-[#0b1220] hover:border-[#5faab5] text-[#f5f2eb] font-mono text-xs uppercase tracking-wider transition"><span>架构总览 ↓</span></a> <a href="/zh-hans/product-engineering.html" class="px-4 py-3 border border-white/15 bg-transparent hover:border-[#dfb044] text-[#9aa7b8] hover:text-[#f5f2eb] font-mono text-xs uppercase tracking-wider transition"><span>套件总览</span></a></div>
+
+              <div class="border border-white/12 bg-[#0b1220]/85 px-4 py-3 font-mono text-[11px] text-[#9aa7b8] leading-relaxed"><span class="text-[#dfb044]">当前状态：</span>处于本地与模拟器开发阶段，尚未部署至生产环境。已在本地通过 29 个自动化测试套件（含单元测试、Firestore Rules 模拟器及鉴权 API 模拟器测试，共 232 项通过），并通过严格的 TypeScript 与安全规则静态检查。</div>
+
+              <nav aria-label="PathOps 章节导航" class="flex flex-wrap gap-2 pt-1 font-mono text-[10.5px]"><a href="#architecture" class="px-2.5 py-1 border border-white/15 bg-[#0b1220] text-[#5faab5] hover:border-[#5faab5]">01 架构设计</a> <a href="#modules" class="px-2.5 py-1 border border-white/15 bg-[#0b1220] text-[#5faab5] hover:border-[#5faab5]">02 核心能力</a> <a href="#security" class="px-2.5 py-1 border border-white/15 bg-[#0b1220] text-[#5faab5] hover:border-[#5faab5]">03 安全与职责分离</a> <a href="#ai" class="px-2.5 py-1 border border-white/15 bg-[#0b1220] text-[#5faab5] hover:border-[#5faab5]">04 受控 AI</a> <a href="#dataflow" class="px-2.5 py-1 border border-white/15 bg-[#0b1220] text-[#5faab5] hover:border-[#5faab5]">05 数据与审计</a> <a href="#milestones" class="px-2.5 py-1 border border-white/15 bg-[#0b1220] text-[#5faab5] hover:border-[#5faab5]">06 里程碑</a> <a href="#status-matrix" class="px-2.5 py-1 border border-white/15 bg-[#0b1220] text-[#5faab5] hover:border-[#5faab5]">07 状态与界面</a></nav>
+            </div>
+
+            <!-- Synthetic Capture Switcher -->
+            <div class="lg:col-span-5 space-y-3">
+              <div class="border border-[#5faab5]/35 bg-[#070d17] overflow-hidden">
+                <div class="px-3.5 py-2.5 border-b border-white/10 bg-[#0b1220] flex flex-wrap items-center justify-between gap-2">
+                  <span id="poShotBadge" class="font-mono text-[10px] uppercase tracking-[0.14em] text-[#dfb044]">截图 01 // 审批与角色权限边界</span>
+                  <div class="inline-flex border border-white/15 bg-[#060a12]" role="group" aria-label="切换 PathOps 截图">
+                    <button type="button" data-po-shot="approvals" aria-pressed="true" class="px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider bg-[#e11d24] text-white cursor-pointer transition">审批</button>
+                    <button type="button" data-po-shot="review" aria-pressed="false" class="px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-[#9aa7b8] hover:text-white cursor-pointer transition">审核</button>
+                  </div>
+                </div>
+                <button type="button" id="poShotZoom" data-zoom-src="/assets/engineering/pathops-approvals.webp" data-zoom-title="PathOps：审批工作区与角色权限限制" data-zoom-caption="本地开发合成数据截图，展示按角色禁用的操作项与审核限制。" class="w-full aspect-[16/11] bg-[#04070d] p-2.5 flex items-center justify-center cursor-zoom-in">
+                  <img id="poShotImg" src="/assets/engineering/pathops-approvals.webp" alt="展示按角色禁用操作的 PathOps 审批工作区" class="max-w-full max-h-full w-auto h-auto object-contain rounded-[2px]">
+                </button>
+                <div class="px-3.5 py-2.5 border-t border-white/10 bg-[#0b1220] flex items-center justify-between gap-3"><span id="poShotCaption" class="font-mono text-[10px] text-[#9aa7b8] truncate">本地开发合成数据截图 · 点击图片放大查看</span> <span class="font-mono text-[10px] text-[#dfb044] shrink-0">放大 +</span></div>
+              </div>
+              <p class="font-mono text-[10px] text-[#67778c] leading-relaxed">面向公众的作品集安全摘要。仅使用合成记录；已省略内部代码、标识符与安全规则细节。</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4-Column Public-Safe Scope Strip -->
+        <div class="relative z-10 border-t border-white/12 bg-white/12 grid grid-cols-2 lg:grid-cols-4 gap-px">
+          <div class="bg-[#0b1220] px-4 sm:px-6 py-4 space-y-1">
+            <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-[#5faab5]">部门数量</div>
+            <div class="font-display font-bold text-base sm:text-lg text-[#f5f2eb]">14 个隔离单元</div>
+            <div class="text-xs text-[#9aa7b8]">CRM、HR、财务、法务与 IT 运维</div>
+          </div>
+          <div class="bg-[#0b1220] px-4 sm:px-6 py-4 space-y-1">
+            <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-[#dfb044]">身份模型</div>
+            <div class="font-display font-bold text-base sm:text-lg text-[#f5f2eb]">18 个员工角色</div>
+            <div class="text-xs text-[#9aa7b8]">多域隔离</div>
+          </div>
+          <div class="bg-[#0b1220] px-4 sm:px-6 py-4 space-y-1">
+            <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-[#ff3b42]">可审计性</div>
+            <div class="font-display font-bold text-base sm:text-lg text-[#f5f2eb]">13 个审计域</div>
+            <div class="text-xs text-[#9aa7b8]">不可变日志与双人复核审批</div>
+          </div>
+          <div class="bg-[#0b1220] px-4 sm:px-6 py-4 space-y-1">
+            <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-[#5faab5]">本地验证</div>
+            <div class="font-display font-bold text-base sm:text-lg text-[#f5f2eb]">29 个套件 / 232 项测试</div>
+            <div class="text-xs text-[#9aa7b8]">尚未部署生产环境</div>
+          </div>
+        </div>
+      </section>
+
+      <al-cad-ruler code="PO-01" label="PATHOPS // HIGH-LEVEL ARCHITECTURE OVERVIEW" coords="UNIFIED REACT 19 · TYPESCRIPT · VITE · EXPRESS · FIREBASE"></al-cad-ruler>
+
+      <!-- 01 // HIGH-LEVEL ARCHITECTURE -->
+      <section id="architecture" class="cad-rule px-4 sm:px-10 lg:px-12 py-12 sm:py-16 space-y-8 bg-canvas">
+        <div class="space-y-2.5 max-w-3xl">
+          <span class="eyebrow-box">01 // 架构总览</span>
+          <h2 class="font-display text-2xl sm:text-4xl font-bold text-ink tracking-tight">一套统一代码库，清晰的信任边界。</h2>
+          <p class="text-sm sm:text-base text-muted leading-relaxed">PathMove 与 PathOps 共享 React 19、TypeScript、Vite、Tailwind CSS、Express 与 Firebase 架构。点击下方任意层级查看其公开安全的职责说明与隔离原则。</p>
+        </div>
+
+        <al-pathops-arch></al-pathops-arch>
+      </section>
+
+      <div class="cad-hatch"></div>
+
+      <!-- 02 // 12-AREA CAPABILITY MAP -->
+      <section id="modules" class="cad-rule px-4 sm:px-10 lg:px-12 py-12 sm:py-16 space-y-8 bg-surface/50">
+        <div class="space-y-2.5 max-w-3xl">
+          <span class="eyebrow-box">02 // 功能范围</span>
+          <h2 class="font-display text-2xl sm:text-4xl font-bold text-ink tracking-tight">覆盖 12 大能力领域的 14 个部门。</h2>
+          <p class="text-sm sm:text-base text-muted leading-relaxed">查看 PathOps 如何在基于角色的访问控制（RBAC）下组织 CRM、销售、市场、HR、财务、采购、法务、隐私、治理、IT 运维与合作伙伴界面。</p>
+        </div>
+
+        <al-pathops-modules></al-pathops-modules>
+      </section>
+
+      <al-cad-ruler code="PO-02" label="SECURITY &amp; SEPARATION OF DUTIES" coords="MULTI-DOMAIN ISOLATION · 18 ROLES · 13 AUDIT DOMAINS"></al-cad-ruler>
+
+      <!-- 03 // SECURITY & SEPARATION OF DUTIES -->
+      <section id="security" class="cad-rule px-4 sm:px-10 lg:px-12 py-12 sm:py-16 space-y-8 bg-canvas">
+        <div class="space-y-2.5 max-w-3xl">
+          <span class="eyebrow-box">03 // 安全与职责分离</span>
+          <h2 class="font-display text-2xl sm:text-4xl font-bold text-ink tracking-tight">平台管理权限与敏感业务数据保持分离。</h2>
+          <p class="text-sm sm:text-base text-muted leading-relaxed">多域隔离将访客、申请人、代理机构、外部协作者与 18 个标准员工角色严格分开。普通平台管理员无法访问财务账簿、HR 个人敏感信息/薪酬及隐私 DSAR 导出，并由双人复核审批和 13 个审计域的不可变日志兜底。</p>
+        </div>
+
+        <al-pathops-security></al-pathops-security>
+      </section>
+
+      <div class="cad-hatch"></div>
+
+      <!-- 04 // GOVERNED AI -->
+      <section id="ai" class="cad-rule px-4 sm:px-10 lg:px-12 py-12 sm:py-16 space-y-8 bg-surface/50">
+        <div class="space-y-2.5 max-w-3xl">
+          <span class="eyebrow-box">04 // 受控 AI 能力</span>
+          <h2 class="font-display text-2xl sm:text-4xl font-bold text-ink tracking-tight">带预算上限与紧急停止开关的人机协同 Gemini。</h2>
+          <p class="text-sm sm:text-base text-muted leading-relaxed">服务端 Gemini 集成支持销售调研、案件分诊、材料缺失检查与营销方案起草。所有工作流均受可配置预算上限与紧急停止开关约束，且零生产自主执行。</p>
+        </div>
+
+        <al-pathops-ai></al-pathops-ai>
+      </section>
+
+      <al-cad-ruler code="PO-03" label="AUTHORIZATION &amp; AUDIT FLOW" coords="SCOPED WORKSPACES · MAKER-CHECKER DUAL APPROVALS"></al-cad-ruler>
+
+      <!-- 05 // AUTHORIZATION & AUDIT FLOW -->
+      <section id="dataflow" class="cad-rule px-4 sm:px-10 lg:px-12 py-12 sm:py-16 space-y-8 bg-canvas">
+        <div class="space-y-2.5 max-w-3xl">
+          <span class="eyebrow-box">05 // 授权与审计流程</span>
+          <h2 class="font-display text-2xl sm:text-4xl font-bold text-ink tracking-tight">原生内置双人复核审批与不可变审计追踪。</h2>
+          <p class="text-sm sm:text-base text-muted leading-relaxed">对比标准部门级操作与特权工作流：后者要求服务端权限核验、双人复核审批以及跨 13 个审计域的不可变日志记录。</p>
+        </div>
+
+        <al-pathops-dataflow></al-pathops-dataflow>
+      </section>
+
+      <div class="cad-hatch"></div>
+
+      <!-- 06 // MILESTONES & VERIFICATION -->
+      <section id="milestones" class="cad-rule px-4 sm:px-10 lg:px-12 py-12 sm:py-16 space-y-8 bg-surface/50">
+        <div class="space-y-2.5 max-w-3xl">
+          <span class="eyebrow-box">06 // 构建里程碑与本地测试</span>
+          <h2 class="font-display text-2xl sm:text-4xl font-bold text-ink tracking-tight">29 个自动化测试套件，232 项测试通过。</h2>
+          <p class="text-sm sm:text-base text-muted leading-relaxed">已在本地通过单元测试、Firestore Rules 模拟器测试套件及鉴权 API 模拟器测试套件验证，并完成严格的 TypeScript 与安全规则静态检查。</p>
+        </div>
+
+        <al-pathops-timeline></al-pathops-timeline>
+      </section>
+
+      <al-cad-ruler code="PO-04" label="DEVELOPMENT STATUS &amp; SYNTHETIC CAPTURES" coords="LOCAL / EMULATOR DEV · NO PRODUCTION DEPLOYMENT YET"></al-cad-ruler>
+
+      <!-- 07 // DEVELOPMENT STATUS & CAPTURES -->
+      <section id="status-matrix" class="cad-rule px-4 sm:px-10 lg:px-12 py-12 sm:py-16 space-y-8 bg-canvas">
+        <div class="overflow-x-auto border border-line bg-surface">
+          <table class="w-full text-left border-collapse min-w-[600px]">
+            <thead>
+              <tr class="border-b border-line bg-[#0b1220] text-[#f5f2eb] font-mono text-[10px] uppercase tracking-[0.12em]">
+                <th class="px-4 py-3">类别</th>
+                <th class="px-4 py-3">公开摘要</th>
+                <th class="px-4 py-3">当前状态</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-(--line) text-xs sm:text-sm">
+              <tr>
+                <td class="px-4 py-3.5 font-mono text-[11px] text-teal whitespace-nowrap">核心技术栈</td>
+                <td class="px-4 py-3.5 text-ink">统一的 React 19、TypeScript、Vite、Tailwind CSS、Express 与 Firebase 代码库。</td>
+                <td class="px-4 py-3.5 text-muted">本地与模拟器开发</td>
+              </tr>
+              <tr>
+                <td class="px-4 py-3.5 font-mono text-[11px] text-teal whitespace-nowrap">身份与 RBAC</td>
+                <td class="px-4 py-3.5 text-ink">多域隔离、18 个标准员工角色、14 个部门、双人复核审批与 13 个审计域。</td>
+                <td class="px-4 py-3.5 text-muted">模拟器已验证</td>
+              </tr>
+              <tr>
+                <td class="px-4 py-3.5 font-mono text-[11px] text-gold whitespace-nowrap">受控 AI</td>
+                <td class="px-4 py-3.5 text-ink">服务端人机协同 Gemini，配备预算上限、紧急停止开关与零生产自主执行。</td>
+                <td class="px-4 py-3.5 text-muted">本地与模拟器开发</td>
+              </tr>
+              <tr>
+                <td class="px-4 py-3.5 font-mono text-[11px] text-teal whitespace-nowrap">验证情况</td>
+                <td class="px-4 py-3.5 text-ink">29 个自动化单元、Firestore Rules 模拟器与鉴权 API 模拟器测试套件（232 项通过），外加严格的 TypeScript 与安全规则检查。</td>
+                <td class="px-4 py-3.5 text-teal">232 项通过</td>
+              </tr>
+              <tr>
+                <td class="px-4 py-3.5 font-mono text-[11px] text-dim whitespace-nowrap">生产环境</td>
+                <td class="px-4 py-3.5 text-muted">尚未部署至生产环境。</td>
+                <td class="px-4 py-3.5 text-dim">未部署</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6">
+          <figure class="surface-card overflow-hidden">
+            <button type="button" data-zoom-src="/assets/engineering/pathops-approvals.webp" data-zoom-title="PathOps：审批工作区与角色限制" data-zoom-caption="本地开发合成数据截图，展示按角色禁用的操作项与审核边界。" class="w-full aspect-[16/10] bg-[#04070d] p-3 flex items-center justify-center cursor-zoom-in">
+              <img src="/assets/engineering/pathops-approvals.webp" alt="展示角色权限限制的 PathOps 审批工作区" loading="lazy" class="max-w-full max-h-full w-auto h-auto object-contain rounded-[2px]">
+            </button>
+            <figcaption class="px-4 py-3 border-t border-line font-mono text-[11px] text-muted">截图 01：带有按角色禁用控件的审批工作区（合成数据）。</figcaption>
+          </figure>
+          <figure class="surface-card overflow-hidden">
+            <button type="button" data-zoom-src="/assets/engineering/pathops-review.webp" data-zoom-title="PathOps：内容审核工作区" data-zoom-caption="本地开发合成数据截图，展示来源证据与审核对比。" class="w-full aspect-[16/10] bg-[#04070d] p-3 flex items-center justify-center cursor-zoom-in">
+              <img src="/assets/engineering/pathops-review.webp" alt="PathOps 内容审核工作区" loading="lazy" class="max-w-full max-h-full w-auto h-auto object-contain rounded-[2px]">
+            </button>
+            <figcaption class="px-4 py-3 border-t border-line font-mono text-[11px] text-muted">截图 02：展示结构化证据的内容审核工作区（合成数据）。</figcaption>
+          </figure>
+        </div>
+
+        <div class="grid sm:grid-cols-3 gap-4 pt-2"><a href="/zh-hans/pathmove/" class="surface-card surface-card-interactive p-5 sm:p-6 flex flex-col justify-between gap-2"><span class="font-mono text-[11px] uppercase tracking-[0.14em] text-teal">公众与合作伙伴端</span> <span class="font-display font-bold text-lg text-ink flex items-center justify-between gap-2"><span>浏览 PathMove</span> <span class="font-mono text-teal">→</span></span></a> <a href="/zh-hans/pathassure/" class="surface-card surface-card-interactive p-5 sm:p-6 flex flex-col justify-between gap-2"><span class="font-mono text-[11px] uppercase tracking-[0.14em] text-red-brand">独立平台</span> <span class="font-display font-bold text-lg text-ink flex items-center justify-between gap-2"><span>浏览 PathAssure</span> <span class="font-mono text-teal">→</span></span></a> <a href="/zh-hans/product-engineering.html" class="surface-card surface-card-interactive p-5 sm:p-6 flex flex-col justify-between gap-2"><span class="font-mono text-[11px] uppercase tracking-[0.14em] text-gold">综合总览</span> <span class="font-display font-bold text-lg text-ink flex items-center justify-between gap-2"><span>PathOne 架构</span> <span class="font-mono text-teal">→</span></span></a></div>
+      </section>
+    </div>
+  </main>
+
+  <al-site-footer></al-site-footer>
+
+  <script type="module">
+    import { bindZoomTriggers } from '/assets/js/lightbox.js';
+    import '/assets/js/cad-graphics.js?v=20261224c';
+    import '/assets/js/pathops-diagrams.js?v=20261224c';
+
+    bindZoomTriggers();
+
+    const SHOTS = {
+      approvals: {
+        badge: 'CAPTURE 01 // APPROVALS & ROLE LIMITS',
+        src: '/assets/engineering/pathops-approvals.webp',
+        title: 'PathOps: Approval Workspace & Role-Scoped Limits',
+        caption: 'Synthetic local dev capture showing role-scoped disabled actions and review limits.',
+        alt: 'PathOps approval workspace showing role-scoped disabled actions',
+      },
+      review: {
+        badge: 'CAPTURE 02 // CONTENT REVIEW WORKSPACE',
+        src: '/assets/engineering/pathops-review.webp',
+        title: 'PathOps: Content Review Workspace',
+        caption: 'Synthetic local dev capture displaying source evidence and review comparison.',
+        alt: 'PathOps content review workspace',
+      },
+    };
+
+    const shotButtons = document.querySelectorAll('[data-po-shot]');
+    const shotImg = document.getElementById('poShotImg');
+    const shotZoom = document.getElementById('poShotZoom');
+    const shotBadge = document.getElementById('poShotBadge');
+    const shotCaption = document.getElementById('poShotCaption');
+
+    shotButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.poShot;
+        const item = SHOTS[key];
+        if (!item) return;
+        shotButtons.forEach((b) => {
+          const active = b.dataset.poShot === key;
+          b.setAttribute('aria-pressed', String(active));
+          b.classList.toggle('bg-[#e11d24]', active);
+          b.classList.toggle('text-white', active);
+          b.classList.toggle('text-[#9aa7b8]', !active);
+        });
+        if (shotImg) {
+          shotImg.src = item.src;
+          shotImg.alt = item.alt;
+        }
+        if (shotZoom) {
+          shotZoom.setAttribute('data-zoom-src', item.src);
+          shotZoom.setAttribute('data-zoom-title', item.title);
+          shotZoom.setAttribute('data-zoom-caption', item.caption);
+        }
+        if (shotBadge) shotBadge.textContent = item.badge;
+        if (shotCaption) shotCaption.textContent = item.caption;
+      });
+    });
+  </script>
+
+
+</body></html>

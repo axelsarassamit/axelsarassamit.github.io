@@ -1,0 +1,187 @@
+<!DOCTYPE html><html lang="th" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>การย้ายระบบ Microsoft 365 | Axel Loosme</title>
+  <meta name="description" content="วิธีที่ผมนำทีม 12 คนย้ายไฟล์เซิร์ฟเวอร์เก่าและ Active Directory เข้าสู่ Microsoft 365, Entra ID, SharePoint และ OneDrive ที่ New Wave Group">
+  <meta name="author" content="Rikard Axel Loosme">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#060a12">
+  <link rel="canonical" href="https://axelsarassamit.github.io/microsoft365-migration.html">
+  <meta property="og:site_name" content="Axel Loosme">
+  <meta property="og:locale" content="th_TH">
+  <meta property="og:title" content="การย้ายระบบ Microsoft 365 | Axel Loosme">
+  <meta property="og:description" content="นำทีมย้ายระบบ 12 คนเพื่อย้ายเซิร์ฟเวอร์เดิมและ Active Directory เข้าสู่ Microsoft 365, SharePoint, OneDrive และ Entra ID ทั่วทั้ง New Wave Group">
+  <meta property="og:image" content="https://axelsarassamit.github.io/assets/og-banner.png">
+  <meta property="og:url" content="https://axelsarassamit.github.io/microsoft365-migration.html">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="การย้ายระบบ Microsoft 365 | Axel Loosme">
+  <meta name="twitter:description" content="นำทีมย้ายระบบ 12 คนย้ายเซิร์ฟเวอร์เดิมและ Active Directory สู่ Microsoft 365, SharePoint, OneDrive และ Entra ID">
+  <meta name="twitter:image" content="https://axelsarassamit.github.io/assets/og-banner.png">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Microsoft 365, Entra ID & SharePoint Migration Across New Wave Group",
+    "url": "https://axelsarassamit.github.io/microsoft365-migration.html",
+    "description": "Leading a 12-person project team migrating Active Directory and file servers into Microsoft 365, SharePoint, OneDrive, and Entra ID.",
+    "author": {
+      "@type": "Person",
+      "name": "Rikard Axel Loosme",
+      "url": "https://axelsarassamit.github.io/"
+    }
+  }
+  </script>
+  <script>
+    try { if (localStorage.getItem('axel_chassis_theme') === 'light') document.documentElement.classList.add('light'); } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="/assets/app.css?v=20261224c">
+  <script type="module" src="/assets/app.js?v=20261224c"></script>
+  <script type="module" src="/assets/js/diagrams.js?v=20261224c"></script>
+
+  <!-- i18n-hreflang-start -->
+  <link rel="alternate" hreflang="en" href="https://axelsarassamit.github.io/microsoft365-migration.html" />
+  <link rel="alternate" hreflang="sv" href="https://axelsarassamit.github.io/sv/microsoft365-migration.html" />
+  <link rel="alternate" hreflang="th" href="https://axelsarassamit.github.io/th/microsoft365-migration.html" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://axelsarassamit.github.io/zh-hans/microsoft365-migration.html" />
+  <link rel="alternate" hreflang="zh-Hant" href="https://axelsarassamit.github.io/zh-hant/microsoft365-migration.html" />
+  <link rel="alternate" hreflang="x-default" href="https://axelsarassamit.github.io/microsoft365-migration.html" />
+  <!-- i18n-hreflang-end -->
+</head>
+<body>
+  <a class="skip-link" href="#main">ข้ามไปยังเนื้อหาหลัก</a>
+  <al-site-header></al-site-header>
+
+  <main id="main" class="cad-page">
+    <div class="cad-frame px-4 sm:px-8 lg:px-10 pb-12 pt-10 sm:pt-14 space-y-12">
+    <section class="surface-card p-6 sm:p-10 space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-3 font-mono text-xs text-muted">
+        <div class="flex items-center gap-2"><a href="/th/infrastructure/" class="text-accent hover:underline">โครงสร้างพื้นฐาน</a> <span aria-hidden="true">/</span> <span>การย้ายระบบ Microsoft 365</span></div>
+        <span>New Wave Group · 2023 ถึง 2025</span>
+      </div>
+
+      <div class="flex flex-wrap gap-2 font-mono text-[10px] uppercase tracking-[0.12em]"><span class="px-2.5 py-1 border border-[#dfb044]/40 bg-[#dfb044]/10 text-[#dfb044]">นำทีม 12 คน</span> <span class="px-2.5 py-1 border border-line bg-elevated text-muted">ประสานงานกับ PMO และไอทีท้องถิ่น</span></div>
+
+      <div class="max-w-4xl space-y-4">
+        <h1 class="text-3xl sm:text-5xl font-bold leading-[1.08] text-ink">การย้ายระบบ Microsoft 365</h1>
+        <p class="text-base sm:text-lg text-muted leading-relaxed">หนึ่งในโครงการที่ท้าทายและน่าภาคภูมิใจที่สุดของผม การย้ายไฟล์เป็นเพียงส่วนหนึ่ง งานหลักจริงๆ คือการเข้าใจข้อมูล ผู้คน สภาพเซิร์ฟเวอร์ที่เก่าลง และกำหนดส่งทางธุรกิจ แล้วสร้างแผนที่ทำซ้ำได้เพื่อให้ทีมนำไปปฏิบัติจริง</p>
+        <div class="grid md:grid-cols-2 gap-4 pt-2 text-sm text-muted leading-relaxed">
+          <p>นำทีมโครงการ 12 คนย้าย Active Directory ภายในองค์กรและไฟล์เซิร์ฟเวอร์เดิมเข้าสู่ Microsoft 365, SharePoint, OneDrive และ Entra ID</p>
+          <p>ครอบคลุมผู้ใช้ 5,000+ คนใน ~30 บริษัทย่อย โดยมีไอทีส่วนกลางในสวีเดน เบลเยียม และเนเธอร์แลนด์ และผู้ดูแลไอทีท้องถิ่นในแต่ละบริษัท</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 pt-4 border-t border-line">
+        <div class="space-y-1">
+          <div class="font-mono text-xs text-accent">ทีมโครงการ</div>
+          <div class="font-display text-lg font-bold text-ink">ทีม 12 คน</div>
+          <div class="text-xs text-muted">ตั้งแต่ศึกษาทางเทคนิคจนถึงส่งมอบงาน</div>
+        </div>
+        <div class="space-y-1">
+          <div class="font-mono text-xs text-accent">ขอบเขต</div>
+          <div class="font-display text-lg font-bold text-ink">AD → Entra ID</div>
+          <div class="text-xs text-muted">SharePoint, OneDrive และไฟล์เซิร์ฟเวอร์เดิม</div>
+        </div>
+        <div class="space-y-1">
+          <div class="font-mono text-xs text-accent">สภาพแวดล้อม</div>
+          <div class="font-display text-lg font-bold tabular-nums text-ink">ผู้ใช้ 5,000+ คน</div>
+          <div class="text-xs text-muted">ไอทีส่วนกลาง + ไอทีท้องถิ่นของบริษัทย่อย</div>
+        </div>
+        <div class="space-y-1">
+          <div class="font-mono text-xs text-accent">ผลลัพธ์</div>
+          <div class="font-display text-lg font-bold text-ink">คู่มือปฏิบัติการที่ทำซ้ำได้</div>
+          <div class="text-xs text-muted">บันทึกขั้นตอนชัดเจนและวางแผนปลดระวางเซิร์ฟเวอร์</div>
+        </div>
+      </div>
+    </section>
+
+    <al-case-m365></al-case-m365>
+
+    <section class="grid lg:grid-cols-12 gap-8 items-start">
+      <aside class="lg:col-span-3 lg:sticky lg:top-24 space-y-5 no-print">
+        <div class="surface-card p-4 space-y-3">
+          <div class="font-mono text-xs text-accent">เนื้อหาในหน้านี้</div>
+          <nav aria-label="หัวข้อในหน้า" class="flex flex-col gap-0.5"><a class="toc-link" href="#scope">01. บทบาทของผม</a> <a class="toc-link" href="#discovery">02. การศึกษาเบื้องต้น</a> <a class="toc-link" href="#coordination">03. ผู้คนและกำหนดส่ง</a> <a class="toc-link" href="#migration-decisions">04. การปรับแผน</a> <a class="toc-link" href="#execution">05. การปฏิบัติการ</a> <a class="toc-link" href="#evidence">06. การส่งมอบและบทเรียน</a></nav>
+        </div>
+        <div class="surface-card p-4 space-y-2.5 text-xs">
+          <div class="font-mono text-accent">จุดเน้นหลัก</div>
+          <p class="font-mono text-muted leading-relaxed">Microsoft 365 · SharePoint · OneDrive · Entra ID · Active Directory · การส่งมอบร่วมกับ PMO</p>
+        </div>
+      </aside>
+
+      <div class="lg:col-span-9 space-y-6 tech-prose">
+          <section id="scope" class="tech-section">
+            <div class="tech-eyebrow">01. ความรับผิดชอบของผม</div>
+            <h2>ผมทำงานร่วมกับ PM เพื่อปิดช่องว่างทางเทคนิค</h2>
+            <p>PM เป็นผู้ประสานงานโครงการ ส่วนผมทำงานคู่ขนานด้านการศึกษาทางเทคนิคและการวางแผน ทั้งเครื่องมือ ขั้นตอน และโครงสร้างไฟล์สำหรับย้ายไฟล์สำคัญของธุรกิจจากเซิร์ฟเวอร์เดิมสู่ Microsoft 365 และ SharePoint ความรับผิดชอบครอบคลุมไปถึงการเตรียมงาน การลงมือย้าย การแก้ไขปัญหา และการช่วยผู้ใช้ปรับตัว เพื่อให้เราเข้าใจชัดเจนว่ามีข้อมูลอะไรบ้าง ต้องใช้เครื่องมือแบบไหน ควรเริ่มที่ใด และบริษัทหรือกลุ่มผู้ใช้ไหนที่ต้องดูแลเป็นพิเศษ</p>
+            <p>งานนี้เชื่อมแผนส่วนกลางเข้ากับสภาพจริงในแต่ละบริษัท บนรายการเซิร์ฟเวอร์โครงการอาจดูเรียบง่าย แต่ข้อมูลและรูปแบบการทำงานจริงของคนซับซ้อนกว่ามาก</p>
+            <p>นอกจากนี้ผมยังมีความรับผิดชอบอื่นที่ New Wave ได้แก่ MacOps การย้ายจาก KACE ไป Intune งานสำรองข้อมูล ระบบพิมพ์ และ Exchange ซึ่งเป็นสายงานแยกที่มีทีมต่างกัน ผมบริหารผ่านทีมโครงการและผู้ประสานงานของแต่ละสาย</p>
+          </section>
+
+          <section id="discovery" class="tech-section">
+            <div class="tech-eyebrow">02. การทำความเข้าใจขอบเขตงานจริง</div>
+            <h2>แค่รายการเซิร์ฟเวอร์ไม่ได้บอกความจริงทั้งหมด</h2>
+            <p>โครงการใหญ่กว่าที่ประเมินไว้แต่แรก ภาพตั้งต้นไม่ได้สะท้อนปริมาณข้อมูลจริงที่แผนกอย่างการเงินเก็บไว้ หรือปริมาณไฟล์ที่พนักงานใช้งานจริงในชีวิตประจำวัน</p>
+            <p>แต่ละคนยังจัดเก็บไฟล์ไม่เหมือนกัน บางส่วนอยู่บนเครื่องส่วนตัวหรือเซิร์ฟเวอร์ภายใน บางส่วนใช้ OneDrive หรือคลาวด์อื่นอยู่แล้ว เราจึงต้องเข้าใจความแตกต่างเหล่านี้ก่อนตัดสินใจวิธีย้ายข้อมูล</p>
+            <h3>ถามคำถามทางเทคนิคให้ครบก่อนลงมือจริง</h3>
+            <p>ผมร่วมทำการศึกษาเบื้องต้นกับ PM เพื่อเลือกเครื่องมือ วิธีการ และลำดับการทำงาน รวมถึงตัดสินใจว่าจะเริ่มที่ไหน และผู้ใช้ บทบาท หรือบริษัทใดที่ต้องดูแลอย่างระมัดระวังเป็นพิเศษในแต่ละช่วง</p>
+            <p>บทบาทหลักด้าน MacOps ยังทำให้ผมเห็นวิธีทำงานกับไฟล์ของทีมครีเอทีฟชัดเจน แผนการย้ายจึงต้องรองรับสภาพแวดล้อมนั้นด้วย แทนที่จะเหมาเอาว่าทุกฝ่ายใช้พื้นที่เก็บข้อมูลและมีเดดไลน์เหมือนกันหมด</p>
+            <p>สำหรับผม การศึกษาเบื้องต้นไม่ใช่แค่เอกสารที่ทำเสร็จแล้วเก็บเข้าลิ้นชัก แต่มันคือเครื่องมือค้นหาข้อมูลที่ตกหล่นแล้วแปลงให้เป็นแผนปฏิบัติที่ทำได้จริง</p>
+          </section>
+
+          <section id="coordination" class="tech-section">
+            <div class="tech-eyebrow">03. กำหนดส่งทางธุรกิจและผู้คน</div>
+            <h2>ฝ่ายการเงินมีวันปิดงบ ทีมครีเอทีฟมีวันส่งแคตตาล็อก</h2>
+            <p>ผมยกวันที่สำคัญเหล่านี้ขึ้นมาคุยในที่ประชุมวางแผน ลำดับการย้ายระบบต้องสอดคล้องกับงานที่แต่ละแผนกกำลังเร่งส่งมอบ ไม่ใช่ยึดตามตารางเทคนิคเพียงอย่างเดียว</p>
+            <p>นั่นหมายถึงต้องคุยกับ PM และทีมท้องถิ่นเพื่อดูว่าใครพร้อมย้ายช่วงไหน บริษัทหรือแผนกหนึ่งอาจพร้อมในเชิงเทคนิคแล้ว แต่จังหวะเวลาอาจทำให้คนหน้างานทำงานลำบากมาก</p>
+            <h3>อธิบายเงื่อนไขระหว่างการย้ายไฟล์ให้ชัดเจน</h3>
+            <p>ในช่วงโอนย้ายไฟล์ พนักงานต้องเข้าใจว่าช่วงเวลาไหนที่ไม่ควรแก้ไขไฟล์ต้นทาง บางคนเข้าใจและให้ความร่วมมือดี แต่บางคนก็อยากทำงานต่อและไม่ค่อยพอใจกับข้อจำกัดนั้น</p>
+            <p>ผมต้องอธิบายพร้อมกับเข้าใจความหงุดหงิดของพวกเขา พวกเขามีเดดไลน์ของตัวเอง ส่วนฝ่ายไอทีกำลังขอให้หยุดหรือเปลี่ยนวิธีทำงาน ส่วนนี้ต้องใช้ความอดทนและการสื่อสารที่ดี ไม่ใช่แค่ความรู้ทางเทคนิค</p>
+            <h3>ทำงานร่วมกับทีมในพื้นที่</h3>
+            <p>ผู้ดูแลไอทีท้องถิ่นมีความสำคัญมากเพราะเข้าใจบริษัทและสาขาของตัวเองดีที่สุด ไอทีส่วนกลางให้โครงสร้างพื้นฐานและทิศทางได้ แต่เรายังต้องอาศัยความรู้หน้างานของพวกเขาเพื่อให้การเปลี่ยนแปลงราบรื่น</p>
+            <p>ผมไม่สามารถอาศัยอำนาจสั่งการโดยตรงกับทุกคนได้ จึงต้องอธิบายข้อกำหนดทางเทคนิคให้ชัด รับฟังสภาพจริงในพื้นที่ และเดินตามแผนร่วมกับ PM และทีมท้องถิ่น</p>
+          </section>
+
+          <section id="migration-decisions" class="tech-section">
+            <div class="tech-eyebrow">04. เมื่อแผนต้องปรับตามสถานการณ์จริง</div>
+            <h2>สภาพเซิร์ฟเวอร์อาจเร่งด่วนกว่าตารางเวลาที่วางไว้</h2>
+            <p>การย้ายระบบเชื่อมโยงกับวงจรอายุของเซิร์ฟเวอร์เดิม เราต้องดูทั้งวันสิ้นสุดการซัพพอร์ตและสุขภาพของฮาร์ดแวร์ ไม่ใช่ดูแค่วันที่ที่จัดไว้ในแผน</p>
+            <p>บริษัทหนึ่งเคยถูกจัดคิวไว้อีกหลายเดือนข้างหน้า แต่เมื่อเกิดปัญหาดิสก์เก็บข้อมูลเสียหาย เราก็ไม่สามารถรอตามคิวเดิมได้ ต้องสลับลำดับความสำคัญและตัดสินใจดำเนินการทันที</p>
+            <p>ผมทำงานร่วมกับ PM เพื่อปรับแผน ทั้งขั้นตอนที่ต้องทำและผลกระทบต่อคิวงานอื่น แผนที่ดีต้องตอบสนองต่อสภาพจริงของโครงสร้างพื้นฐานได้</p>
+            <h3>มองภาพรวมของการเปลี่ยนแปลงทั้งหมด</h3>
+            <p>การย้ายข้อมูลเชื่อมโยงกับสิ่งที่จะเกิดขึ้นกับอุปกรณ์เก่าหลังจากนั้น เราต้องรู้ว่ายังเหลือระบบอะไรที่พึ่งพาอยู่ และจะเกิดอะไรขึ้นเมื่อปิดเซิร์ฟเวอร์เดิม</p>
+            <p>นี่เป็นเหตุผลที่ผมชอบโครงการนี้มาก เพราะได้ลงลึกทั้งรายละเอียดทางเทคนิคและเห็นผลกระทบของการตัดสินใจที่มีต่อผู้ใช้ ทีมอื่น และงานระยะถัดไป</p>
+          </section>
+
+          <section id="execution" class="tech-section">
+            <div class="tech-eyebrow">05. การลงมือปฏิบัติผ่านทีมงาน</div>
+            <h2>ผมวางแผนให้คนอื่นในทีมนำไปทำต่อได้จริง</h2>
+            <p>ผมไม่สามารถย้ายทุกระบบด้วยตัวเองคนเดียวได้ โครงการจึงต้องการขั้นตอนมาตรฐานที่ทั้งทีมใช้ต่อได้ ผมจัดทำเอกสารวิธีปฏิบัติและแปลงการตัดสินใจทางเทคนิคให้เป็นแผนที่เพื่อนร่วมทีมทำตามได้ทันที</p>
+            <p>การทำแบบนี้ต่างจากการรู้วิธีแก้ปัญหาเองแค่ครั้งเดียว กระบวนการต้องชัดเจนพอให้เพื่อนร่วมงานที่ต้องทำเฟสถัดไปเดินงานต่อได้โดยไม่ต้องมีผมยืนคุมข้างๆ</p>
+            <p>ผมทำงานกับ PMO และผู้ประสานงานทีมเพื่อเชื่อมแผนเข้ากับการปฏิบัติจริง หากข้อมูลไม่ครบหรือเงื่อนไขเปลี่ยนไป ผมต้องรีบยกขึ้นมาคุยแทนที่จะปล่อยให้ทีมเดินหน้าต่อบนสมมติฐานที่ล้าสมัยแล้ว</p>
+            <p>แนวคิดเดียวกันนี้ปรากฏในงานโครงสร้างพื้นฐานอื่นของผมด้วย คือองค์กรไม่ควรต้องพึ่งพาความจำของคนคนเดียว</p>
+          </section>
+
+          <section id="evidence" class="tech-section">
+            <div class="tech-eyebrow">06. การส่งมอบและบทเรียนที่ได้รับ</div>
+            <h2>ควรดึงทีมเทคนิคเข้าร่วมโครงการตั้งแต่เนิ่นๆ</h2>
+            <p>บทเรียนสำคัญที่สุดอย่างหนึ่งคือ PM และผู้บริหารไม่ได้รู้รายละเอียดทั้งหมดตั้งแต่เริ่ม ทีมเทคนิคต้องช่วยสำรวจขอบเขตงานตั้งแต่ต้น โดยเฉพาะเมื่อข้อมูล วิธีทำงาน และอุปกรณ์เก่าของแต่ละบริษัทแตกต่างกัน</p>
+            <p>ผมได้เรียนรู้มากขึ้นเกี่ยวกับปฏิกิริยาของผู้คนต่อการเปลี่ยนแปลง ความอดทนที่ต้องใช้ และความสำคัญของการเข้าใจงานที่อยู่เบื้องหลังเดดไลน์ของพวกเขา</p>
+            <p>ผมภูมิใจกับเอกสารที่ทำไว้ด้วย เพราะเพื่อนร่วมงานสามารถใช้วิธีการนั้นต่อได้จริง และแผนยังครอบคลุมไปถึงการจัดการเซิร์ฟเวอร์เก่าหลังย้ายเสร็จ ผมอยากให้งานมีประโยชน์ยั่งยืนเกินกว่าวันส่งมอบ</p>
+            <p>นี่คือเหตุผลที่ผมบอกว่าโครงการนี้ทั้งท้าทายและคุ้มค่ามาก เพราะมันรวมโครงสร้างพื้นฐาน ธุรกิจ การประสานโครงการ และความรับผิดชอบในการขับเคลื่อนงานผ่านทีมเข้าไว้ด้วยกัน</p>
+          </section>
+
+          <p class="source-note">ผมไม่สามารถเผยแพร่เอกสารโครงการทั้งหมดได้เนื่องจากข้อตกลงรักษาความลับ (NDA) ความลับของลูกค้า และข้อจำกัดอื่นๆ</p>
+
+          <!-- Related Navigation -->
+          <div class="grid sm:grid-cols-2 gap-4 pt-2 no-print"><a href="/th/new-wave-infrastructure.html" class="surface-card surface-card-interactive p-5 flex flex-col justify-between gap-2"><span class="font-mono text-xs text-muted">กรณีศึกษาก่อนหน้า</span> <span class="font-display font-bold text-base text-ink flex items-center gap-2"><span class="font-mono text-accent">←</span><span>โครงสร้างพื้นฐาน New Wave และไอทีสาขา</span></span></a> <a href="/th/physical-infrastructure.html" class="surface-card surface-card-interactive p-5 flex flex-col justify-between gap-2 sm:text-right"><span class="font-mono text-xs text-accent">กรณีศึกษาถัดไป</span> <span class="font-display font-bold text-base text-ink flex items-center sm:justify-end gap-2"><span>ตู้แร็ค การเดินสาย และ Control4</span><span class="font-mono text-accent">→</span></span></a></div>
+      </div>
+    </section>
+    </div>
+  </main>
+
+  <al-site-footer></al-site-footer>
+
+
+</body></html>

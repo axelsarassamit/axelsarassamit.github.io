@@ -1,0 +1,265 @@
+<!DOCTYPE html><html lang="sv" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sweet Communication infrastruktur | Axel Loosme</title>
+  <meta name="description" content="Hur jag byggde Sweet Communications open source-infrastruktur på två orter med Proxmox VE, FreeIPA, Ansible, Zabbix och WireGuard mellan Bangkok och Hua Hin.">
+  <meta name="author" content="Rikard Axel Loosme">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#060a12">
+  <link rel="canonical" href="https://axelsarassamit.github.io/sweet-infrastructure.html">
+  <meta property="og:site_name" content="Axel Loosme">
+  <meta property="og:locale" content="sv_SE">
+  <meta property="og:title" content="Sweet Communication infrastruktur | Axel Loosme">
+  <meta property="og:description" content="Open source-infrastruktur på Proxmox VE som stödjer 77 klientdatorer i Bangkok och Hua Hin.">
+  <meta property="og:image" content="https://axelsarassamit.github.io/assets/og-banner.png">
+  <meta property="og:url" content="https://axelsarassamit.github.io/sweet-infrastructure.html">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Sweet Communication infrastruktur | Axel Loosme">
+  <meta name="twitter:description" content="Open source-infrastruktur på Proxmox VE som stödjer 77 klientdatorer i Bangkok och Hua Hin.">
+  <meta name="twitter:image" content="https://axelsarassamit.github.io/assets/og-banner.png">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Sweet Communication Infrastructure: Two-City Proxmox VE & FreeIPA Build",
+    "url": "https://axelsarassamit.github.io/sweet-infrastructure.html",
+    "description": "Technical write-up of building and supporting a two-city Proxmox VE, FreeIPA, Ansible, Zabbix, and WireGuard environment across Bangkok and Hua Hin.",
+    "author": {
+      "@type": "Person",
+      "name": "Rikard Axel Loosme",
+      "url": "https://axelsarassamit.github.io/"
+    }
+  }
+  </script>
+  <script>
+    try { if (localStorage.getItem('axel_chassis_theme') === 'light') document.documentElement.classList.add('light'); } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="/assets/app.css?v=20261224c">
+  <script type="module" src="/assets/app.js?v=20261224c"></script>
+  <script type="module" src="/assets/js/diagrams.js?v=20261224c"></script>
+
+  <!-- i18n-hreflang-start -->
+  <link rel="alternate" hreflang="en" href="https://axelsarassamit.github.io/sweet-infrastructure.html" />
+  <link rel="alternate" hreflang="sv" href="https://axelsarassamit.github.io/sv/sweet-infrastructure.html" />
+  <link rel="alternate" hreflang="th" href="https://axelsarassamit.github.io/th/sweet-infrastructure.html" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://axelsarassamit.github.io/zh-hans/sweet-infrastructure.html" />
+  <link rel="alternate" hreflang="zh-Hant" href="https://axelsarassamit.github.io/zh-hant/sweet-infrastructure.html" />
+  <link rel="alternate" hreflang="x-default" href="https://axelsarassamit.github.io/sweet-infrastructure.html" />
+  <!-- i18n-hreflang-end -->
+</head>
+<body>
+  <a class="skip-link" href="#main">Hoppa till innehållet</a>
+  <al-site-header></al-site-header>
+
+  <main id="main" class="cad-page">
+    <div class="cad-frame px-4 sm:px-8 lg:px-10 pb-12 pt-10 sm:pt-14 space-y-12">
+    <section class="surface-card p-6 sm:p-10 space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-3 font-mono text-xs text-muted">
+        <div class="flex items-center gap-2"><a href="/sv/infrastructure/" class="text-accent hover:underline">Infrastruktur</a> <span aria-hidden="true">/</span> <span>Sweet Communication</span></div>
+        <span>Bangkok och Hua Hin · Sep 2025 till Feb 2026</span>
+      </div>
+
+      <div class="flex flex-wrap gap-2 font-mono text-[10px] uppercase tracking-[0.12em]"><span class="px-2.5 py-1 border border-[#5faab5]/40 bg-[#5faab5]/10 text-[#5faab5]">Egenhändigt genomfört</span></div>
+
+      <div class="max-w-4xl space-y-4">
+        <h1 class="text-3xl sm:text-5xl font-bold leading-[1.08] text-ink">Jag byggde infrastrukturen och drev den.</h1>
+        <p class="text-base sm:text-lg text-muted leading-relaxed">Jag tog två befintliga datorer, gjorde om dem till Proxmox-servrar och byggde en open source-miljö kring det arbete företaget behövde utföra. Efteråt ansvarade jag också för datorerna, kontona, supporten och dokumentationen.</p>
+        <div class="grid md:grid-cols-2 gap-4 pt-2 text-sm text-muted leading-relaxed">
+          <p>Miljön försörjde 77 klientdatorer på två orter: 61 i Bangkok och 16 i Hua Hin. Budgeten var begränsad och att byta ut all utrustning var inte ett alternativ. Jag behövde arbeta med det som fanns, göra det hanterbart och få slut på att samma småproblem åt upp hela arbetsdagen.</p>
+          <p>Det här var en callcentermiljö. En fungerande dator var bara en del av att kunna jobba. Webbläsare, headset, nätverksanslutning, verksamhetsverktyg och behörigheter behövde alla fungera ihop.</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 pt-4 border-t border-line">
+        <div class="space-y-1">
+          <div class="font-mono text-xs text-accent">Omfattning</div>
+          <div class="font-display text-lg font-bold tabular-nums text-ink">77 klienter</div>
+          <div class="text-xs text-muted">61 Bangkok + 16 Hua Hin</div>
+        </div>
+        <div class="space-y-1">
+          <div class="font-mono text-xs text-accent">Servrar</div>
+          <div class="font-display text-lg font-bold text-ink">2x Proxmox VE</div>
+          <div class="text-xs text-muted">Återanvänd hårdvara, VM:ar och LXC</div>
+        </div>
+        <div class="space-y-1">
+          <div class="font-mono text-xs text-accent">Identitet och VPN</div>
+          <div class="font-display text-lg font-bold text-ink">FreeIPA + WireGuard</div>
+          <div class="text-xs text-muted">Lokal failover-replik i Hua Hin</div>
+        </div>
+        <div class="space-y-1">
+          <div class="font-mono text-xs text-accent">Automation</div>
+          <div class="font-display text-lg font-bold text-ink">Ansible och Atomator</div>
+          <div class="text-xs text-muted">Semaphore, Terraform, Jenkins, Zabbix</div>
+        </div>
+      </div>
+    </section>
+
+    <al-case-sweet></al-case-sweet>
+
+    <section class="grid lg:grid-cols-12 gap-8 items-start">
+      <aside class="lg:col-span-3 lg:sticky lg:top-24 space-y-5 no-print">
+        <div class="surface-card p-4 space-y-3">
+          <div class="font-mono text-xs text-accent">På den här sidan</div>
+          <nav aria-label="Sidsektioner" class="flex flex-col gap-0.5"><a class="toc-link" href="#architecture">01. Servrar och tjänster</a> <a class="toc-link" href="#identity">02. Identitet och orter</a> <a class="toc-link" href="#workstations">03. Arbetsstationer</a> <a class="toc-link" href="#operations">04. Automation och utv.</a> <a class="toc-link" href="#monitoring">05. Övervakning</a> <a class="toc-link" href="#access">06. Onboarding och åtkomst</a> <a class="toc-link" href="#documentation">07. Dokumentation</a> <a class="toc-link" href="#experiments">08. AI-experiment</a></nav>
+        </div>
+        <div class="surface-card p-4 space-y-2.5 text-xs">
+          <div class="font-mono text-accent">Kärnstack</div>
+          <p class="font-mono text-muted leading-relaxed">Proxmox VE · FreeIPA · WireGuard · Ansible · Terraform · Zabbix · NetBox · BookStack</p>
+        </div>
+      </aside>
+
+      <div class="lg:col-span-9 space-y-6 tech-prose">
+          <section id="architecture" class="tech-section">
+            <div class="tech-eyebrow">01. Att bygga miljön</div>
+            <h2>Två Proxmox-servrar och tjänsterna runt dem</h2>
+            <p>Alla centrala tjänster kördes i VM:ar över de två Proxmox-servrarna. Jag delade upp tjänsterna efter funktion: identitet, konfigurationshantering, övervakning, fjärråtkomst, inventarium, dokumentation och automation.</p>
+            <p>Den uppdelningen gjorde miljön enklare att förstå. Om felet gällde ett användarkonto, en klientinstallation eller en nätverksanslutning kunde jag gå direkt till rätt tjänst och dess dokumentation istället för att behandla allt som en enda svart låda.</p>
+
+            <div class="architecture-stack">
+              <h3>Huvudtjänsterna jag använde</h3>
+              <div class="service-grid">
+                <div><strong>FreeIPA / SSSD</strong><span>Central identitet och klientintegration</span></div>
+                <div><strong>Ansible / Semaphore</strong><span>Konfiguration och driftsättning</span></div>
+                <div><strong>Zabbix</strong><span>Övervakning av infrastruktur och klienter</span></div>
+                <div><strong>WireGuard</strong><span>Fjärråtkomst och VPN mellan orter</span></div>
+                <div><strong>NetBox / BookStack</strong><span>Inventarium och kunskapsbas</span></div>
+                <div><strong>Jenkins</strong><span>Automationsjobb och CI/CD</span></div>
+              </div>
+            </div>
+
+            <p>Jag förde ett tjänsteregister och en infrastrukturkarta parallellt med installationen. Anteckningarna knöt ihop varje tjänst med dess syfte och resten av miljön, både för den dagliga driften och för att någon annan skulle kunna ta över.</p>
+            <p>Tvåserverlösningen var ett sätt att utnyttja den utrustning som fanns och bygga den infrastruktur verksamheten behövde i vardagen. Jag utformade miljön för att hålla kostnaderna så låga som möjligt med starkast möjliga säkerhet utifrån resurserna, genom open source-baserade Linux-system integrerade med Google Workspace.</p>
+          </section>
+
+          <section id="identity" class="tech-section">
+            <div class="tech-eyebrow">02. Identitet och användarmiljöer</div>
+            <h2>Jag ville ha central administration istället för fristående datorer.</h2>
+            <p>Jag använde FreeIPA för central identitet och SSSD för att ansluta Linux-klienterna till katalogen. Miljön hade också en katalogreplik. Det gav ett enhetligt sätt att hantera identitet och åtkomst över alla datorer.</p>
+            <p>Inventeringen i Bangkok i december 2025 omfattade 57 Xubuntu 24.04 LTS-datorer och fyra Windows-klienter. Mitt infrastrukturarbete var främst Linux-fokuserat. Jag administrerade även företagets Google Workspace.</p>
+            <h3>Centrala hemkataloger</h3>
+            <p>Jag arbetade med NFS-baserade hemkataloger integrerade med FreeIPA. Målet var att koppla användarmiljön till den centrala identiteten istället för att binda varje persons arbetsyta till en enskild dator.</p>
+            <p>Den utrullningen pågick fortfarande. Den hängde ihop med samma mål som klientdriftsättningen: göra datoruppsättningen enklare att upprepa, administrera och ge support på när folk började, flyttade eller slutade.</p>
+            <h3>Två orter och en reserv i Hua Hin</h3>
+            <p>Jag kopplade ihop Bangkok och Hua Hin via en WireGuard-VPN-tunnel. Hua Hin hade 16 klientdatorer utöver de 61 i Bangkok. Jag satte upp en lokal reserv i Hua Hin för att hålla identitet och andra tjänster igång om VPN-länken gick ner.</p>
+            <p>Förbindelsen mellan orterna och den lokala failover-repliken var två skilda delar av lösningen. Att koppla ihop kontoren tog inte bort behovet av att planera för ett länkavbrott. Identitet och kärntjänster behövde fungera på båda platserna.</p>
+            <h3>Nätverkssegmentering och fjärråtkomst</h3>
+            <p>Jag arbetade med nätverkssegmentering och fjärråtkomst via WireGuard. Infrastrukturen behövde stödja både kontorsdatorer och säker fjärråtkomst. Jag dokumenterade den uppläggningen tillsammans med övriga tjänster så att den inte bara satt i mitt huvud.</p>
+          </section>
+
+          <section id="workstations" class="tech-section">
+            <div class="tech-eyebrow">03. Datorn som någon faktiskt jobbar på</div>
+            <h2>En färdig arbetsplats inkluderar headsetet och uppkopplingen.</h2>
+            <p>Jag ansvarade för driftsättning, uppsättning, patchning och felsökning av arbetsstationer. I en callcentermiljö innebar det också att kontrollera samtalsutrustningen och de webbläsarbaserade verktyg folk jobbade i.</p>
+            <p>Checklistan vid onboarding säkerställde att dator, headset och internetuppkoppling var klara vid rätt sittplats. Det låter enkelt, men ett konto kan vara helt rätt uppsatt medan personen ändå inte kan arbeta för att en av de andra delarna saknas.</p>
+            <h3>Börja med problemet framför användaren.</h3>
+            <p>Snabbguiderna täckte webbläsarproblem, inget ljud, långsamma datorer och tappad uppkoppling. De började med enkla kontroller: starta om webbläsaren, kontrollera nätverks- och USB-sladdar och starta om datorn vid behov.</p>
+            <p>Jag skrev stegen så att användaren kunde göra de första kontrollerna och rapportera vad som hände. Jag tog fortfarande hand om felet, men en rapport som angav vilken dator det gällde och vad som redan testats var mycket mer värdefull än bara att något inte funkar.</p>
+            <p>Jag skötte också klientskydd och behörighetsadministration. Det var en lika viktig del av att hålla arbetsstationerna användbara över tid som serverarbetet.</p>
+          </section>
+
+          <section id="operations" class="tech-section">
+            <div class="tech-eyebrow">04. Automation och utveckling</div>
+            <h2>Jag kunde inte springa runt och laga datorer hela dagarna.</h2>
+            <p>Skälet till att automatisera var rent praktiskt. Om hela dagen gick åt till att upprepa samma installations- eller underhållssteg blev det ingen tid över till infrastrukturen, dokumentationen eller att hitta rotorsaken till nästa problem.</p>
+            <p>Jag skrev Bash- och Perl-skript för klientdriftsättning och administration. Jag använde Ansible och Semaphore för konfigurationshantering, Terraform för infrastrukturautomation och Jenkins för jobb och CI/CD.</p>
+            <h3>Gör arbetet upprepbart.</h3>
+            <p>Skripten och konfigurationen samlade vanliga uppgifter i en metod jag kunde köra om och om igen. En datorinstallation ska inte hänga på att man minns varje ändring som gjordes på förra maskinen. Samma sak gällde löpande underhåll över flera datorer.</p>
+            <p>Semaphore gav ett gränssnitt för automationsuppgifterna. Jenkins hade sin plats för jobb och utvecklingsflöden. Jag kombinerade verktygen med egna skript istället för att förvänta mig att ett enda verktyg skulle lösa allt.</p>
+            <h3>Hur Atomator började</h3>
+            <p>Atomator startade som interna Bash-skript för just den här klientmiljön. Senare blev det ett publikt Linux-projekt med tillhörande Android-app som gav värd- och gruppstyrning, SSH och underhållskommandon direkt i mobilen.</p>
+            <p>Jag utvecklade också PHP-applikationer i Laravel på Sweet. Utveckling, automation och infrastruktursupport hängde ihop i samma roll istället för att bollas mellan olika team.</p>
+          </section>
+
+          <section id="monitoring" class="tech-section">
+            <div class="tech-eyebrow">05. Övervakning och felsökning</div>
+            <h2>Jag behöver veta om det är en dator eller hela kontoret.</h2>
+            <p>Jag använde Zabbix för infrastrukturövervakning och agenter på arbetsstationer. Övervakningen gav ett extra perspektiv vid sidan av vad användaren beskrev och vad som stod i inventariet.</p>
+            <p>Snabbguiderna skilde på om en dator eller flera var drabbade. Om flera tappade samma funktion samtidigt behövde jag veta det tidigt. Rapportmallen frågade efter ungefärligt antal drabbade och var i kontoret de satt.</p>
+            <p>Vid fel på en enskild dator frågade guiden efter datornamn, sittplats, problem och vilka kontroller som redan provats. Det kopplade ihop användarens rapport med rätt maskin och bakomliggande infrastruktur.</p>
+            <h3>Övervakning och åtgärd hör ihop.</h3>
+            <p>En övervakningsskärm löste inte jobbet på egen hand. Jag behövde fortfarande förstå vad utfallet betydde för användaren och avgöra om felet låg i en dator, en anslutning, en tjänst eller hos leverantören.</p>
+            <p>Jag skrev också övervaknings- och IT-policyer. Jag ville ha arbetssätt och rutiner nedskrivna så att den tekniska lösningen och förväntad användning hängde ihop.</p>
+          </section>
+
+          <section id="access" class="tech-section">
+            <div class="tech-eyebrow">06. Onboarding och offboarding</div>
+            <h2>Kontot har en början och ett slut.</h2>
+            <p>Jag dokumenterade stegen vid onboarding utifrån startdatum, nödvändiga systemkonton, rätt grupp eller roll och vilken arbetsstation personen skulle använda. Google Workspace ingick i processen när företagsmejl behövdes.</p>
+            <p>Processen band ihop IT med dem som samordnade teamet och kontoret. En nyanställd behövde rätt behörigheter och en färdig arbetsplats, inte bara ett namn inlagt i ett system.</p>
+            <h3>Att sluta krävde också en checklista.</h3>
+            <p>Rutinerna för offboarding täckte att ta bort eller inaktivera åtkomst i relevanta system, granska särskilda behörigheter och uppdatera register. När kontodata behövde sparas eller lämnas över ingick det i flödet.</p>
+            <p>Checklistan avslutades med verifiering och återkoppling: behörigheterna var stängda, dokumentationen uppdaterad och ansvariga informerade. Slutet på processen skulle vara tydligt, inte ett antagande om att allt var klart efter ett ändrat konto.</p>
+          </section>
+
+          <section id="documentation" class="tech-section">
+            <div class="tech-eyebrow">07. Dokumentation och support</div>
+            <h2>Någon annan måste kunna ta över.</h2>
+            <p>Jag skrev infrastrukturkarta, tjänsteregister, installationsanvisningar, checklistor för onboarding och offboarding, felsökningsguider och IT-policyer. Användarguiderna fanns på både svenska och engelska så att de fungerade för personalen på plats.</p>
+            <p>BookStack rymde kunskapsbasen. NetBox rymde nätverks- och enhetsregister. Olika sorters information, men samma praktiska nytta i supporten: identifiera utrustningen, förstå tjänsten och följ rätt rutin.</p>
+            <p>Dokumentationen skulle inte bara beskriva den första installationen. Den behövde fungera vid nyanställning, datorfel, behörighetsändring eller när nästa administratör tar över.</p>
+            <p>Vardagen innefattade också kontakt med leverantörer och internetoperatörer, underhåll, patchning och support. Att bygga miljön och driva den efteråt var samma sammanhängande ansvar.</p>
+          </section>
+
+          <section id="experiments" class="tech-section">
+            <div class="tech-eyebrow">08. Vad jag började utforska</div>
+            <h2>Går det att upptäcka ett uppkopplingsproblem tidigare?</h2>
+            <p>Jag hade haft en idé om ett självläkande nätverk långt före det här projektet. På Sweet började jag utforska hur AI kunde hjälpa mig förstå uppkopplingsproblem och förbereda datorerna på dem.</p>
+            <p>Jag kunde inte byta ut all utrustning uppströms, men jag kunde arbeta med klienterna och hur de nådde tjänster. Jag experimenterade med AI-stödd felsökning och ändringar av klienternas DNS-inställningar vid nätverksstörningar.</p>
+            <p>Det var ett lärprojekt, inte ett färdigvaliderat prediktivt system. Det gjorde mig mer nyfiken på hur befintlig övervakning, skript och infrastrukturdata kan samverka för att komma längre än att bara reagera när någon redan står still.</p>
+            <p>Det intresset lever vidare i mina mjukvaruprojekt. Jag vill förstå vad en automatiserad åtgärd faktiskt gör, vilken information den lutade sig mot och var en människa fortfarande ska fatta beslutet.</p>
+            <span id="evidence"></span>
+          </section>
+
+          <section id="decisions" class="tech-section space-y-4">
+            <div class="tech-eyebrow">Tekniska vägval</div>
+            <h2>Varför jag byggde det på det här sättet.</h2>
+            <div class="grid md:grid-cols-2 gap-4">
+              <article class="surface-card p-5 space-y-2 border-t-2 border-t-(--teal)">
+                <div class="font-mono text-[10px] uppercase tracking-[0.12em] text-teal">01 // Budgetvirtualisering</div>
+                <h3 class="font-display text-base font-bold text-ink">Proxmox VE på återanvänd hårdvara</h3>
+                <p class="text-xs text-muted leading-relaxed"><strong class="text-ink">Problem:</strong> Kärntjänster behövdes utan kommersiella hypervisorlicenser.</p>
+                <p class="text-xs text-muted leading-relaxed"><strong class="text-ink">Val:</strong> Två återanvända värdar med segmenterade VM:ar och LXC-containrar.</p>
+                <p class="text-xs text-muted leading-relaxed"><strong class="text-ink">Avvägning:</strong> Ingen hårdvarugaranti från leverantör eller SAN-kluster. Kompenseras av tydlig dokumentation och driftmanualer.</p>
+              </article>
+
+              <article class="surface-card p-5 space-y-2 border-t-2 border-t-(--teal)">
+                <div class="font-mono text-[10px] uppercase tracking-[0.12em] text-teal">02 // Förbindelse mellan orter</div>
+                <h3 class="font-display text-base font-bold text-ink">WireGuard-mesh och failover i Hua Hin</h3>
+                <p class="text-xs text-muted leading-relaxed"><strong class="text-ink">Problem:</strong> 16 anställda i Hua Hin riskerade att tappa åtkomst om internetlinan i Bangkok gick ner.</p>
+                <p class="text-xs text-muted leading-relaxed"><strong class="text-ink">Val:</strong> WireGuard site-to-site-tunnel kombinerad med en lokal identitetsreplik.</p>
+                <p class="text-xs text-muted leading-relaxed"><strong class="text-ink">Avvägning:</strong> Extra underhåll av repliken, som betalar tillbaka sig varje gång huvudlänken går ner.</p>
+              </article>
+
+              <article class="surface-card p-5 space-y-2 border-t-2 border-t-(--teal)">
+                <div class="font-mono text-[10px] uppercase tracking-[0.12em] text-teal">03 // Linux-identitet</div>
+                <h3 class="font-display text-base font-bold text-ink">FreeIPA och SSSD</h3>
+                <p class="text-xs text-muted leading-relaxed"><strong class="text-ink">Problem:</strong> Centrala Linux-inloggningar och NFS-hemkataloger utan kostnad för Windows CAL.</p>
+                <p class="text-xs text-muted leading-relaxed"><strong class="text-ink">Val:</strong> FreeIPA-katalog med SSSD-cache synkad med Google Workspace.</p>
+                <p class="text-xs text-muted leading-relaxed"><strong class="text-ink">Avvägning:</strong> Brantare inlärningskurva än AD, uppvägd av tvåspråkiga guider i BookStack.</p>
+              </article>
+
+              <article class="surface-card p-5 space-y-2 border-t-2 border-t-(--gold)">
+                <div class="font-mono text-[10px] uppercase tracking-[0.12em] text-gold">04 // Operativ överblick</div>
+                <h3 class="font-display text-base font-bold text-ink">Zabbix, NetBox och BookStack</h3>
+                <p class="text-xs text-muted leading-relaxed"><strong class="text-ink">Problem:</strong> Kalkylark blev snabbt inaktuella och fel upptäcktes först när användare hörde av sig.</p>
+                <p class="text-xs text-muted leading-relaxed"><strong class="text-ink">Val:</strong> Zabbix-agenter för larm, NetBox IPAM som källa för sanning, BookStack för driftmanualer.</p>
+                <p class="text-xs text-muted leading-relaxed"><strong class="text-ink">Avvägning:</strong> Kräver disciplin efter ändringar. Kortade upptäcktiden med ~50% jämfört med felanmälningar.</p>
+              </article>
+            </div>
+          </section>
+
+          <p class="source-note">Jag kan inte publicera allt mitt arbete på grund av sekretessavtal, kundhänsyn och andra begränsningar.</p>
+
+          <!-- Related Navigation -->
+          <div class="grid sm:grid-cols-2 gap-4 pt-2 no-print"><a href="/sv/infrastructure/" class="surface-card surface-card-interactive p-5 flex flex-col justify-between gap-2"><span class="font-mono text-xs text-muted">Tillbaka till översikten</span> <span class="font-display font-bold text-base text-ink flex items-center gap-2"><span class="font-mono text-accent">←</span><span>Företagsinfrastruktur</span></span></a> <a href="/sv/new-wave-infrastructure.html" class="surface-card surface-card-interactive p-5 flex flex-col justify-between gap-2 sm:text-right"><span class="font-mono text-xs text-accent">Nästa fallstudie</span> <span class="font-display font-bold text-base text-ink flex items-center sm:justify-end gap-2"><span>New Wave infrastruktur och plats-IT</span><span class="font-mono text-accent">→</span></span></a></div>
+      </div>
+    </section>
+    </div>
+  </main>
+
+  <al-site-footer></al-site-footer>
+
+
+</body></html>

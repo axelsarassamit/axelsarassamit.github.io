@@ -1,0 +1,190 @@
+<!DOCTYPE html><html lang="zh-Hant" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>產品與 AI 系統 | Axel Loosme</title>
+  <meta name="description" content="我開發的產品與應用 AI 系統：PathMove、PathOps、PathAssure、Pictalune Windows 相片上傳工具、程式開發代理與本地小型語言模型。">
+  <meta name="author" content="Rikard Axel Loosme">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#060a12">
+  <link rel="canonical" href="https://axelsarassamit.github.io/engineering/">
+  <meta property="og:site_name" content="Axel Loosme">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:title" content="產品與 AI 系統 | Axel Loosme">
+  <meta property="og:description" content="PathMove、PathOps、PathAssure、Pictalune，以及我如何在明確邊界下運用程式開發代理與本地小型語言模型。">
+  <meta property="og:image" content="https://axelsarassamit.github.io/assets/engineering/pathops-approvals.webp">
+  <meta property="og:url" content="https://axelsarassamit.github.io/engineering/">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="產品與 AI 系統 | Axel Loosme">
+  <meta name="twitter:description" content="由 Axel Loosme 打造的 PathMove、PathOps、PathAssure、Pictalune 與實務本地小型語言模型工作流程。">
+  <meta name="twitter:image" content="https://axelsarassamit.github.io/assets/engineering/pathops-approvals.webp">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "Products & AI Systems | Axel Loosme",
+    "url": "https://axelsarassamit.github.io/engineering/",
+    "description": "PathMove, PathOps, PathAssure, Pictalune Windows uploader, and practical local SLM workflows built by Rikard Axel Loosme.",
+    "author": {
+      "@type": "Person",
+      "name": "Rikard Axel Loosme",
+      "url": "https://axelsarassamit.github.io/"
+    }
+  }
+  </script>
+  <script>
+    try { if (localStorage.getItem('axel_chassis_theme') === 'light') document.documentElement.classList.add('light'); } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="/assets/app.css?v=20261224c">
+  <script type="module" src="/assets/js/nav.js?v=20261224c"></script>
+
+  <!-- i18n-hreflang-start -->
+  <link rel="alternate" hreflang="en" href="https://axelsarassamit.github.io/engineering/" />
+  <link rel="alternate" hreflang="sv" href="https://axelsarassamit.github.io/sv/engineering/" />
+  <link rel="alternate" hreflang="th" href="https://axelsarassamit.github.io/th/engineering/" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://axelsarassamit.github.io/zh-hans/engineering/" />
+  <link rel="alternate" hreflang="zh-Hant" href="https://axelsarassamit.github.io/zh-hant/engineering/" />
+  <link rel="alternate" hreflang="x-default" href="https://axelsarassamit.github.io/engineering/" />
+  <!-- i18n-hreflang-end -->
+</head>
+<body>
+  <a class="skip-link" href="#main">跳至主要內容</a>
+  <al-site-header></al-site-header>
+
+  <main id="main" class="cad-page">
+    <div class="cad-frame px-4 sm:px-8 lg:px-10 pb-12 pt-10 sm:pt-14 space-y-14">
+    <header class="space-y-4 max-w-3xl">
+      <div class="flex items-center gap-2 text-xs font-mono text-muted"><a href="/zh-hant/" class="text-accent hover:underline">首頁總覽</a> <span aria-hidden="true">/</span> <span>產品與 AI 系統</span></div>
+      <h1 class="text-3xl sm:text-5xl font-bold text-ink leading-[1.08]">產品、發佈管控與應用 AI</h1>
+      <p class="text-base text-muted leading-relaxed">這裡彙整我在純伺服器維運之外打造的應用程式：PathOne 系列工具（PathMove、PathOps、PathAssure）、Pictalune Windows 相片上傳工具，以及我如何在不賦予盲目權限的前提下使用本地小型語言模型與程式開發代理。</p>
+    </header>
+
+    <!-- PathOne Suite -->
+    <section class="space-y-6">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div class="space-y-1.5">
+          <p class="font-mono text-xs text-accent">01. PathOne 套件</p>
+          <h2 class="text-2xl sm:text-3xl font-bold text-ink">客戶申請入口、員工 RBAC 與營運保證</h2>
+        </div>
+        <a href="/zh-hant/product-engineering.html" class="btn-primary text-xs">閱讀完整架構說明 →</a>
+      </div>
+
+      <div class="grid lg:grid-cols-3 gap-6">
+        <article class="surface-card overflow-hidden flex flex-col">
+          <button type="button" data-zoom-src="/assets/engineering/pathmove-intake.webp" data-zoom-title="PathMove：本地開發資格評估精靈" data-zoom-caption="PathMove 泰國簽證方案比較與互動式資格評估精靈的本地開發畫面擷取。" class="aspect-[16/11] bg-slate-950 border-b border-line p-2 flex items-center justify-center overflow-hidden cursor-zoom-in">
+            <img src="/assets/engineering/pathmove-intake.webp" alt="PathMove 資格評估精靈介面" loading="lazy" referrerpolicy="no-referrer" class="max-w-full max-h-full w-auto h-auto object-contain rounded">
+          </button>
+          <div class="p-6 flex-1 flex flex-col justify-between gap-4">
+            <div class="space-y-3">
+              <div class="product-logo-frame !my-0">
+                <img src="/assets/brands/pathmove-official.png" alt="PathMove" referrerpolicy="no-referrer" class="!h-7">
+              </div>
+              <div class="text-xs font-mono text-muted">React 19 · TypeScript · Google Maps · Firebase</div>
+              <h3 class="text-lg font-bold text-ink">PathMove</h3>
+              <p class="text-sm text-muted leading-relaxed">面向大眾與合作夥伴的泰國移居服務介面，提供簽證方案比較、互動式資格評估精靈、結構化簽證資料庫、Google Maps 合作夥伴名錄以及彼此隔離的入口網站。</p>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-line"><a href="/zh-hant/pathmove/" class="text-sm font-semibold text-accent hover:underline">PathMove 頁面 →</a> <span class="font-mono text-xs text-muted">本地 / 模擬器開發</span></div>
+          </div>
+        </article>
+
+        <article class="surface-card overflow-hidden flex flex-col">
+          <button type="button" data-zoom-src="/assets/engineering/pathops-approvals.webp" data-zoom-title="PathOps：內部營運主控台畫面" data-zoom-caption="PathOps 依角色控管的權限與雙重審核機制邊界之本地開發畫面。" class="aspect-[16/11] bg-slate-950 border-b border-line p-2 flex items-center justify-center overflow-hidden cursor-zoom-in">
+            <img src="/assets/engineering/pathops-approvals.webp" alt="顯示角色權限上限的 PathOps 審核工作區" loading="lazy" referrerpolicy="no-referrer" class="max-w-full max-h-full w-auto h-auto object-contain rounded">
+          </button>
+          <div class="p-6 flex-1 flex flex-col justify-between gap-4">
+            <div class="space-y-3">
+              <div class="product-logo-frame !my-0">
+                <img src="/assets/brands/pathops-official.png" alt="PathOps" referrerpolicy="no-referrer" class="!h-7">
+              </div>
+              <div class="text-xs font-mono text-muted">31 個工作區 · 14 個部門 · 18 種角色</div>
+              <h3 class="text-lg font-bold text-ink">PathOps</h3>
+              <p class="text-sm text-muted leading-relaxed">涵蓋 31 個工作區的內部營運主控台，整合複式簿記財務、採購、人資、隱私 DSAR、預設拒絕的職責分離、雙重審核機制以及受控治理的 Gemini AI。</p>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-line"><a href="/zh-hant/pathops/" class="text-sm font-semibold text-accent hover:underline">探索 PathOps →</a> <span class="font-mono text-xs text-muted">232 項本地測試</span></div>
+          </div>
+        </article>
+
+        <article class="surface-card overflow-hidden flex flex-col">
+          <button type="button" data-zoom-src="/assets/engineering/pathassure-concept.webp" data-zoom-title="PathAssure：營運就緒度與持續性保證" data-zoom-caption="將控制項、可驗證佐證、到期日與上線阻礙連結在一起的 PathAssure 平台。" class="aspect-[16/11] bg-slate-950 border-b border-line p-2 flex items-center justify-center overflow-hidden cursor-zoom-in">
+            <img src="/assets/engineering/pathassure-concept.webp" alt="PathAssure 營運就緒度與持續性保證介面" loading="lazy" referrerpolicy="no-referrer" class="max-w-full max-h-full w-auto h-auto object-contain rounded">
+          </button>
+          <div class="p-6 flex-1 flex flex-col justify-between gap-4">
+            <div class="space-y-3">
+              <div class="text-xs font-mono text-amber">Firebase Firestore · PA-RULES-v1.0 · 已上線應用程式</div>
+              <h3 class="text-lg font-bold text-ink">PathAssure</h3>
+              <p class="text-sm text-muted leading-relaxed">我打造 PathAssure 是為了讓 IT 團隊不再依賴過時試算表證明上線就緒度。每個據點控制項都直接綁定真實佐證、有效期限、7 據點相依圖以及僅供附加的稽核軌跡。</p>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-line"><a href="/zh-hant/pathassure/" class="text-sm font-semibold text-accent hover:underline">PathAssure 頁面 →</a> <a href="https://pathassure.ai.studio" target="_blank" rel="noopener noreferrer" class="font-mono text-xs text-gold hover:underline">開啟線上應用 ↗</a></div>
+          </div>
+        </article>
+      </div>
+
+      <al-pathone-arch></al-pathone-arch>
+    </section>
+
+    <!-- Pictalune Desktop Product -->
+    <section class="surface-card overflow-hidden grid lg:grid-cols-12">
+      <div class="lg:col-span-6 p-6 sm:p-10 flex flex-col justify-between gap-6">
+        <div class="space-y-4">
+          <div class="flex items-center gap-3">
+            <img src="/pictalune/pictalune.svg" alt="Pictalune 圖示" referrerpolicy="no-referrer" class="w-9 h-9">
+            <div>
+              <p class="font-mono text-xs text-accent">02. 桌面公用程式 · Python 與 PySide6</p>
+              <h2 class="text-2xl font-bold text-ink">Pictalune</h2>
+            </div>
+          </div>
+          <p class="text-sm sm:text-base text-muted leading-relaxed">一款 Windows 相片上傳工具，可將指定的本地資料夾直接對應至同名的 Google Photos 相簿，完全不經過任何開發者中繼伺服器。在任何本地檔案符合另行確認的資源回收筒清理條件之前，Pictalune 會重新下載雲端副本並比對精確位元組大小與 SHA-256 雜湊值。</p>
+          <div class="text-xs font-mono text-dim">直連 Google Photos API · 本地 SHA-256 校驗紀錄 · 支援 RAW · 內部測試</div>
+        </div>
+        <div class="flex flex-wrap gap-3"><a href="/pictalune/" class="btn-primary text-xs">開啟 Pictalune 頁面 →</a> <a href="/pictalune/privacy.html" class="btn-secondary text-xs">隱私權政策</a></div>
+      </div>
+      <button type="button" data-zoom-src="/pictalune/app.png" data-zoom-title="Pictalune：Windows 桌面介面" data-zoom-caption="實際的 PySide6 桌面介面，將本地資料夾對應至 Google Photos 相簿並執行 SHA-256 校驗。" class="lg:col-span-6 bg-slate-950 border-t lg:border-t-0 lg:border-l border-line flex items-center justify-center p-4 cursor-zoom-in">
+        <img src="/pictalune/app.png" alt="Pictalune Windows 桌面介面" loading="lazy" referrerpolicy="no-referrer" class="w-full h-auto object-contain rounded-lg border border-white/10">
+      </button>
+    </section>
+
+    <!-- Applied AI & Governance -->
+    <section id="ai" class="space-y-6">
+      <div class="space-y-1.5 max-w-3xl">
+        <p class="font-mono text-xs text-accent">03. 應用 AI 與資訊安全</p>
+        <h2 class="text-2xl sm:text-3xl font-bold text-ink">由人類掌握最終決定權的務實 AI</h2>
+        <p class="text-sm text-muted leading-relaxed">我運用程式開發代理、本地小型語言模型與嚴格驗證來加速交付並提早發現問題，同時確保每一項正式變更皆由人類負責簽核。</p>
+      </div>
+
+      <al-ai-flow></al-ai-flow>
+      <al-cad-matrix variant="pipeline"></al-cad-matrix>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <article class="surface-card p-6 space-y-3">
+          <div class="font-mono text-xs text-accent">開發代理與多模態 API</div>
+          <h3 class="text-lg font-bold text-ink">程式開發代理與 MCP</h3>
+          <p class="text-sm text-muted leading-relaxed">日常開發透過 MCP 搭配 Antigravity、Codex 與 Claude Code 加速原型製作、測試與重構，並將 Gemini 與 OpenAI API 直接整合至 Axel AI Writer 與 TZClock。</p>
+        </article>
+
+        <article class="surface-card p-6 space-y-3">
+          <div class="font-mono text-xs text-accent">私密與本地維運</div>
+          <h3 class="text-lg font-bold text-ink">本地小型語言模型與 AIOps</h3>
+          <p class="text-sm text-muted leading-relaxed">主機日誌不該上傳至公有雲。透過 Ollama 與 LM Studio 執行本地模型、開發 Atomator SLM 模組，並測試 AI 輔助 DNS 容錯移轉與 Zabbix 事件分流。</p>
+        </article>
+
+        <article class="surface-card p-6 space-y-3">
+          <div class="font-mono text-xs text-accent">管控與驗證</div>
+          <h3 class="text-lg font-bold text-ink">治理與 AI 資訊安全</h3>
+          <p class="text-sm text-muted leading-relaxed">結合可解釋的規則、SHA-256 校驗與明確的 RBAC 邊界，並以 TryHackMe 的 AI Security Path、Defending Azure 與 SAL1/SAL2 認證作為理論與實務基礎。</p>
+        </article>
+      </div>
+    </section>
+    </div>
+  </main>
+
+  <al-site-footer></al-site-footer>
+  <script type="module">
+    import { bindZoomTriggers } from '/assets/js/lightbox.js';
+    import '/assets/js/cad-graphics.js?v=20261224c';
+    import '/assets/js/diagrams.js?v=20261224c';
+    bindZoomTriggers();
+  </script>
+
+
+</body></html>

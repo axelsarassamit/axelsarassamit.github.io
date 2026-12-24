@@ -1,0 +1,265 @@
+<!DOCTYPE html><html lang="th" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>โครงสร้างพื้นฐาน Sweet Communication | Axel Loosme</title>
+  <meta name="description" content="วิธีที่ผมสร้างโครงสร้างพื้นฐานโอเพนซอร์สสองเมืองของ Sweet Communication ด้วย Proxmox VE, FreeIPA, Ansible, Zabbix และ WireGuard ระหว่างกรุงเทพฯ และหัวหิน">
+  <meta name="author" content="Rikard Axel Loosme">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#060a12">
+  <link rel="canonical" href="https://axelsarassamit.github.io/sweet-infrastructure.html">
+  <meta property="og:site_name" content="Axel Loosme">
+  <meta property="og:locale" content="th_TH">
+  <meta property="og:title" content="โครงสร้างพื้นฐาน Sweet Communication | Axel Loosme">
+  <meta property="og:description" content="โครงสร้างพื้นฐานโอเพนซอร์สสองเมืองบน Proxmox VE รองรับคอมพิวเตอร์ลูกข่าย 77 เครื่องในกรุงเทพฯ และหัวหิน">
+  <meta property="og:image" content="https://axelsarassamit.github.io/assets/og-banner.png">
+  <meta property="og:url" content="https://axelsarassamit.github.io/sweet-infrastructure.html">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="โครงสร้างพื้นฐาน Sweet Communication | Axel Loosme">
+  <meta name="twitter:description" content="โครงสร้างพื้นฐานโอเพนซอร์สสองเมืองบน Proxmox VE รองรับคอมพิวเตอร์ลูกข่าย 77 เครื่องในกรุงเทพฯ และหัวหิน">
+  <meta name="twitter:image" content="https://axelsarassamit.github.io/assets/og-banner.png">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Sweet Communication Infrastructure: Two-City Proxmox VE & FreeIPA Build",
+    "url": "https://axelsarassamit.github.io/sweet-infrastructure.html",
+    "description": "Technical write-up of building and supporting a two-city Proxmox VE, FreeIPA, Ansible, Zabbix, and WireGuard environment across Bangkok and Hua Hin.",
+    "author": {
+      "@type": "Person",
+      "name": "Rikard Axel Loosme",
+      "url": "https://axelsarassamit.github.io/"
+    }
+  }
+  </script>
+  <script>
+    try { if (localStorage.getItem('axel_chassis_theme') === 'light') document.documentElement.classList.add('light'); } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="/assets/app.css?v=20261224c">
+  <script type="module" src="/assets/app.js?v=20261224c"></script>
+  <script type="module" src="/assets/js/diagrams.js?v=20261224c"></script>
+
+  <!-- i18n-hreflang-start -->
+  <link rel="alternate" hreflang="en" href="https://axelsarassamit.github.io/sweet-infrastructure.html" />
+  <link rel="alternate" hreflang="sv" href="https://axelsarassamit.github.io/sv/sweet-infrastructure.html" />
+  <link rel="alternate" hreflang="th" href="https://axelsarassamit.github.io/th/sweet-infrastructure.html" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://axelsarassamit.github.io/zh-hans/sweet-infrastructure.html" />
+  <link rel="alternate" hreflang="zh-Hant" href="https://axelsarassamit.github.io/zh-hant/sweet-infrastructure.html" />
+  <link rel="alternate" hreflang="x-default" href="https://axelsarassamit.github.io/sweet-infrastructure.html" />
+  <!-- i18n-hreflang-end -->
+</head>
+<body>
+  <a class="skip-link" href="#main">ข้ามไปยังเนื้อหาหลัก</a>
+  <al-site-header></al-site-header>
+
+  <main id="main" class="cad-page">
+    <div class="cad-frame px-4 sm:px-8 lg:px-10 pb-12 pt-10 sm:pt-14 space-y-12">
+    <section class="surface-card p-6 sm:p-10 space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-3 font-mono text-xs text-muted">
+        <div class="flex items-center gap-2"><a href="/th/infrastructure/" class="text-accent hover:underline">โครงสร้างพื้นฐาน</a> <span aria-hidden="true">/</span> <span>Sweet Communication</span></div>
+        <span>กรุงเทพฯ และหัวหิน · ก.ย. 2025 ถึง ก.พ. 2026</span>
+      </div>
+
+      <div class="flex flex-wrap gap-2 font-mono text-[10px] uppercase tracking-[0.12em]"><span class="px-2.5 py-1 border border-[#5faab5]/40 bg-[#5faab5]/10 text-[#5faab5]">ลงมือดำเนินการเอง</span></div>
+
+      <div class="max-w-4xl space-y-4">
+        <h1 class="text-3xl sm:text-5xl font-bold leading-[1.08] text-ink">ผมสร้างโครงสร้างพื้นฐานและดูแลระบบต่อเนื่องด้วยตัวเอง</h1>
+        <p class="text-base sm:text-lg text-muted leading-relaxed">ผมนำคอมพิวเตอร์ที่มีอยู่แล้วสองเครื่องมาทำเป็นเซิร์ฟเวอร์ Proxmox และวางระบบโอเพนซอร์สให้ตอบโจทย์การทำงานจริงของบริษัท จากนั้นก็ดูแลเครื่องผู้ใช้ บัญชี การช่วยเหลือผู้ใช้ และเอกสารประกอบทั้งหมดต่อเนื่องมา</p>
+        <div class="grid md:grid-cols-2 gap-4 pt-2 text-sm text-muted leading-relaxed">
+          <p>ระบบนี้รองรับคอมพิวเตอร์ลูกข่าย 77 เครื่องในสองสาขา คือกรุงเทพฯ 61 เครื่อง และหัวหิน 16 เครื่อง งบประมาณมีจำกัดและไม่สามารถเปลี่ยนอุปกรณ์ใหม่ทั้งหมดได้ ผมจึงต้องทำงานกับสิ่งที่มีอยู่ จัดระเบียบให้ดูแลได้ง่าย และหยุดปัญหาจุกจิกเดิมๆ ที่คอยกินเวลาทั้งวัน</p>
+          <p>ที่นี่เป็นสภาพแวดล้อมแบบคอลเซ็นเตอร์ คอมพิวเตอร์ที่เปิดติดเป็นเพียงส่วนหนึ่งของการทำงานเท่านั้น เบราว์เซอร์ ชุดหูฟัง การเชื่อมต่อเครือข่าย เครื่องมือทำงาน และสิทธิ์การเข้าถึงของผู้ใช้ล้วนต้องดูแลให้พร้อมทั้งหมด</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 pt-4 border-t border-line">
+        <div class="space-y-1">
+          <div class="font-mono text-xs text-accent">ขนาดระบบ</div>
+          <div class="font-display text-lg font-bold tabular-nums text-ink">77 อุปกรณ์ปลายทาง</div>
+          <div class="text-xs text-muted">กรุงเทพฯ 61 + หัวหิน 16</div>
+        </div>
+        <div class="space-y-1">
+          <div class="font-mono text-xs text-accent">เครื่องประมวลผล</div>
+          <div class="font-display text-lg font-bold text-ink">Proxmox VE จำนวน 2 เครื่อง</div>
+          <div class="text-xs text-muted">ฮาร์ดแวร์นำกลับมาใช้ใหม่, VM และ LXC</div>
+        </div>
+        <div class="space-y-1">
+          <div class="font-mono text-xs text-accent">ระบบยืนยันตัวตนและ VPN</div>
+          <div class="font-display text-lg font-bold text-ink">FreeIPA + WireGuard</div>
+          <div class="text-xs text-muted">เซิร์ฟเวอร์สำรองพร้อมสลับทำงานที่หัวหิน</div>
+        </div>
+        <div class="space-y-1">
+          <div class="font-mono text-xs text-accent">ระบบอัตโนมัติ</div>
+          <div class="font-display text-lg font-bold text-ink">Ansible และ Atomator</div>
+          <div class="text-xs text-muted">Semaphore, Terraform, Jenkins, Zabbix</div>
+        </div>
+      </div>
+    </section>
+
+    <al-case-sweet></al-case-sweet>
+
+    <section class="grid lg:grid-cols-12 gap-8 items-start">
+      <aside class="lg:col-span-3 lg:sticky lg:top-24 space-y-5 no-print">
+        <div class="surface-card p-4 space-y-3">
+          <div class="font-mono text-xs text-accent">เนื้อหาในหน้านี้</div>
+          <nav aria-label="หัวข้อในหน้า" class="flex flex-col gap-0.5"><a class="toc-link" href="#architecture">01. เซิร์ฟเวอร์และบริการ</a> <a class="toc-link" href="#identity">02. ระบบตัวตนและสาขา</a> <a class="toc-link" href="#workstations">03. เครื่องผู้ใช้</a> <a class="toc-link" href="#operations">04. ระบบอัตโนมัติและการพัฒนา</a> <a class="toc-link" href="#monitoring">05. การติดตามระบบ</a> <a class="toc-link" href="#access">06. การรับเข้าและจัดการสิทธิ์</a> <a class="toc-link" href="#documentation">07. เอกสารประกอบ</a> <a class="toc-link" href="#experiments">08. การทดลองด้าน AI</a></nav>
+        </div>
+        <div class="surface-card p-4 space-y-2.5 text-xs">
+          <div class="font-mono text-accent">เทคโนโลยีหลัก</div>
+          <p class="font-mono text-muted leading-relaxed">Proxmox VE · FreeIPA · WireGuard · Ansible · Terraform · Zabbix · NetBox · BookStack</p>
+        </div>
+      </aside>
+
+      <div class="lg:col-span-9 space-y-6 tech-prose">
+          <section id="architecture" class="tech-section">
+            <div class="tech-eyebrow">01. การสร้างสภาพแวดล้อมระบบ</div>
+            <h2>เซิร์ฟเวอร์ Proxmox สองเครื่องและบริการรอบข้าง</h2>
+            <p>บริการทั้งหมดทำงานอยู่ใน VM บนเซิร์ฟเวอร์ Proxmox ทั้งสองเครื่อง ผมแยกแต่ละบริการออกจากกันตามหน้าที่ ได้แก่ ระบบยืนยันตัวตน การจัดการค่าคอนฟิก การติดตามระบบ การเข้าถึงระยะไกล คลังข้อมูลอุปกรณ์ เอกสารประกอบ และระบบอัตโนมัติ</p>
+            <p>การแยกส่วนแบบนี้ช่วยให้เข้าใจภาพรวมได้ง่ายขึ้นมาก หากมีปัญหาเกี่ยวกับบัญชีผู้ใช้ การตั้งค่าเครื่อง หรือเครือข่าย ผมสามารถตรวจสอบที่บริการนั้นและเอกสารของมันได้โดยตรง แทนที่จะมองทั้งระบบเป็นกล่องดำขนาดใหญ่</p>
+
+            <div class="architecture-stack">
+              <h3>บริการหลักที่ผมใช้งาน</h3>
+              <div class="service-grid">
+                <div><strong>FreeIPA / SSSD</strong><span>ระบบยืนยันตัวตนส่วนกลางและการเชื่อมต่อเครื่องลูกข่าย</span></div>
+                <div><strong>Ansible / Semaphore</strong><span>การตั้งค่าและการเตรียมเครื่องอัตโนมัติ</span></div>
+                <div><strong>Zabbix</strong><span>การติดตามโครงสร้างพื้นฐานและเครื่องผู้ใช้</span></div>
+                <div><strong>WireGuard</strong><span>การเข้าถึงระยะไกลและ VPN ระหว่างสาขา</span></div>
+                <div><strong>NetBox / BookStack</strong><span>ทะเบียนอุปกรณ์และฐานความรู้</span></div>
+                <div><strong>Jenkins</strong><span>งานอัตโนมัติและ CI/CD</span></div>
+              </div>
+            </div>
+
+            <p>ผมจัดทำทะเบียนบริการและแผนผังโครงสร้างพื้นฐานควบคู่ไปกับการติดตั้ง ข้อมูลเหล่านี้เชื่อมโยงแต่ละบริการเข้ากับวัตถุประสงค์และส่วนอื่นๆ ของระบบ ทั้งเพื่อการดูแลระยะยาวและเพื่อให้คนอื่นมารับช่วงต่อได้</p>
+            <p>การวางระบบบนเซิร์ฟเวอร์สองเครื่องคือวิธีใช้ประโยชน์จากอุปกรณ์ที่มีอยู่เพื่อสร้างโครงสร้างพื้นฐานที่ธุรกิจจำเป็นต้องใช้จริงในทุกวัน ผมออกแบบให้ต้นทุนต่ำที่สุดเท่าที่ทำได้ พร้อมให้ความสำคัญกับความปลอดภัยสูงสุดภายใต้ทรัพยากรที่มี ด้วยระบบ Linux โอเพนซอร์สที่ทำงานร่วมกับ Google Workspace</p>
+          </section>
+
+          <section id="identity" class="tech-section">
+            <div class="tech-eyebrow">02. ระบบยืนยันตัวตนและสภาพแวดล้อมผู้ใช้</div>
+            <h2>ผมต้องการบริหารจัดการจากส่วนกลางแทนที่จะแยกดูแลทีละเครื่อง</h2>
+            <p>ผมใช้ FreeIPA เป็นระบบยืนยันตัวตนส่วนกลาง และใช้ SSSD เชื่อมต่อเครื่อง Linux เข้ากับระบบ พร้อมมีเซิร์ฟเวอร์สำรองไดเรกทอรี เพื่อให้จัดการตัวตนและสิทธิ์การเข้าถึงบนทุกเครื่องได้ด้วยมาตรฐานเดียวกัน</p>
+            <p>จากบันทึกเครื่องผู้ใช้สาขากรุงเทพฯ เดือนธันวาคม 2025 มีเครื่อง Xubuntu 24.04 LTS จำนวน 57 เครื่อง และเครื่อง Windows 4 เครื่อง งานโครงสร้างพื้นฐานของผมเน้นฝั่ง Linux เป็นหลัก และผมดูแล Google Workspace ให้บริษัทด้วย</p>
+            <h3>โฮมไดเรกทอรีส่วนกลาง</h3>
+            <p>ผมพัฒนาโฮมไดเรกทอรีบน NFS ที่เชื่อมต่อกับ FreeIPA โดยมีเป้าหมายให้สภาพแวดล้อมการทำงานของผู้ใช้ผูกกับบัญชีส่วนกลาง แทนที่จะติดอยู่กับคอมพิวเตอร์เครื่องใดเครื่องหนึ่งที่แยกดูแลกันเอง</p>
+            <p>งานนี้ยังอยู่ระหว่างการทยอยเปิดใช้งาน และเป็นส่วนหนึ่งของแนวคิดเดียวกับการเตรียมเครื่องอัตโนมัติ คือทำให้การตั้งค่าคอมพิวเตอร์ทำซ้ำได้ง่าย ดูแลง่าย และช่วยเหลือได้สะดวกเมื่อมีพนักงานเข้าใหม่ ย้ายที่นั่ง หรือลาออก</p>
+            <h3>สองสาขาพร้อมระบบสำรองที่หัวหิน</h3>
+            <p>ผมเชื่อมกรุงเทพฯ และหัวหินผ่านท่อ WireGuard VPN สาขาหัวหินมีคอมพิวเตอร์ลูกข่าย 16 เครื่อง เพิ่มเติมจาก 61 เครื่องในกรุงเทพฯ ผมตั้งระบบสำรองไว้ที่หัวหินเพื่อให้ระบบยืนยันตัวตนและบริการสำคัญยังทำงานได้แม้ลิงก์ VPN ขัดข้อง</p>
+            <p>การเชื่อมต่อระหว่างสาขากับระบบสำรองในพื้นที่เป็นคนละส่วนกัน การเชื่อมสาขาเข้าด้วยกันไม่ได้แปลว่าเราไม่ต้องวางแผนรับมือกรณีเน็ตหลุด ระบบยืนยันตัวตนและบริการที่พนักงานต้องใช้จึงต้องพร้อมทำงานทั้งสองที่</p>
+            <h3>การแบ่งส่วนเครือข่ายและการเข้าถึงระยะไกล</h3>
+            <p>ผมจัดการแบ่งส่วนเครือข่ายและตั้งค่า WireGuard สำหรับการเข้าถึงระยะไกล ระบบต้องรองรับทั้งเครื่องในสำนักงานและการเข้ามาดูแลจากภายนอก ผมจึงบันทึกขั้นตอนทั้งหมดไว้คู่กับเอกสารบริการ แทนที่จะเก็บไว้เป็นความรู้ที่ผมรู้คนเดียว</p>
+          </section>
+
+          <section id="workstations" class="tech-section">
+            <div class="tech-eyebrow">03. คอมพิวเตอร์ที่พนักงานใช้งานจริง</div>
+            <h2>เครื่องที่พร้อมใช้งานต้องรวมถึงชุดหูฟังและการเชื่อมต่อด้วย</h2>
+            <p>ผมดูแลการเตรียมเครื่อง ติดตั้ง อัปเดตแพตช์ และแก้ไขปัญหาเครื่องผู้ใช้ ในสภาพแวดล้อมคอลเซ็นเตอร์นั่นหมายถึงต้องตรวจสอบอุปกรณ์ที่ใช้โทรและเครื่องมือบนเบราว์เซอร์ที่พนักงานใช้งานจริงด้วย</p>
+            <p>เช็กลิสต์รับพนักงานใหม่รวมถึงการตรวจให้แน่ใจว่าพีซี ชุดหูฟัง และอินเทอร์เน็ตพร้อมอยู่ที่โต๊ะทำงานที่จัดไว้ ฟังดูเป็นเรื่องง่าย แต่บ่อยครั้งที่บัญชีสร้างเสร็จถูกต้องหมดแล้วแต่พนักงานยังทำงานไม่ได้เพราะขาดอุปกรณ์เหล่านี้ไปอย่างใดอย่างหนึ่ง</p>
+            <h3>เริ่มจากปัญหาที่อยู่ตรงหน้าผู้ใช้</h3>
+            <p>คู่มือแก้ปัญหาเบื้องต้นครอบคลุมเรื่องเบราว์เซอร์ค้าง ไม่มีเสียง เครื่องช้า และเน็ตหลุด โดยเริ่มจากการตรวจที่ทำได้จริง เช่น รีสตาร์ทเบราว์เซอร์ ตรวจสายแลนและสาย USB และรีสตาร์ทเครื่องเมื่อจำเป็น</p>
+            <p>ผมเขียนขั้นตอนเหล่านี้เพื่อให้ผู้ใช้ตรวจเบื้องต้นและแจ้งรายละเอียดกลับมาได้ ผมยังคงเป็นคนรับผิดชอบแก้ปัญหา แต่การแจ้งว่าเครื่องไหนมีปัญหาและลองทำอะไรไปแล้วบ้างมีประโยชน์กว่าการบอกแค่ว่าใช้งานไม่ได้อย่างเทียบกันไม่ติด</p>
+            <p>ผมดูแลระบบป้องกันอุปกรณ์ปลายทางและการจัดการสิทธิ์การเข้าถึงด้วย งานเหล่านี้ช่วยให้สภาพแวดล้อมเครื่องผู้ใช้ทำงานได้อย่างต่อเนื่องควบคู่ไปกับงานฝั่งเซิร์ฟเวอร์</p>
+          </section>
+
+          <section id="operations" class="tech-section">
+            <div class="tech-eyebrow">04. ระบบอัตโนมัติและการพัฒนาเครื่องมือ</div>
+            <h2>ผมไม่สามารถเสียเวลาทั้งวันไปกับการเดินแก้เครื่องทีละตัว</h2>
+            <p>เหตุผลที่ผมทำระบบอัตโนมัติเป็นเรื่องของการทำงานจริง ถ้าเวลาทั้งหมดหมดไปกับการติดตั้งและบำรุงรักษาซ้ำๆ ผมก็คงไม่มีเวลาพัฒนาโครงสร้างพื้นฐาน เขียนเอกสาร หรือหาต้นเหตุของปัญหาถัดไป</p>
+            <p>ผมพัฒนาสคริปต์ Bash และ Perl สำหรับการติดตั้งและดูแลเครื่องลูกข่าย ใช้ Ansible และ Semaphore สำหรับจัดการคอนฟิกและเตรียมเครื่อง ใช้ Terraform สำหรับสร้างโครงสร้างพื้นฐานอัตโนมัติ และใช้ Jenkins สำหรับงานอัตโนมัติและ CI/CD</p>
+            <h3>ทำให้งานทำซ้ำได้เหมือนเดิมทุกครั้ง</h3>
+            <p>สคริปต์และระบบจัดการคอนฟิกช่วยรวมงานประจำให้เป็นขั้นตอนที่สั่งรันซ้ำได้ การตั้งค่าเครื่องไม่ควรขึ้นอยู่กับว่าผมจำได้หรือไม่ว่าเครื่องก่อนหน้าปรับอะไรไปบ้าง เช่นเดียวกับการบำรุงรักษาหลายเครื่องพร้อมกัน</p>
+            <p>Semaphore ให้หน้าจอควบคุมงานอัตโนมัติ ส่วน Jenkins ดูแลงานรันจ็อบและงานพัฒนา ผมเลือกใช้เครื่องมือเหล่านี้คู่กับสคริปต์ตามความเหมาะสม แทนที่จะบังคับให้เครื่องมือเดียวทำทุกอย่าง</p>
+            <h3>จุดเริ่มต้นของ Atomator</h3>
+            <p>Atomator เริ่มจากสคริปต์ Bash ที่ใช้ภายในสำหรับกลุ่มเครื่องที่นี่ ก่อนพัฒนาต่อยอดเป็นโปรเจกต์โอเพนซอร์สสำหรับดูแล Linux และแอปเสริมบน Android ซึ่งรวมการเลือกโฮสต์หรือกลุ่มเครื่อง SSH และคำสั่งบำรุงรักษามาไว้บนมือถือ</p>
+            <p>ผมยังพัฒนาแอปพลิเคชัน PHP ด้วย Laravel ที่ Sweet ด้วย งานพัฒนา ระบบอัตโนมัติ และการดูแลโครงสร้างพื้นฐานเป็นส่วนที่เชื่อมโยงกันในบทบาทนี้ แทนที่จะแยกโยนงานกันไปมาระหว่างทีม</p>
+          </section>
+
+          <section id="monitoring" class="tech-section">
+            <div class="tech-eyebrow">05. การติดตามระบบและการแก้ไขปัญหา</div>
+            <h2>ผมต้องรู้ให้เร็วว่าเป็นปัญหาแค่เครื่องเดียวหรือทั้งออฟฟิศ</h2>
+            <p>ผมใช้ Zabbix สำหรับติดตามโครงสร้างพื้นฐานและติดตั้ง Agent บนเครื่องผู้ใช้ ข้อมูลจากระบบติดตามช่วยให้เข้าใจปัญหาได้ชัดเจนขึ้นควบคู่กับสิ่งที่ผู้ใช้พบและบันทึกอุปกรณ์ที่มีอยู่</p>
+            <p>คู่มือแก้ปัญหาเบื้องต้นแยกกรณีที่เกิดกับเครื่องเดียวออกจากกรณีที่เกิดกับหลายเครื่อง หากหลายคนใช้งานไม่ได้พร้อมกัน ผมต้องรู้ตั้งแต่เนิ่นๆ แบบฟอร์มแจ้งปัญหาจึงถามจำนวนเครื่องที่ได้รับผลกระทบโดยประมาณและโซนที่นั่งในออฟฟิศด้วย</p>
+            <p>สำหรับการแจ้งปัญหาเครื่องเดียว คู่มือจะขอชื่อเครื่อง ตำแหน่งที่นั่ง อาการปัญหา และสิ่งที่ลองตรวจไปแล้ว เพื่อเชื่อมโยงข้อมูลจากผู้ใช้เข้ากับตัวเครื่องและโครงสร้างพื้นฐานเบื้องหลัง</p>
+            <h3>การติดตามระบบกับการแก้ไขปัญหาต้องเดินไปด้วยกัน</h3>
+            <p>แค่มีหน้าจอแจ้งเตือนไม่ได้แปลว่างานเสร็จ ผมยังต้องตีความว่าผลลัพธ์นั้นกระทบผู้ใช้อย่างไร และตัดสินใจว่าจะต้องแก้ที่ตัวเครื่อง การเชื่อมต่อ ตัวบริการ หรือประสานผู้ให้บริการภายนอก</p>
+            <p>ผมยังจัดทำเอกสารด้านการติดตามระบบและนโยบายไอทีเพื่อให้ขั้นตอนและวิธีปฏิบัติถูกบันทึกเป็นลายลักษณ์อักษร ทำให้การตั้งค่าทางเทคนิคกับวิธีใช้งานจริงของพนักงานเดินไปในทิศทางเดียวกัน</p>
+          </section>
+
+          <section id="access" class="tech-section">
+            <div class="tech-eyebrow">06. การรับพนักงานเข้าและการพ้นสภาพ</div>
+            <h2>ทุกบัญชีผู้ใช้ต้องมีจุดเริ่มต้นและจุดสิ้นสุดที่ชัดเจน</h2>
+            <p>ผมจัดทำขั้นตอนการรับพนักงานเข้าโดยอิงจากวันเริ่มงาน บัญชีเครื่องมือธุรกิจที่ต้องใช้ กลุ่มหรือบทบาทที่เหมาะสม และเครื่องที่จะใช้งาน โดยรวม Google Workspace ไว้ในกระบวนการเมื่อจำเป็นต้องเปิดอีเมลบริษัท</p>
+            <p>กระบวนการนี้เชื่อมโยงฝ่ายไอทีเข้ากับผู้ประสานงานทีมและออฟฟิศ พนักงานใหม่ต้องการสิทธิ์ที่ถูกต้องและเครื่องที่พร้อมทำงาน ไม่ใช่แค่มีชื่อโผล่ขึ้นมาในระบบใดระบบหนึ่ง</p>
+            <h3>การลาออกก็ต้องมีเช็กลิสต์เช่นกัน</h3>
+            <p>ขั้นตอนการพ้นสภาพครอบคลุมการลบหรือระงับสิทธิ์ในระบบที่เกี่ยวข้อง การตรวจสอบสิทธิ์พิเศษ และการอัปเดตบันทึก รวมถึงการเก็บรักษาหรือโอนย้ายข้อมูลในบัญชีเมื่อจำเป็น</p>
+            <p>เช็กลิสต์จบลงด้วยการตรวจสอบและแจ้งกลับว่าได้จัดการสิทธิ์ อัปเดตเอกสาร และแจ้งผู้เกี่ยวข้องเรียบร้อยแล้ว เพื่อให้แน่ใจว่ากระบวนการปิดสมบูรณ์จริง แทนที่จะทึกทักเอาเองว่าการปิดบัญชีเดียวก็จบหมดแล้ว</p>
+          </section>
+
+          <section id="documentation" class="tech-section">
+            <div class="tech-eyebrow">07. เอกสารประกอบและการสนับสนุน</div>
+            <h2>คนอื่นต้องสามารถมารับช่วงงานต่อได้จริง</h2>
+            <p>ผมจัดทำแผนผังโครงสร้างพื้นฐาน ทะเบียนบริการ คู่มือติดตั้ง เช็กลิสต์รับเข้าและลาออก คู่มือแก้ปัญหา และเอกสารนโยบายไอที โดยมีคู่มือผู้ใช้ทั้งภาษาอังกฤษและสวีเดนเพื่อให้พนักงานนำไปใช้ได้จริง</p>
+            <p>BookStack เก็บฐานความรู้ ส่วน NetBox เก็บบันทึกเครือข่ายและอุปกรณ์ แม้จะเป็นข้อมูลคนละประเภทแต่ช่วยงานดูแลระบบในทางเดียวกัน คือระบุตัวอุปกรณ์ เข้าใจบริการที่เกี่ยวข้อง และทำตามขั้นตอนที่ถูกต้อง</p>
+            <p>ผมไม่ต้องการให้เอกสารมีไว้แค่ตอนติดตั้งครั้งแรก แต่มันต้องช่วยได้เวลาพนักงานใหม่เข้า เวลาเครื่องมีปัญหา เวลาเปลี่ยนสิทธิ์ หรือเมื่อมีคนใหม่มารับหน้าที่ดูแลระบบนี้ต่อ</p>
+            <p>งานประจำวันของผมยังรวมถึงการประสานงานกับผู้ขายและผู้ให้บริการอินเทอร์เน็ต การบำรุงรักษา การอัปเดตแพตช์ และการช่วยเหลือผู้ใช้ การวางระบบกับการดูแลระบบต่อเนื่องจึงเป็นหน้าที่ที่แยกจากกันไม่ได้</p>
+          </section>
+
+          <section id="experiments" class="tech-section">
+            <div class="tech-eyebrow">08. สิ่งที่ผมเริ่มทดลองต่อยอด</div>
+            <h2>เราจะเห็นปัญหาการเชื่อมต่อได้เร็วกว่าเดิมไหม</h2>
+            <p>ผมมีแนวคิดเรื่องเครือข่ายที่ฟื้นตัวได้เองมานานก่อนโปรเจกต์นี้ และที่ Sweet ผมเริ่มทดลองว่า AI จะช่วยทำความเข้าใจปัญหาการเชื่อมต่อและเตรียมเครื่องผู้ใช้ให้รับมือได้อย่างไรบ้าง</p>
+            <p>ผมไม่สามารถเปลี่ยนอุปกรณ์ฝั่งผู้ให้บริการต้นทางทั้งหมดได้ แต่ผมปรับจัดการที่เครื่องผู้ใช้และวิธีเข้าถึงบริการได้ ผมจึงทดลองใช้ AI ช่วยวิเคราะห์ปัญหาและปรับค่า DNS ฝั่งลูกข่ายช่วงที่เน็ตมีปัญหา</p>
+            <p>นี่เป็นเพียงโปรเจกต์ทดลองเพื่อการเรียนรู้ ยังไม่ใช่ระบบคาดการณ์ที่ผ่านการรับรองเต็มรูปแบบ แต่มันทำให้ผมสนใจมากขึ้นว่าจะนำระบบติดตาม สคริปต์ และข้อมูลโครงสร้างพื้นฐานที่มีอยู่มาทำงานร่วมกันอย่างไร เพื่อไปให้ไกลกว่าแค่รอแก้ปัญหาหลังพนักงานทำงานไม่ได้แล้ว</p>
+            <p>ความสนใจนี้ส่งต่อมายังโปรเจกต์ซอฟต์แวร์ของผมด้วย ผมต้องการเข้าใจว่าการทำงานอัตโนมัติลงมือทำอะไรไปจริง ใช้ข้อมูลอะไรประกอบ และจุดไหนที่มนุษย์ยังต้องเป็นผู้ตัดสินใจ</p>
+            <span id="evidence"></span>
+          </section>
+
+          <section id="decisions" class="tech-section space-y-4">
+            <div class="tech-eyebrow">การตัดสินใจเชิงวิศวกรรม</div>
+            <h2>เหตุผลที่ออกแบบแบบนี้</h2>
+            <div class="grid md:grid-cols-2 gap-4">
+              <article class="surface-card p-5 space-y-2 border-t-2 border-t-(--teal)">
+                <div class="font-mono text-[10px] uppercase tracking-[0.12em] text-teal">01 // ระบบเสมือนภายใต้งบประมาณจำกัด</div>
+                <h3 class="font-display text-base font-bold text-ink">Proxmox VE บนฮาร์ดแวร์เดิมที่นำมาใช้ใหม่</h3>
+                <p class="text-xs text-muted leading-relaxed"><strong class="text-ink">ปัญหา:</strong> ต้องการบริการหลักขององค์กรโดยไม่มีค่าลิขสิทธิ์ Hypervisor เชิงพาณิชย์</p>
+                <p class="text-xs text-muted leading-relaxed"><strong class="text-ink">แนวทางที่เลือก:</strong> ใช้โฮสต์เดิมสองเครื่องรัน VM และ LXC container แบบแยกส่วน</p>
+                <p class="text-xs text-muted leading-relaxed"><strong class="text-ink">ข้อแลกเปลี่ยน:</strong> ไม่มีการรับประกันจากผู้ขายหรือคลัสเตอร์ SAN ชดเชยด้วยเอกสารและคู่มือปฏิบัติการที่ชัดเจน</p>
+              </article>
+
+              <article class="surface-card p-5 space-y-2 border-t-2 border-t-(--teal)">
+                <div class="font-mono text-[10px] uppercase tracking-[0.12em] text-teal">02 // การเชื่อมต่อระหว่างสาขา</div>
+                <h3 class="font-display text-base font-bold text-ink">WireGuard และระบบสำรองที่หัวหิน</h3>
+                <p class="text-xs text-muted leading-relaxed"><strong class="text-ink">ปัญหา:</strong> พนักงาน 16 คนที่หัวหินอาจใช้งานไม่ได้หากเน็ตสาขากรุงเทพฯ หลุด</p>
+                <p class="text-xs text-muted leading-relaxed"><strong class="text-ink">แนวทางที่เลือก:</strong> ท่อ WireGuard เชื่อมต่อสาขาคู่กับเซิร์ฟเวอร์สำรองพร้อมสลับทำงานสำหรับระบบยืนยันตัวตนในพื้นที่</p>
+                <p class="text-xs text-muted leading-relaxed"><strong class="text-ink">ข้อแลกเปลี่ยน:</strong> มีภาระดูแลเซิร์ฟเวอร์สำรองเพิ่ม แต่คุ้มค่าทุกครั้งที่ลิงก์หลักขัดข้อง</p>
+              </article>
+
+              <article class="surface-card p-5 space-y-2 border-t-2 border-t-(--teal)">
+                <div class="font-mono text-[10px] uppercase tracking-[0.12em] text-teal">03 // ระบบยืนยันตัวตนสำหรับ Linux</div>
+                <h3 class="font-display text-base font-bold text-ink">FreeIPA &amp; SSSD</h3>
+                <p class="text-xs text-muted leading-relaxed"><strong class="text-ink">ปัญหา:</strong> ต้องการล็อกอินส่วนกลางบน Linux และโฮมไดเรกทอรี NFS โดยไม่เสียค่า Windows CAL</p>
+                <p class="text-xs text-muted leading-relaxed"><strong class="text-ink">แนวทางที่เลือก:</strong> ไดเรกทอรี FreeIPA ร่วมกับแคช SSSD และทำงานสอดคล้องกับ Google Workspace</p>
+                <p class="text-xs text-muted leading-relaxed"><strong class="text-ink">ข้อแลกเปลี่ยน:</strong> เรียนรู้การดูแลยากกว่า AD เล็กน้อย ชดเชยด้วยคู่มือสองภาษาใน BookStack</p>
+              </article>
+
+              <article class="surface-card p-5 space-y-2 border-t-2 border-t-(--gold)">
+                <div class="font-mono text-[10px] uppercase tracking-[0.12em] text-gold">04 // การมองเห็นสถานะการทำงาน</div>
+                <h3 class="font-display text-base font-bold text-ink">Zabbix, NetBox และ BookStack</h3>
+                <p class="text-xs text-muted leading-relaxed"><strong class="text-ink">ปัญหา:</strong> ไฟล์สเปรดชีตล้าสมัยเร็ว และมักรู้ปัญหาเมื่อผู้ใช้แจ้งเข้ามาเท่านั้น</p>
+                <p class="text-xs text-muted leading-relaxed"><strong class="text-ink">แนวทางที่เลือก:</strong> ใช้ Zabbix Agent แจ้งเตือน NetBox เก็บข้อมูล IPAM หลัก และ BookStack เก็บคู่มือปฏิบัติการ</p>
+                <p class="text-xs text-muted leading-relaxed"><strong class="text-ink">ข้อแลกเปลี่ยน:</strong> ต้องมีวินัยในการอัปเดตข้อมูลทุกครั้งที่มีการเปลี่ยนแปลง แต่ช่วยลดเวลาตรวจจับปัญหาลงได้ ~50% เทียบกับการรอทิกเก็ตจากผู้ใช้</p>
+              </article>
+            </div>
+          </section>
+
+          <p class="source-note">ผมไม่สามารถเผยแพร่ข้อมูลการทำงานทั้งหมดได้เนื่องจากข้อตกลงรักษาความลับ (NDA) ความลับของลูกค้า และข้อจำกัดอื่นๆ</p>
+
+          <!-- Related Navigation -->
+          <div class="grid sm:grid-cols-2 gap-4 pt-2 no-print"><a href="/th/infrastructure/" class="surface-card surface-card-interactive p-5 flex flex-col justify-between gap-2"><span class="font-mono text-xs text-muted">กลับไปหน้าดัชนี</span> <span class="font-display font-bold text-base text-ink flex items-center gap-2"><span class="font-mono text-accent">←</span><span>โครงสร้างพื้นฐานระดับองค์กร</span></span></a> <a href="/th/new-wave-infrastructure.html" class="surface-card surface-card-interactive p-5 flex flex-col justify-between gap-2 sm:text-right"><span class="font-mono text-xs text-accent">กรณีศึกษาถัดไป</span> <span class="font-display font-bold text-base text-ink flex items-center sm:justify-end gap-2"><span>โครงสร้างพื้นฐาน New Wave และไอทีสาขา</span><span class="font-mono text-accent">→</span></span></a></div>
+      </div>
+    </section>
+    </div>
+  </main>
+
+  <al-site-footer></al-site-footer>
+
+
+</body></html>

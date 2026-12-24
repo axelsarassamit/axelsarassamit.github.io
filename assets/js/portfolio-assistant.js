@@ -1,6 +1,23 @@
 /* Maja · Axel's Desk: Friendly grounded portfolio assistant (100% client-side, zero API keys) */
 
 import { EMAIL, copyText } from './theme.js';
+import { getLocale, localizeHref, stripLocalePrefix } from './i18n.js?v=20261224c';
+
+let LOCALE_PACK = null;
+let LOCALE_PACK_PROMISE = null;
+
+function loadLocalePack() {
+  const loc = getLocale();
+  if (loc === 'en') return Promise.resolve(null);
+  if (LOCALE_PACK_PROMISE) return LOCALE_PACK_PROMISE;
+  LOCALE_PACK_PROMISE = import(`./maja-i18n/${loc}.js?v=20261224c`)
+    .then((mod) => {
+      LOCALE_PACK = mod.default || null;
+      return LOCALE_PACK;
+    })
+    .catch(() => null);
+  return LOCALE_PACK_PROMISE;
+}
 
 const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const STYLE_ID = 'al-helper-styles';
@@ -401,8 +418,27 @@ function injectStyles() {
   document.head.appendChild(s);
 }
 
+function getPageKey() {
+  const p = stripLocalePrefix(window.location.pathname).toLowerCase();
+  if (p.startsWith('/pathops')) return 'pathops';
+  if (p.startsWith('/pathmove')) return 'pathmove';
+  if (p.startsWith('/pathassure')) return 'pathassure';
+  if (p.startsWith('/resume')) return 'resume';
+  if (p.startsWith('/infrastructure') || p.includes('sweet-infrastructure') || p.includes('new-wave-infrastructure') || p.includes('microsoft365-migration') || p.includes('physical-infrastructure')) return 'infrastructure';
+  if (p.startsWith('/about')) return 'about';
+  if (p.startsWith('/studio')) return 'studio';
+  if (p.startsWith('/lab') || p.includes('ridedeck-gallery')) return 'lab';
+  if (p.startsWith('/engineering') || p.includes('product-engineering')) return 'engineering';
+  return 'home';
+}
+
 function getPageSummary() {
-  const p = window.location.pathname.toLowerCase();
+  if (LOCALE_PACK?.pages) {
+    const key = getPageKey();
+    const lp = LOCALE_PACK.pages[key] || LOCALE_PACK.pages.home;
+    if (lp) return lp;
+  }
+  const p = stripLocalePrefix(window.location.pathname).toLowerCase();
   if (p.startsWith('/pathops')) {
     return {
       welcome: "Hi, I'm Maja at Axel's desk. You're looking at PathOps, the internal operations console for PathMove & PathOps. Ask me how its 14 departments, 18 roles, or governed Gemini AI fit together, or ask me anything else on the site.",
@@ -523,10 +559,23 @@ const ABOUT_STARTER_CHIPS = [
   'How does he recharge?'
 ];
 
+function getContactActions() {
+  if (LOCALE_PACK?.ui) {
+    return [
+      { label: LOCALE_PACK.ui.copyLabel || `Copy ${EMAIL}`, copy: EMAIL },
+      { label: LOCALE_PACK.ui.emailLabel || 'Email Axel ↗', href: `mailto:${EMAIL}` },
+      { label: LOCALE_PACK.ui.contactCardLabel || 'Contact Card', contactModal: true }
+    ];
+  }
+  return CONTACT_ACTIONS;
+}
+
 function getStarterChips() {
-  return window.location.pathname.toLowerCase().startsWith('/about')
-    ? ABOUT_STARTER_CHIPS
-    : DEFAULT_STARTER_CHIPS;
+  const isAbout = stripLocalePrefix(window.location.pathname).toLowerCase().startsWith('/about');
+  if (LOCALE_PACK?.chips) {
+    return isAbout ? LOCALE_PACK.chips.about : LOCALE_PACK.chips.default;
+  }
+  return isAbout ? ABOUT_STARTER_CHIPS : DEFAULT_STARTER_CHIPS;
 }
 
 const SALARY_PATTERNS = [
@@ -796,9 +845,36 @@ function normalize(input) {
   return input
     .toLowerCase()
     .replace(/['\u2019]/g, "'")
-    .replace(/[^\w\s&'-]/g, ' ')
+    .replace(/[^\p{L}\p{M}\p{N}\s&'+-]/gu, ' ')
     .replace(/\s+/g, ' ')
     .trim();
+}
+
+function keywordMatches(q, kw) {
+  const k = kw.toLowerCase();
+  if (/[^\x00-\x7F]/.test(k) || k.includes(' ')) {
+    return q.includes(k);
+  }
+  const re = new RegExp(`\\b${escapeRegExp(k)}\\b`);
+  return re.test(q);
+}
+
+function callText(v) {
+  return typeof v === 'function' ? v(getBangkokTime()) : v;
+}
+
+function localizeTopicOutput(topic, isDeeper) {
+  const lt = LOCALE_PACK?.topics?.[topic.id];
+  if (lt) {
+    return {
+      text: callText(isDeeper ? lt.deeper : lt.summary),
+      actions: lt.actions || topic.actions
+    };
+  }
+  return {
+    text: isDeeper ? topic.deeper() : topic.summary(),
+    actions: topic.actions
+  };
 }
 
 function escapeRegExp(s) {
@@ -871,15 +947,19 @@ function scoreTopics(q) {
   const scored = [];
   for (const topic of TOPICS) {
     let score = 0;
-    for (const kw of topic.keywords) {
-      if (kw.includes(' ')) {
-        if (q.includes(kw)) score += topic.weight * 1.45;
-      } else {
-        const re = new RegExp(`\\b${escapeRegExp(kw)}\\b`);
-        if (re.test(q)) score += topic.weight;
+    const lt = LOCALE_PACK?.topics?.[topic.id];
+    const allKw = lt?.keywords ? [...topic.keywords, ...lt.keywords] : topic.keywords;
+    for (const kw of allKw) {
+      if (keywordMatches(q, kw)) {
+        score += (kw.includes(' ') || /[^\x00-\x7F]/.test(kw)) ? topic.weight * 1.45 : topic.weight;
       }
     }
     if (score > 0) scored.push({ topic, score });
+  }
+  // If both Sweet and New Wave appear alongside any separation cue, always prioritize separation
+  const sepHit = scored.find((s) => s.topic.id === 'separation');
+  if (sepHit && /\bsweet\b/.test(q) && /\bnew wave\b/.test(q)) {
+    sepHit.score += 10;
   }
   scored.sort((a, b) => b.score - a.score);
   return scored;
@@ -887,14 +967,59 @@ function scoreTopics(q) {
 
 function answerQuestion(raw, state) {
   const q = normalize(raw);
+  const cActions = getContactActions();
   if (!q) {
     return {
-      text: 'Just type a quick question about Axel or tap one of the suggestions below.',
+      text: LOCALE_PACK?.fallbacks?.empty || 'Just type a quick question about Axel or tap one of the suggestions below.',
       actions: []
     };
   }
 
   state.turnCount += 1;
+
+  // Localized keyword intents when non-English pack is loaded
+  if (LOCALE_PACK) {
+    const hasKw = (arr) => Array.isArray(arr) && arr.some((kw) => keywordMatches(q, kw));
+    if (hasKw(LOCALE_PACK.salaryKeywords)) {
+      return { text: LOCALE_PACK.fallbacks.salary, actions: cActions };
+    }
+    if (hasKw(LOCALE_PACK.offTopicKeywords)) {
+      return { text: LOCALE_PACK.fallbacks.offTopic, actions: cActions };
+    }
+    const li = LOCALE_PACK.intents || {};
+    if (hasKw(li.botIdentity?.keywords)) {
+      return { text: li.botIdentity.text, actions: cActions };
+    }
+    if (hasKw(li.howAreYou?.keywords)) {
+      return { text: callText(li.howAreYou.text), actions: [] };
+    }
+    if (hasKw(li.ridedeckStory?.keywords)) {
+      state.lastTopicId = 'motorcycles';
+      return { text: li.ridedeckStory.text, actions: li.ridedeckStory.actions || [] };
+    }
+    if (hasKw(li.workStyle?.keywords)) {
+      state.lastTopicId = 'leadership';
+      return { text: li.workStyle.text, actions: li.workStyle.actions || [] };
+    }
+    if (hasKw(li.enjoyProjects?.keywords)) {
+      state.lastTopicId = 'lab';
+      return { text: li.enjoyProjects.text, actions: li.enjoyProjects.actions || [] };
+    }
+    if (hasKw(li.outsideIt?.keywords)) {
+      state.lastTopicId = 'recharge';
+      return { text: li.outsideIt.text, actions: li.outsideIt.actions || [] };
+    }
+    if (hasKw(li.thanks?.keywords)) {
+      const arr = li.thanks.replies || [''];
+      return { text: arr[state.turnCount % arr.length], actions: [] };
+    }
+    if (hasKw(li.bye?.keywords)) {
+      return { text: li.bye.text, actions: cActions.slice(0, 2) };
+    }
+    if (hasKw(li.greeting?.keywords) && q.length <= 18) {
+      return { text: li.greeting.text, actions: li.greeting.actions || [] };
+    }
+  }
 
   // Visitor name introduction
   const intro = detectVisitorName(raw);
@@ -920,22 +1045,25 @@ function answerQuestion(raw, state) {
   // Salary, rate, or contract expectations
   for (const re of SALARY_PATTERNS) {
     if (re.test(q)) {
+      if (LOCALE_PACK?.fallbacks?.salary) {
+        return { text: LOCALE_PACK.fallbacks.salary, actions: cActions };
+      }
       const lead = state.visitorName ? `Good question, ${state.visitorName}. ` : '';
-      return { text: `${lead}${FALLBACK_SALARY}`, actions: CONTACT_ACTIONS };
+      return { text: `${lead}${FALLBACK_SALARY}`, actions: cActions };
     }
   }
 
   // Off-topic, coding requests, or prompt injection
   for (const re of OFF_TOPIC_PATTERNS) {
     if (re.test(q)) {
-      return { text: FALLBACK_OFF_TOPIC, actions: CONTACT_ACTIONS };
+      return { text: LOCALE_PACK?.fallbacks?.offTopic || FALLBACK_OFF_TOPIC, actions: cActions };
     }
   }
   const mentionsAxel = /\b(axel|rikard|he|him|his)\b/.test(q);
   if (!mentionsAxel) {
     for (const re of CONTEXTUAL_OFF_TOPIC_PATTERNS) {
       if (re.test(q)) {
-        return { text: FALLBACK_OFF_TOPIC, actions: CONTACT_ACTIONS };
+        return { text: LOCALE_PACK?.fallbacks?.offTopic || FALLBACK_OFF_TOPIC, actions: cActions };
       }
     }
   }
@@ -1053,7 +1181,9 @@ function answerQuestion(raw, state) {
   }
 
   // Follow-up intent ("tell me more", "why", "hardest part", "tradeoffs")
-  const isFollowUp = FOLLOW_UP_PATTERNS.some((re) => re.test(q));
+  const isFollowUp =
+    FOLLOW_UP_PATTERNS.some((re) => re.test(q)) ||
+    (Array.isArray(LOCALE_PACK?.followUpKeywords) && LOCALE_PACK.followUpKeywords.some((kw) => keywordMatches(q, kw)));
   const scored = scoreTopics(q);
 
   if (isFollowUp && scored.length === 0 && state.lastTopicId) {
@@ -1061,25 +1191,27 @@ function answerQuestion(raw, state) {
     if (prev) {
       const count = (state.askedCounts[prev.id] || 1) + 1;
       state.askedCounts[prev.id] = count;
+      const out = localizeTopicOutput(prev, true);
       if (count >= 3) {
         return {
-          text: `That's about all I have on that topic from the site. If you want the real story and deeper details, Axel is always happy to share them himself at ${EMAIL}.`,
-          actions: mergeActions(prev.actions, CONTACT_ACTIONS)
+          text: LOCALE_PACK?.fallbacks?.exhausted || `That's about all I have on that topic from the site. If you want the real story and deeper details, Axel is always happy to share them himself at ${EMAIL}.`,
+          actions: mergeActions(out.actions, cActions)
         };
       }
       const prefix = justIntroduced ? `Nice to meet you, ${state.visitorName}. ` : '';
       return {
-        text: `${prefix}${prev.deeper()}`,
-        actions: prev.actions
+        text: `${LOCALE_PACK ? '' : prefix}${out.text}`,
+        actions: out.actions
       };
     }
   }
 
   if (scored.length === 0 || scored[0].score < 1.5) {
-    const base = FALLBACK_UNKNOWN_LIST[state.fallbackIndex % FALLBACK_UNKNOWN_LIST.length];
+    const pool = LOCALE_PACK?.fallbacks?.unknown || FALLBACK_UNKNOWN_LIST;
+    const base = pool[state.fallbackIndex % pool.length];
     state.fallbackIndex += 1;
-    const prefix = justIntroduced ? `Nice to meet you, ${state.visitorName}. ` : '';
-    return { text: `${prefix}${base}`, actions: CONTACT_ACTIONS };
+    const prefix = !LOCALE_PACK && justIntroduced ? `Nice to meet you, ${state.visitorName}. ` : '';
+    return { text: `${prefix}${base}`, actions: cActions };
   }
 
   // Multi-topic synthesis when two distinct strong topics match
@@ -1096,10 +1228,13 @@ function answerQuestion(raw, state) {
     state.lastTopicId = top.topic.id;
     state.askedCounts[top.topic.id] = (state.askedCounts[top.topic.id] || 0) + 1;
     state.askedCounts[second.topic.id] = (state.askedCounts[second.topic.id] || 0) + 1;
-    const prefix = justIntroduced ? `Nice to meet you, ${state.visitorName}. ` : pickNamePrefix(state);
+    const out1 = localizeTopicOutput(top.topic, false);
+    const out2 = localizeTopicOutput(second.topic, false);
+    const bridge = LOCALE_PACK?.topicBridge || 'On the second part of your question: ';
+    const prefix = LOCALE_PACK ? '' : (justIntroduced ? `Nice to meet you, ${state.visitorName}. ` : pickNamePrefix(state));
     return {
-      text: `${prefix}${top.topic.summary()} On the second part of your question: ${second.topic.summary()}`,
-      actions: mergeActions(top.topic.actions, second.topic.actions)
+      text: `${prefix}${out1.text} ${bridge}${out2.text}`,
+      actions: mergeActions(out1.actions, out2.actions)
     };
   }
 
@@ -1109,28 +1244,25 @@ function answerQuestion(raw, state) {
   state.askedCounts[topic.id] = prevCount + 1;
   state.lastTopicId = topic.id;
 
-  const prefix = justIntroduced ? `Nice to meet you, ${state.visitorName}. ` : '';
+  const prefix = !LOCALE_PACK && justIntroduced ? `Nice to meet you, ${state.visitorName}. ` : '';
 
   if (prevCount >= 2) {
+    const out = localizeTopicOutput(topic, true);
     return {
-      text: `${prefix}I've already shared the highlights and extra context on this one from the site. If you'd like more detail straight from Axel, drop him a line at ${EMAIL}.`,
-      actions: mergeActions(topic.actions, CONTACT_ACTIONS)
+      text: LOCALE_PACK?.fallbacks?.exhausted || `${prefix}I've already shared the highlights and extra context on this one from the site. If you'd like more detail straight from Axel, drop him a line at ${EMAIL}.`,
+      actions: mergeActions(out.actions, cActions)
     };
   }
 
   if (prevCount === 1 || isFollowUp) {
-    return {
-      text: `${prefix}${topic.deeper()}`,
-      actions: topic.actions
-    };
+    return localizeTopicOutput(topic, true);
   }
 
-  const gentleName = prefix || pickNamePrefix(state);
-  const finalBody = `${gentleName}${topic.summary()}`;
-
+  const out = localizeTopicOutput(topic, false);
+  const gentleName = LOCALE_PACK ? '' : (prefix || pickNamePrefix(state));
   return {
-    text: finalBody,
-    actions: topic.actions
+    text: `${gentleName}${out.text}`,
+    actions: out.actions
   };
 }
 
@@ -1153,7 +1285,7 @@ function createActionEl(act) {
     btn.type = 'button';
     btn.className = 'al-helper-pill al-helper-pill-gold';
     btn.textContent = act.label;
-    btn.addEventListener('click', () => copyText(act.copy, 'Email copied'));
+    btn.addEventListener('click', () => copyText(act.copy, LOCALE_PACK?.ui?.emailCopiedToast || 'Email copied'));
     return btn;
   }
   if (act.contactModal) {
@@ -1168,7 +1300,7 @@ function createActionEl(act) {
   }
   const a = document.createElement('a');
   a.className = 'al-helper-pill';
-  a.href = act.href;
+  a.href = act.external || /^https?:|^mailto:/.test(act.href) ? act.href : localizeHref(act.href);
   a.textContent = act.label;
   if (act.external || /^https?:|^mailto:/.test(act.href)) {
     a.target = '_blank';
@@ -1210,7 +1342,7 @@ function appendTypingIndicator(logEl) {
   bubble.className = 'al-helper-typing-bubble';
 
   const label = document.createElement('span');
-  label.textContent = 'Maja is typing';
+  label.textContent = LOCALE_PACK?.ui?.typing || 'Maja is typing';
   bubble.appendChild(label);
 
   const dots = document.createElement('span');
@@ -1309,16 +1441,45 @@ export function initPortfolioAssistant() {
     appendMessage(logEl, 'bot', page.welcome);
   };
 
-  seedWelcome();
+  const renderChips = () => {
+    chipsEl.innerHTML = '';
+    getStarterChips().forEach((label) => {
+      const chip = document.createElement('button');
+      chip.type = 'button';
+      chip.className = 'al-helper-chip';
+      chip.textContent = label;
+      chip.addEventListener('click', () => handleSubmitText(label));
+      chipsEl.appendChild(chip);
+    });
+  };
 
-  getStarterChips().forEach((label) => {
-    const chip = document.createElement('button');
-    chip.type = 'button';
-    chip.className = 'al-helper-chip';
-    chip.textContent = label;
-    chip.addEventListener('click', () => handleSubmitText(label));
-    chipsEl.appendChild(chip);
-  });
+  const applyLocaleUi = () => {
+    const ui = LOCALE_PACK?.ui;
+    if (!ui) return;
+    const titleEl = root.querySelector('.al-helper-title');
+    if (titleEl) titleEl.textContent = ui.title;
+    if (resetBtn) resetBtn.textContent = ui.reset;
+    if (closeBtn) closeBtn.textContent = ui.close;
+    if (input) input.placeholder = ui.placeholder;
+    const sendBtn = root.querySelector('.al-helper-send');
+    if (sendBtn) sendBtn.textContent = ui.send;
+    const lf = root.querySelector('.al-helper-label-full');
+    if (lf) lf.textContent = ui.launcherFull;
+    const ls = root.querySelector('.al-helper-label-short');
+    if (ls) ls.textContent = ui.launcherShort;
+  };
+
+  seedWelcome();
+  renderChips();
+
+  if (getLocale() !== 'en') {
+    loadLocalePack().then((pack) => {
+      if (!pack) return;
+      applyLocaleUi();
+      renderChips();
+      if (state.turnCount === 0) seedWelcome();
+    });
+  }
 
   const closePanel = () => {
     panel.hidden = true;

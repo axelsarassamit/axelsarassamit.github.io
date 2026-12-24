@@ -1,0 +1,408 @@
+<!DOCTYPE html><html lang="sv" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PathMove: Publik och partnerriktad mobilitetsyta | Axel Loosme</title>
+  <meta name="description" content="PathMove (PathOne Technologies) är den externa mobilitetsytan i den gemensamma plattformen PathMove &amp; PathOps: jämförelse av visumvägar i Thailand, flerstegsflödet PathFinder för behörighet, strukturerat visumbibliotek, Google Maps-verifierad partnerkatalog och isolerade portaler för sökande, byråer och kreatörer.">
+  <meta name="author" content="Rikard Axel Loosme">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://axelsarassamit.github.io/pathmove/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Axel Loosme">
+  <meta property="og:url" content="https://axelsarassamit.github.io/pathmove/">
+  <meta property="og:title" content="PathMove: Publik och partnerriktad mobilitetsyta | Axel Loosme">
+  <meta property="og:description" content="Jämförelse av visumvägar i Thailand, flerstegsguide i PathFinder, strukturerat visumbibliotek, Google Maps-verifierad byråkatalog och isolerade portaler, verifierat lokalt i 29 automatiserade testsviter (232 godkända tester).">
+  <meta property="og:image" content="https://axelsarassamit.github.io/assets/engineering/pathmove-home.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="PathMove: Publik och partnerriktad mobilitetsyta | Axel Loosme">
+  <meta name="twitter:description" content="Publik och partnerriktad mobilitetsyta i PathMove &amp; PathOps av PathOne Technologies (29 automatiserade testsviter / 232 godkända tester i lokal/emulatorutveckling).">
+  <meta name="twitter:image" content="https://axelsarassamit.github.io/assets/engineering/pathmove-home.webp">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "PathMove (PathOne Technologies)",
+    "url": "https://axelsarassamit.github.io/pathmove/",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web",
+    "description": "Public and partner surface of the unified PathMove & PathOps platform built in React 19, TypeScript, Vite, Tailwind CSS, Express, and Firebase. Includes Thailand visa pathway comparison, interactive PathFinder eligibility wizard, structured visa library, verified agency directory with Google Maps, and isolated applicant, verified agency, and external creator portals. Verified locally across 29 automated test suites (232 passing tests) with no production deployment yet.",
+    "author": {
+      "@type": "Person",
+      "name": "Rikard Axel Loosme",
+      "alternateName": "Axel Loosme",
+      "url": "https://axelsarassamit.github.io/"
+    }
+  }
+  </script>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <script>
+    try { if (localStorage.getItem('axel_chassis_theme') === 'light') document.documentElement.classList.add('light'); } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="/assets/app.css?v=20261224c">
+  <script type="module" src="/assets/js/nav.js?v=20261224c"></script>
+
+  <!-- i18n-hreflang-start -->
+  <link rel="alternate" hreflang="en" href="https://axelsarassamit.github.io/pathmove/" />
+  <link rel="alternate" hreflang="sv" href="https://axelsarassamit.github.io/sv/pathmove/" />
+  <link rel="alternate" hreflang="th" href="https://axelsarassamit.github.io/th/pathmove/" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://axelsarassamit.github.io/zh-hans/pathmove/" />
+  <link rel="alternate" hreflang="zh-Hant" href="https://axelsarassamit.github.io/zh-hant/pathmove/" />
+  <link rel="alternate" hreflang="x-default" href="https://axelsarassamit.github.io/pathmove/" />
+  <!-- i18n-hreflang-end -->
+</head>
+<body>
+  <a class="skip-link" href="#main">Hoppa till innehållet</a>
+  <al-site-header></al-site-header>
+
+  <main id="main" class="cad-page">
+    <div class="cad-frame">
+      <!-- HERO // PATHMOVE PUBLIC & PARTNER SURFACE -->
+      <section class="relative overflow-hidden bg-[#060a12] text-[#f5f2eb] cad-corners">
+        <al-hero-canvas class="absolute inset-0 pointer-events-none opacity-75"></al-hero-canvas>
+        <div class="relative z-10 px-4 sm:px-10 lg:px-14 py-10 sm:py-16 space-y-8">
+          <div class="flex flex-wrap items-center justify-between gap-3 font-mono text-xs text-[#9aa7b8]">
+            <div class="flex items-center gap-2"><a href="/sv/" class="text-[#5faab5] hover:underline">Översikt</a> <span aria-hidden="true">/</span> <a href="/sv/engineering/" class="text-[#5faab5] hover:underline">Teknik och AI</a> <span aria-hidden="true">/</span> <span class="text-[#f5f2eb]">PathMove</span></div>
+            <span class="inline-flex items-center gap-2 px-2.5 py-1 bg-[#0b1220] border border-[#5faab5]/35 text-[10px] uppercase tracking-[0.14em] text-[#dfb044]">
+              <span class="status-dot"></span>
+              <span>LOKAL / EMULATORUTV. // PATHONE TECHNOLOGIES</span>
+            </span>
+          </div>
+
+          <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+            <div class="lg:col-span-7 space-y-6">
+              <div class="product-logo-frame !mt-0 !mb-5">
+                <img src="/assets/brands/pathmove-official.png" alt="PathMove av PathOne Technologies" width="240" height="80" class="!h-9 w-auto">
+              </div>
+
+              <h1 class="font-display text-3xl sm:text-5xl lg:text-[54px] font-bold leading-[1.04] tracking-[-0.03em] text-[#f5f2eb]">Mobilitetsportaler för Thailand.<br> <span class="text-[#5faab5]">Byggda i en gemensam tvåsidsplattform.</span></h1>
+
+              <p class="text-sm sm:text-base text-[#9aa7b8] leading-relaxed max-w-2xl">Internationella sökande och flyttbyråer som navigerar i thailändska visum möter splittrade behörighetsregler, ändrade policyer, manuell dokumentkontroll och spretig kommunikation. PathMove är den externa webbytan i <strong class="text-[#f5f2eb]">PathMove &amp; PathOps</strong> (PathOne Technologies), byggd i en gemensam kodbas med React 19, TypeScript, Vite, Tailwind CSS, Express och Firebase.</p>
+
+              <div class="flex flex-wrap items-center gap-3 pt-1"><a href="/sv/pathops/" class="btn-red font-mono text-xs uppercase tracking-wider"><span>Granska PathOps-konsolen</span> <span aria-hidden="true">→</span></a> <a href="/sv/product-engineering.html#pathmove-engineering" class="px-4 py-3 border border-white/20 bg-[#0b1220] hover:border-[#5faab5] text-[#f5f2eb] font-mono text-xs uppercase tracking-wider transition"><span>Arkitekturöversikt</span></a> <a href="/sv/engineering/" class="px-4 py-3 border border-white/15 bg-transparent hover:border-[#dfb044] text-[#9aa7b8] hover:text-[#f5f2eb] font-mono text-xs uppercase tracking-wider transition"><span>Alla produkter</span></a></div>
+
+              <div class="border border-white/12 bg-[#0b1220]/85 px-4 py-3 font-mono text-[11px] text-[#9aa7b8] leading-relaxed"><span class="text-[#dfb044]">AKTUELL STATUS:</span> Verifierad lokalt med 29 automatiserade testsviter för enhetstester, Firestore Rules-emulator och autentiserad API-emulator (232 godkända tester), plus strikt TypeScript- och säkerhetsregellinting. I lokal/emulatorutveckling utan driftsättning i driftsmiljö ännu.</div>
+            </div>
+
+            <!-- Interactive Capture Stage (Local Development Captures) -->
+            <div class="lg:col-span-5 space-y-3">
+              <div class="border border-[#5faab5]/35 bg-[#070d17] overflow-hidden">
+                <div class="px-3.5 py-2.5 border-b border-white/10 bg-[#0b1220] flex flex-wrap items-center justify-between gap-2">
+                  <span id="pmShotBadge" class="font-mono text-[10px] uppercase tracking-[0.14em] text-[#5faab5]">BILD 01 // PUBLIK STARTSIDA</span>
+                  <div class="inline-flex border border-white/15 bg-[#060a12]" role="group" aria-label="Byt PathMove-bild">
+                    <button type="button" data-pm-shot="home" aria-pressed="true" class="px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider bg-[#e11d24] text-white cursor-pointer transition">Startsida</button>
+                    <button type="button" data-pm-shot="intake" aria-pressed="false" class="px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-[#9aa7b8] hover:text-white cursor-pointer transition">PathFinder</button>
+                  </div>
+                </div>
+                <button type="button" id="pmShotZoom" data-zoom-src="/assets/engineering/pathmove-home.webp" data-zoom-title="PathMove: Startsida i lokal utveckling" data-zoom-caption="Bild av PathMoves publika yta från lokal emulatorutveckling som visar jämförelse av visumvägar i Thailand och guidat intag." class="w-full aspect-[16/11] bg-[#04070d] p-2.5 flex items-center justify-center cursor-zoom-in">
+                  <img id="pmShotImg" src="/assets/engineering/pathmove-home.webp" alt="Skärmdump av PathMoves startsida från lokal utveckling" class="max-w-full max-h-full w-auto h-auto object-contain rounded-[2px]">
+                </button>
+                <div class="px-3.5 py-2.5 border-t border-white/10 bg-[#0b1220] flex items-center justify-between gap-3"><span id="pmShotCaption" class="font-mono text-[10px] text-[#9aa7b8] truncate">Bild från lokal emulator · Klicka för full storlek</span> <span class="font-mono text-[10px] text-[#dfb044] shrink-0">ZOOMA +</span></div>
+              </div>
+              <p class="font-mono text-[10px] text-[#67778c] leading-relaxed">Syntetiska skärmdumpar från lokal emulator. Hålls medvetet i kostnadsfri lokal/emulatorutveckling utan driftsättning i driftsmiljö ännu.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4-Column Operational Telemetry Strip -->
+        <div class="relative z-10 border-t border-white/12 bg-white/12 grid grid-cols-2 lg:grid-cols-4 gap-px">
+          <div class="bg-[#0b1220] px-4 sm:px-6 py-4 space-y-1">
+            <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-[#5faab5]">Gemensam kodbas</div>
+            <div class="font-display font-bold text-base sm:text-lg text-[#f5f2eb]">React 19 · TS · Express</div>
+            <div class="text-xs text-[#9aa7b8]">Vite, Tailwind CSS 4 och Firebase</div>
+          </div>
+          <div class="bg-[#0b1220] px-4 sm:px-6 py-4 space-y-1">
+            <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-[#5faab5]">Partnerkatalog</div>
+            <div class="font-display font-bold text-base sm:text-lg text-[#f5f2eb]">Google Maps-katalog</div>
+            <div class="text-xs text-[#9aa7b8]">Karta över verifierade byråpartners</div>
+          </div>
+          <div class="bg-[#0b1220] px-4 sm:px-6 py-4 space-y-1">
+            <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-[#dfb044]">Externa ytor</div>
+            <div class="font-display font-bold text-base sm:text-lg text-[#f5f2eb]">4 isolerade portaler</div>
+            <div class="text-xs text-[#9aa7b8]">Publik, sökande, byrå, kreatör</div>
+          </div>
+          <div class="bg-[#0b1220] px-4 sm:px-6 py-4 space-y-1">
+            <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-[#ff3b42]">Regressionstestning</div>
+            <div class="font-display font-bold text-base sm:text-lg text-[#f5f2eb]">232 godkända tester</div>
+            <div class="text-xs text-[#9aa7b8]">29 enhets-, regel- och API-emulatorsviter</div>
+          </div>
+        </div>
+      </section>
+
+      <al-cad-ruler code="PM-01" label="PATHMOVE // PUBLIC GUIDANCE, PATHFINDER &amp; ISOLATED PORTALS" coords="VISA LIBRARY · PATHFINDER · PARTNER MAP · 4 PORTALS"></al-cad-ruler>
+
+      <!-- 01 // CORE PUBLIC & PARTNER CAPABILITIES -->
+      <section class="cad-rule px-4 sm:px-10 lg:px-12 py-12 sm:py-16 space-y-10 bg-canvas">
+        <div class="grid lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-5 space-y-4">
+            <span class="eyebrow-box">01 // Publik och partneryta</span>
+            <h2 class="font-display text-2xl sm:text-4xl font-bold text-ink leading-[1.08] tracking-tight">Strukturerad visumvägledning för Thailand och samarbete med verifierade partners.</h2>
+            <p class="text-sm sm:text-base text-muted leading-relaxed">PathMove samlar jämförelse av visumvägar i Thailand, en flerstegs PathFinder-behörighetskontroll som behåller utkastet vid inloggning, ett publicerat visumbibliotek och nyhetsflöde samt en verifierad byråkatalog på Google Maps.</p>
+            <div class="status-callout"><strong>Kostnadsfritt utvecklingsläge</strong> Både PathMove och PathOps utvecklas och valideras lokalt med Vitest, Supertest och Firebase Auth + Firestore Emulator Suite, utan någon aktiverad driftsättning i driftsmiljö ännu.</div>
+          </div>
+
+          <div class="lg:col-span-7 space-y-4">
+            <div class="grid sm:grid-cols-2 gap-px bg-(--line) border border-line">
+              <div class="bg-surface p-5 space-y-2.5">
+                <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-teal">Funktion 01</div>
+                <h3 class="font-display font-bold text-lg text-ink">Visumjämförelse och bibliotek</h3>
+                <p class="text-xs text-muted leading-relaxed">Publicerad katalog över thailändska visumvägar, jämförelse sida vid sida och strukturerade policyuppdateringar från granskade interna kataloger.</p>
+              </div>
+              <div class="bg-surface p-5 space-y-2.5">
+                <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-gold">Funktion 02</div>
+                <h3 class="font-display font-bold text-lg text-ink">Flerstegsguide i PathFinder</h3>
+                <p class="text-xs text-muted leading-relaxed">Interaktiv behörighetsbedömning som stegvis snävar in visumalternativen och bevarar utkastet snyggt vid inloggning till sökandeportalen.</p>
+              </div>
+              <div class="bg-surface p-5 space-y-2.5">
+                <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-red-brand">Funktion 03</div>
+                <h3 class="font-display font-bold text-lg text-ink">Karta över verifierade partners</h3>
+                <p class="text-xs text-muted leading-relaxed">Katalog över verifierade flytt- och visumbyråer integrerad med Google Maps så att sökande kan utforska granskade partners geografiskt.</p>
+              </div>
+              <div class="bg-surface p-5 space-y-2.5">
+                <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-teal">Funktion 04</div>
+                <h3 class="font-display font-bold text-lg text-ink">Assistenter med människa i loopen</h3>
+                <p class="text-xs text-muted leading-relaxed">Serverbaserade Gemini-assistenter grundade strikt i publicerad katalogdata för gästvägledning, dokumentkontroller, ärendeutkast och stöd till verifierade byråer.</p>
+              </div>
+            </div>
+
+            <!-- 4 Isolated Portals -->
+            <div class="border border-line bg-surface p-5 sm:p-6 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2"><span class="font-mono text-[11px] uppercase tracking-[0.14em] text-teal">Fyra isolerade externa ytor</span> <span class="font-mono text-[10px] text-dim">Intern personal isolerad i PathOps</span></div>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+                <div class="border border-line bg-canvas p-3 space-y-1">
+                  <div class="font-display font-bold text-ink">Publik vägledning</div>
+                  <div class="text-muted leading-snug">PathFinder-guide, visumbibliotek, nyhetsflöde och Google Maps-katalog</div>
+                </div>
+                <div class="border border-line bg-canvas p-3 space-y-1">
+                  <div class="font-display font-bold text-ink">Sökandeportal</div>
+                  <div class="text-muted leading-snug">Privata kontaktuppgifter, ärenden, checklistor och kontroll av saknade dokument</div>
+                </div>
+                <div class="border border-line bg-canvas p-3 space-y-1">
+                  <div class="font-display font-bold text-ink">Verifierade byråer</div>
+                  <div class="text-muted leading-snug">Godkännandesteg, partnerprofil, förfrågningsinkorg och AI-copilot för byråer</div>
+                </div>
+                <div class="border border-line bg-canvas p-3 space-y-1">
+                  <div class="font-display font-bold text-ink">Kreatörer och influencers</div>
+                  <div class="text-muted leading-snug">Självservice-onboarding, värvningskoder, aggregerad statistik och utbetalningsstatus</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="cad-hatch"></div>
+
+      <!-- 02 // SECURITY, GOVERNANCE & HUMAN-IN-THE-LOOP AI -->
+      <section class="cad-rule px-4 sm:px-10 lg:px-12 py-12 sm:py-16 space-y-8 bg-surface/50">
+        <div class="space-y-2.5 max-w-3xl">
+          <span class="eyebrow-box">02 // Domänisolering och styrd AI</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-ink tracking-tight">Strikt identitetsseparation utan autonom exekvering i driftsmiljö.</h2>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6">
+          <article class="surface-card p-6 border-t-2 border-t-(--teal) space-y-3">
+            <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-teal">Flerdomänisolering</div>
+            <h3 class="font-display font-bold text-lg text-ink">Tydliga gränser mellan externt och internt</h3>
+            <p class="text-sm text-muted leading-relaxed">Publika gäster, verifierade sökande, verifierade byråpartners, externa kreatörer/influencers och 18 kanoniska interna personalroller hålls separerade i både serverstyrda API:er och databasens säkerhetsregler. Externa konton är spärrade från interna funktioner och andra användares personuppgifter.</p>
+          </article>
+
+          <article class="surface-card p-6 border-t-2 border-t-(--gold) space-y-3">
+            <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-gold">Transaktionsintegritet</div>
+            <h3 class="font-display font-bold text-lg text-ink">Ekonomiverifierade värvningar</h3>
+            <p class="text-sm text-muted leading-relaxed">Kreatörers värvningskonverteringar verifieras transaktionellt mot auktoritativa kundfakturor i ekonomisystemet med dublettspärr på ordernivå och godkännande av utbetalning endast av ekonomiavdelningen, vilket hindrar förfalskade klientkrav.</p>
+          </article>
+
+          <article class="surface-card p-6 border-t-2 border-t-(--red) space-y-3">
+            <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-red-brand">Skyddsräcken för tillämpad AI</div>
+            <h3 class="font-display font-bold text-lg text-ink">Serverbaserad styrd Gemini</h3>
+            <p class="text-sm text-muted leading-relaxed">Alla Gemini-assistenter körs strikt på backend-servern med 6-nivås behörighetsklassificering, globala och ytspecifika nödstopp, konfigurerbara kostnadstak, distribuerad hastighetsbegränsning för gäster och ingen autonom exekvering i driftsmiljö.</p>
+          </article>
+        </div>
+      </section>
+
+      <al-cad-ruler code="PM-02" label="INTERACTIVE DOMAIN EXPLORER &amp; EMULATOR VERIFICATION" coords="29 AUTOMATED SUITES // 232 PASSING TESTS"></al-cad-ruler>
+
+      <!-- 03 // INTERACTIVE SURFACE & DOMAIN ISOLATION EXPLORER -->
+      <section class="cad-rule px-4 sm:px-10 lg:px-12 py-12 sm:py-16 space-y-8 bg-canvas">
+        <div class="space-y-2.5 max-w-3xl">
+          <span class="eyebrow-box">03 // Utforska externa ytor</span>
+          <h2 class="font-display text-2xl sm:text-4xl font-bold text-ink tracking-tight">En gemensam kodbas, fem strikt avgränsade applikationsytor.</h2>
+          <p class="text-sm sm:text-base text-muted leading-relaxed">Se hur varje extern PathMove-yta isolerar sina arbetsflöden från interna PathOps-avdelningar och andra externa användarkonton.</p>
+        </div>
+
+        <div class="border border-line bg-surface">
+          <div class="px-4 sm:px-6 py-4 border-b border-line flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-teal">Domängränser för publik och partner</div>
+              <div class="font-display font-bold text-base text-ink">Välj en extern yta för att se omfattning</div>
+            </div>
+            <div class="segmented-bar" id="pmDomainTabs" role="group" aria-label="Externa ytor i PathMove">
+              <button type="button" class="seg-btn" data-pm-domain="public" aria-pressed="true">Publika gäster</button>
+              <button type="button" class="seg-btn" data-pm-domain="applicants" aria-pressed="false">Sökande</button>
+              <button type="button" class="seg-btn" data-pm-domain="agencies" aria-pressed="false">Verifierade byråer</button>
+              <button type="button" class="seg-btn" data-pm-domain="creators" aria-pressed="false">Kreatörer</button>
+            </div>
+          </div>
+
+          <div class="grid lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-(--line)">
+            <div class="lg:col-span-7 p-5 sm:p-6 space-y-3">
+              <div class="flex items-center gap-2.5"><span id="pmDomainTag" class="px-2 py-0.5 bg-[#5faab5]/20 border border-[#5faab5]/40 font-mono text-[10px] uppercase tracking-wider text-teal">YTA 01: PUBLIKA GÄSTER</span> <span id="pmDomainScope" class="font-mono text-[11px] text-dim">PATHMOVE PUBLIK VÄGLEDNING</span></div>
+              <h3 id="pmDomainTitle" class="font-display font-bold text-xl text-ink">PathFinder, visumbibliotek, nyhetsflöde och partnerkarta</h3>
+              <p id="pmDomainDesc" class="text-sm text-muted leading-relaxed">Publika besökare utforskar thailändska visumvägar, gör flerstegsbedömningen i PathFinder med bibehållet utkast vid inloggning, läser publicerade policyuppdateringar och hittar granskade byråer via Google Maps-katalogen med hastighetsbegränsad gäst-AI.</p>
+            </div>
+            <div class="lg:col-span-5 bg-[#060a12] p-5 sm:p-6 font-mono text-xs text-[#f5f2eb] space-y-2.5">
+              <div class="text-[10px] uppercase tracking-[0.14em] text-[#dfb044]">Sammanfattning av gränser</div>
+              <ul id="pmDomainPoints" class="space-y-2 text-[#9aa7b8] leading-relaxed">
+                <li class="flex items-start gap-2"><span class="text-[#5faab5]">+</span><span>Publicerat visumbibliotek, nyhetsflöde och PathFinder-behörighetsflöde</span></li>
+                <li class="flex items-start gap-2"><span class="text-[#5faab5]">+</span><span>Google Maps-verifierad partnerkatalog och grundad gästassistent</span></li>
+                <li class="flex items-start gap-2"><span class="text-[#ff3b42]">×</span><span>Ingen åtkomst till sökandes personuppgifter, byråportaler eller PathOps-arbetsytor</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Verification Summary & Cross-Navigation -->
+        <div class="border border-line bg-surface p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="space-y-1">
+            <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-gold">Lokal och emulatorbaserad regressionstestning</div>
+            <p class="text-sm text-muted leading-relaxed max-w-3xl">Verifierad lokalt med <strong class="text-ink">29 automatiserade testsviter för enhetstester, Firestore Rules-emulator och autentiserad API-emulator (232 godkända tester)</strong>, plus strikt TypeScript- och säkerhetsregellinting. I lokal/emulatorutveckling utan driftsättning i driftsmiljö ännu.</p>
+          </div>
+          <a href="/sv/pathops/" class="btn-ghost text-xs font-mono uppercase tracking-wider shrink-0">Visa PathOps →</a>
+        </div>
+
+        <div class="grid sm:grid-cols-3 gap-4 pt-2"><a href="/sv/pathops/" class="surface-card surface-card-interactive p-5 sm:p-6 flex flex-col justify-between gap-2"><span class="font-mono text-[11px] uppercase tracking-[0.14em] text-red-brand">Intern driftkonsol</span> <span class="font-display font-bold text-lg text-ink flex items-center justify-between gap-2"><span>Utforska PathOps</span> <span class="font-mono text-teal">→</span></span></a> <a href="/sv/pathassure/" class="surface-card surface-card-interactive p-5 sm:p-6 flex flex-col justify-between gap-2"><span class="font-mono text-[11px] uppercase tracking-[0.14em] text-teal">Operativ uppföljning</span> <span class="font-display font-bold text-lg text-ink flex items-center justify-between gap-2"><span>Utforska PathAssure</span> <span class="font-mono text-teal">→</span></span></a> <a href="/sv/product-engineering.html" class="surface-card surface-card-interactive p-5 sm:p-6 flex flex-col justify-between gap-2"><span class="font-mono text-[11px] uppercase tracking-[0.14em] text-gold">Plattformsöversikt</span> <span class="font-display font-bold text-lg text-ink flex items-center justify-between gap-2"><span>PathOne-arkitektur</span> <span class="font-mono text-teal">→</span></span></a></div>
+      </section>
+    </div>
+  </main>
+
+  <al-site-footer></al-site-footer>
+
+  <script type="module">
+    import { bindZoomTriggers } from '/assets/js/lightbox.js';
+    import '/assets/js/cad-graphics.js?v=20261224c';
+
+    bindZoomTriggers();
+
+    const SHOTS = {
+      home: {
+        badge: 'CAPTURE 01 // PUBLIC HOMEPAGE',
+        src: '/assets/engineering/pathmove-home.webp',
+        title: 'PathMove: Local Development Homepage Capture',
+        caption: 'PathMove public surface capture from local emulator development showing Thailand visa pathway comparison and guided intake.',
+        alt: 'PathMove homepage interface capture from local development',
+      },
+      intake: {
+        badge: 'CAPTURE 02 // PATHFINDER ELIGIBILITY',
+        src: '/assets/engineering/pathmove-intake.webp',
+        title: 'PathMove: Multi-Step PathFinder Capture',
+        caption: 'Local emulator capture of the multi-step PathFinder eligibility flow guiding applicants toward relevant Thailand visa pathways.',
+        alt: 'PathMove PathFinder eligibility interface capture',
+      },
+    };
+
+    const shotButtons = document.querySelectorAll('[data-pm-shot]');
+    const shotImg = document.getElementById('pmShotImg');
+    const shotZoom = document.getElementById('pmShotZoom');
+    const shotBadge = document.getElementById('pmShotBadge');
+    const shotCaption = document.getElementById('pmShotCaption');
+
+    shotButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.pmShot;
+        const item = SHOTS[key];
+        if (!item) return;
+        shotButtons.forEach((b) => {
+          const active = b.dataset.pmShot === key;
+          b.setAttribute('aria-pressed', String(active));
+          b.classList.toggle('bg-[#e11d24]', active);
+          b.classList.toggle('text-white', active);
+          b.classList.toggle('text-[#9aa7b8]', !active);
+        });
+        if (shotImg) {
+          shotImg.src = item.src;
+          shotImg.alt = item.alt;
+        }
+        if (shotZoom) {
+          shotZoom.setAttribute('data-zoom-src', item.src);
+          shotZoom.setAttribute('data-zoom-title', item.title);
+          shotZoom.setAttribute('data-zoom-caption', item.caption);
+        }
+        if (shotBadge) shotBadge.textContent = item.badge;
+        if (shotCaption) shotCaption.textContent = item.caption;
+      });
+    });
+
+    const DOMAINS = {
+      public: {
+        tag: 'SURFACE 01: PUBLIC GUESTS',
+        scope: 'PATHMOVE PUBLIC GUIDANCE',
+        title: 'PathFinder, Visa Library, Newsroom & Partner Map',
+        desc: 'Public visitors browse Thailand visa pathways, complete the multi-step PathFinder assessment with journey draft handoff on sign-in, read published policy updates, and locate vetted agencies on the Google Maps directory with rate-limited guest AI assistance.',
+        points: [
+          { ok: true, text: 'Published visa library, newsroom & PathFinder eligibility flow' },
+          { ok: true, text: 'Google Maps verified partner directory & grounded guest assistant' },
+          { ok: false, text: 'Zero access to applicant PII, agency portals, or PathOps staff workspaces' },
+        ],
+      },
+      applicants: {
+        tag: 'SURFACE 02: APPLICANTS',
+        scope: 'ISOLATED APPLICANT PORTAL',
+        title: 'Self-Service Mobility Cases & Document Gap Checks',
+        desc: 'Verified applicants manage their own profile, isolated private contact details, personal mobility cases, document checklists, and support ticket threads, assisted by human-in-the-loop document gap review and ticket drafting helpers.',
+        points: [
+          { ok: true, text: 'Isolated applicant profile, private contacts, cases & document checklists' },
+          { ok: true, text: 'Server-side grounded document gap review & support ticket helpers' },
+          { ok: false, text: 'Strictly isolated from other applicants, agency portals, and internal staff notes' },
+        ],
+      },
+      agencies: {
+        tag: 'SURFACE 03: VERIFIED AGENCIES',
+        scope: 'ISOLATED AGENCY PARTNER PORTAL',
+        title: 'Partner Onboarding, Directory Profile & Case Collaboration',
+        desc: 'Relocation and visa agencies apply through an onboarding gate, manage their verified partner directory profile, work inside an applicant inquiry inbox and case collaboration workspace, and use a scoped agency AI copilot.',
+        points: [
+          { ok: true, text: 'Onboarding application gate & verified Google Maps partner profile' },
+          { ok: true, text: 'Applicant inquiry inbox, case collaboration & agency AI copilot' },
+          { ok: false, text: 'Blocked from internal PathOps departments, finance ledgers, HR, and privacy domains' },
+        ],
+      },
+      creators: {
+        tag: 'SURFACE 04: EXTERNAL CREATORS',
+        scope: 'ISOLATED INFLUENCER & REFERRAL PORTAL',
+        title: 'Self-Service Creator Onboarding & Aggregate Attribution',
+        desc: 'External creators and influencers apply via self-service onboarding and view an isolated dashboard containing only their own profile, referral codes, aggregate conversion summaries, and commission payout statuses backed by Finance-verified AR invoices.',
+        points: [
+          { ok: true, text: 'Own profile, referral codes, aggregate conversion summaries & payout status' },
+          { ok: true, text: 'Transactional conversion verification tied to authoritative Finance AR invoices' },
+          { ok: false, text: 'Zero access to customer PII, internal staff workspaces, or self-approval of payouts' },
+        ],
+      },
+    };
+
+    const domainBtns = document.querySelectorAll('[data-pm-domain]');
+    const dTag = document.getElementById('pmDomainTag');
+    const dScope = document.getElementById('pmDomainScope');
+    const dTitle = document.getElementById('pmDomainTitle');
+    const dDesc = document.getElementById('pmDomainDesc');
+    const dPoints = document.getElementById('pmDomainPoints');
+
+    domainBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.pmDomain;
+        const item = DOMAINS[key];
+        if (!item) return;
+        domainBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.pmDomain === key)));
+        if (dTag) dTag.textContent = item.tag;
+        if (dScope) dScope.textContent = item.scope;
+        if (dTitle) dTitle.textContent = item.title;
+        if (dDesc) dDesc.textContent = item.desc;
+        if (dPoints) {
+          dPoints.innerHTML = item.points
+            .map((p) => `<li class="flex items-start gap-2"><span class="${p.ok ? 'text-[#5faab5]' : 'text-[#ff3b42]'}">${p.ok ? '+' : '×'}</span><span>${p.text}</span></li>`)
+            .join('');
+        }
+      });
+    });
+  </script>
+
+
+</body></html>
