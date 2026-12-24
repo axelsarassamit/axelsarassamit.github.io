@@ -42,50 +42,82 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/app.css?v=20261223j" />
-  <script type="module" src="/assets/js/nav.js?v=20261223m"></script>
+  <link rel="stylesheet" href="/assets/app.css?v=20261224a" />
+  <script type="module" src="/assets/js/nav.js?v=20261224a"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <al-site-header></al-site-header>
 
   <main id="main" class="cad-page">
-    <div class="cad-frame px-4 sm:px-8 lg:px-10 pb-12 pt-10 sm:pt-14 space-y-14">
+    <div class="cad-frame px-4 sm:px-8 lg:px-10 pb-12 pt-10 sm:pt-14 space-y-12">
 
-      <header class="space-y-4 max-w-3xl">
-        <div class="flex items-center gap-2 text-xs font-mono text-muted">
-          <a href="/" class="text-accent hover:underline">Hub</a>
-          <span aria-hidden="true">/</span>
-          <span>About</span>
+      <header class="surface-card p-6 sm:p-10">
+        <div class="grid lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-8 space-y-4">
+            <div class="flex items-center gap-2 text-xs font-mono text-muted">
+              <a href="/" class="text-accent hover:underline">Hub</a>
+              <span aria-hidden="true">/</span>
+              <span>Get to Know Axel</span>
+            </div>
+            <div class="font-mono text-[11px] uppercase tracking-[0.14em] text-gold">
+              Bangkok, Thailand (GMT+7) · Roots in Sweden
+            </div>
+            <h1 class="text-3xl sm:text-5xl font-bold text-ink leading-[1.08]">Get to Know Axel</h1>
+            <p class="text-lg text-teal font-medium">The person behind the terminal, the racks, and the late-night builds.</p>
+            <p class="text-base text-muted leading-relaxed">
+              I am Rikard Axel Loosme, though everyone calls me Axel. I am a Swedish IT infrastructure and operations lead based in Bangkok, Thailand, where I spend my days keeping systems predictable and my off-hours building tools, riding motorcycles, and producing music. I have worked hands-on with technology from 1996 to 2026, which mostly means I have seen plenty of hype cycles come and go while the fundamentals stayed the same. This page is the short version of how I think, work, and spend my time when I am not staring at a console.
+            </p>
+          </div>
+
+          <div class="lg:col-span-4 flex flex-col items-center lg:items-end">
+            <div class="w-full max-w-xs border border-line bg-elevated p-5 space-y-4">
+              <div class="flex justify-center">
+                <img
+                  src="/assets/axel-portrait.jpg"
+                  alt="Rikard Axel Loosme portrait"
+                  width="160"
+                  height="160"
+                  referrerPolicy="no-referrer"
+                  class="portrait-seamless w-36 h-36 sm:w-40 sm:h-40 object-cover"
+                />
+              </div>
+              <div class="text-center space-y-1 border-t border-line pt-3">
+                <div class="font-mono text-[11px] uppercase tracking-[0.12em] text-teal font-semibold">Rikard Axel Loosme // Axel</div>
+                <div class="font-mono text-[11px] text-muted">1996 to 2026 · Infrastructure &amp; Operations</div>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" data-open-maja class="btn-secondary text-xs justify-center cursor-pointer">Ask Maja</button>
+                <button type="button" data-open-contact class="btn-primary text-xs justify-center cursor-pointer"><span>Contact</span><span class="font-mono">+</span></button>
+              </div>
+            </div>
+          </div>
         </div>
-        <h1 class="text-3xl sm:text-5xl font-bold text-ink leading-[1.08]">Get to Know Axel</h1>
-        <p class="text-lg text-teal font-medium">The person behind the terminal, the racks, and the late-night builds.</p>
-        <p class="text-base text-muted leading-relaxed">
-          I am Rikard Axel Loosme, though everyone calls me Axel. I am a Swedish IT infrastructure and operations lead based in Bangkok, Thailand, where I spend my days keeping systems predictable and my off-hours building tools, riding motorcycles, and producing music. I have worked hands-on with technology from 1996 to 2026, which mostly means I have seen plenty of hype cycles come and go while the fundamentals stayed the same. This page is the short version of how I think, work, and spend my time when I am not staring at a console.
-        </p>
       </header>
 
-      <section id="approach" class="surface-card p-6 sm:p-8 space-y-4 max-w-3xl">
-        <p class="font-mono text-xs text-accent">01. How I Approached Tech Since 1996</p>
-        <h2 class="text-2xl font-bold text-ink">Physical layer first, root cause always</h2>
-        <p class="text-sm sm:text-base text-muted leading-relaxed">
-          I still care about the physical layer. Cloud consoles and dashboards are convenient, but everything runs on real hardware, real cables, and real power somewhere in a room. When something fails in a strange way, you find the answer faster if you understand how the box is actually wired, cooled, and routed. I like planning on paper first because drawing a layout by hand forces you to spot the messy parts before you touch production.
-        </p>
-        <p class="text-sm sm:text-base text-muted leading-relaxed">
-          When systems break, my goal is to find the root cause rather than tape over the symptom. Restarting a service to make an alert go green is not a fix. It is just borrowing trouble from next week. Staying calm under pressure helps more than anything else. Panicking has never brought a server back online, and steady, methodical troubleshooting beats frantic guessing every time.
-        </p>
-      </section>
+      <div class="grid lg:grid-cols-2 gap-6">
+        <section id="approach" class="surface-card p-6 sm:p-8 space-y-4">
+          <p class="font-mono text-xs text-accent">01. How I Approached Tech Since 1996</p>
+          <h2 class="text-2xl font-bold text-ink">Physical layer first, root cause always</h2>
+          <p class="text-sm sm:text-base text-muted leading-relaxed">
+            I still care about the physical layer. Cloud consoles and dashboards are convenient, but everything runs on real hardware, real cables, and real power somewhere in a room. When something fails in a strange way, you find the answer faster if you understand how the box is actually wired, cooled, and routed. I like planning on paper first because drawing a layout by hand forces you to spot the messy parts before you touch production.
+          </p>
+          <p class="text-sm sm:text-base text-muted leading-relaxed">
+            When systems break, my goal is to find the root cause rather than tape over the symptom. Restarting a service to make an alert go green is not a fix. It is just borrowing trouble from next week. Staying calm under pressure helps more than anything else. Panicking has never brought a server back online, and steady, methodical troubleshooting beats frantic guessing every time.
+          </p>
+        </section>
 
-      <section id="sweden-bangkok" class="surface-card p-6 sm:p-8 space-y-4 max-w-3xl">
-        <p class="font-mono text-xs text-accent">02. Life Between Sweden and Bangkok</p>
-        <h2 class="text-2xl font-bold text-ink">GMT+7 with a Swedish work ethic</h2>
-        <p class="text-sm sm:text-base text-muted leading-relaxed">
-          I live and work in Bangkok on GMT+7 time, while keeping a strong connection to Sweden where I grew up and started my career. Living in Thailand keeps daily life interesting and fast-moving, whether I am navigating traffic across Samut Prakan and Bangkok or taking a quiet weekend trip down toward the coast in Pattaya or Bangsaen.
-        </p>
-        <p class="text-sm sm:text-base text-muted leading-relaxed">
-          At work, I bring a lot of Swedish work culture with me: clear expectations, direct communication, flat teamwork, and owning what you build. I prefer environments where people say what they mean, skip unnecessary politics, and care more about whether something actually works reliably than how impressive the slide deck looks.
-        </p>
-      </section>
+        <section id="sweden-bangkok" class="surface-card p-6 sm:p-8 space-y-4">
+          <p class="font-mono text-xs text-accent">02. Life Between Sweden and Bangkok</p>
+          <h2 class="text-2xl font-bold text-ink">GMT+7 with a Swedish work ethic</h2>
+          <p class="text-sm sm:text-base text-muted leading-relaxed">
+            I live and work in Bangkok on GMT+7 time, while keeping a strong connection to Sweden where I grew up and started my career. Living in Thailand keeps daily life interesting and fast-moving, whether I am navigating traffic across Samut Prakan and Bangkok or taking a quiet weekend trip down toward the coast in Pattaya or Bangsaen.
+          </p>
+          <p class="text-sm sm:text-base text-muted leading-relaxed">
+            At work, I bring a lot of Swedish work culture with me: clear expectations, direct communication, flat teamwork, and owning what you build. I prefer environments where people say what they mean, skip unnecessary politics, and care more about whether something actually works reliably than how impressive the slide deck looks.
+          </p>
+        </section>
+      </div>
 
       <section id="outside" class="space-y-6">
         <div class="space-y-1.5 max-w-3xl">
@@ -94,37 +126,97 @@
         </div>
 
         <div class="grid md:grid-cols-3 gap-6">
-          <article class="surface-card p-6 space-y-3">
-            <div class="font-mono text-xs text-accent">Motorcycles and Riding</div>
-            <p class="text-sm text-muted leading-relaxed">
-              Riding is how I clear my head. I ride a 2024 Yamaha XMAX 300 TechMAX for daily roads and longer runs around Bangkok, Samut Prakan, and out toward Pattaya and Muang Thong Thani, and I also spend time on track days at Bira International Circuit and Chang International Circuit. When you are riding in Bangkok traffic or pushing through a corner, you cannot multitask. Your attention is completely in the moment.
-            </p>
-            <p class="text-sm text-muted leading-relaxed">
-              That practical side of riding eventually turned into software. I wanted a clean, readable Android dashboard tailored for my own bike setup without clunky adhesive mounts, so I started building RideDeck for Yamaha to handle telemetry and riding views the way I actually wanted to see them.
-            </p>
-            <a href="/ridedeck-gallery.html" class="btn-secondary text-xs inline-flex">See RideDeck →</a>
+          <article class="surface-card overflow-hidden flex flex-col">
+            <div class="aspect-[16/9] bg-[#060a12] border-b border-line overflow-hidden flex items-center justify-center">
+              <img
+                src="/assets/ridedeck/yamaha-dark-landscape.webp"
+                alt="RideDeck for Yamaha landscape dashboard preview"
+                loading="lazy"
+                referrerPolicy="no-referrer"
+                class="w-full h-full object-cover"
+              />
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between gap-4">
+              <div class="space-y-3">
+                <div class="font-mono text-xs text-accent">Motorcycles and Riding</div>
+                <p class="text-sm text-muted leading-relaxed">
+                  Riding is how I clear my head. I ride a 2024 Yamaha XMAX 300 TechMAX for daily roads and longer runs around Bangkok, Samut Prakan, and out toward Pattaya and Muang Thong Thani, and I also spend time on track days at Bira International Circuit and Chang International Circuit. When you are riding in Bangkok traffic or pushing through a corner, you cannot multitask. Your attention is completely in the moment.
+                </p>
+                <p class="text-sm text-muted leading-relaxed">
+                  That practical side of riding eventually turned into software. I wanted a clean, readable Android dashboard tailored for my own bike setup without clunky adhesive mounts, so I started building RideDeck for Yamaha to handle telemetry and riding views the way I actually wanted to see them.
+                </p>
+              </div>
+              <div>
+                <a href="/ridedeck-gallery.html#yamaha" class="btn-secondary text-xs inline-flex">See RideDeck →</a>
+              </div>
+            </div>
           </article>
 
-          <article class="surface-card p-6 space-y-3">
-            <div class="font-mono text-xs text-accent">Music Production</div>
-            <p class="text-sm text-muted leading-relaxed">
-              Outside of tech and bikes, I write lyrics in Swedish and English and produce electronic, darkwave, futurepop, and synthpop music under the name AxeLoo. I put tracks and albums out on SoundCloud (<span class="font-mono text-xs text-ink">axeloosme</span>), including records like Out of the Gray and Echocloud: The Spheres of Silence.
-            </p>
-            <p class="text-sm text-muted leading-relaxed">
-              Making music scratches a different itch than fixing networks. There is no ticket queue and no uptime SLA. It is just arranging sound until it feels right.
-            </p>
-            <a href="/studio/" class="btn-secondary text-xs inline-flex">Open the Studio →</a>
+          <article class="surface-card overflow-hidden flex flex-col">
+            <div class="aspect-[16/9] bg-[#060a12] border-b border-line p-5 flex flex-col justify-between text-[#f5f2eb]">
+              <div class="flex items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-[0.14em] text-[#5faab5]">
+                <span>AxeLoo // SoundCloud · axeloosme</span>
+                <span class="status-dot"></span>
+              </div>
+              <div class="space-y-1">
+                <div class="font-display text-lg font-bold tracking-tight text-[#f5f2eb]">Electronic · Darkwave · Futurepop · Synthpop</div>
+                <div class="font-mono text-[11px] text-[#dfb044]">Out of the Gray · Echocloud: The Spheres of Silence</div>
+              </div>
+              <div class="flex items-end gap-1 h-6" aria-hidden="true">
+                <span class="w-1.5 h-3 bg-[#5faab5]/70"></span>
+                <span class="w-1.5 h-5 bg-[#5faab5]"></span>
+                <span class="w-1.5 h-2 bg-[#5faab5]/50"></span>
+                <span class="w-1.5 h-6 bg-[#ff3b42]/80"></span>
+                <span class="w-1.5 h-4 bg-[#5faab5]"></span>
+                <span class="w-1.5 h-5 bg-[#dfb044]/85"></span>
+                <span class="w-1.5 h-3 bg-[#5faab5]/70"></span>
+                <span class="w-1.5 h-6 bg-[#5faab5]"></span>
+                <span class="w-1.5 h-2 bg-[#5faab5]/60"></span>
+                <span class="w-1.5 h-4 bg-[#ff3b42]/70"></span>
+                <span class="w-1.5 h-5 bg-[#5faab5]/90"></span>
+                <span class="w-1.5 h-3 bg-[#dfb044]/75"></span>
+              </div>
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between gap-4">
+              <div class="space-y-3">
+                <div class="font-mono text-xs text-accent">Music Production</div>
+                <p class="text-sm text-muted leading-relaxed">
+                  Outside of tech and bikes, I write lyrics in Swedish and English and produce electronic, darkwave, futurepop, and synthpop music under the name AxeLoo. I put tracks and albums out on SoundCloud (<span class="font-mono text-xs text-ink">axeloosme</span>), including records like Out of the Gray and Echocloud: The Spheres of Silence.
+                </p>
+                <p class="text-sm text-muted leading-relaxed">
+                  Making music scratches a different itch than fixing networks. There is no ticket queue and no uptime SLA. It is just arranging sound until it feels right.
+                </p>
+              </div>
+              <div>
+                <a href="/studio/" class="btn-secondary text-xs inline-flex">Open the Studio →</a>
+              </div>
+            </div>
           </article>
 
-          <article class="surface-card p-6 space-y-3">
-            <div class="font-mono text-xs text-accent">Open-Source Tools and Utilities</div>
-            <p class="text-sm text-muted leading-relaxed">
-              I spend a good chunk of my spare time writing small Linux CLI tools, Android apps, and desktop utilities. If a workflow feels repetitive or an existing tool is bloated, I usually end up scripting or building a cleaner version of it myself.
-            </p>
-            <p class="text-sm text-muted leading-relaxed">
-              Projects like Atomator, RideDeck, and my other GitHub builds are mostly practical answers to problems I ran into firsthand. I enjoy shipping something small, maintainable, and useful, then moving on to the next problem.
-            </p>
-            <a href="/lab/" class="btn-secondary text-xs inline-flex">Open the GitHub Lab →</a>
+          <article class="surface-card overflow-hidden flex flex-col">
+            <div class="aspect-[16/9] bg-[#060a12] border-b border-line overflow-hidden flex items-center justify-center">
+              <img
+                src="/assets/lab-atomator-cli.webp"
+                alt="Atomator Linux fleet CLI preview"
+                loading="lazy"
+                referrerPolicy="no-referrer"
+                class="w-full h-full object-cover"
+              />
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between gap-4">
+              <div class="space-y-3">
+                <div class="font-mono text-xs text-accent">Open-Source Tools and Utilities</div>
+                <p class="text-sm text-muted leading-relaxed">
+                  I spend a good chunk of my spare time writing small Linux CLI tools, Android apps, and desktop utilities. If a workflow feels repetitive or an existing tool is bloated, I usually end up scripting or building a cleaner version of it myself.
+                </p>
+                <p class="text-sm text-muted leading-relaxed">
+                  Projects like Atomator, RideDeck, and my other GitHub builds are mostly practical answers to problems I ran into firsthand. I enjoy shipping something small, maintainable, and useful, then moving on to the next problem.
+                </p>
+              </div>
+              <div>
+                <a href="/lab/" class="btn-secondary text-xs inline-flex">Open the GitHub Lab →</a>
+              </div>
+            </div>
           </article>
         </div>
       </section>
@@ -146,6 +238,7 @@
         </dl>
         <div class="flex flex-wrap gap-3 pt-2">
           <button type="button" data-open-contact class="btn-primary text-xs cursor-pointer"><span>Contact Axel</span><span class="font-mono">+</span></button>
+          <button type="button" data-open-maja class="btn-secondary text-xs cursor-pointer">Ask Maja</button>
           <a href="/resume/" class="btn-ghost text-xs">Resume &amp; CV</a>
         </div>
       </section>

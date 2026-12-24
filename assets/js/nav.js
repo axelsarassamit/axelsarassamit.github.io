@@ -1,6 +1,6 @@
 import { EMAIL, copyText, initTheme, isLightMode, toggleTheme } from './theme.js';
-import { initCommandPalette, openCommandPalette } from './command-palette.js?v=20261223m';
-import { initPortfolioAssistant } from './portfolio-assistant.js?v=20261223m';
+import { initCommandPalette, openCommandPalette } from './command-palette.js?v=20261224a';
+import { initPortfolioAssistant, openPortfolioAssistant } from './portfolio-assistant.js?v=20261224a';
 
 const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -94,6 +94,7 @@ function getActiveSection() {
   ) return 'engineering';
   if (p.startsWith('/lab') || p.includes('ridedeck-gallery')) return 'lab';
   if (p.startsWith('/resume')) return 'resume';
+  if (p.startsWith('/about')) return 'about';
   if (p.startsWith('/studio')) return 'studio';
   return '';
 }
@@ -110,7 +111,8 @@ class ALSiteHeader extends HTMLElement {
       { id: 'infrastructure', label: 'Infrastructure', href: '/infrastructure/' },
       { id: 'engineering', label: 'Engineering', href: '/engineering/' },
       { id: 'lab', label: 'GitHub Lab', href: '/lab/' },
-      { id: 'resume', label: 'Resume & CV', href: '/resume/' }
+      { id: 'resume', label: 'Resume & CV', href: '/resume/' },
+      { id: 'about', label: 'About', href: '/about/' }
     ];
 
     const navHtml = navItems
@@ -174,7 +176,7 @@ class ALSiteHeader extends HTMLElement {
               <a href="/lab/" class="min-h-[44px] flex items-center px-3 border border-line bg-elevated text-ink">GitHub Lab</a>
               <a href="/resume/" class="min-h-[44px] flex items-center px-3 border border-line bg-elevated text-ink">Resume &amp; Certs</a>
               <a href="/studio/" class="min-h-[44px] flex items-center px-3 border border-line bg-elevated text-muted">Creative Studio</a>
-              <a href="/about/" class="min-h-[44px] flex items-center px-3 border border-line bg-elevated text-muted col-span-2">Get to Know Axel</a>
+              <a href="/about/" class="min-h-[44px] flex items-center px-3 border border-line bg-elevated text-ink">Get to Know Axel</a>
             </div>
           </div>
           <div class="space-y-2">
@@ -527,6 +529,23 @@ class ALSiteFooter extends HTMLElement {
 }
 
 window.addEventListener('al:open-contact', openContact);
+
+if (!window.__alGlobalDelegation) {
+  window.__alGlobalDelegation = true;
+  document.addEventListener('click', (ev) => {
+    const contactBtn = ev.target.closest?.('[data-open-contact]');
+    if (contactBtn) {
+      ev.preventDefault();
+      openContact();
+      return;
+    }
+    const majaBtn = ev.target.closest?.('[data-open-maja]');
+    if (majaBtn) {
+      ev.preventDefault();
+      openPortfolioAssistant();
+    }
+  });
+}
 
 if (!customElements.get('al-site-header')) customElements.define('al-site-header', ALSiteHeader);
 if (!customElements.get('al-site-footer')) customElements.define('al-site-footer', ALSiteFooter);

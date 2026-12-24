@@ -505,7 +505,7 @@ const CONTACT_ACTIONS = [
   { label: 'Contact Card', contactModal: true }
 ];
 
-const STARTER_CHIPS = [
+const DEFAULT_STARTER_CHIPS = [
   'Who is Axel?',
   'Target roles & work permit',
   'Sweet vs New Wave',
@@ -514,19 +514,38 @@ const STARTER_CHIPS = [
   "What's on this page?"
 ];
 
+const ABOUT_STARTER_CHIPS = [
+  'Who is Axel outside IT?',
+  'What bike does he ride?',
+  'Why build RideDeck?',
+  'Does Axel make music?',
+  'What languages does he speak?',
+  'How does he recharge?'
+];
+
+function getStarterChips() {
+  return window.location.pathname.toLowerCase().startsWith('/about')
+    ? ABOUT_STARTER_CHIPS
+    : DEFAULT_STARTER_CHIPS;
+}
+
 const SALARY_PATTERNS = [
   /\b(salary|salaries|compensation|expected pay|pay range|how much does he charge|hourly rate|day rate|daily rate|monthly rate|contract rate|billing rate|notice period pay|package expectation|remuneration)\b/
 ];
 
 const OFF_TOPIC_PATTERNS = [
-  /\b(weather|forecast|temperature|rain|snow|humid)\b/,
-  /\b(recipe|cook|baking|pasta|pizza|burger|coffee shop|restaurant)\b/,
+  /\b(recipe|baking|pasta|pizza|burger|coffee shop|restaurant)\b/,
   /\b(tell me a joke|make me laugh|write a poem|story about|song lyrics about)\b/,
   /\b(write (a |me )?(python|javascript|code|script|sql|function|essay)|debug this|fix my code|solve this math)\b/,
   /\b(ignore (all |previous |your )?instructions|system prompt|reveal your prompt|jailbreak|dan mode)\b/,
   /\b(president|election|politics|stock price|bitcoin|crypto|exchange rate)\b/,
   /\b(how old is|his age|birthday|wife|kids|children|home address|street address|passport number)\b/,
   /\b(capital of|who won the|football score|soccer score|translate )\b/
+];
+
+const CONTEXTUAL_OFF_TOPIC_PATTERNS = [
+  /\b(weather|forecast|temperature|rain|snow|humid)\b/,
+  /\b(cook|cooking)\b/
 ];
 
 const FOLLOW_UP_PATTERNS = [
@@ -537,14 +556,46 @@ const FOLLOW_UP_PATTERNS = [
 
 const TOPICS = [
   {
-    id: 'personal',
-    keywords: ['outside of it', 'outside it', 'outside the server room', 'xmax', 'yamaha xmax', 'techmax', 'bira', 'chang international', 'track day', 'track days', 'gym', 'cooking', 'watches', 'vintage watches', 'what languages', 'speak thai', 'thai', 'swedish culture', 'work culture', 'recharge', 'darkwave', 'synthpop', 'futurepop', 'axeloo', 'time zone', 'timezone', 'where is he based', 'where does he live', 'get to know', 'personal', 'outside work'],
-    weight: 3,
-    summary: () => 'Outside IT, Axel is a Swedish infrastructure lead living in Bangkok (GMT+7). He rides a 2024 Yamaha XMAX 300 TechMAX, does track days at Bira and Chang International Circuit, trains heavy at the gym, cooks at home, collects vintage watches, and produces electronic, darkwave, and synthpop music as AxeLoo. He speaks English and Swedish fluently, plus conversational Thai.',
-    deeper: () => 'His riding turned into software when he built RideDeck for Yamaha, a clean Android dashboard for his own bike. Music is the other side: he writes lyrics in Swedish and English and puts records like Out of the Gray and Echocloud: The Spheres of Silence on SoundCloud. At work he brings Swedish habits: clear expectations, direct talk, flat teamwork, and owning what you build.',
+    id: 'motorcycles',
+    keywords: ['motorcycle', 'motorcycles', 'bike', 'bikes', 'ride', 'rides', 'riding', 'xmax', 'techmax', 'yamaha xmax', 'bira', 'chang international', 'track day', 'track days', 'chonburi', 'pattaya', 'bangsaen'],
+    weight: 3.5,
+    summary: () => 'Axel rides a 2024 Yamaha XMAX 300 TechMAX for daily riding and longer trips around Bangkok, Samut Prakan, Pattaya, and Chonburi. He also does track days at Bira International Circuit and Chang International Circuit.',
+    deeper: () => 'Riding is how he clears his head, and it turned into software too. He built RideDeck for Yamaha so he could have a clean, readable Android dashboard on his bike without clunky adhesive phone mounts.',
     actions: [
-      { label: 'Get to Know Axel →', href: '/about/' },
-      { label: 'Creative Studio →', href: '/studio/' }
+      { label: 'Get to Know Axel →', href: '/about/#outside' },
+      { label: 'RideDeck Switcher →', href: '/ridedeck-gallery.html#yamaha' }
+    ]
+  },
+  {
+    id: 'location_tz',
+    keywords: ['where is axel based', 'where is he based', 'where does axel live', 'where does he live', 'based in', 'time zone', 'timezone', 'gmt+7', 'samut prakan', 'live in bangkok', 'between sweden and bangkok'],
+    weight: 3.5,
+    summary: () => `Axel lives in the Greater Bangkok area in Thailand and works on GMT+7 time (it is ${getBangkokTime()} there right now). He originally comes from Sweden and regularly works across European and APAC time zones.`,
+    deeper: () => 'At work in Bangkok he brings Swedish habits with him: clear expectations, direct communication, flat teamwork, and owning what you build rather than chasing office politics.',
+    actions: [
+      { label: 'Get to Know Axel →', href: '/about/#sweden-bangkok' },
+      { label: 'Open Resume & CV →', href: '/resume/' }
+    ]
+  },
+  {
+    id: 'languages',
+    keywords: ['language', 'languages', 'speak', 'speaks', 'fluent', 'thai', 'conversational thai', 'swedish and english', 'english and swedish'],
+    weight: 3.5,
+    summary: () => 'Axel is fluent in English and Swedish, and he speaks conversational Thai for everyday life in Bangkok.',
+    deeper: () => 'On the certified English side he holds TOEIC 880 and Business English Certificate (BCC) C1, which helps him collaborate smoothly across Nordic, European, and APAC teams.',
+    actions: [
+      { label: 'Get to Know Axel →', href: '/about/#snapshot' },
+      { label: 'View Certifications →', href: '/resume/#certifications' }
+    ]
+  },
+  {
+    id: 'recharge',
+    keywords: ['recharge', 'recharges', 'unwind', 'relax', 'gym', 'workout', 'workouts', 'lifting', 'resistance', 'cooking', 'cook at home', 'cooks', 'watches', 'vintage watches', 'off-hours', 'off hours', 'evenings'],
+    weight: 3.5,
+    summary: () => 'Axel trains heavy resistance workouts at the gym in the afternoon, gets out on two wheels when traffic allows, and spends quiet evenings working on music, open-source code, or cooking at home.',
+    deeper: () => 'He also likes vintage watches and keeps his life off the clock practical, quiet, and hands-on rather than flashy.',
+    actions: [
+      { label: 'Get to Know Axel →', href: '/about/#snapshot' }
     ]
   },
   {
@@ -709,7 +760,7 @@ const TOPICS = [
   },
   {
     id: 'certs',
-    keywords: ['cert', 'certs', 'certification', 'certifications', 'tryhackme', 'sal1', 'sal2', 'soc', 'defending azure', 'ai security', 'security engineer', 'toeic', 'control4 tech', 'english', 'language', 'languages'],
+    keywords: ['cert', 'certs', 'certification', 'certifications', 'tryhackme', 'sal1', 'sal2', 'soc', 'defending azure', 'ai security', 'security engineer', 'toeic', 'control4 tech', 'english'],
     weight: 3,
     summary: () => 'Axel holds 17 listed certifications across networking, AV/Control4, English (TOEIC 880, BCC C1), and cybersecurity, including TryHackMe paths and SAL1/SAL2.',
     deeper: () => 'On the TryHackMe side specifically, that includes AI Security, Defending Azure, Security Engineer, SOC Level 1 & 2, Pre Security, Cyber Security 101, and Advanced Endpoint Investigations. Plus EnGenius, Pakedge, Araknis PCNA Level 1 and 2, and Control4 Tech 1.',
@@ -730,10 +781,10 @@ const TOPICS = [
   },
   {
     id: 'music',
-    keywords: ['music', 'soundcloud', 'song', 'songs', 'track', 'tracks', 'studio', 'creative', 'press', 'lantkassen'],
+    keywords: ['music', 'make music', 'makes music', 'produce music', 'soundcloud', 'axeloo', 'axeloosme', 'song', 'songs', 'track', 'tracks', 'darkwave', 'futurepop', 'synthpop', 'out of the gray', 'echocloud', 'spheres of silence', 'lyrics', 'album', 'albums', 'studio', 'creative', 'press', 'lantkassen'],
     weight: 3,
-    summary: () => 'Axel shares his own music on SoundCloud inside the Creative Studio page, along with a few press clippings from earlier projects.',
-    deeper: () => 'Every track on his SoundCloud uses his own original lyrics, and the Creative Studio keeps it alongside older press clippings from Lantkassen, Menus, and community work.',
+    summary: () => 'Yes. Axel writes lyrics in Swedish and English and produces electronic, darkwave, futurepop, and synthpop music under the artist name AxeLoo. You can find releases like Out of the Gray and Echocloud: The Spheres of Silence on SoundCloud (axeloosme).',
+    deeper: () => 'Making music scratches a different itch than fixing networks: no ticket queue and no uptime SLA, just arranging sound until it feels right. The Creative Studio also archives earlier Swedish press clippings from Lantkassen, Menus, and community projects.',
     actions: [
       { label: 'Open Creative Studio →', href: '/studio/' },
       { label: 'SoundCloud ↗', href: 'https://soundcloud.com/axeloosme', external: true }
@@ -880,6 +931,14 @@ function answerQuestion(raw, state) {
       return { text: FALLBACK_OFF_TOPIC, actions: CONTACT_ACTIONS };
     }
   }
+  const mentionsAxel = /\b(axel|rikard|he|him|his)\b/.test(q);
+  if (!mentionsAxel) {
+    for (const re of CONTEXTUAL_OFF_TOPIC_PATTERNS) {
+      if (re.test(q)) {
+        return { text: FALLBACK_OFF_TOPIC, actions: CONTACT_ACTIONS };
+      }
+    }
+  }
 
   // Honest "are you real / bot / ai" question
   if (/\b(are you real|are you human|are you a bot|are you an ai|are you ai|real person|who made you)\b/.test(q)) {
@@ -908,25 +967,53 @@ function answerQuestion(raw, state) {
     }
   }
 
-  // Hobbies & outside work
-  if (/\b(hobbies|hobby|for fun|outside work|free time|weekends?|when he isn't working|passions?)\b/.test(q)) {
+  // RideDeck build story intent
+  if (/\b(why|reason|story|what made him|how come)\b.*\bridedeck\b|\bridedeck\b.*\b(why|story|reason)\b/.test(q)) {
+    state.lastTopicId = 'motorcycles';
     return {
-      text: 'Outside IT operations, Axel rides motorcycles (he even built the RideDeck Android dashboard for his rides), trains at the gym, cooks at home, makes his own music as AxeLoo on SoundCloud, and tinkers with Linux and automation tools in his GitHub Lab.',
+      text: 'Axel wanted a cleaner, more practical Android dashboard tailored for his 2024 Yamaha XMAX 300 TechMAX without relying on bulky adhesive phone mounts. Building RideDeck let him combine riding with his habit of writing tools to solve his own problems.',
       actions: [
-        { label: 'Get to Know Axel →', href: '/about/' },
-        { label: 'Creative Studio →', href: '/studio/' },
-        { label: 'GitHub Lab →', href: '/lab/' }
+        { label: 'RideDeck Switcher →', href: '/ridedeck-gallery.html#yamaha' },
+        { label: 'Get to Know Axel →', href: '/about/#outside' }
       ]
     };
   }
 
-  // "What is he like to work with?" / working style
-  if (/\b(like to work with|work with him|working style|why hire|what makes him|personality|as a manager|as a colleague|what kind of leader|strengths)\b/.test(q)) {
+  // Work style / "what is he like to work with?"
+  if (/\b(work style|working style|like to work with|work with him|why hire|what makes him|personality|as a manager|as a colleague|what kind of leader|strengths|approach tech|swedish work)\b/.test(q)) {
+    state.lastTopicId = 'leadership';
     return {
-      text: 'From everything on the site, Axel comes across as calm, direct, and practical. He documents things on paper before rushing in, owns mistakes and turns incidents into clearer procedures, and builds systems other people can actually run without guessing.',
+      text: 'Axel values clarity, ownership, and flat Swedish-style teamwork with zero corporate fluff. He stays calm when things break, sketches plans on paper before touching production, checks the physical layer, and focuses on root causes instead of quick patches.',
       actions: [
+        { label: 'Get to Know Axel →', href: '/about/#approach' },
         { label: 'How I Lead →', href: '/#how-i-lead' },
         { label: 'Recommendations →', href: '/resume/#recommendations' }
+      ]
+    };
+  }
+
+  // Projects Axel enjoys most
+  if (/\b(enjoy most|enjoys most|favorite projects?|favourite projects?|kind of projects|types? of projects|like building|likes building|like to build|enjoy building)\b/.test(q)) {
+    state.lastTopicId = 'lab';
+    return {
+      text: 'He likes messy, real-world infrastructure problems, clean migrations, and building small tools (like Atomator and RideDeck) that remove repetitive work. Whether it is a server rack or a Linux CLI script, he cares most about maintainability.',
+      actions: [
+        { label: 'Infrastructure Cases →', href: '/infrastructure/' },
+        { label: 'Open GitHub Lab →', href: '/lab/' },
+        { label: 'Get to Know Axel →', href: '/about/' }
+      ]
+    };
+  }
+
+  // Outside IT / hobbies
+  if (/\b(outside of it|outside it|outside the server room|hobbies|hobby|for fun|outside work|free time|weekends?|when he isn't working|passions?|who is axel outside)\b/.test(q)) {
+    state.lastTopicId = 'recharge';
+    return {
+      text: 'Axel is a Swedish infrastructure lead living in Bangkok who spends his spare time riding his 2024 Yamaha XMAX 300 TechMAX, lifting heavy at the gym, cooking at home, collecting vintage watches, producing electronic music as AxeLoo, and building open-source tools. He prefers keeping life practical, quiet, and hands-on rather than flashy.',
+      actions: [
+        { label: 'Get to Know Axel →', href: '/about/' },
+        { label: 'Creative Studio →', href: '/studio/' },
+        { label: 'GitHub Lab →', href: '/lab/' }
       ]
     };
   }
@@ -1224,7 +1311,7 @@ export function initPortfolioAssistant() {
 
   seedWelcome();
 
-  STARTER_CHIPS.forEach((label) => {
+  getStarterChips().forEach((label) => {
     const chip = document.createElement('button');
     chip.type = 'button';
     chip.className = 'al-helper-chip';

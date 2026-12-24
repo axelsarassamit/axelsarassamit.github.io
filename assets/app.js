@@ -1,6 +1,6 @@
-import './js/nav.js?v=20261223m';
-import { openContact } from './js/nav.js?v=20261223m';
-import { openCommandPalette } from './js/command-palette.js?v=20261223m';
+import './js/nav.js?v=20261224a';
+import { openContact } from './js/nav.js?v=20261224a';
+import { openCommandPalette } from './js/command-palette.js?v=20261224a';
 import { openLightbox, initFiguresAndToc } from './js/lightbox.js';
 import { copyText, showToast, toggleTheme } from './js/theme.js';
 
